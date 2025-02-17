@@ -4,7 +4,7 @@ LCOM Project for group GRUPO_2LEIC&lt;m&gt;&lt;n&gt;_&lt;p&gt;.
 
 Group members:
 
-1. &lt;first name&gt; &lt;family name&gt; (&lt;email address&gt;)
-2. &lt;first name&gt; &lt;family name&gt; (&lt;email address&gt;)
-3. &lt;first name&gt; &lt;family name&gt; (&lt;email address&gt;)
-4. &lt;first name&gt; &lt;family name&gt; (&lt;email address&gt;)
+1. Daunísia Jone (up202109246@edu.fe.up.pt)
+2. Filipe Lopes (up202306564@edu.fe.up.pt)
+3. Pedro Araújo (up202306606@edu.fe.up.pt)
+4. Simão Barbosa (up202306609@edu.fe.up.pt)
