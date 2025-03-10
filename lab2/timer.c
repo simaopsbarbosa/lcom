@@ -5,34 +5,34 @@
 
 #include "i8254.h"
 
-int (timer_set_frequency)(uint8_t timer, uint32_t freq) {
+int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
   /* To be implemented by the students */
   printf("%s is not yet implemented!\n", __func__);
 
   return 1;
 }
 
-int (timer_subscribe_int)(uint8_t *bit_no) {
-    /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
-
-  return 1;
-}
-
-int (timer_unsubscribe_int)() {
+int(timer_subscribe_int)(uint8_t *bit_no) {
   /* To be implemented by the students */
   printf("%s is not yet implemented!\n", __func__);
 
   return 1;
 }
 
-void (timer_int_handler)() {
+int(timer_unsubscribe_int)() {
+  /* To be implemented by the students */
+  printf("%s is not yet implemented!\n", __func__);
+
+  return 1;
+}
+
+void(timer_int_handler)() {
   /* To be implemented by the students */
   printf("%s is not yet implemented!\n", __func__);
 }
 
-int (timer_get_conf)(uint8_t timer, uint8_t *st) {
-  
+int(timer_get_conf)(uint8_t timer, uint8_t *st) {
+
   // construct readback command
   // see more here (https://pages.up.pt/~up722898/aulas/lcom2425/lab2/lab2_03.html#sect3.3)
   uint8_t readback = TIMER_RB_CMD | TIMER_RB_COUNT_ | TIMER_RB_SEL(timer);
@@ -49,10 +49,60 @@ int (timer_get_conf)(uint8_t timer, uint8_t *st) {
   return 1;
 }
 
-int (timer_display_conf)(uint8_t timer, uint8_t st,
-                        enum timer_status_field field) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+int(timer_display_conf)(uint8_t timer, uint8_t st, enum timer_status_field field) {
+
+  union timer_status_field_val conf;
+
+  if (field == tsf_all) {
+    conf.byte = st;
+  }
+  else if (field == tsf_initial) {
+
+    // extract the initial count mode
+    // see more here (https://pages.up.pt/~up722898/aulas/lcom2425/lab2/lab2_03.html#sect3.2)
+    st = (st >> 4) & 0x03;
+
+    switch (st) {
+      case 1:
+        // 01 is LSB
+        conf.in_mode = LSB_only;
+        break;
+      case 2:
+        // 10 is MSB
+        conf.in_mode = MSB_only;
+        break;
+      case 3:
+        // 11 is LSB followed by MSB
+        conf.in_mode = MSB_after_LSB;
+        break;
+      default:
+        conf.in_mode = INVAL_val;
+        break;
+    }
+  }
+  else if (field == tsf_mode) {
+
+    // extract the operating mode
+    // see more here (https://pages.up.pt/~up722898/aulas/lcom2425/lab2/lab2_03.html#sect3.2)
+    st = (st >> 1) & 0x07; // 0x07 is 00000111
+
+    switch (st) {
+      case 6: // special "compatibility" values
+        conf.count_mode = 2;
+        break;
+      case 7: // special "compatibility" values
+        conf.count_mode = 3;
+        break;
+      default:
+        conf.count_mode = st;
+        break;
+    }
+  }
+  else if (field == tsf_base) {
+    conf.bcd = st & 0x01; // gets LSB from control word (counting base)
+  }
+
+  timer_print_config(timer, field, conf);
 
   return 1;
 }
