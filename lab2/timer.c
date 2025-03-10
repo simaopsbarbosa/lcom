@@ -33,10 +33,18 @@ void (timer_int_handler)() {
 
 int (timer_get_conf)(uint8_t timer, uint8_t *st) {
   
-  sys_inb();
-  
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  // construct readback command
+  // see more here (https://pages.up.pt/~up722898/aulas/lcom2425/lab2/lab2_03.html#sect3.3)
+  uint8_t readback = TIMER_RB_CMD | TIMER_RB_COUNT_ | TIMER_RB_SEL(timer);
+
+  // send the readback command to the timer control register
+  sys_outb(TIMER_CTRL, readback);
+
+  // read the timer configuration
+  // TIMER_0 is the base address for timer 0
+  // TIMER_0 + timer is the address of the timer we want to read
+  // fills st with the configuration of the timer
+  util_sys_inb(TIMER_0 + timer, st);
 
   return 1;
 }
