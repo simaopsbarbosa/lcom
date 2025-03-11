@@ -6,10 +6,46 @@
 #include "i8254.h"
 
 int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
 
-  return 1;
+  unsigned char st;
+  timer_get_conf(timer, &st);
+
+  // change initialization mode to LSB first then MSB and keep the rest
+  st = (st & (0x0F)) | TIMER_LSB_MSB; // 0x0F is 00001111
+
+  uint32_t newFreq = TIMER_FREQ / freq;
+  uint8_t lsb, msb;
+
+  util_get_LSB (newFreq, &lsb);
+  util_get_MSB (newFreq, &msb);
+
+  uint8_t selected_timer;
+  switch (timer) {
+    case 0:
+      st |= TIMER_SEL0;
+      selected_timer = TIMER_0;
+      break;
+    case 1:
+      st |= TIMER_SEL1;
+      selected_timer = TIMER_1;
+      break;
+    case 2:
+      st |= TIMER_SEL2;
+      selected_timer = TIMER_2;
+      break;
+    default:
+      return 1;
+      break;
+  }
+
+  // send control word to timer control register
+  sys_outb(TIMER_CTRL, st);
+
+  // send the new frequency to the timer
+  sys_outb(selected_timer, lsb);
+  sys_outb(selected_timer, msb);
+
+  return 0;
 }
 
 int(timer_subscribe_int)(uint8_t *bit_no) {
@@ -46,7 +82,7 @@ int(timer_get_conf)(uint8_t timer, uint8_t *st) {
   // fills st with the configuration of the timer
   util_sys_inb(TIMER_0 + timer, st);
 
-  return 1;
+  return 0;
 }
 
 int(timer_display_conf)(uint8_t timer, uint8_t st, enum timer_status_field field) {
@@ -104,5 +140,5 @@ int(timer_display_conf)(uint8_t timer, uint8_t st, enum timer_status_field field
 
   timer_print_config(timer, field, conf);
 
-  return 1;
+  return 0;
 }
