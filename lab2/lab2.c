@@ -29,22 +29,37 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
+//read and display configuration of a timer
 int(timer_test_read_config)(uint8_t timer, enum timer_status_field field) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  uint8_t configuration;
+  if (timer_get_conf(timer, &configuration)) //fills config
+    return 1;
+  if (timer_display_conf(timer, configuration, field)) //displays config
+    return 1;
+  return 0;
+  
+
+  printf("%s Already implemented. TEST_READ_CONFIG\n", __func__);
 
   return 1;
 }
 
-int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+//sets the frequency of a timer
+int(timer_test_time_base)(uint8_t timer, uint32_t freq) { 
+  if (freq < 19 || timer > 2) //checks if freq is valid (min freq is 19)
+    return 1;
+  if (timer_set_frequency(timer, freq)) //sets frequency
+    return 1;
+
+  printf("%s Already implemented TEST_TIME_BASE\n", __func__);
 
   return 1;
 }
+
+//handle timer interrupts
 
 int(timer_test_int)(uint8_t time) {
-  /* To be implemented by the students */
+ 
   printf("%s is not yet implemented!\n", __func__);
 
   return 1;
