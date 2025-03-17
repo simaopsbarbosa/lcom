@@ -57,7 +57,6 @@ int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
 }
 
 //handle timer interrupts
-
 int(timer_test_int)(uint8_t time) {
  
   printf("%s is not yet implemented!\n", __func__);
