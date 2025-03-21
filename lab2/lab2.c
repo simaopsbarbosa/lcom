@@ -54,8 +54,9 @@ int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
 
 int(timer_test_int)(uint8_t time) {
   message msg;
-  int ipc_status, r, counter = 0;
+  int ipc_status, r;
   uint8_t irq_set;
+  extern int counter;
 
   if(timer_subscribe_int(&irq_set) != 0){
     printf("Error : Unable to subscribe");
@@ -72,7 +73,7 @@ int(timer_test_int)(uint8_t time) {
       case HARDWARE:
         if (msg.m_notify.interrupts & irq_set) {
           timer_int_handler();
-          if (counter % 60 == 0) {
+          if (counter % 60 == 0 && counter != 0) {
             timer_print_elapsed_time();
             time--;
           }
