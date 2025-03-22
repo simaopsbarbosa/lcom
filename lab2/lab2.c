@@ -4,6 +4,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+// The extern keyword is used when you want to access a global variable that is defined in another file
+extern int count; // var count is initialized in timer.c
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -30,24 +32,49 @@ int main(int argc, char *argv[]) {
 }
 
 int(timer_test_read_config)(uint8_t timer, enum timer_status_field field) {
-
   unsigned char st;
   timer_get_conf(timer, &st);
   timer_display_conf(timer, st, field);
-
   return 0;
 }
 
 int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
-
-  return 1;
+  timer_set_frequency(timer, freq);
+  return 0;
 }
 
 int(timer_test_int)(uint8_t time) {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  int ipc_status;
+  int r;
+  uint8_t irq_set;
+  message msg;
 
-  return 1;
+  timer_subscribe_int(&irq_set);
+
+  while (time > 0) {
+    /* Get a request message. */
+    if ( (r = driver_receive(ANY, &msg, &ipc_status)) != 0 ) { 
+        printf("driver_receive failed wi %d", r);
+         continue;
+     }
+     if (is_ipc_notify(ipc_status)) { /* received notification */
+         switch (_ENDPOINT_P(msg.m_source)) {
+             case HARDWARE: /* hardware interrupt notification */				
+                 if (msg.m_notify.interrupts & irq_set) { /* subscribed interrupt */
+                  timer_int_handler();
+                  if (count % 60 == 0) {
+                    timer_print_elapsed_time();
+                    time--;
+                  }
+                 }
+                 break;
+             default:
+                 break; /* no other notifications expect do nothing */	
+         }
+     } else { /* received a standard message, not a notification */
+         /* no standard messages expect do nothing */
+     }
+  }
+
+  timer_unsubscribe_int();
 }
