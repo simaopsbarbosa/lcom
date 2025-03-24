@@ -29,7 +29,7 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
-//Function used to handle keyboard scancode events until ESC key is pressed
+//Function used to test that code is able to read the scancodes from the KBC using interrupt handler (IH)
 int(kbd_test_scan)() {
 
     int ipc_status; //used to store status of IPC messages
@@ -58,7 +58,7 @@ int(kbd_test_scan)() {
     }
 
     //unsubscribe from keyboard interrupts
-    if(keyboard_unsubscribe_interrupts() != 0) return 1;
+    if(keyboard_unsubscribe_int() != 0) return 1;
 
     //print number of sys_inb calls
     if (kbd_print_no_sysinb(counter_KBC) != 0) return 1;
