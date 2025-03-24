@@ -29,7 +29,7 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
-//read and display configuration of a timer
+//read and display configuration of a specified timer
 int(timer_test_read_config)(uint8_t timer, enum timer_status_field field) {
   uint8_t configuration;
   if (timer_get_conf(timer, &configuration)) //fills config
@@ -58,7 +58,10 @@ int(timer_test_time_base)(uint8_t timer, uint32_t freq) {
 
 //handle timer interrupts
 int(timer_test_int)(uint8_t time) {
- 
+  //Use a function like timer_subscribe_int to subscribe to timer interrupts and get a notification on each timer tick.
+  //Use a function like driver_receive to wait for and handle interrupts.
+  //Use a function like timer_unsubscribe_int to unsubscribe from timer interrupts once the specified duration has elapsed.
+  
   printf("%s is not yet implemented!\n", __func__);
 
   return 1;
