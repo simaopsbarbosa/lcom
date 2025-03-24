@@ -29,10 +29,11 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
+//Function used to handle keyboard scancode events until ESC key is pressed
 int(kbd_test_scan)() {
 
-    int ipc_status;
-    message msg;
+    int ipc_status; //used to store status of IPC messages
+    message msg; //used to store messages received from IPC System
     uint8_t irq_set; //variable that holds the bitmask for keyboard interrupt
 
     if (keyboard_subscribe_int(&irq_set) != 0) { //subscribe to keyboard interrupts (irq_set passed by reference to store bitmask)
@@ -57,23 +58,15 @@ int(kbd_test_scan)() {
     }
 
     //unsubscribe from keyboard interrupts
-    if(keyboard_unsubscribe_interrupts() != 0){
-        return 1;
+    if(keyboard_unsubscribe_interrupts() != 0) return 1;
 
     //print number of sys_inb calls
-    if (kbd_print_no_sysinb(counter_KBC) != 0) {
-        return 1;
+    if (kbd_print_no_sysinb(counter_KBC) != 0) return 1;
 
     return 0;
-    }
-
-
-  printf("Already implemented!\n", __func__);
-
-  return 1;
-}
 
 }
+
 
 int(kbd_test_poll)() {
   /* To be completed by the students */
