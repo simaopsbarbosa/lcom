@@ -51,12 +51,13 @@ int (timer_subscribe_int)(uint8_t *bit_no) {
 }
 
 int (timer_unsubscribe_int)() {
-  return sys_irqrmpolicy(&timer_hook_id); //unsubscribes a previous subscription (interrupts)
+  if (sys_irqrmpolicy(&timer_hook_id) != 0) return 1; //unsubscribes a previous subscription (interrupts)
+  return 0;
 }
 
 void (timer_int_handler)() {
-  /* To be implemented by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  //increment counter
+  counter++;
 }
 
 //retrieves current configuration of a timer
