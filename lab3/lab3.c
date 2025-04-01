@@ -5,6 +5,17 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "i8254.h"
+#include "i8042.h"
+#include "keyboard.h"
+#include "KBC.h"
+#include "timer.c"
+
+
+extern uint32_t counter_KBC;
+extern uint32_t counter_TIMER;
+extern uint8_t scancode;
+
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
   lcf_set_language("EN-US");
@@ -30,10 +41,35 @@ int main(int argc, char *argv[]) {
 }
 
 int(kbd_test_scan)() {
-  /* To be completed by the students */
-  printf("%s is not yet implemented!\n", __func__);
+  int ipc_status;
+  uint8_t irq_set;
+  message msg;
 
-  return 1;
+  if (keyboard_subscribe_interrupts(&irq_set) != 0) {
+    return 1;
+  }
+  
+  // loop stops then ESC key is pressed
+  while (scancode != ESC_KEY) {
+    if (driver_receive(ANY, &msg, &ipc_status) != 0) {
+      printf("[ERROR] Can't receive message\n");
+      continue;
+    }
+
+    if (is_ipc_notify(ipc_status)) {
+      switch(_ENDPOINT_P(msg.m_source)) {
+        case HARDWARE:
+          if (msg.m_notify.interrupts & irq_set) { // keyboard interrupt
+            kbc_ih();
+            if (kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1, &scancode) != 0) {
+              printf("[ERROR] Can't print scancode\n");
+            }
+          }
+      }
+    }
+  }
+
+  return 0;
 }
 
 int(kbd_test_poll)() {
