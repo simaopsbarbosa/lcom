@@ -15,7 +15,7 @@ int (KBC_read_output)(uint8_t port, uint8_t *output, uint8_t mouse) {
       return 1;
     }
     
-    if (status & BIT(0) != 0) {
+    if ((status & BIT(0)) != 0) {
 
       if (util_sys_inb(port, output) != 0) {
         printf("[ERROR] Could not read output\n");

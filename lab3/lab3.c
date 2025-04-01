@@ -68,6 +68,15 @@ int(kbd_test_scan)() {
       }
     }
   }
+  
+  if (keyboard_unsubscribe_interrupts() != 0) {
+    printf("[ERROR] Can't unsubscribe keyboard interrupts\n");
+    return 1;
+  };
+  if (kbd_print_no_sysinb(counter_KBC) != 0) {
+    printf("[ERROR] Can't print number of sysinb calls\n");
+    return 1;
+  };
 
   return 0;
 }
