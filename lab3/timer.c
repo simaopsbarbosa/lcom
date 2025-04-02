@@ -6,7 +6,7 @@
 #include "i8254.h"
 
 int hook_id = 0;
-int count = 0;
+uint32_t count_timer = 0;
 
 int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
 
@@ -64,7 +64,7 @@ int(timer_unsubscribe_int)() {
 }
 
 void(timer_int_handler)() {
-  count++;
+  count_timer++;
 }
 
 int(timer_get_conf)(uint8_t timer, uint8_t *st) {

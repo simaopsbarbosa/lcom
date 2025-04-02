@@ -1,25 +1,17 @@
 #ifndef _LCOM_I8042_H_
 #define _LCOM_I8042_H_
 
-#define IRQ_KEYBOARD    1
-
-#define ESC_KEY         0x81
-#define MAKE_CODE       BIT(7)
-#define TWO_BYTES       0xE0
-#define ENABLE_INT      BIT(0)
-
-#define PARITY_ERROR    BIT(7)
-#define TIMEOUT_ERROR   BIT(6)
-#define FULL_IN_BUFFER  BIT(1)
-#define FULL_OUT_BUFFER BIT(0)
+#define KEYBOARD_IRQ    1      // must be different for every io device
+#define WAIT_KBC        20000  // microseconds
+#define ATTEMPS         10     
 
 #define KBC_STATUS_REG  0x64
-#define KBC_IN_CMD      0x64
-#define KBC_OUT_CMD     0x60
-#define KBC_READ_CMD    0x20
-#define KBC_WRITE_CMD   0x60
+#define KBC_OUT_CMD     0x60   
+#define KBC_READ_CMD    0x20   // returns command byte
 
-#define WAIT_KBC        20000
-#define MAX_ATTEMPS     10
+#define ESC_KEY         0x81
+#define MAKE_CODE       BIT(7) // 10000000
+#define TWO_BYTES       0xE0   // 11100000
+#define ENABLE_INT      BIT(0) // 00000001
 
 #endif /* _LCOM_I8042_H_ */
