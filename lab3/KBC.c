@@ -19,28 +19,28 @@ int KBC_read_output(uint8_t port, uint8_t *output, uint8_t mouse) {
     if ((statusRegister & BIT(0)) != 0) {
       // read the output buffer
       if (util_sys_inb(port, output) != 0) {
-        printf("[ERROR] Could not read output\n");
+        printf("[ERROR] could not read output\n");
         return 1;
       }
 
       // check for parity error
       if((statusRegister & BIT(7)) != 0){
-        printf("[ERROR] Parity error\n");
+        printf("[ERROR] parity error\n");
         return 1;
       }
       // check for timeout error
       if((statusRegister & BIT(6)) != 0){
-          printf("[ERROR] Timeout error\n");
+          printf("[ERROR] timeout error\n");
           return 1;
       }
       // validate if output is from mouse when expected
       if (mouse && !(statusRegister & BIT(5))) {
-          printf("[ERROR] Mouse output not found\n");
+          printf("[ERROR] mouse output not found\n");
           return 1;
       } 
       // validate if output is from keyboard when expected
       if (!mouse && (statusRegister & BIT(5))) {
-          printf("[ERROR] Keyboard output not found\n");
+          printf("[ERROR] keyboard output not found\n");
           return 1;
       } 
       return 0;
@@ -61,7 +61,7 @@ int KBC_write_command(uint8_t port, uint8_t commandByte) {
   while (attemps) {
     // read the status register
     if (KBC_read_status(&statusRegister) != 0) {
-      printf("[ERROR] Status not available");
+      printf("[ERROR] status not available");
       return 1;
     }
 
@@ -69,7 +69,7 @@ int KBC_write_command(uint8_t port, uint8_t commandByte) {
     if ((statusRegister & BIT(1)) == 0) {
       // write the command byte
       if(sys_outb(port, commandByte) != 0){
-          printf("[ERROR] Could not write commandByte\n");
+          printf("[ERROR] could not write commandByte\n");
           return 1;
       }
       return 0;
