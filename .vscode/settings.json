@@ -4,5 +4,5 @@
     "lcf.h": "c",
     "timer.h": "c"
   },
-  "C_Cpp.default.compilerPath": "/usr/bin/clang"
+  "C_Cpp.default.compilerPath": "/opt/homebrew/bin/gcc-14"
 }

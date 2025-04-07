@@ -5,12 +5,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "i8254.h"
+#include "KBC.h"
 #include "i8042.h"
 #include "keyboard.h"
-#include "KBC.h"
 #include "timer.c"
-
 
 extern uint32_t counter_KBC;
 extern uint32_t count_timer;
@@ -49,7 +47,7 @@ int(kbd_test_scan)() {
   if (keyboard_subscribe_interrupts(&irq_set) != 0) {
     return 1;
   }
-  
+
   // loop until ESC key is pressed
   while (scancode != ESC_KEY) {
     // receive messages from the driver
@@ -60,7 +58,7 @@ int(kbd_test_scan)() {
 
     // check if it's a hardware interrupt notification
     if (is_ipc_notify(ipc_status)) {
-      switch(_ENDPOINT_P(msg.m_source)) {
+      switch (_ENDPOINT_P(msg.m_source)) {
         case HARDWARE:
           // check if it's a keyboard interrupt
           if (msg.m_notify.interrupts & irq_set) {
@@ -73,7 +71,7 @@ int(kbd_test_scan)() {
       }
     }
   }
-  
+
   // unsubscribe keyboard interrupts
   if (keyboard_unsubscribe_interrupts() != 0) {
     printf("[ERROR] can't unsubscribe keyboard interrupts\n");
@@ -97,7 +95,7 @@ int(kbd_test_poll)() {
       continue;
     }
     // print the scancode
-    if (kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1, &scancode) != 0){
+    if (kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1, &scancode) != 0) {
       printf("[ERROR] can't print scancode\n");
     }
   }
@@ -128,7 +126,7 @@ int(kbd_test_timed_scan)(uint8_t n) {
     printf("[ERROR] Can't subscribe to timer\n");
     return 1;
   }
-  
+
   while (!(timer >= n || scancode == ESC_KEY)) {
 
     if (driver_receive(ANY, &msg, &ipc_status) != 0) {
@@ -136,23 +134,24 @@ int(kbd_test_timed_scan)(uint8_t n) {
       continue;
     }
 
-    if(is_ipc_notify(ipc_status)) {
-      switch(_ENDPOINT_P(msg.m_source)){
-       case HARDWARE:
-        if (msg.m_notify.interrupts & irq_kbc) { // keyboard interrupt
-          kbc_ih();
-          kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1, &scancode);
-          timer = 0;
-          count_timer = 0;
-        }
-        if (msg.m_notify.interrupts & irq_timer) { // timer interrrupt
-          timer_int_handler();
-          if (count_timer % 60 == 0) timer++;
-        }
+    if (is_ipc_notify(ipc_status)) {
+      switch (_ENDPOINT_P(msg.m_source)) {
+        case HARDWARE:
+          if (msg.m_notify.interrupts & irq_kbc) { // keyboard interrupt
+            kbc_ih();
+            kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1, &scancode);
+            timer = 0;
+            count_timer = 0;
+          }
+          if (msg.m_notify.interrupts & irq_timer) { // timer interrrupt
+            timer_int_handler();
+            if (count_timer % 60 == 0)
+              timer++;
+          }
       }
     }
   }
-  
+
   // unsubscribe keyboard interrupts
   if (keyboard_unsubscribe_interrupts() != 0) {
     printf("[ERROR] can't unsubscribe keyboard interrupts\n");

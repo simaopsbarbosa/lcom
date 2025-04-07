@@ -17,13 +17,13 @@ int(util_get_MSB)(uint16_t val, uint8_t *msb) {
 }
 
 // for using sys_inb with uint8_t instead of uint32_t
-int (util_sys_inb)(int port, uint8_t *value) {
+int(util_sys_inb)(int port, uint8_t *value) {
 
   uint32_t aux;
   int ret = sys_inb(port, &aux);
-  #ifdef LAB3
+#ifdef LAB3
   counter_KBC++;
-  #endif
+#endif
   *value = (uint8_t) aux;
 
   return ret;
