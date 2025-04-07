@@ -8,7 +8,7 @@
 int hook_id = 0;
 int count = 0;
 
-int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
+int(timer_set_frequency)(uint8_t timer, uint32_t freq) {  
 
   unsigned char st;
   timer_get_conf(timer, &st);

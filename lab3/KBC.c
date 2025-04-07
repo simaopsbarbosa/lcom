@@ -18,7 +18,7 @@ int KBC_read_output(uint8_t port, uint8_t *output, uint8_t mouse) {
     // check if output buffer is full
     if ((statusRegister & BIT(0)) != 0) {
       // read the output buffer
-      if (util_sys_inb(port, output) != 0) {
+      if (util_sys_inb(port, output) != 0)
         printf("[ERROR] could not read output\n");
         return 1;
       }
