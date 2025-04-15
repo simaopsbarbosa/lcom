@@ -15,4 +15,6 @@ int (kbd_unsubscribe_int)();
 
 int (kbd_enable_interrupts)();
 
+void (kbd_ih)();
+
 #endif

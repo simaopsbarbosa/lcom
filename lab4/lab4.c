@@ -3,6 +3,13 @@
 
 #include <stdint.h>
 #include <stdio.h>
+#include "utils.c"
+#include "mouse.c"
+#include "KBC.c"
+#include "kbd.c"
+
+extern uint8_t mouse_hook_id;
+extern MousePos mouse_pos;
 
 // Any header files included below this line should have been created by you
 
@@ -32,9 +39,34 @@ int main(int argc, char *argv[]) {
 
 
 int (mouse_test_packet)(uint32_t cnt) {
-    /* To be completed */
-    printf("%s(%u): under construction\n", __func__, cnt);
+  message msg;
+  int ipc_status, r;
+  uint8_t irq_set;
+
+  mouse_enable_data_reporting();
+
+  if(mouse_subscribe_int(&irq_set) != 0) return 1;
+
+  if (r = driver_receive(ANY,&msg,&ipc_status) != 0) {
+    printf("Error : %d",r);
     return 1;
+  }
+
+  while (cnt > 0) {
+    if(is_ipc_notify(ipc_status)){
+      switch (_ENDPOINT_P(msg.m_source)) {
+        case HARDWARE:
+          if (msg.m_notify.interrupts & irq_set) {
+            
+          }
+        break;
+        default:
+        break;
+      }
+    }
+  }
+  
+  
 }
 
 int (mouse_test_async)(uint8_t idle_time) {

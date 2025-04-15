@@ -1,22 +1,21 @@
 #include "KBC.h"
+#include <lcom/lcf.h>
 
-uint8_t scancode;
-
-int kbc_read_status(uint8_t *status){
-    return util_sys_inb(KBD_STAT_REG, &status);
+int kbc_read_status(uint8_t *status) {
+    return util_sys_inb(KBD_STAT_REG, status);
 }
 
 int kbc_read_out_buf(uint8_t status, uint8_t *output){
-    if(status & OUT_BUF_FULL != 0){
-        if(util_sys_inb(KBD_OUT_BUF_REG, &output) != 0){
+    if((status & OUT_BUF_FULL) != 0){
+        if(util_sys_inb(KBD_OUT_BUF_REG, output) != 0){
             printf("Error: READ OUT BUF Unable to read data.");
             return 1;
         }
-        if(status & PARITY_ERROR != 0){
+        if((status & PARITY_ERROR) != 0){
             printf("Error: READ OUT BUF Parity error.");
             return 1;
         }
-        if (status & TIMEOUT_ERROR != 0){
+        if ((status & TIMEOUT_ERROR) != 0){
             printf("Error: READ OUT BUF Timeout error.");
             return 1;
         }
@@ -29,8 +28,8 @@ int kbc_output_handler(uint8_t *output){
     uint8_t status;
     uint8_t attempts = KBC_ATTEMPTS;
     while (attempts) {
-        if(kbc_read_status(status) == 0){
-            if (kbc_read_out_buf(status, &output) == 0) {
+        if(kbc_read_status(&status) == 0){
+            if (kbc_read_out_buf(status, output) == 0) {
                 return 0;
             }
         }
@@ -40,16 +39,11 @@ int kbc_output_handler(uint8_t *output){
     return 1;
 }
 
-void (kbc_ih)(){
-    int temp_ih = kbc_output_handler(&scancode);
-    return;
-}
-
-int (kbc_issue_command)(uint8_t *cmd){
+int (kbc_issue_command)(uint8_t cmd){
     uint8_t status;
     int attempts = KBC_ATTEMPTS;
     while (attempts) {
-        if(kbc_read_status(status) != 0){
+        if(kbc_read_status(&status) != 0){
             printf("Error : ISSUE COMMAND Could not status.");
             return 1;
         }
@@ -63,6 +57,7 @@ int (kbc_issue_command)(uint8_t *cmd){
         tickdelay(micros_to_ticks(KBC_DELAY));
         attempts--;
     }
+    return 0;
 }
 
 int (kbc_read_command)(uint8_t *cmd){
@@ -70,11 +65,11 @@ int (kbc_read_command)(uint8_t *cmd){
         printf("Error : READ COMMAND Could not issue command.");
         return 1;
     }
-    kbc_output_handler(&cmd);
+    kbc_output_handler(cmd);
     return 0;
 }
 
-int (kbc_write_command)(uint8_t *cmd){
+int (kbc_write_command)(uint8_t cmd){
     if(kbc_issue_command(KBC_WRITE_COMMAND)!= 0) {
         printf("Error : WRITE COMMAND Could not issue command.");
         return 1;

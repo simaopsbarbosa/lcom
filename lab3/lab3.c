@@ -3,14 +3,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "utils.c"
-
 #include "i8254.h"
-#include "timer.c"
-
 #include "kbd.h"
 #include "i8042.h"
-#include "KBC.c"
+#include "KBC.h"
 
 extern uint32_t sys_inb_count;
 extern uint8_t scancode;
@@ -40,11 +36,6 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
-void (kbc_ih)(){
-  int temp_ih = kbc_output_handler(&scancode);
-  return;
-}
-
 int(kbd_test_scan)() {
   message msg;
   int ipc_status, r;
@@ -65,7 +56,7 @@ int(kbd_test_scan)() {
       switch (_ENDPOINT_P(msg.m_source)) {
       case HARDWARE:
         if (msg.m_notify.interrupts & irq_set) {
-          kbc_ih();
+          kbd_ih();
           kbd_print_scancode(!(scancode & BIT(7)), scancode == TWO_BYTE_CODE? 2 : 1, &scancode);
         }
       break;
@@ -91,8 +82,7 @@ int(kbd_test_poll)() {
     if(kbc_output_handler(&scancode) == 0){
       kbd_print_scancode(!(scancode & BIT(7)), scancode == TWO_BYTE_CODE? 2 : 1, &scancode);
     }
-  }
-  
+  }  
   kbd_print_no_sysinb(sys_inb_count);
 
   return kbd_enable_interrupts();
@@ -122,13 +112,14 @@ int(kbd_test_timed_scan)(uint8_t n) {
       switch (_ENDPOINT_P(msg.m_source)) {
       case HARDWARE:
         if (msg.m_notify.interrupts & irq_set_kbd) {
-          kbc_ih();
+          kbd_ih();
           kbd_print_scancode(!(scancode & BIT(7)), scancode == TWO_BYTE_CODE? 2 : 1, &scancode);
           counter = 0;
           secs = 0;
-        } else if(msg.m_notify.interrupts & irq_set_timer) {
+        }
+        if(msg.m_notify.interrupts & irq_set_timer) {
           timer_int_handler();
-          if(counter % 60 == 0 && counter == 0) secs++;
+          if(counter % 60 == 0 && counter != 0) secs++;
         }
       break;
       default:

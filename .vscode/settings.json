@@ -2,7 +2,8 @@
   "files.associations": {
     "cstdlib": "c",
     "timer.h": "c",
-    "lab3.h": "c"
+    "lab3.h": "c",
+    "lab2.h": "c"
   },
   "ros.distro": "jazzy"
 }

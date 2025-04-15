@@ -2,7 +2,7 @@
 PROG=lab3 
 
 # source code files to be compiled
-SRCS = lab3.c kbd.c KBC.c utils.c
+SRCS = utils.c KBC.c kbd.c timer.c lab3.c
 
 # additional compilation flags
 # "-Wall -Wextra -Werror -I . -std=c11 -Wno-unused-parameter" are already set

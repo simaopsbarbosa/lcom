@@ -1,6 +1,7 @@
 #include "kbd.h"
 
 int kbd_hook_id = 1;
+uint8_t scancode;
 
 
 int (kbd_subscribe_int)(uint8_t *bit_no) {
@@ -28,9 +29,13 @@ int (kbd_enable_interrupts)(){
     return 1;
   }
   cmd |= BIT(0);
-  if(kbc_write_command(&cmd) != 0){
+  if(kbc_write_command(cmd) != 0){
     printf("Error : enables interrupts write command.");
     return 1;
   }
   return 0;
+}
+
+void (kbd_ih)(){
+  kbc_output_handler(&scancode);
 }
