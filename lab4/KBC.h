@@ -19,12 +19,12 @@ int (kbc_read_status)(uint8_t *status);
 
 int (kbc_read_out_buf)(uint8_t status, uint8_t *output, uint8_t mouse);
 
-int (kbc_read_command)(uint8_t *cmd);
+int (kbc_read_command)(uint8_t *cmd, uint8_t mouse);
 
-int (kbc_write_command)(uint8_t *cmd);
+int (kbc_write_command)(uint8_t write_cmd,uint8_t cmd_byte);
 
 // Aux functions
-int (kbc_issue_command)(uint8_t *cmd);
+int (kbc_issue_command)(uint8_t cmd);
 
 int (kbc_output_handler)(uint8_t *output, uint8_t mouse);
 

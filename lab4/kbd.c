@@ -23,12 +23,12 @@ int (kbd_unsubscribe_int)() {
 
 int (kbd_enable_interrupts)(){
   uint8_t cmd;
-  if(kbc_read_command(&cmd) != 0){
+  if(kbc_read_command(&cmd, 0) != 0){
     printf("Error : enables interrupts read command.");
     return 1;
   }
   cmd |= BIT(0);
-  if(kbc_write_command(&cmd) != 0){
+  if(kbc_write_command(KBC_WRITE_COMMAND, cmd) != 0){
     printf("Error : enables interrupts write command.");
     return 1;
   }

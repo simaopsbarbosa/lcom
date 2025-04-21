@@ -1,10 +1,11 @@
 #include "mouse.h"
+#include "KBC.h"
 
-int synch_clock = 0;
-uint8_t mouse_hook_id = 12;
-MouseData mouse_data = {0,0,0,0};
-MousePos mouse_position = {0,0};
-bool b1first = true, b2first = true, b3first = true;
+int mouse_hook_id = 3;
+struct packet mouse_packet;
+uint8_t current_byte;
+uint8_t synch_clock = 0;
+bool b1first = true, b2first = true, b3first = true, synch_complete = false; 
 
 int (mouse_subscribe_int)(uint8_t *bit_no){
     if (bit_no == NULL) {
@@ -24,84 +25,134 @@ int (mouse_unsubscribe_int)(){
     return 0;
 }
 
-void (mouse_ih)(){
-    uint8_t byte;
-    kbc_output_handler(&byte,1);
-    if(!mouse_data.synch_complete) {
-        mouse_synch_packets(byte);
-    }else {
-        mouse_handle_byte(byte);
+void (update_synch_clock)(){
+    if (synch_clock >= 2) {
+        synch_clock = 0;
+    }else{
+        synch_clock++;
     }
+    
 }
 
-void (mouse_synch_packets)(uint8_t byte){
-    switch (synch_clock % 3) {
+ /*
+void (mouse_synch_packets)(){
+    kbc_output_handler(&current_byte,1);    
+    switch (synch_clock) {
     case 0:
-        if (byte & BIT(3)) {
+        if ((current_byte & BIT(3)) && b1first) {
             if(!(b2first || b3first)){
-                mouse_data.synch_complete = true;
-                mouse_data.byte1 = byte;
+                synch_complete = true;
+                mouse_packet.bytes[0] = current_byte;
                 synch_clock = 1;
                 return;
             }
         }else {
             b1first = false;
+            update_synch_clock();
         }
         break;
     case 1:
-        if (byte & BIT(3)) {
+        if ((current_byte & BIT(3)) && b2first) {
             if(!(b1first || b3first)){
-                mouse_data.synch_complete = true;
-                mouse_data.byte1 = byte;
+                synch_complete = true;
+                mouse_packet.bytes[0] = current_byte;
                 synch_clock = 1;
                 return;
             }
         }else {
             b2first = false;
+            update_synch_clock();
         }
         break;
     case 2:
-        if (byte & BIT(3)) {
-            if(!(b1first || b2first)){
-                mouse_data.synch_complete = true;
-                mouse_data.byte1 = byte;
+        if ((current_byte & BIT(3)) && b3first) {
+            if(!(b1first || b2first)) {
+                synch_complete = true;
+                mouse_packet.bytes[0] = current_byte;
                 synch_clock = 1;
                 return;
             }
         }else {
             b3first = false;
+            update_synch_clock();
         }
         break;
     default:
         printf("Synch not found.");
         break;
     }
-    synch_clock++;
     return;
 }
+*/
 
-void (mouse_handle_byte)(uint8_t byte){
-    switch (synch_clock % 3)
+void (mouse_synch_packets)() {
+    if((synch_clock == 0) && (current_byte & FIRST_BYTE)) {
+        mouse_packet.bytes[0] = current_byte;
+        synch_complete = true;
+    } else if(synch_clock > 0) {
+        mouse_packet.bytes[synch_clock] = current_byte;
+    }
+    update_synch_clock();
+    return;
+}    
+
+
+void (mouse_handle_byte)(){
+    switch (synch_clock)
     {
     case 0:
-        mouse_data.byte1 = byte;
+        mouse_packet.bytes[0] = current_byte;
         break;
     case 1:
-        mouse_data.byte2 = byte;
+        mouse_packet.bytes[1] = current_byte;
         break; 
     case 2: 
-        mouse_data.byte3 = byte;
-        mouse_update_position();
+        mouse_packet.bytes[2] = current_byte;
+        mouse_fill_packet();
         break;
     default:
         printf("handle synch not found.");
         break;
     }
-    synch_clock++;
+    update_synch_clock();
     return;
 }
 
-void mouse_update_position() {
-    mouse_position.x += (mouse_data.byte1 & BIT(2)) ? -mouse_data.byte2 : mouse_data.byte2;
-    mouse_position.y -= (mouse_data.byte1 & BIT(3)) ? -mouse_data.byte3 : mouse_data.byte3;
+void (mouse_fill_packet)() {
+  mouse_packet.lb = mouse_packet.bytes[0] & MOUSE_LB;
+  mouse_packet.mb = mouse_packet.bytes[0] & MOUSE_MB;
+  mouse_packet.rb = mouse_packet.bytes[0] & MOUSE_RB;
+  mouse_packet.x_ov = mouse_packet.bytes[0] & MOUSE_X_OVERFLOW;
+  mouse_packet.y_ov = mouse_packet.bytes[0] & MOUSE_Y_OVERFLOW;
+  mouse_packet.delta_x = (mouse_packet.bytes[0] & MOUSE_X_SIGNAL) ? (0xFF00 | mouse_packet.bytes[1]) : mouse_packet.bytes[1];
+  mouse_packet.delta_y = (mouse_packet.bytes[0] & MOUSE_Y_SIGNAL) ? (0xFF00 | mouse_packet.bytes[2]) : mouse_packet.bytes[2];
+}
+
+int (mouse_write)(uint8_t command) {
+    uint8_t attempts = 0, mouse_response;
+
+    while (attempts < KBC_ATTEMPTS && mouse_response != ACK) {
+        if(kbc_write_command(KBC_STAT_REG,WRITE_BYTE_MOUSE) != 0){
+            printf("ERROR : MOUSE COMMAND WRITE ERROR");
+            return 1;
+        }
+        tickdelay(micros_to_ticks(KBC_DELAY));
+        if (util_sys_inb(KBC_OUT_BUF_REG, &mouse_response)){
+            printf("ERROR : MOUSE COMMAND RESPONSE ERROR");
+            return 1;
+        };
+        attempts++;
+        if (mouse_response == ACK) return 0;
+    }
+    return 0;
+}
+
+void (mouse_ih)() {
+    kbc_output_handler(&current_byte,1);
+    if (synch_complete) {
+      mouse_handle_byte();
+    }else {
+      mouse_synch_packets();
+    }
+    return;
 }
