@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-// The extern keyword is used when you want to access a global variable that is defined in another file
+// the extern keyword is used when you want to access a global variable that is defined in another file
 extern int count; // var count is initialized in timer.c
 
 int main(int argc, char *argv[]) {
@@ -52,6 +52,7 @@ int(timer_test_int)(uint8_t time) {
   timer_subscribe_int(&irq_set);
 
   while (time > 0) {
+    // base version of this given in lecture slides
     /* Get a request message. */
     if ( (r = driver_receive(ANY, &msg, &ipc_status)) != 0 ) { 
         printf("driver_receive failed wi %d", r);

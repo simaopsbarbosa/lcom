@@ -6,7 +6,7 @@
 #include "i8254.h"
 
 int hook_id = 0;
-int count = 0;
+uint32_t count_timer = 0;
 
 int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
 
@@ -64,7 +64,7 @@ int(timer_unsubscribe_int)() {
 }
 
 void(timer_int_handler)() {
-  count++;
+  count_timer++;
 }
 
 int(timer_get_conf)(uint8_t timer, uint8_t *st) {
@@ -87,10 +87,10 @@ int(timer_get_conf)(uint8_t timer, uint8_t *st) {
 
 int(timer_display_conf)(uint8_t timer, uint8_t st, enum timer_status_field field) {
 
-  union timer_status_field_val conf;
+  union timer_status_field_val configuration;
 
   if (field == tsf_all) {
-    conf.byte = st;
+    configuration.byte = st;
   }
   else if (field == tsf_initial) {
 
@@ -101,18 +101,18 @@ int(timer_display_conf)(uint8_t timer, uint8_t st, enum timer_status_field field
     switch (st) {
       case 1:
         // 01 is LSB
-        conf.in_mode = LSB_only;
+        configuration.in_mode = LSB_only;
         break;
       case 2:
         // 10 is MSB
-        conf.in_mode = MSB_only;
+        configuration.in_mode = MSB_only;
         break;
       case 3:
         // 11 is LSB followed by MSB
-        conf.in_mode = MSB_after_LSB;
+        configuration.in_mode = MSB_after_LSB;
         break;
       default:
-        conf.in_mode = INVAL_val;
+        configuration.in_mode = INVAL_val;
         break;
     }
   }
@@ -124,21 +124,21 @@ int(timer_display_conf)(uint8_t timer, uint8_t st, enum timer_status_field field
 
     switch (st) {
       case 6: // special "compatibility" values
-        conf.count_mode = 2;
+        configuration.count_mode = 2;
         break;
       case 7: // special "compatibility" values
-        conf.count_mode = 3;
+        configuration.count_mode = 3;
         break;
       default:
-        conf.count_mode = st;
+        configuration.count_mode = st;
         break;
     }
   }
   else if (field == tsf_base) {
-    conf.bcd = st & 0x01; // gets LSB from control word (counting base)
+    configuration.bcd = st & 0x01; // gets LSB from control word (counting base)
   }
 
-  timer_print_config(timer, field, conf);
+  timer_print_configig(timer, field, configuration);
 
   return 0;
 }
