@@ -138,7 +138,7 @@ int(timer_display_conf)(uint8_t timer, uint8_t st, enum timer_status_field field
     configuration.bcd = st & 0x01; // gets LSB from control word (counting base)
   }
 
-  timer_print_configig(timer, field, configuration);
+  timer_print_config(timer, field, configuration);
 
   return 0;
 }
