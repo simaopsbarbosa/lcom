@@ -16,4 +16,10 @@
     "lab4.h": "c"
   },
   "C_Cpp.default.compilerPath": "/usr/bin/gcc",
+  "github.copilot.enable": {
+    "*": false,
+    "plaintext": false,
+    "markdown": false,
+    "scminput": false
+  },
 }

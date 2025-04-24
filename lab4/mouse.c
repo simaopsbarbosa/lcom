@@ -8,7 +8,7 @@ uint8_t read_bytes[3];
 
 void (mouse_ih)() {
   if (KBC_read_output(KBC_OUT_CMD, &current_mouse_byte, 1)) {
-    printf("[ERROR] could not read byte mouse send\n");
+    printf("[ERROR] could not read byte from mouse\n");
   }
 }
 
