@@ -44,10 +44,10 @@ int(mouse_test_packet)(uint32_t cnt) {
   message msg;
 
   // configure mouse (subscribe interrupts and enable data reporting)
-  if (mouse_subscribe_int(&mask_mouse) != 0) {
+  if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT) != 0) {
     return 1;
   }
-  if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT) != 0) {
+  if (mouse_subscribe_int(&mask_mouse) != 0) {
     return 1;
   }
 
