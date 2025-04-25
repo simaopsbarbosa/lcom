@@ -153,15 +153,15 @@ int(mouse_test_async)(uint8_t idle_time) {
 }
 
 // state machine
-// nothing -> drawing up -> nothing (VERTEX) -> drawing down -> nothing
+// nothing -> drawing up -> nothing (VERTEX) -> drawing down -> nothing (COMPLETED)
 int move_start_X = 0, move_start_Y = 0;
 int move_end_X = 0, move_end_Y = 0;
 
 typedef enum {
   NOTHING,
-  MOVING_UP,
+  DRAWING_UP,
   VERTEX,
-  MOVING_DOWN,
+  DRAWING_DOWN,
   COMPLETED
 } state;
 
@@ -186,8 +186,9 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
       mouse_ih();
       mouse_sync();
 
-      if (current_mouse_byte_index < 3)
+      if (current_mouse_byte_index < 3) {
         continue;
+      }
       current_mouse_byte_index = 0;
       generate_packet();
       mouse_print_packet(&pp);
@@ -197,11 +198,11 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
           // only start if LMB goes down while others up, ignore delta_x/delta_y
           if (pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
             move_start_X = move_start_Y = 0;
-            s = MOVING_UP;
+            s = DRAWING_UP;
           }
           break;
 
-        case MOVING_UP:
+        case DRAWING_UP:
           if (pp.lb && !pp.rb && !pp.mb) {
             if (pp.delta_x < -tolerance || pp.delta_y < -tolerance) {
               s = NOTHING; // wrong direction, so restart
@@ -242,14 +243,14 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
           else if (pp.rb && !pp.lb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
             // RMB pressed, so start second stroke
             move_end_X = move_end_Y = 0;
-            s = MOVING_DOWN;
+            s = DRAWING_DOWN;
           }
           if (s == NOTHING) {
             move_start_X = move_start_Y = 0;
           }
           break;
 
-        case MOVING_DOWN:
+        case DRAWING_DOWN:
           if (pp.rb && !pp.lb && !pp.mb) {
             // must be generally right & down within tol
             if (pp.delta_x < -tolerance || pp.delta_y > tolerance) {
@@ -292,12 +293,6 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
   if (mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) {
     return 1;
   }
-  
-  return 0;
-}
 
-int(mouse_test_remote)(uint16_t period, uint8_t cnt) {
-  /* This year you need not implement this. */
-  printf("%s(%u, %u): under construction\n", __func__, period, cnt);
-  return 1;
+  return 0;
 }
