@@ -36,8 +36,8 @@
 #define _I386_KCORE_H_
 
 typedef struct cpu_kcore_hdr {
-	uint32_t	pdppaddr;		/* PA of PDP */
-	uint32_t	nmemsegs;		/* Number of RAM segments */
+  uint32_t pdppaddr; /* PA of PDP */
+  uint32_t nmemsegs; /* Number of RAM segments */
 #if 0
 	phys_ram_seg_t  memsegs[];		/* RAM segments */
 #endif
@@ -50,13 +50,13 @@ typedef struct cpu_kcore_hdr {
  * To avoid any kind of conflict with existing MMU bits, we chose one
  * ignored by hardware
  */
-#define I386_KCORE_PAE	PG_AVAIL1
+#define I386_KCORE_PAE PG_AVAIL1
 
 #ifdef _KERNEL
-void	dumpsys(void);
+void dumpsys(void);
 
 extern struct pcb dumppcb;
-extern int	sparse_dump;
+extern int sparse_dump;
 #endif
 
 #endif /* _I386_KCORE_H_ */

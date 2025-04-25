@@ -52,19 +52,19 @@ struct event_base;
  */
 
 /* Response codes */
-#define HTTP_OK			200	/**< request completed ok */
-#define HTTP_NOCONTENT		204	/**< request does not have content */
-#define HTTP_MOVEPERM		301	/**< the uri moved permanently */
-#define HTTP_MOVETEMP		302	/**< the uri moved temporarily */
-#define HTTP_NOTMODIFIED	304	/**< page was not modified from last */
-#define HTTP_BADREQUEST		400	/**< invalid http request was made */
-#define HTTP_NOTFOUND		404	/**< could not find content for uri */
-#define HTTP_BADMETHOD		405 	/**< method not allowed for this uri */
-#define HTTP_ENTITYTOOLARGE	413	/**<  */
-#define HTTP_EXPECTATIONFAILED	417	/**< we can't handle this expectation */
-#define HTTP_INTERNAL           500     /**< internal error */
-#define HTTP_NOTIMPLEMENTED     501     /**< not implemented */
-#define HTTP_SERVUNAVAIL	503	/**< the server is not available */
+#define HTTP_OK 200                /**< request completed ok */
+#define HTTP_NOCONTENT 204         /**< request does not have content */
+#define HTTP_MOVEPERM 301          /**< the uri moved permanently */
+#define HTTP_MOVETEMP 302          /**< the uri moved temporarily */
+#define HTTP_NOTMODIFIED 304       /**< page was not modified from last */
+#define HTTP_BADREQUEST 400        /**< invalid http request was made */
+#define HTTP_NOTFOUND 404          /**< could not find content for uri */
+#define HTTP_BADMETHOD 405         /**< method not allowed for this uri */
+#define HTTP_ENTITYTOOLARGE 413    /**<  */
+#define HTTP_EXPECTATIONFAILED 417 /**< we can't handle this expectation */
+#define HTTP_INTERNAL 500          /**< internal error */
+#define HTTP_NOTIMPLEMENTED 501    /**< not implemented */
+#define HTTP_SERVUNAVAIL 503       /**< the server is not available */
 
 struct evhttp;
 struct evhttp_request;
@@ -93,7 +93,8 @@ struct evhttp *evhttp_new(struct event_base *base);
  * @return 0 on success, -1 on failure.
  * @see evhttp_accept_socket()
  */
-int evhttp_bind_socket(struct evhttp *http, const char *address, ev_uint16_t port);
+int evhttp_bind_socket(struct evhttp *http, const char *address,
+                       ev_uint16_t port);
 
 /**
  * Like evhttp_bind_socket(), but returns a handle for referencing the socket.
@@ -106,7 +107,9 @@ int evhttp_bind_socket(struct evhttp *http, const char *address, ev_uint16_t por
  * @return Handle for the socket on success, NULL on failure.
  * @see evhttp_bind_socket(), evhttp_del_accept_socket()
  */
-struct evhttp_bound_socket *evhttp_bind_socket_with_handle(struct evhttp *http, const char *address, ev_uint16_t port);
+struct evhttp_bound_socket *evhttp_bind_socket_with_handle(struct evhttp *http,
+                                                           const char *address,
+                                                           ev_uint16_t port);
 
 /**
  * Makes an HTTP server accept connections on the specified socket.
@@ -136,19 +139,22 @@ int evhttp_accept_socket(struct evhttp *http, evutil_socket_t fd);
  * @return Handle for the socket on success, NULL on failure.
  * @see evhttp_accept_socket(), evhttp_del_accept_socket()
  */
-struct evhttp_bound_socket *evhttp_accept_socket_with_handle(struct evhttp *http, evutil_socket_t fd);
+struct evhttp_bound_socket *
+evhttp_accept_socket_with_handle(struct evhttp *http, evutil_socket_t fd);
 
 /**
  * The most low-level evhttp_bind/accept method: takes an evconnlistener, and
  * returns an evhttp_bound_socket.  The listener will be freed when the bound
  * socket is freed.
  */
-struct evhttp_bound_socket *evhttp_bind_listener(struct evhttp *http, struct evconnlistener *listener);
+struct evhttp_bound_socket *
+evhttp_bind_listener(struct evhttp *http, struct evconnlistener *listener);
 
 /**
  * Return the listener used to implement a bound socket.
  */
-struct evconnlistener *evhttp_bound_socket_get_listener(struct evhttp_bound_socket *bound);
+struct evconnlistener *
+evhttp_bound_socket_get_listener(struct evhttp_bound_socket *bound);
 
 /**
  * Makes an HTTP server stop accepting connections on the specified socket
@@ -164,19 +170,23 @@ struct evconnlistener *evhttp_bound_socket_get_listener(struct evhttp_bound_sock
  * \a bound_socket is an invalid pointer after this call returns.
  *
  * @param http a pointer to an evhttp object
- * @param bound_socket a handle returned by evhttp_{bind,accept}_socket_with_handle
+ * @param bound_socket a handle returned by
+ * evhttp_{bind,accept}_socket_with_handle
  * @see evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
  */
-void evhttp_del_accept_socket(struct evhttp *http, struct evhttp_bound_socket *bound_socket);
+void evhttp_del_accept_socket(struct evhttp *http,
+                              struct evhttp_bound_socket *bound_socket);
 
 /**
  * Get the raw file descriptor referenced by an evhttp_bound_socket.
  *
- * @param bound_socket a handle returned by evhttp_{bind,accept}_socket_with_handle
+ * @param bound_socket a handle returned by
+ * evhttp_{bind,accept}_socket_with_handle
  * @return the file descriptor used by the bound socket
  * @see evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
  */
-evutil_socket_t evhttp_bound_socket_get_fd(struct evhttp_bound_socket *bound_socket);
+evutil_socket_t
+evhttp_bound_socket_get_fd(struct evhttp_bound_socket *bound_socket);
 
 /**
  * Free the previously created HTTP server.
@@ -186,12 +196,13 @@ evutil_socket_t evhttp_bound_socket_get_fd(struct evhttp_bound_socket *bound_soc
  * @param http the evhttp server object to be freed
  * @see evhttp_start()
  */
-void evhttp_free(struct evhttp* http);
+void evhttp_free(struct evhttp *http);
 
 /** XXX Document. */
-void evhttp_set_max_headers_size(struct evhttp* http, ev_ssize_t max_headers_size);
+void evhttp_set_max_headers_size(struct evhttp *http,
+                                 ev_ssize_t max_headers_size);
 /** XXX Document. */
-void evhttp_set_max_body_size(struct evhttp* http, ev_ssize_t max_body_size);
+void evhttp_set_max_body_size(struct evhttp *http, ev_ssize_t max_body_size);
 
 /**
   Sets the what HTTP methods are supported in requests accepted by this
@@ -204,7 +215,7 @@ void evhttp_set_max_body_size(struct evhttp* http, ev_ssize_t max_body_size);
   @param http the http server on which to set the methods
   @param methods bit mask constructed from evhttp_cmd_type values
 */
-void evhttp_set_allowed_methods(struct evhttp* http, ev_uint16_t methods);
+void evhttp_set_allowed_methods(struct evhttp *http, ev_uint16_t methods);
 
 /**
    Set a callback for a specified URI
@@ -216,7 +227,7 @@ void evhttp_set_allowed_methods(struct evhttp* http, ev_uint16_t methods);
    @return 0 on success, -1 if the callback existed already, -2 on failure
 */
 int evhttp_set_cb(struct evhttp *http, const char *path,
-    void (*cb)(struct evhttp_request *, void *), void *cb_arg);
+                  void (*cb)(struct evhttp_request *, void *), void *cb_arg);
 
 /** Removes the callback for a specified URI */
 int evhttp_del_cb(struct evhttp *, const char *);
@@ -233,7 +244,7 @@ int evhttp_del_cb(struct evhttp *, const char *);
     @param arg an context argument for the callback
 */
 void evhttp_set_gencb(struct evhttp *http,
-    void (*cb)(struct evhttp_request *, void *), void *arg);
+                      void (*cb)(struct evhttp_request *, void *), void *arg);
 
 /**
    Adds a virtual host to the http server.
@@ -257,8 +268,8 @@ void evhttp_set_gencb(struct evhttp *http,
    @return 0 on success, -1 on failure
    @see evhttp_remove_virtual_host()
 */
-int evhttp_add_virtual_host(struct evhttp* http, const char *pattern,
-    struct evhttp* vhost);
+int evhttp_add_virtual_host(struct evhttp *http, const char *pattern,
+                            struct evhttp *vhost);
 
 /**
    Removes a virtual host from the http server.
@@ -268,7 +279,7 @@ int evhttp_add_virtual_host(struct evhttp* http, const char *pattern,
    @return 0 on success, -1 on failure
    @see evhttp_add_virtual_host()
 */
-int evhttp_remove_virtual_host(struct evhttp* http, struct evhttp* vhost);
+int evhttp_remove_virtual_host(struct evhttp *http, struct evhttp *vhost);
 
 /**
    Add a server alias to an http object. The http object can be a virtual
@@ -308,7 +319,7 @@ void evhttp_set_timeout(struct evhttp *http, int timeout_in_secs);
  *    just use the standard meaning of the error code.
  */
 void evhttp_send_error(struct evhttp_request *req, int error,
-    const char *reason);
+                       const char *reason);
 
 /**
  * Send an HTML reply to the client.
@@ -323,8 +334,8 @@ void evhttp_send_error(struct evhttp_request *req, int error,
  * @param reason a brief message to send with the response code
  * @param databuf the body of the response
  */
-void evhttp_send_reply(struct evhttp_request *req, int code,
-    const char *reason, struct evbuffer *databuf);
+void evhttp_send_reply(struct evhttp_request *req, int code, const char *reason,
+                       struct evbuffer *databuf);
 
 /* Low-level response interface, for streaming/chunked replies */
 
@@ -343,7 +354,7 @@ void evhttp_send_reply(struct evhttp_request *req, int code,
    @param reason a brief message to send with the response code
 */
 void evhttp_send_reply_start(struct evhttp_request *req, int code,
-    const char *reason);
+                             const char *reason);
 
 /**
    Send another data chunk as part of an ongoing chunked reply.
@@ -357,7 +368,7 @@ void evhttp_send_reply_start(struct evhttp_request *req, int code,
    @param databuf the data chunk to send as part of the reply.
 */
 void evhttp_send_reply_chunk(struct evhttp_request *req,
-    struct evbuffer *databuf);
+                             struct evbuffer *databuf);
 /**
    Complete a chunked reply, freeing the request as appropriate.
 
@@ -377,15 +388,15 @@ void evhttp_send_reply_end(struct evhttp_request *req);
  * are allowed.
  */
 enum evhttp_cmd_type {
-	EVHTTP_REQ_GET     = 1 << 0,
-	EVHTTP_REQ_POST    = 1 << 1,
-	EVHTTP_REQ_HEAD    = 1 << 2,
-	EVHTTP_REQ_PUT     = 1 << 3,
-	EVHTTP_REQ_DELETE  = 1 << 4,
-	EVHTTP_REQ_OPTIONS = 1 << 5,
-	EVHTTP_REQ_TRACE   = 1 << 6,
-	EVHTTP_REQ_CONNECT = 1 << 7,
-	EVHTTP_REQ_PATCH   = 1 << 8
+  EVHTTP_REQ_GET = 1 << 0,
+  EVHTTP_REQ_POST = 1 << 1,
+  EVHTTP_REQ_HEAD = 1 << 2,
+  EVHTTP_REQ_PUT = 1 << 3,
+  EVHTTP_REQ_DELETE = 1 << 4,
+  EVHTTP_REQ_OPTIONS = 1 << 5,
+  EVHTTP_REQ_TRACE = 1 << 6,
+  EVHTTP_REQ_CONNECT = 1 << 7,
+  EVHTTP_REQ_PATCH = 1 << 8
 };
 
 /** a request object can represent either a request or a reply */
@@ -396,8 +407,8 @@ enum evhttp_request_kind { EVHTTP_REQUEST, EVHTTP_RESPONSE };
  * parameters.  The callback is executed when the request completed or an
  * error occurred.
  */
-struct evhttp_request *evhttp_request_new(
-	void (*cb)(struct evhttp_request *, void *), void *arg);
+struct evhttp_request *
+evhttp_request_new(void (*cb)(struct evhttp_request *, void *), void *arg);
 
 /**
  * Enable delivery of chunks to requestor.
@@ -407,7 +418,7 @@ struct evhttp_request *evhttp_request_new(
  *           automatically on return.
  */
 void evhttp_request_set_chunked_cb(struct evhttp_request *,
-    void (*cb)(struct evhttp_request *, void *));
+                                   void (*cb)(struct evhttp_request *, void *));
 
 /** Frees the request object and removes associated events. */
 void evhttp_request_free(struct evhttp_request *req);
@@ -426,15 +437,16 @@ struct evdns_base;
  * @param port the port to connect to
  * @return an evhttp_connection object that can be used for making requests
  */
-struct evhttp_connection *evhttp_connection_base_new(
-	struct event_base *base, struct evdns_base *dnsbase,
-	const char *address, unsigned short port);
+struct evhttp_connection *evhttp_connection_base_new(struct event_base *base,
+                                                     struct evdns_base *dnsbase,
+                                                     const char *address,
+                                                     unsigned short port);
 
 /**
  * Return the bufferevent that an evhttp_connection is using.
  */
-struct bufferevent *evhttp_connection_get_bufferevent(
-	struct evhttp_connection *evcon);
+struct bufferevent *
+evhttp_connection_get_bufferevent(struct evhttp_connection *evcon);
 
 /** Takes ownership of the request object
  *
@@ -452,7 +464,8 @@ int evhttp_request_is_owned(struct evhttp_request *req);
  * The user needs to either free the request explicitly or call
  * evhttp_send_reply_end().
  */
-struct evhttp_connection *evhttp_request_get_connection(struct evhttp_request *req);
+struct evhttp_connection *
+evhttp_request_get_connection(struct evhttp_request *req);
 
 /**
  * Returns the underlying event_base for this connection
@@ -460,37 +473,38 @@ struct evhttp_connection *evhttp_request_get_connection(struct evhttp_request *r
 struct event_base *evhttp_connection_get_base(struct evhttp_connection *req);
 
 void evhttp_connection_set_max_headers_size(struct evhttp_connection *evcon,
-    ev_ssize_t new_max_headers_size);
+                                            ev_ssize_t new_max_headers_size);
 
-void evhttp_connection_set_max_body_size(struct evhttp_connection* evcon,
-    ev_ssize_t new_max_body_size);
+void evhttp_connection_set_max_body_size(struct evhttp_connection *evcon,
+                                         ev_ssize_t new_max_body_size);
 
 /** Frees an http connection */
 void evhttp_connection_free(struct evhttp_connection *evcon);
 
 /** sets the ip address from which http connections are made */
 void evhttp_connection_set_local_address(struct evhttp_connection *evcon,
-    const char *address);
+                                         const char *address);
 
 /** sets the local port from which http connections are made */
 void evhttp_connection_set_local_port(struct evhttp_connection *evcon,
-    ev_uint16_t port);
+                                      ev_uint16_t port);
 
 /** Sets the timeout for events related to this connection */
 void evhttp_connection_set_timeout(struct evhttp_connection *evcon,
-    int timeout_in_secs);
+                                   int timeout_in_secs);
 
 /** Sets the retry limit for this connection - -1 repeats indefinitely */
 void evhttp_connection_set_retries(struct evhttp_connection *evcon,
-    int retry_max);
+                                   int retry_max);
 
 /** Set a callback for connection close. */
 void evhttp_connection_set_closecb(struct evhttp_connection *evcon,
-    void (*)(struct evhttp_connection *, void *), void *);
+                                   void (*)(struct evhttp_connection *, void *),
+                                   void *);
 
 /** Get the remote address and port associated with this connection. */
-void evhttp_connection_get_peer(struct evhttp_connection *evcon,
-    char **address, ev_uint16_t *port);
+void evhttp_connection_get_peer(struct evhttp_connection *evcon, char **address,
+                                ev_uint16_t *port);
 
 /**
     Make an HTTP request over the specified connection.
@@ -506,8 +520,8 @@ void evhttp_connection_get_peer(struct evhttp_connection *evcon,
     @see evhttp_cancel_request()
 */
 int evhttp_make_request(struct evhttp_connection *evcon,
-    struct evhttp_request *req,
-    enum evhttp_cmd_type type, const char *uri);
+                        struct evhttp_request *req, enum evhttp_cmd_type type,
+                        const char *uri);
 
 /**
    Cancels a pending HTTP request.
@@ -532,9 +546,11 @@ struct evhttp_uri;
 /** Returns the request URI */
 const char *evhttp_request_get_uri(const struct evhttp_request *req);
 /** Returns the request URI (parsed) */
-const struct evhttp_uri *evhttp_request_get_evhttp_uri(const struct evhttp_request *req);
+const struct evhttp_uri *
+evhttp_request_get_evhttp_uri(const struct evhttp_request *req);
 /** Returns the request command */
-enum evhttp_cmd_type evhttp_request_get_command(const struct evhttp_request *req);
+enum evhttp_cmd_type
+evhttp_request_get_command(const struct evhttp_request *req);
 
 int evhttp_request_get_response_code(const struct evhttp_request *req);
 
@@ -564,7 +580,7 @@ const char *evhttp_request_get_host(struct evhttp_request *req);
    @see evhttp_add_header(), evhttp_remove_header()
 */
 const char *evhttp_find_header(const struct evkeyvalq *headers,
-    const char *key);
+                               const char *key);
 
 /**
    Removes a header from a list of existing headers.
@@ -585,7 +601,8 @@ int evhttp_remove_header(struct evkeyvalq *headers, const char *key);
    @returns 0 on success, -1  otherwise.
    @see evhttp_find_header(), evhttp_clear_headers()
 */
-int evhttp_add_header(struct evkeyvalq *headers, const char *key, const char *value);
+int evhttp_add_header(struct evkeyvalq *headers, const char *key,
+                      const char *value);
 
 /**
    Removes all headers from the header list.
@@ -595,7 +612,6 @@ int evhttp_add_header(struct evkeyvalq *headers, const char *key, const char *va
 void evhttp_clear_headers(struct evkeyvalq *headers);
 
 /* Miscellaneous utility functions */
-
 
 /**
    Helper function to encode a string for inclusion in a URI.  All
@@ -657,8 +673,7 @@ char *evhttp_decode_uri(const char *uri);
      returned string
   @return a newly allocated unencoded URI or NULL on failure
  */
-char *evhttp_uridecode(const char *uri, int decode_plus,
-    size_t *size_out);
+char *evhttp_uridecode(const char *uri, int decode_plus, size_t *size_out);
 
 /**
    Helper function to parse out arguments in a query.
@@ -815,7 +830,7 @@ int evhttp_uri_set_fragment(struct evhttp_uri *uri, const char *fragment);
  * @see evhttp_uri_free()
  */
 struct evhttp_uri *evhttp_uri_parse_with_flags(const char *source_uri,
-    unsigned flags);
+                                               unsigned flags);
 
 /** Tolerate URIs that do not conform to RFC3986.
  *

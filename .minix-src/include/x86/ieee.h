@@ -48,15 +48,16 @@
 
 #include <sys/ieee754.h>
 
-#define	EXT_EXPBITS	15
-#define EXT_FRACHBITS	32
-#define	EXT_FRACLBITS	32
-#define	EXT_FRACBITS	(EXT_FRACLBITS + EXT_FRACHBITS)
+#define EXT_EXPBITS 15
+#define EXT_FRACHBITS 32
+#define EXT_FRACLBITS 32
+#define EXT_FRACBITS (EXT_FRACLBITS + EXT_FRACHBITS)
 
-#define	EXT_TO_ARRAY32(u, a) do {			\
-	(a)[0] = (uint32_t)(u).extu_ext.ext_fracl;	\
-	(a)[1] = (uint32_t)(u).extu_ext.ext_frach;	\
-} while(/*CONSTCOND*/0)
+#define EXT_TO_ARRAY32(u, a)                                                   \
+  do {                                                                         \
+    (a)[0] = (uint32_t)(u).extu_ext.ext_fracl;                                 \
+    (a)[1] = (uint32_t)(u).extu_ext.ext_frach;                                 \
+  } while (/*CONSTCOND*/ 0)
 
 /*
  * struct ieee_ext is the raw storage layout of the 80-bit
@@ -67,13 +68,13 @@
  *   i386:  16 bits.
  */
 struct ieee_ext {
-	u_int	ext_fracl:EXT_FRACLBITS;
-	u_int	ext_frach:EXT_FRACHBITS;
+  u_int ext_fracl : EXT_FRACLBITS;
+  u_int ext_frach : EXT_FRACHBITS;
 #if 0
 	u_int	ext_int:1;
 #endif
-	u_int	ext_exp:EXT_EXPBITS;
-	u_int	ext_sign:1;
+  u_int ext_exp : EXT_EXPBITS;
+  u_int ext_sign : 1;
 };
 
 /*
@@ -85,33 +86,33 @@ struct ieee_ext {
  * A NaN is a `signalling NaN' if its QUIETNAN bit is clear in its
  * high fraction; if the bit is set, it is a `quiet NaN'.
  */
-#define	EXT_EXP_INFNAN	0x7fff
-#define	EXT_EXP_INF	0x7fff
-#define	EXT_EXP_NAN	0x7fff
+#define EXT_EXP_INFNAN 0x7fff
+#define EXT_EXP_INF 0x7fff
+#define EXT_EXP_NAN 0x7fff
 
 #if 0
-#define	SNG_QUIETNAN	(1 << 22)
-#define	DBL_QUIETNAN	(1 << 19)
-#define	EXT_QUIETNAN	(1 << 30)
+#define SNG_QUIETNAN (1 << 22)
+#define DBL_QUIETNAN (1 << 19)
+#define EXT_QUIETNAN (1 << 30)
 #endif
 
 /*
  * Exponent biases.
  */
-#define	EXT_EXP_BIAS	16383
+#define EXT_EXP_BIAS 16383
 
 /*
  * Convenience data structures.
  */
 union ieee_ext_u {
-	long double		extu_ld;
-	struct ieee_ext		extu_ext;
+  long double extu_ld;
+  struct ieee_ext extu_ext;
 };
 
-#define extu_exp	extu_ext.ext_exp
-#define extu_sign	extu_ext.ext_sign
-#define extu_fracl	extu_ext.ext_fracl
-#define extu_frach	extu_ext.ext_frach
+#define extu_exp extu_ext.ext_exp
+#define extu_sign extu_ext.ext_sign
+#define extu_fracl extu_ext.ext_fracl
+#define extu_frach extu_ext.ext_frach
 
-#define LDBL_NBIT	0x80000000
-#define mask_nbit_l(u)	((u).extu_frach &= ~LDBL_NBIT)
+#define LDBL_NBIT 0x80000000
+#define mask_nbit_l(u) ((u).extu_frach &= ~LDBL_NBIT)

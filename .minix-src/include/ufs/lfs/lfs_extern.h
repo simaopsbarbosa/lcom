@@ -1,4 +1,5 @@
-/*	$NetBSD: lfs_extern.h,v 1.110 2015/08/12 18:28:01 dholland Exp $	*/
+/*	$NetBSD: lfs_extern.h,v 1.110 2015/08/12 18:28:01 dholland Exp $
+ */
 
 /*-
  * Copyright (c) 1999, 2000, 2001, 2002, 2003 The NetBSD Foundation, Inc.
@@ -69,21 +70,22 @@ MALLOC_DECLARE(M_SEGMENT);
 #endif
 
 /* Copied from ext2fs for ITIMES.  XXX This is a bogus use of v_tag. */
-#define IS_LFS_VNODE(vp)   (vp->v_tag == VT_LFS)
+#define IS_LFS_VNODE(vp) (vp->v_tag == VT_LFS)
 
 /*
  * Sysctl values for LFS.
  */
-#define LFS_WRITEINDIR	 1 /* flush indirect blocks on non-checkpoint writes */
-#define LFS_CLEAN_VNHEAD 2 /* put prev unrefed cleaned vnodes on head of free list */
-#define LFS_DOSTATS	 3
-#define LFS_MAXPAGES	 4
-#define LFS_FS_PAGETRIP	 5
-#define LFS_STATS	 6
-#define LFS_DO_RFW	 7
-#define LFS_DEBUGLOG	 8
-#define LFS_IGNORE_LAZY_SYNC	9
-#define LFS_MAXID	 10
+#define LFS_WRITEINDIR 1 /* flush indirect blocks on non-checkpoint writes */
+#define LFS_CLEAN_VNHEAD                                                       \
+  2 /* put prev unrefed cleaned vnodes on head of free list */
+#define LFS_DOSTATS 3
+#define LFS_MAXPAGES 4
+#define LFS_FS_PAGETRIP 5
+#define LFS_STATS 6
+#define LFS_DO_RFW 7
+#define LFS_DEBUGLOG 8
+#define LFS_IGNORE_LAZY_SYNC 9
+#define LFS_MAXID 10
 
 /* not ours */
 struct fid;
@@ -110,10 +112,10 @@ __BEGIN_DECLS
 #if defined(_KERNEL)
 
 extern int lfs_allclean_wakeup;
-extern struct pool lfs_inode_pool;		/* memory pool for inodes */
-extern struct pool lfs_dinode_pool;		/* memory pool for dinodes */
-extern struct pool lfs_inoext_pool;	/* memory pool for inode extension */
-extern struct pool lfs_lbnentry_pool;   /* memory pool for balloc accounting */
+extern struct pool lfs_inode_pool;    /* memory pool for inodes */
+extern struct pool lfs_dinode_pool;   /* memory pool for dinodes */
+extern struct pool lfs_inoext_pool;   /* memory pool for inode extension */
+extern struct pool lfs_lbnentry_pool; /* memory pool for balloc accounting */
 
 extern int locked_queue_count;
 extern long locked_queue_bytes;
@@ -163,7 +165,7 @@ void lfs_debug_log(int, const char *, ...);
 
 /* lfs_inode.c */
 int lfs_update(struct vnode *, const struct timespec *, const struct timespec *,
-    int);
+               int);
 int lfs_truncate(struct vnode *, off_t, int, kauth_cred_t);
 union lfs_dinode *lfs_ifind(struct lfs *, ino_t, struct buf *);
 void lfs_finalize_ino_seguse(struct lfs *, struct inode *);
@@ -183,9 +185,10 @@ int lfs_segwrite(struct mount *, int);
 int lfs_writefile(struct lfs *, struct segment *, struct vnode *);
 int lfs_writeinode(struct lfs *, struct segment *, struct inode *);
 int lfs_gatherblock(struct segment *, struct buf *, kmutex_t *);
-int lfs_gather(struct lfs *, struct segment *, struct vnode *, int (*match )(struct lfs *, struct buf *));
-void lfs_update_single(struct lfs *, struct segment *, struct vnode *,
-    daddr_t, daddr_t, int);
+int lfs_gather(struct lfs *, struct segment *, struct vnode *,
+               int (*match)(struct lfs *, struct buf *));
+void lfs_update_single(struct lfs *, struct segment *, struct vnode *, daddr_t,
+                       daddr_t, int);
 void lfs_updatemeta(struct segment *);
 int lfs_rewind(struct lfs *, int);
 void lfs_unset_inval_all(struct lfs *);
@@ -234,30 +237,30 @@ int lfs_gatherpages(struct vnode *);
 int lfs_flush_dirops(struct lfs *);
 int lfs_flush_pchain(struct lfs *);
 
-int lfs_bwrite	 (void *);
-int lfs_fsync	 (void *);
-int lfs_symlink	 (void *);
-int lfs_mknod	 (void *);
-int lfs_create	 (void *);
-int lfs_mkdir	 (void *);
-int lfs_read	 (void *);
-int lfs_remove	 (void *);
-int lfs_rmdir	 (void *);
-int lfs_link	 (void *);
-int lfs_mmap	 (void *);
-int lfs_rename	 (void *);
-int lfs_getattr	 (void *);
-int lfs_setattr	 (void *);
-int lfs_close	 (void *);
+int lfs_bwrite(void *);
+int lfs_fsync(void *);
+int lfs_symlink(void *);
+int lfs_mknod(void *);
+int lfs_create(void *);
+int lfs_mkdir(void *);
+int lfs_read(void *);
+int lfs_remove(void *);
+int lfs_rmdir(void *);
+int lfs_link(void *);
+int lfs_mmap(void *);
+int lfs_rename(void *);
+int lfs_getattr(void *);
+int lfs_setattr(void *);
+int lfs_close(void *);
 int lfsspec_close(void *);
 int lfsfifo_close(void *);
-int lfs_fcntl	 (void *);
-int lfs_inactive (void *);
-int lfs_reclaim	 (void *);
-int lfs_strategy (void *);
-int lfs_write	 (void *);
-int lfs_getpages (void *);
-int lfs_putpages (void *);
+int lfs_fcntl(void *);
+int lfs_inactive(void *);
+int lfs_reclaim(void *);
+int lfs_strategy(void *);
+int lfs_write(void *);
+int lfs_getpages(void *);
+int lfs_putpages(void *);
 
 int lfs_bufrd(struct vnode *, struct uio *, int, kauth_cred_t);
 int lfs_bufwr(struct vnode *, struct uio *, int, kauth_cred_t);
@@ -273,7 +276,7 @@ extern const struct genfs_ops lfs_genfsops;
 /* lfs_cksum.c */
 u_int32_t cksum(void *, size_t);
 u_int32_t lfs_cksum_part(void *, size_t, u_int32_t);
-#define lfs_cksum_fold(sum)	(sum)
+#define lfs_cksum_fold(sum) (sum)
 u_int32_t lfs_sb_cksum(struct lfs *);
 
 __END_DECLS

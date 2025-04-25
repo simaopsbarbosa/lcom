@@ -30,7 +30,7 @@
  */
 
 #if !defined(_SYS_SYNCOBJ_H_)
-#define	_SYS_SYNCOBJ_H_
+#define _SYS_SYNCOBJ_H_
 
 struct lwp;
 
@@ -42,23 +42,23 @@ typedef volatile const void *wchan_t;
  * Synchronisation object operations set.
  */
 typedef struct syncobj {
-	u_int	sobj_flag;
-	void	(*sobj_unsleep)(struct lwp *, bool);
-	void	(*sobj_changepri)(struct lwp *, pri_t);
-	void	(*sobj_lendpri)(struct lwp *, pri_t);
-	struct lwp *(*sobj_owner)(wchan_t);
+  u_int sobj_flag;
+  void (*sobj_unsleep)(struct lwp *, bool);
+  void (*sobj_changepri)(struct lwp *, pri_t);
+  void (*sobj_lendpri)(struct lwp *, pri_t);
+  struct lwp *(*sobj_owner)(wchan_t);
 } syncobj_t;
 
 struct lwp *syncobj_noowner(wchan_t);
 
-#define	SOBJ_SLEEPQ_SORTED	0x01
-#define	SOBJ_SLEEPQ_FIFO	0x02
-#define	SOBJ_SLEEPQ_LIFO	0x04
+#define SOBJ_SLEEPQ_SORTED 0x01
+#define SOBJ_SLEEPQ_FIFO 0x02
+#define SOBJ_SLEEPQ_LIFO 0x04
 
-extern syncobj_t	sched_syncobj;
-extern syncobj_t	mutex_syncobj;
-extern syncobj_t	rw_syncobj;
-extern syncobj_t	sleep_syncobj;
+extern syncobj_t sched_syncobj;
+extern syncobj_t mutex_syncobj;
+extern syncobj_t rw_syncobj;
+extern syncobj_t sleep_syncobj;
 
 #endif /* defined(_KERNEL) */
 

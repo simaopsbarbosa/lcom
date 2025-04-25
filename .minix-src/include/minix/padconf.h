@@ -7,19 +7,21 @@
  */
 #define PADCONF_AM335X_REGISTERS_BASE 0x44E10000
 #define PADCONF_AM335X_REGISTERS_OFFSET 0x0000
-#define PADCONF_AM335X_REGISTERS_SIZE 0x1000 /* OFFSET + highest reg, rounded up */
+#define PADCONF_AM335X_REGISTERS_SIZE                                          \
+  0x1000 /* OFFSET + highest reg, rounded up */
 #define PADCONF_DM37XX_REGISTERS_BASE 0x48002000
 #define PADCONF_DM37XX_REGISTERS_OFFSET 0x0030
-#define PADCONF_DM37XX_REGISTERS_SIZE 0x1000 /* OFFSET + highest reg, rounded up */
+#define PADCONF_DM37XX_REGISTERS_SIZE                                          \
+  0x1000 /* OFFSET + highest reg, rounded up */
 
-#define PADCONF_MUXMODE(X)  (X & 0x7)	/* mode 1 til 7 [2:0] */
-#define PADCONF_PULL_MODE(X)  ((X & 0x3) << 3)	/* 2 bits[4:3] */
-#define PADCONF_PULL_MODE_PD_DIS PADCONF_PULL_MODE(0)	/* pull down disabled */
-#define PADCONF_PULL_MODE_PD_EN PADCONF_PULL_MODE(1)	/* pull down enabled */
-#define PADCONF_PULL_MODE_PU_DIS PADCONF_PULL_MODE(2)	/* pull up disabled */
-#define PADCONF_PULL_MODE_PU_EN PADCONF_PULL_MODE(3)	/* pull up enabled */
-#define PADCONF_INPUT_ENABLE(X)  ((X & 0x1) << 8)	/* 1 bits[8] */
-#define PADCONF_OFF_MODE(X)  ((X & 0xFE) << 9)	/* 5 bits[13:9] */
+#define PADCONF_MUXMODE(X) (X & 0x7)                  /* mode 1 til 7 [2:0] */
+#define PADCONF_PULL_MODE(X) ((X & 0x3) << 3)         /* 2 bits[4:3] */
+#define PADCONF_PULL_MODE_PD_DIS PADCONF_PULL_MODE(0) /* pull down disabled */
+#define PADCONF_PULL_MODE_PD_EN PADCONF_PULL_MODE(1)  /* pull down enabled */
+#define PADCONF_PULL_MODE_PU_DIS PADCONF_PULL_MODE(2) /* pull up disabled */
+#define PADCONF_PULL_MODE_PU_EN PADCONF_PULL_MODE(3)  /* pull up enabled */
+#define PADCONF_INPUT_ENABLE(X) ((X & 0x1) << 8)      /* 1 bits[8] */
+#define PADCONF_OFF_MODE(X) ((X & 0xFE) << 9)         /* 5 bits[13:9] */
 
 /* padconf pin definitions */
 #define CONTROL_PADCONF_SDRC_D0 (0x00000000)
@@ -313,10 +315,10 @@
 #define CONTROL_CONF_USB0_DRVVBUS (0x00000A1C)
 #define CONTROL_CONF_USB1_DRVVBUS (0x00000A34)
 
-#define CONTROL_CONF_SLEWCTRL (1<<6)
-#define CONTROL_CONF_RXACTIVE (1<<5)
-#define CONTROL_CONF_PUTYPESEL (1<<4)
-#define CONTROL_CONF_PUDEN (1<<3)
-#define CONTROL_CONF_MUXMODE(X) (X&0x7)
+#define CONTROL_CONF_SLEWCTRL (1 << 6)
+#define CONTROL_CONF_RXACTIVE (1 << 5)
+#define CONTROL_CONF_PUTYPESEL (1 << 4)
+#define CONTROL_CONF_PUDEN (1 << 3)
+#define CONTROL_CONF_MUXMODE(X) (X & 0x7)
 
 #endif /* __MINIX_PADCONF_H */

@@ -22,14 +22,14 @@
 
 #include <ccomplex>
 
-#else  // __cplusplus
+#else // __cplusplus
 
 #include_next <complex.h>
 
-#endif  // __cplusplus
+#endif // __cplusplus
 
 #if !defined(_LIBCPP_HAS_NO_PRAGMA_SYSTEM_HEADER)
 #pragma GCC system_header
 #endif
 
-#endif  // _LIBCPP_COMPLEX_H
+#endif // _LIBCPP_COMPLEX_H

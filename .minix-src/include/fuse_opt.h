@@ -33,38 +33,37 @@
 
 #ifdef __cplusplus
 extern "C" {
-#endif  
+#endif
 
 enum {
-	FUSE_OPT_KEY_OPT = -1,
-	FUSE_OPT_KEY_NONOPT = -2,
-	FUSE_OPT_KEY_KEEP = -3,
-	FUSE_OPT_KEY_DISCARD = -4
+  FUSE_OPT_KEY_OPT = -1,
+  FUSE_OPT_KEY_NONOPT = -2,
+  FUSE_OPT_KEY_KEEP = -3,
+  FUSE_OPT_KEY_DISCARD = -4
 };
 
 struct fuse_opt {
-	const char	*templ;
-	int32_t		offset;
-	int32_t		value;
+  const char *templ;
+  int32_t offset;
+  int32_t value;
 };
 
-#define FUSE_OPT_KEY(templ, key) { templ, -1U, key }
-#define FUSE_OPT_END { .templ = NULL }
+#define FUSE_OPT_KEY(templ, key) {templ, -1U, key}
+#define FUSE_OPT_END {.templ = NULL}
 
 typedef int (*fuse_opt_proc_t)(void *, const char *, int, struct fuse_args *);
-
 
 int fuse_opt_add_arg(struct fuse_args *, const char *);
 struct fuse_args *fuse_opt_deep_copy_args(int, char **);
 void fuse_opt_free_args(struct fuse_args *);
 int fuse_opt_insert_arg(struct fuse_args *, int, const char *);
 int fuse_opt_add_opt(char **, const char *);
-int fuse_opt_parse(struct fuse_args *, void *,
-		   const struct fuse_opt *, fuse_opt_proc_t);
+int fuse_opt_parse(struct fuse_args *, void *, const struct fuse_opt *,
+                   fuse_opt_proc_t);
 int fuse_opt_match(const struct fuse_opt *, const char *);
 
 #ifdef __cplusplus
 }
-#endif 
+#endif
 
 #endif /* _FUSE_OPT_H_ */

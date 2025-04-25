@@ -27,48 +27,48 @@
  * SUCH DAMAGE.
  */
 #ifndef _ALTQ_IF_ALTQ_H_
-#define	_ALTQ_IF_ALTQ_H_
+#define _ALTQ_IF_ALTQ_H_
 
 #if defined(_KERNEL_OPT)
 #include "opt_altq_enabled.h"
 #endif
 
-struct altq_pktattr; struct tb_regulator; struct top_cdnr;
+struct altq_pktattr;
+struct tb_regulator;
+struct top_cdnr;
 
 /*
  * Structure defining a queue for a network interface.
  */
-struct	ifaltq {
-	/* fields compatible with struct ifqueue */
-	struct	mbuf *ifq_head;
-	struct	mbuf *ifq_tail;
-	int	ifq_len;
-	int	ifq_maxlen;
-	int	ifq_drops;
-	kmutex_t	*ifq_lock;
+struct ifaltq {
+  /* fields compatible with struct ifqueue */
+  struct mbuf *ifq_head;
+  struct mbuf *ifq_tail;
+  int ifq_len;
+  int ifq_maxlen;
+  int ifq_drops;
+  kmutex_t *ifq_lock;
 
-	/* alternate queueing related fields */
-	int	altq_type;		/* discipline type */
-	int	altq_flags;		/* flags (e.g. ready, in-use) */
-	void	*altq_disc;		/* for discipline-specific use */
-	struct	ifnet *altq_ifp;	/* back pointer to interface */
+  /* alternate queueing related fields */
+  int altq_type;          /* discipline type */
+  int altq_flags;         /* flags (e.g. ready, in-use) */
+  void *altq_disc;        /* for discipline-specific use */
+  struct ifnet *altq_ifp; /* back pointer to interface */
 
-	int	(*altq_enqueue)(struct ifaltq *, struct mbuf *,
-				struct altq_pktattr *);
-	struct	mbuf *(*altq_dequeue)(struct ifaltq *, int);
-	int	(*altq_request)(struct ifaltq *, int, void *);
+  int (*altq_enqueue)(struct ifaltq *, struct mbuf *, struct altq_pktattr *);
+  struct mbuf *(*altq_dequeue)(struct ifaltq *, int);
+  int (*altq_request)(struct ifaltq *, int, void *);
 
-	/* classifier fields */
-	void	*altq_clfier;		/* classifier-specific use */
-	void	*(*altq_classify)(void *, struct mbuf *, int);
+  /* classifier fields */
+  void *altq_clfier; /* classifier-specific use */
+  void *(*altq_classify)(void *, struct mbuf *, int);
 
-	/* token bucket regulator */
-	struct	tb_regulator *altq_tbr;
+  /* token bucket regulator */
+  struct tb_regulator *altq_tbr;
 
-	/* input traffic conditioner (doesn't belong to the output queue...) */
-	struct top_cdnr *altq_cdnr;
+  /* input traffic conditioner (doesn't belong to the output queue...) */
+  struct top_cdnr *altq_cdnr;
 };
-
 
 #ifdef _KERNEL
 
@@ -84,19 +84,19 @@ struct	ifaltq {
  * to be verified when a discipline touches the header.
  */
 struct altq_pktattr {
-	void	*pattr_class;		/* sched class set by classifier */
-	int	pattr_af;		/* address family */
-	void *	pattr_hdr;		/* saved header position in mbuf */
+  void *pattr_class; /* sched class set by classifier */
+  int pattr_af;      /* address family */
+  void *pattr_hdr;   /* saved header position in mbuf */
 };
 
 /*
  * mbuf tag to carry a queue id (and hints for ECN).
  */
 struct altq_tag {
-	u_int32_t	qid;		/* queue id */
-	/* hints for ecn */
-	int		af;		/* address family */
-	void		*hdr;		/* saved header position in mbuf */
+  u_int32_t qid; /* queue id */
+  /* hints for ecn */
+  int af;    /* address family */
+  void *hdr; /* saved header position in mbuf */
 };
 
 /*
@@ -109,61 +109,58 @@ struct altq_tag {
  * independent manner.
  */
 struct tb_regulator {
-	int64_t		tbr_rate;	/* (scaled) token bucket rate */
-	int64_t		tbr_depth;	/* (scaled) token bucket depth */
+  int64_t tbr_rate;  /* (scaled) token bucket rate */
+  int64_t tbr_depth; /* (scaled) token bucket depth */
 
-	int64_t		tbr_token;	/* (scaled) current token */
-	int64_t		tbr_filluptime;	/* (scaled) time to fill up bucket */
-	u_int64_t	tbr_last;	/* last time token was updated */
+  int64_t tbr_token;      /* (scaled) current token */
+  int64_t tbr_filluptime; /* (scaled) time to fill up bucket */
+  u_int64_t tbr_last;     /* last time token was updated */
 
-	int		tbr_lastop;	/* last dequeue operation type
-					   needed for poll-and-dequeue */
+  int tbr_lastop; /* last dequeue operation type
+                     needed for poll-and-dequeue */
 };
 
 /* if_altqflags */
-#define	ALTQF_READY	 0x01	/* driver supports alternate queueing */
-#define	ALTQF_ENABLED	 0x02	/* altq is in use */
-#define	ALTQF_CLASSIFY	 0x04	/* classify packets */
-#define	ALTQF_CNDTNING	 0x08	/* altq traffic conditioning is enabled */
-#define	ALTQF_DRIVER1	 0x40	/* driver specific */
+#define ALTQF_READY 0x01    /* driver supports alternate queueing */
+#define ALTQF_ENABLED 0x02  /* altq is in use */
+#define ALTQF_CLASSIFY 0x04 /* classify packets */
+#define ALTQF_CNDTNING 0x08 /* altq traffic conditioning is enabled */
+#define ALTQF_DRIVER1 0x40  /* driver specific */
 
 /* if_altqflags set internally only: */
-#define	ALTQF_CANTCHANGE 	(ALTQF_READY)
+#define ALTQF_CANTCHANGE (ALTQF_READY)
 
 /* altq_dequeue 2nd arg */
-#define	ALTDQ_REMOVE		1	/* dequeue mbuf from the queue */
-#define	ALTDQ_POLL		2	/* don't dequeue mbuf from the queue */
+#define ALTDQ_REMOVE 1 /* dequeue mbuf from the queue */
+#define ALTDQ_POLL 2   /* don't dequeue mbuf from the queue */
 
 /* altq request types (currently only purge is defined) */
-#define	ALTRQ_PURGE		1	/* purge all packets */
+#define ALTRQ_PURGE 1 /* purge all packets */
 
-#define	ALTQ_IS_READY(ifq)		((ifq)->altq_flags & ALTQF_READY)
-#define	ALTQ_IS_ENABLED(ifq)		((ifq)->altq_flags & ALTQF_ENABLED)
-#define	ALTQ_NEEDS_CLASSIFY(ifq)	((ifq)->altq_flags & ALTQF_CLASSIFY)
-#define	ALTQ_IS_CNDTNING(ifq)		((ifq)->altq_flags & ALTQF_CNDTNING)
+#define ALTQ_IS_READY(ifq) ((ifq)->altq_flags & ALTQF_READY)
+#define ALTQ_IS_ENABLED(ifq) ((ifq)->altq_flags & ALTQF_ENABLED)
+#define ALTQ_NEEDS_CLASSIFY(ifq) ((ifq)->altq_flags & ALTQF_CLASSIFY)
+#define ALTQ_IS_CNDTNING(ifq) ((ifq)->altq_flags & ALTQF_CNDTNING)
 
-#define	ALTQ_SET_CNDTNING(ifq)		((ifq)->altq_flags |= ALTQF_CNDTNING)
-#define	ALTQ_CLEAR_CNDTNING(ifq)	((ifq)->altq_flags &= ~ALTQF_CNDTNING)
-#define	ALTQ_IS_ATTACHED(ifq)		((ifq)->altq_disc != NULL)
+#define ALTQ_SET_CNDTNING(ifq) ((ifq)->altq_flags |= ALTQF_CNDTNING)
+#define ALTQ_CLEAR_CNDTNING(ifq) ((ifq)->altq_flags &= ~ALTQF_CNDTNING)
+#define ALTQ_IS_ATTACHED(ifq) ((ifq)->altq_disc != NULL)
 
-#define	ALTQ_ENQUEUE(ifq, m, pa, err)					\
-	(err) = (*(ifq)->altq_enqueue)((ifq),(m),(pa))
-#define	ALTQ_DEQUEUE(ifq, m)						\
-	(m) = (*(ifq)->altq_dequeue)((ifq), ALTDQ_REMOVE)
-#define	ALTQ_POLL(ifq, m)						\
-	(m) = (*(ifq)->altq_dequeue)((ifq), ALTDQ_POLL)
-#define	ALTQ_PURGE(ifq)							\
-	(void)(*(ifq)->altq_request)((ifq), ALTRQ_PURGE, (void *)0)
-#define	ALTQ_IS_EMPTY(ifq)		((ifq)->ifq_len == 0)
-#define	TBR_IS_ENABLED(ifq)		((ifq)->altq_tbr != NULL)
+#define ALTQ_ENQUEUE(ifq, m, pa, err)                                          \
+  (err) = (*(ifq)->altq_enqueue)((ifq), (m), (pa))
+#define ALTQ_DEQUEUE(ifq, m) (m) = (*(ifq)->altq_dequeue)((ifq), ALTDQ_REMOVE)
+#define ALTQ_POLL(ifq, m) (m) = (*(ifq)->altq_dequeue)((ifq), ALTDQ_POLL)
+#define ALTQ_PURGE(ifq)                                                        \
+  (void)(*(ifq)->altq_request)((ifq), ALTRQ_PURGE, (void *)0)
+#define ALTQ_IS_EMPTY(ifq) ((ifq)->ifq_len == 0)
+#define TBR_IS_ENABLED(ifq) ((ifq)->altq_tbr != NULL)
 
 extern int altq_attach(struct ifaltq *, int, void *,
-		       int (*)(struct ifaltq *, struct mbuf *,
-			       struct altq_pktattr *),
-		       struct mbuf *(*)(struct ifaltq *, int),
-		       int (*)(struct ifaltq *, int, void *),
-		       void *,
-		       void *(*)(void *, struct mbuf *, int));
+                       int (*)(struct ifaltq *, struct mbuf *,
+                               struct altq_pktattr *),
+                       struct mbuf *(*)(struct ifaltq *, int),
+                       int (*)(struct ifaltq *, int, void *), void *,
+                       void *(*)(void *, struct mbuf *, int));
 extern int altq_detach(struct ifaltq *);
 extern int altq_enable(struct ifaltq *);
 extern int altq_disable(struct ifaltq *);

@@ -85,17 +85,17 @@
  * MULTICAST 1.3
  */
 
-#define	IGMP_STAT_RCV_TOTAL	1	/* total IGMP messages received */
-#define	IGMP_STAT_RCV_TOOSHORT	2	/* received with too few bytes */
-#define	IGMP_STAT_RCV_BADSUM	3	/* received with bad checksum */
-#define	IGMP_STAT_RCV_QUERIES	4	/* received membership queries */
-#define	IGMP_STAT_RCV_BADQUERIES 5	/* received invalid queries */
-#define	IGMP_STAT_RCV_REPORTS	6	/* received membership reports */
-#define	IGMP_STAT_RCV_BADREPORTS 7	/* received invalid reports */
-#define	IGMP_STAT_RCV_OURREPORTS 8	/* received reports for our groups */
-#define	IGMP_STAT_SND_REPORTS	9	/* sent membership reports */
+#define IGMP_STAT_RCV_TOTAL 1      /* total IGMP messages received */
+#define IGMP_STAT_RCV_TOOSHORT 2   /* received with too few bytes */
+#define IGMP_STAT_RCV_BADSUM 3     /* received with bad checksum */
+#define IGMP_STAT_RCV_QUERIES 4    /* received membership queries */
+#define IGMP_STAT_RCV_BADQUERIES 5 /* received invalid queries */
+#define IGMP_STAT_RCV_REPORTS 6    /* received membership reports */
+#define IGMP_STAT_RCV_BADREPORTS 7 /* received invalid reports */
+#define IGMP_STAT_RCV_OURREPORTS 8 /* received reports for our groups */
+#define IGMP_STAT_SND_REPORTS 9    /* sent membership reports */
 
-#define	IGMP_NSTATS		10
+#define IGMP_NSTATS 10
 
 #ifdef _KERNEL
 /*
@@ -103,21 +103,21 @@
  * DELAY * countdown frequency).  We assume that the routine random()
  * is defined somewhere (and that it returns a positive number).
  */
-#define	IGMP_RANDOM_DELAY(X)	(cprng_fast32() % (X) + 1)
+#define IGMP_RANDOM_DELAY(X) (cprng_fast32() % (X) + 1)
 
 #ifdef __NO_STRICT_ALIGNMENT
-#define	IGMP_HDR_ALIGNED_P(ig)	1
+#define IGMP_HDR_ALIGNED_P(ig) 1
 #else
-#define	IGMP_HDR_ALIGNED_P(ig)	((((vaddr_t) (ig)) & 3) == 0)
+#define IGMP_HDR_ALIGNED_P(ig) ((((vaddr_t)(ig)) & 3) == 0)
 #endif
 
-void	igmp_init(void);
-void	igmp_input(struct mbuf *, ...);
-int	igmp_joingroup(struct in_multi *);
-void	igmp_leavegroup(struct in_multi *);
-void	igmp_fasttimo(void);
-void	igmp_slowtimo(void);
-void	igmp_purgeif(struct ifnet *);
+void igmp_init(void);
+void igmp_input(struct mbuf *, ...);
+int igmp_joingroup(struct in_multi *);
+void igmp_leavegroup(struct in_multi *);
+void igmp_fasttimo(void);
+void igmp_slowtimo(void);
+void igmp_purgeif(struct ifnet *);
 #endif /* _KERNEL */
 
 #endif /* !_NETINET_IGMP_VAR_H_ */

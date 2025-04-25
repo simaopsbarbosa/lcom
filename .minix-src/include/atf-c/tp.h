@@ -42,7 +42,7 @@ struct atf_tc;
 
 struct atf_tp_impl;
 struct atf_tp {
-    struct atf_tp_impl *pimpl;
+  struct atf_tp_impl *pimpl;
 };
 typedef struct atf_tp atf_tp_t;
 

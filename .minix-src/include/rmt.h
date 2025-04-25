@@ -20,29 +20,29 @@
 #include <sys/cdefs.h>
 
 #if _FORTIFY_SOURCE > 0
-#define __ssp_weak_name(x)	rmt ## x
+#define __ssp_weak_name(x) rmt##x
 #include <ssp/unistd.h>
-#endif 
+#endif
 
 __BEGIN_DECLS
-int	isrmt(int);
-int	rmtaccess(const char *, int);
-int	rmtclose(int);
-int	rmtcreat(const char *, mode_t);
-int	rmtdup(int);
-int	rmtfcntl(int, int, ...);
-int	rmtfstat(int, struct stat *);
-int	rmtioctl(int, unsigned long, ...);
-int	rmtisatty(int);
-off_t	rmtlseek(int, off_t, int);
-int	rmtlstat(const char *, struct stat *);
-int	rmtopen(const char *, int, ...);
-ssize_t	rmtread(int, void *, size_t);
-int	rmtstat(const char *, struct stat *);
-ssize_t	rmtwrite(int, const void *, size_t);
+int isrmt(int);
+int rmtaccess(const char *, int);
+int rmtclose(int);
+int rmtcreat(const char *, mode_t);
+int rmtdup(int);
+int rmtfcntl(int, int, ...);
+int rmtfstat(int, struct stat *);
+int rmtioctl(int, unsigned long, ...);
+int rmtisatty(int);
+off_t rmtlseek(int, off_t, int);
+int rmtlstat(const char *, struct stat *);
+int rmtopen(const char *, int, ...);
+ssize_t rmtread(int, void *, size_t);
+int rmtstat(const char *, struct stat *);
+ssize_t rmtwrite(int, const void *, size_t);
 __END_DECLS
 
-#ifndef __RMTLIB_PRIVATE	/* don't remap if building librmt */
+#ifndef __RMTLIB_PRIVATE /* don't remap if building librmt */
 #define access rmtaccess
 #define close rmtclose
 #define creat rmtcreat

@@ -33,28 +33,28 @@
 /* Thise structure is used to return swap information for userland */
 
 struct swapent {
-	dev_t	se_dev;			/* device id */
-	int	se_flags;		/* flags */
-	int	se_nblks;		/* total blocks */
-	int	se_inuse;		/* blocks in use */
-	int	se_priority;		/* priority of this device */
-	char	se_path[PATH_MAX+1];	/* path name */
+  dev_t se_dev;               /* device id */
+  int se_flags;               /* flags */
+  int se_nblks;               /* total blocks */
+  int se_inuse;               /* blocks in use */
+  int se_priority;            /* priority of this device */
+  char se_path[PATH_MAX + 1]; /* path name */
 };
 
-#define SWAP_ON		1		/* begin swapping on device */
-#define SWAP_OFF	2		/* stop swapping on device */
-#define SWAP_NSWAP	3		/* how many swap devices ? */
-#define SWAP_STATS13	4		/* old SWAP_STATS, no se_path */
-#define SWAP_CTL	5		/* change priority on device */
-#define SWAP_STATS50	6		/* old SWAP_STATS, 32 bit dev_t */
-#define SWAP_DUMPDEV	7		/* use this device as dump device */
-#define SWAP_GETDUMPDEV	8		/* use this device as dump device */
-#define SWAP_DUMPOFF	9		/* stop using the dump device */
-#define SWAP_STATS	10		/* get device info */
+#define SWAP_ON 1         /* begin swapping on device */
+#define SWAP_OFF 2        /* stop swapping on device */
+#define SWAP_NSWAP 3      /* how many swap devices ? */
+#define SWAP_STATS13 4    /* old SWAP_STATS, no se_path */
+#define SWAP_CTL 5        /* change priority on device */
+#define SWAP_STATS50 6    /* old SWAP_STATS, 32 bit dev_t */
+#define SWAP_DUMPDEV 7    /* use this device as dump device */
+#define SWAP_GETDUMPDEV 8 /* use this device as dump device */
+#define SWAP_DUMPOFF 9    /* stop using the dump device */
+#define SWAP_STATS 10     /* get device info */
 
-#define SWF_INUSE	0x00000001	/* in use: we have swapped here */
-#define SWF_ENABLE	0x00000002	/* enabled: we can swap here */
-#define SWF_BUSY	0x00000004	/* busy: I/O happening here */
-#define SWF_FAKE	0x00000008	/* fake: still being built */
+#define SWF_INUSE 0x00000001  /* in use: we have swapped here */
+#define SWF_ENABLE 0x00000002 /* enabled: we can swap here */
+#define SWF_BUSY 0x00000004   /* busy: I/O happening here */
+#define SWF_FAKE 0x00000008   /* fake: still being built */
 
 #endif /* _SYS_SWAP_H_ */

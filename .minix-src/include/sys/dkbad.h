@@ -53,28 +53,28 @@
  * making sure that it does not overlap the bad sector information or any
  * replacement sectors.
  */
-#define NBT_BAD	126
+#define NBT_BAD 126
 
 struct dkbad {
-	int32_t   bt_csn;		/* cartridge serial number */
-	uint16_t bt_mbz;		/* unused; should be 0 */
-	uint16_t bt_flag;		/* -1 => alignment cartridge */
-	struct bt_bad {
-		uint16_t bt_cyl;	/* cylinder number of bad sector */
-		uint16_t bt_trksec;	/* track and sector number */
-	} bt_bad[NBT_BAD];
+  int32_t bt_csn;   /* cartridge serial number */
+  uint16_t bt_mbz;  /* unused; should be 0 */
+  uint16_t bt_flag; /* -1 => alignment cartridge */
+  struct bt_bad {
+    uint16_t bt_cyl;    /* cylinder number of bad sector */
+    uint16_t bt_trksec; /* track and sector number */
+  } bt_bad[NBT_BAD];
 };
 
 /*
  * An indicator that the bad block handling is available. This is used
  * to conditionally enable code that performs badblock re-mapping.
  */
-#define	HAS_BAD144_HANDLING
+#define HAS_BAD144_HANDLING
 
-#define	ECC	0
-#define	SSE	1
-#define	BSE	2
-#define	CONT	3
+#define ECC 0
+#define SSE 1
+#define BSE 2
+#define CONT 3
 
 #ifdef _KERNEL
 int isbad(struct dkbad *, int, int, int);

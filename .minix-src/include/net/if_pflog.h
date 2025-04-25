@@ -29,54 +29,55 @@
 #ifndef _NET_IF_PFLOG_H_
 #define _NET_IF_PFLOG_H_
 
-#define	PFLOGIFS_MAX	16
+#define PFLOGIFS_MAX 16
 
 struct pflog_softc {
-	struct ifnet		sc_if;		/* the interface */
-	int			sc_unit;
-	LIST_ENTRY(pflog_softc)	sc_list;
+  struct ifnet sc_if; /* the interface */
+  int sc_unit;
+  LIST_ENTRY(pflog_softc) sc_list;
 };
 
-#define PFLOG_RULESET_NAME_SIZE	16
+#define PFLOG_RULESET_NAME_SIZE 16
 
 struct pfloghdr {
-	u_int8_t	length;
-	sa_family_t	af;
-	u_int8_t	action;
-	u_int8_t	reason;
-	char		ifname[IFNAMSIZ];
-	char		ruleset[PFLOG_RULESET_NAME_SIZE];
-	u_int32_t	rulenr;
-	u_int32_t	subrulenr;
-	uid_t		uid;
-	pid_t		pid;
-	uid_t		rule_uid;
-	pid_t		rule_pid;
-	u_int8_t	dir;
-	u_int8_t	pad[3];
+  u_int8_t length;
+  sa_family_t af;
+  u_int8_t action;
+  u_int8_t reason;
+  char ifname[IFNAMSIZ];
+  char ruleset[PFLOG_RULESET_NAME_SIZE];
+  u_int32_t rulenr;
+  u_int32_t subrulenr;
+  uid_t uid;
+  pid_t pid;
+  uid_t rule_uid;
+  pid_t rule_pid;
+  u_int8_t dir;
+  u_int8_t pad[3];
 };
 
-#define PFLOG_HDRLEN		sizeof(struct pfloghdr)
+#define PFLOG_HDRLEN sizeof(struct pfloghdr)
 /* minus pad, also used as a signature */
-#define PFLOG_REAL_HDRLEN	offsetof(struct pfloghdr, pad)
+#define PFLOG_REAL_HDRLEN offsetof(struct pfloghdr, pad)
 
 /* XXX remove later when old format logs are no longer needed */
 struct old_pfloghdr {
-	u_int32_t af;
-	char ifname[IFNAMSIZ];
-	short rnr;
-	u_short reason;
-	u_short action;
-	u_short dir;
+  u_int32_t af;
+  char ifname[IFNAMSIZ];
+  short rnr;
+  u_short reason;
+  u_short action;
+  u_short dir;
 };
-#define OLD_PFLOG_HDRLEN	sizeof(struct old_pfloghdr)
+#define OLD_PFLOG_HDRLEN sizeof(struct old_pfloghdr)
 
 #ifdef _KERNEL
 
 #if NPFLOG > 0
-#define	PFLOG_PACKET(i,x,a,b,c,d,e,f,g,h) pflog_packet(i,a,b,c,d,e,f,g,h)
+#define PFLOG_PACKET(i, x, a, b, c, d, e, f, g, h)                             \
+  pflog_packet(i, a, b, c, d, e, f, g, h)
 #else
-#define	PFLOG_PACKET(i,x,a,b,c,d,e,f,g,h) ((void)0)
+#define PFLOG_PACKET(i, x, a, b, c, d, e, f, g, h) ((void)0)
 #endif /* NPFLOG > 0 */
 #endif /* _KERNEL */
 #endif /* _NET_IF_PFLOG_H_ */

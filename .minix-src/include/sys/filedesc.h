@@ -58,13 +58,13 @@
  */
 
 #ifndef _SYS_FILEDESC_H_
-#define	_SYS_FILEDESC_H_
+#define _SYS_FILEDESC_H_
 
+#include <sys/condvar.h>
+#include <sys/mutex.h>
 #include <sys/param.h>
 #include <sys/queue.h>
-#include <sys/mutex.h>
 #include <sys/rwlock.h>
-#include <sys/condvar.h>
 
 /*
  * This structure is used for the management of descriptors.  It may be
@@ -80,14 +80,14 @@
  * should be selected to be the biggest multiple of OFILESIZE (see below)
  * that will fit in a power-of-two sized piece of memory.
  */
-#define	NDFILE		20
-#define	NDEXTENT	50		/* 250 bytes in 256-byte alloc */
-#define	NDENTRIES	32		/* 32 fds per entry */
-#define	NDENTRYMASK	(NDENTRIES - 1)
-#define	NDENTRYSHIFT	5		/* bits per entry */
-#define	NDLOSLOTS(x)	(((x) + NDENTRIES - 1) >> NDENTRYSHIFT)
-#define	NDHISLOTS(x)	((NDLOSLOTS(x) + NDENTRIES - 1) >> NDENTRYSHIFT)
-#define	NDFDFILE	6		/* first 6 descriptors are free */
+#define NDFILE 20
+#define NDEXTENT 50  /* 250 bytes in 256-byte alloc */
+#define NDENTRIES 32 /* 32 fds per entry */
+#define NDENTRYMASK (NDENTRIES - 1)
+#define NDENTRYSHIFT 5 /* bits per entry */
+#define NDLOSLOTS(x) (((x) + NDENTRIES - 1) >> NDENTRYSHIFT)
+#define NDHISLOTS(x) ((NDLOSLOTS(x) + NDENTRIES - 1) >> NDENTRYSHIFT)
+#define NDFDFILE 6 /* first 6 descriptors are free */
 
 /*
  * Process-private descriptor reference, one for each descriptor slot
@@ -104,17 +104,17 @@
  * it's invalid.
  */
 typedef struct fdfile {
-	bool		ff_exclose;	/* :: close on exec flag */
-	bool		ff_allocated;	/* d: descriptor slot is allocated */
-	u_int		ff_refcnt;	/* a: reference count on structure */
-	struct file	*ff_file;	/* d: pointer to file if open */
-	SLIST_HEAD(,knote) ff_knlist;	/* d: knotes attached to this fd */
-	kcondvar_t	ff_closing;	/* d: notifier for close */
+  bool ff_exclose;               /* :: close on exec flag */
+  bool ff_allocated;             /* d: descriptor slot is allocated */
+  u_int ff_refcnt;               /* a: reference count on structure */
+  struct file *ff_file;          /* d: pointer to file if open */
+  SLIST_HEAD(, knote) ff_knlist; /* d: knotes attached to this fd */
+  kcondvar_t ff_closing;         /* d: notifier for close */
 } fdfile_t;
 
 /* Reference count */
-#define	FR_CLOSING	(0x80000000)	/* closing: must interlock */
-#define	FR_MASK		(~FR_CLOSING)	/* reference count */
+#define FR_CLOSING (0x80000000) /* closing: must interlock */
+#define FR_MASK (~FR_CLOSING)   /* reference count */
 
 /*
  * Open file table, potentially many 'active' tables per filedesc_t
@@ -122,53 +122,53 @@ typedef struct fdfile {
  * nfiles is first to avoid pointer arithmetic.
  */
 typedef struct fdtab {
-	u_int		dt_nfiles;	/* number of open files allocated */
-	struct fdtab	*dt_link;	/* for lists of dtab */
-	fdfile_t	*dt_ff[NDFILE];	/* file structures for open fds */
+  u_int dt_nfiles;         /* number of open files allocated */
+  struct fdtab *dt_link;   /* for lists of dtab */
+  fdfile_t *dt_ff[NDFILE]; /* file structures for open fds */
 } fdtab_t;
 
 typedef struct filedesc {
-	/*
-	 * Built-in fdfile_t records first, since they have strict
-	 * alignment requirements.
-	 */
-	uint8_t		fd_dfdfile[NDFDFILE][CACHE_LINE_SIZE];
-	/*
-	 * All of the remaining fields are locked by fd_lock.
-	 */
-	kmutex_t	fd_lock;	/* lock on structure */
-	fdtab_t * volatile fd_dt;	/* active descriptor table */
-	uint32_t	*fd_himap;	/* each bit points to 32 fds */
-	uint32_t	*fd_lomap;	/* bitmap of free fds */
-	struct klist	*fd_knhash;	/* hash of attached non-fd knotes */
-	int		fd_lastkqfile;	/* max descriptor for kqueue */
-	int		fd_lastfile;	/* high-water mark of fd_ofiles */
-	int		fd_refcnt;	/* reference count */
-	u_long		fd_knhashmask;	/* size of fd_knhash */
-	int		fd_freefile;	/* approx. next free file */
-	int		fd_unused;	/* unused */
-	bool		fd_exclose;	/* non-zero if >0 fd with EXCLOSE */
-	/*
-	 * This structure is used when the number of open files is
-	 * <= NDFILE, and are then pointed to by the pointers above.
-	 */
-	fdtab_t		fd_dtbuiltin;
-	/*
-	 * These arrays are used when the number of open files is
-	 * <= 1024, and are then pointed to by the pointers above.
-	 */
-#define fd_startzero	fd_dhimap	/* area to zero on return to cache */
-	uint32_t	fd_dhimap[NDENTRIES >> NDENTRYSHIFT];
-	uint32_t	fd_dlomap[NDENTRIES];
+  /*
+   * Built-in fdfile_t records first, since they have strict
+   * alignment requirements.
+   */
+  uint8_t fd_dfdfile[NDFDFILE][CACHE_LINE_SIZE];
+  /*
+   * All of the remaining fields are locked by fd_lock.
+   */
+  kmutex_t fd_lock;        /* lock on structure */
+  fdtab_t *volatile fd_dt; /* active descriptor table */
+  uint32_t *fd_himap;      /* each bit points to 32 fds */
+  uint32_t *fd_lomap;      /* bitmap of free fds */
+  struct klist *fd_knhash; /* hash of attached non-fd knotes */
+  int fd_lastkqfile;       /* max descriptor for kqueue */
+  int fd_lastfile;         /* high-water mark of fd_ofiles */
+  int fd_refcnt;           /* reference count */
+  u_long fd_knhashmask;    /* size of fd_knhash */
+  int fd_freefile;         /* approx. next free file */
+  int fd_unused;           /* unused */
+  bool fd_exclose;         /* non-zero if >0 fd with EXCLOSE */
+  /*
+   * This structure is used when the number of open files is
+   * <= NDFILE, and are then pointed to by the pointers above.
+   */
+  fdtab_t fd_dtbuiltin;
+  /*
+   * These arrays are used when the number of open files is
+   * <= 1024, and are then pointed to by the pointers above.
+   */
+#define fd_startzero fd_dhimap /* area to zero on return to cache */
+  uint32_t fd_dhimap[NDENTRIES >> NDENTRYSHIFT];
+  uint32_t fd_dlomap[NDENTRIES];
 } filedesc_t;
 
 typedef struct cwdinfo {
-	struct vnode	*cwdi_cdir;	/* current directory */
-	struct vnode	*cwdi_rdir;	/* root directory */
-	struct vnode	*cwdi_edir;	/* emulation root (if known) */
-	krwlock_t	cwdi_lock;	/* lock on entire struct */
-	u_short		cwdi_cmask;	/* mask for file creation */
-	u_int		cwdi_refcnt;	/* reference count */
+  struct vnode *cwdi_cdir; /* current directory */
+  struct vnode *cwdi_rdir; /* root directory */
+  struct vnode *cwdi_edir; /* emulation root (if known) */
+  krwlock_t cwdi_lock;     /* lock on entire struct */
+  u_short cwdi_cmask;      /* mask for file creation */
+  u_int cwdi_refcnt;       /* reference count */
 } cwdinfo_t;
 
 #ifdef _KERNEL
@@ -180,60 +180,59 @@ struct proc;
 /*
  * Kernel global variables and routines.
  */
-void	fd_sys_init(void);
-int	fd_open(const char*, int, int, int*);
-int	fd_dupopen(int, int *, int, int);
-int	fd_alloc(struct proc *, int, int *);
-void	fd_tryexpand(struct proc *);
-int	fd_allocfile(file_t **, int *);
-void	fd_affix(struct proc *, file_t *, unsigned);
-void	fd_abort(struct proc *, file_t *, unsigned);
+void fd_sys_init(void);
+int fd_open(const char *, int, int, int *);
+int fd_dupopen(int, int *, int, int);
+int fd_alloc(struct proc *, int, int *);
+void fd_tryexpand(struct proc *);
+int fd_allocfile(file_t **, int *);
+void fd_affix(struct proc *, file_t *, unsigned);
+void fd_abort(struct proc *, file_t *, unsigned);
 filedesc_t *fd_copy(void);
 filedesc_t *fd_init(filedesc_t *);
-void	fd_share(proc_t *);
-void	fd_hold(lwp_t *);
-void	fd_free(void);
-void	fd_closeexec(void);
-void	fd_ktrexecfd(void);
-int	fd_checkstd(void);
-file_t	*fd_getfile(unsigned);
-file_t	*fd_getfile2(proc_t *, unsigned);
-void	fd_putfile(unsigned);
-int	fd_getvnode(unsigned, file_t **);
-int	fd_getsock(unsigned, struct socket **);
-int	fd_getsock1(unsigned, struct socket **, file_t **);
-void	fd_putvnode(unsigned);
-void	fd_putsock(unsigned);
-int	fd_close(unsigned);
-int	fd_dup(file_t *, int, int *, bool);
-int	fd_dup2(file_t *, unsigned, int);
-int	fd_clone(file_t *, unsigned, int, const struct fileops *, void *);
-void	fd_set_exclose(struct lwp *, int, bool);
-int	pipe1(struct lwp *, register_t *, int);
-int	dodup(struct lwp *, int, int, int, register_t *);
+void fd_share(proc_t *);
+void fd_hold(lwp_t *);
+void fd_free(void);
+void fd_closeexec(void);
+void fd_ktrexecfd(void);
+int fd_checkstd(void);
+file_t *fd_getfile(unsigned);
+file_t *fd_getfile2(proc_t *, unsigned);
+void fd_putfile(unsigned);
+int fd_getvnode(unsigned, file_t **);
+int fd_getsock(unsigned, struct socket **);
+int fd_getsock1(unsigned, struct socket **, file_t **);
+void fd_putvnode(unsigned);
+void fd_putsock(unsigned);
+int fd_close(unsigned);
+int fd_dup(file_t *, int, int *, bool);
+int fd_dup2(file_t *, unsigned, int);
+int fd_clone(file_t *, unsigned, int, const struct fileops *, void *);
+void fd_set_exclose(struct lwp *, int, bool);
+int pipe1(struct lwp *, register_t *, int);
+int dodup(struct lwp *, int, int, int, register_t *);
 
-void	cwd_sys_init(void);
+void cwd_sys_init(void);
 struct cwdinfo *cwdinit(void);
-void	cwdshare(proc_t *);
-void	cwdunshare(proc_t *);
-void	cwdfree(struct cwdinfo *);
-void	cwdexec(struct proc *);
+void cwdshare(proc_t *);
+void cwdunshare(proc_t *);
+void cwdfree(struct cwdinfo *);
+void cwdexec(struct proc *);
 
 #define GETCWD_CHECK_ACCESS 0x0001
-int	getcwd_common(struct vnode *, struct vnode *, char **, char *, int,
-    int, struct lwp *);
-int	vnode_to_path(char *, size_t, struct vnode *, struct lwp *,
-    struct proc *);
+int getcwd_common(struct vnode *, struct vnode *, char **, char *, int, int,
+                  struct lwp *);
+int vnode_to_path(char *, size_t, struct vnode *, struct lwp *, struct proc *);
 
-int	closef(file_t *);
+int closef(file_t *);
 file_t *fgetdummy(void);
-void	fputdummy(file_t *);
+void fputdummy(file_t *);
 
 struct stat;
-int	do_sys_fstat(int, struct stat *);
+int do_sys_fstat(int, struct stat *);
 struct flock;
-int	do_fcntl_lock(int, int, struct flock *);
-int	do_posix_fadvise(int, off_t, off_t, int);
+int do_fcntl_lock(int, int, struct flock *);
+int do_posix_fadvise(int, off_t, off_t, int);
 
 extern kmutex_t filelist_lock;
 extern filedesc_t filedesc0;

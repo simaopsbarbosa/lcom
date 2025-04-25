@@ -43,8 +43,8 @@
 /*
  * Default: no PCU for MD.
  */
-#ifndef	PCU_UNIT_COUNT
-#define	PCU_UNIT_COUNT		0
+#ifndef PCU_UNIT_COUNT
+#define PCU_UNIT_COUNT 0
 #endif
 
 #if PCU_UNIT_COUNT > 0
@@ -64,32 +64,32 @@
  */
 
 typedef struct {
-	u_int	pcu_id;
-	void	(*pcu_state_save)(lwp_t *);
-	void	(*pcu_state_load)(lwp_t *, unsigned);
-	void	(*pcu_state_release)(lwp_t *);
+  u_int pcu_id;
+  void (*pcu_state_save)(lwp_t *);
+  void (*pcu_state_load)(lwp_t *, unsigned);
+  void (*pcu_state_release)(lwp_t *);
 } pcu_ops_t;
 
 /*
  * Flags for the pcu_state_load() operation.
  */
-#define	PCU_VALID	0x01	/* PCU state is considered valid */
-#define	PCU_REENABLE	0x02	/* the state is present, re-enable PCU */
+#define PCU_VALID 0x01    /* PCU state is considered valid */
+#define PCU_REENABLE 0x02 /* the state is present, re-enable PCU */
 
-void	pcu_switchpoint(lwp_t *);
-void	pcu_discard_all(lwp_t *);
-void	pcu_save_all(lwp_t *);
+void pcu_switchpoint(lwp_t *);
+void pcu_discard_all(lwp_t *);
+void pcu_save_all(lwp_t *);
 
-void	pcu_load(const pcu_ops_t *);
-void	pcu_save(const pcu_ops_t *);
-void	pcu_save_all_on_cpu(void);
-void	pcu_discard(const pcu_ops_t *, bool);
-bool	pcu_valid_p(const pcu_ops_t *);
+void pcu_load(const pcu_ops_t *);
+void pcu_save(const pcu_ops_t *);
+void pcu_save_all_on_cpu(void);
+void pcu_discard(const pcu_ops_t *, bool);
+bool pcu_valid_p(const pcu_ops_t *);
 
 #else
-#define	pcu_switchpoint(l)
-#define	pcu_discard_all(l)
-#define	pcu_save_all(l)
+#define pcu_switchpoint(l)
+#define pcu_discard_all(l)
+#define pcu_save_all(l)
 #endif
 
 #endif

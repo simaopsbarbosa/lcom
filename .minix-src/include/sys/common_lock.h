@@ -35,68 +35,55 @@
  */
 
 #ifndef _SYS_COMMON_LOCK_H_
-#define	_SYS_COMMON_LOCK_H_
+#define _SYS_COMMON_LOCK_H_
 
-static __inline int
-__SIMPLELOCK_LOCKED_P(__cpu_simple_lock_t *__ptr)
-{
-	return *__ptr != __SIMPLELOCK_UNLOCKED;
+static __inline int __SIMPLELOCK_LOCKED_P(__cpu_simple_lock_t *__ptr) {
+  return *__ptr != __SIMPLELOCK_UNLOCKED;
 }
 
-static __inline int
-__SIMPLELOCK_UNLOCKED_P(__cpu_simple_lock_t *__ptr)
-{
-	return *__ptr == __SIMPLELOCK_UNLOCKED;
+static __inline int __SIMPLELOCK_UNLOCKED_P(__cpu_simple_lock_t *__ptr) {
+  return *__ptr == __SIMPLELOCK_UNLOCKED;
 }
 
-static __inline void
-__cpu_simple_lock_clear(__cpu_simple_lock_t *__ptr)
-{
+static __inline void __cpu_simple_lock_clear(__cpu_simple_lock_t *__ptr) {
 #if 1
-	*__ptr = __SIMPLELOCK_UNLOCKED;
+  *__ptr = __SIMPLELOCK_UNLOCKED;
 #else
-	__atomic_store_n(__ptr, __SIMPLELOCK_UNLOCKED, __ATOMIC_RELAXED);
+  __atomic_store_n(__ptr, __SIMPLELOCK_UNLOCKED, __ATOMIC_RELAXED);
 #endif
 }
 
-static __inline void
-__cpu_simple_lock_set(__cpu_simple_lock_t *__ptr)
-{
+static __inline void __cpu_simple_lock_set(__cpu_simple_lock_t *__ptr) {
 #if 1
-	*__ptr = __SIMPLELOCK_LOCKED;
+  *__ptr = __SIMPLELOCK_LOCKED;
 #else
-	__atomic_store_n(__ptr, __SIMPLELOCK_LOCKED, __ATOMIC_RELAXED);
+  __atomic_store_n(__ptr, __SIMPLELOCK_LOCKED, __ATOMIC_RELAXED);
 #endif
 }
 
 static __inline void __unused
-__cpu_simple_lock_init(__cpu_simple_lock_t *__ptr)
-{
+__cpu_simple_lock_init(__cpu_simple_lock_t *__ptr) {
 #if 1
-	*__ptr = __SIMPLELOCK_UNLOCKED;
+  *__ptr = __SIMPLELOCK_UNLOCKED;
 #else
-	__atomic_store_n(__ptr, __SIMPLELOCK_UNLOCKED, __ATOMIC_RELAXED);
+  __atomic_store_n(__ptr, __SIMPLELOCK_UNLOCKED, __ATOMIC_RELAXED);
 #endif
 }
 
-static __inline void __unused
-__cpu_simple_lock(__cpu_simple_lock_t *__ptr)
-{
-	while (__atomic_exchange_n(__ptr, __SIMPLELOCK_LOCKED, __ATOMIC_ACQUIRE) == __SIMPLELOCK_LOCKED) {
-		/* do nothing */
-	}
+static __inline void __unused __cpu_simple_lock(__cpu_simple_lock_t *__ptr) {
+  while (__atomic_exchange_n(__ptr, __SIMPLELOCK_LOCKED, __ATOMIC_ACQUIRE) ==
+         __SIMPLELOCK_LOCKED) {
+    /* do nothing */
+  }
 }
 
-static __inline int __unused
-__cpu_simple_lock_try(__cpu_simple_lock_t *__ptr)
-{
-	return __atomic_exchange_n(__ptr, __SIMPLELOCK_LOCKED, __ATOMIC_ACQUIRE) == __SIMPLELOCK_UNLOCKED;
+static __inline int __unused __cpu_simple_lock_try(__cpu_simple_lock_t *__ptr) {
+  return __atomic_exchange_n(__ptr, __SIMPLELOCK_LOCKED, __ATOMIC_ACQUIRE) ==
+         __SIMPLELOCK_UNLOCKED;
 }
 
-static __inline void __unused
-__cpu_simple_unlock(__cpu_simple_lock_t *__ptr)
-{
-	__atomic_store_n(__ptr, __SIMPLELOCK_UNLOCKED, __ATOMIC_RELEASE);
+static __inline void __unused __cpu_simple_unlock(__cpu_simple_lock_t *__ptr) {
+  __atomic_store_n(__ptr, __SIMPLELOCK_UNLOCKED, __ATOMIC_RELEASE);
 }
 
 #endif /* _SYS_COMMON_LOCK_H_ */

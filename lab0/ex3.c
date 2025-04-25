@@ -2,7 +2,7 @@
 #include <stdlib.h>
 
 // bitmask macro to improve clarity
-#define BIT(n) (1 << (n)) 
+#define BIT(n) (1 << (n))
 
 // BITWISE MANIPULATION OPERATORS
 /*
@@ -16,7 +16,7 @@
 
 void print_binary(int n) {
   for (int i = 31; i >= 0; i--) { // print the 32 bits of n (integer)
-    printf("%d", (n >> i) & 1); // print the i-th bit of n
+    printf("%d", (n >> i) & 1);   // print the i-th bit of n
   }
   printf("\n");
 }

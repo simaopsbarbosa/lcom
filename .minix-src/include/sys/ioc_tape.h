@@ -9,7 +9,7 @@
 
 #include <minix/ioctl.h>
 
-#define MTIOCTOP	_IOW('M', 1, struct mtop)
-#define MTIOCGET	_IOR('M', 2, struct mtget)
+#define MTIOCTOP _IOW('M', 1, struct mtop)
+#define MTIOCGET _IOR('M', 2, struct mtget)
 
 #endif /* _S_I_TAPE_H */

@@ -41,10 +41,10 @@
 
 /* The ftime(2) system call structure -- deprecated. */
 struct timeb {
-	time_t	time;			/* seconds since the Epoch */
-	unsigned short millitm;		/* + milliseconds since the Epoch */
-	short	timezone;		/* minutes west of CUT */
-	short	dstflag;		/* DST == non-zero */
+  time_t time;            /* seconds since the Epoch */
+  unsigned short millitm; /* + milliseconds since the Epoch */
+  short timezone;         /* minutes west of CUT */
+  short dstflag;          /* DST == non-zero */
 };
 
 #ifndef _KERNEL
@@ -54,6 +54,5 @@ __BEGIN_DECLS
 int ftime(struct timeb *);
 __END_DECLS
 #endif /* _KERNEL */
-
 
 #endif /* !_SYS_TIMEB_H_ */

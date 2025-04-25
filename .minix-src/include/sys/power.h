@@ -40,7 +40,7 @@
  */
 
 #ifndef _SYS_POWER_H_
-#define	_SYS_POWER_H_
+#define _SYS_POWER_H_
 
 #include <sys/ioccom.h>
 
@@ -89,44 +89,44 @@
  *
  */
 
-#define	PSWITCH_TYPE_POWER	0	/* power button */
-#define	PSWITCH_TYPE_SLEEP	1	/* sleep button */
-#define	PSWITCH_TYPE_LID	2	/* lid switch */
-#define	PSWITCH_TYPE_RESET	3	/* reset button */
-#define	PSWITCH_TYPE_ACADAPTER	4	/* AC adapter presence */
-#define	PSWITCH_TYPE_HOTKEY	5	/* hotkey button */
-#define		PSWITCH_HK_DISPLAY_CYCLE	"display-cycle"
-#define		PSWITCH_HK_LOCK_SCREEN		"lock-screen"
-#define		PSWITCH_HK_BATTERY_INFO		"battery-info"
-#define		PSWITCH_HK_EJECT_BUTTON		"eject-button"
-#define		PSWITCH_HK_ZOOM_BUTTON		"zoom-button"
-#define		PSWITCH_HK_VENDOR_BUTTON	"vendor-button"
+#define PSWITCH_TYPE_POWER 0     /* power button */
+#define PSWITCH_TYPE_SLEEP 1     /* sleep button */
+#define PSWITCH_TYPE_LID 2       /* lid switch */
+#define PSWITCH_TYPE_RESET 3     /* reset button */
+#define PSWITCH_TYPE_ACADAPTER 4 /* AC adapter presence */
+#define PSWITCH_TYPE_HOTKEY 5    /* hotkey button */
+#define PSWITCH_HK_DISPLAY_CYCLE "display-cycle"
+#define PSWITCH_HK_LOCK_SCREEN "lock-screen"
+#define PSWITCH_HK_BATTERY_INFO "battery-info"
+#define PSWITCH_HK_EJECT_BUTTON "eject-button"
+#define PSWITCH_HK_ZOOM_BUTTON "zoom-button"
+#define PSWITCH_HK_VENDOR_BUTTON "vendor-button"
 #ifndef THINKPAD_NORMAL_HOTKEYS
-#define		PSWITCH_HK_FNF1_BUTTON		"fnf1-button"
-#define		PSWITCH_HK_WIRELESS_BUTTON	"wireless-button"
-#define		PSWITCH_HK_WWAN_BUTTON		"wWAN-button"
-#define		PSWITCH_HK_POINTER_BUTTON	"pointer-button"
-#define		PSWITCH_HK_FNF10_BUTTON		"fnf10-button"
-#define		PSWITCH_HK_FNF11_BUTTON		"fnf11-button"
-#define		PSWITCH_HK_BRIGHTNESS_UP	"brightness-up"
-#define		PSWITCH_HK_BRIGHTNESS_DOWN	"brightness-down"
-#define		PSWITCH_HK_THINKLIGHT		"thinklight"
-#define		PSWITCH_HK_VOLUME_UP		"volume-up"
-#define		PSWITCH_HK_VOLUME_DOWN		"volume-down"
-#define		PSWITCH_HK_VOLUME_MUTE		"volume-mute"
-#endif /* THINKPAD_NORMAL_HOTKEYS */
-#define	PSWITCH_TYPE_RADIO	6	/* radio switch */
+#define PSWITCH_HK_FNF1_BUTTON "fnf1-button"
+#define PSWITCH_HK_WIRELESS_BUTTON "wireless-button"
+#define PSWITCH_HK_WWAN_BUTTON "wWAN-button"
+#define PSWITCH_HK_POINTER_BUTTON "pointer-button"
+#define PSWITCH_HK_FNF10_BUTTON "fnf10-button"
+#define PSWITCH_HK_FNF11_BUTTON "fnf11-button"
+#define PSWITCH_HK_BRIGHTNESS_UP "brightness-up"
+#define PSWITCH_HK_BRIGHTNESS_DOWN "brightness-down"
+#define PSWITCH_HK_THINKLIGHT "thinklight"
+#define PSWITCH_HK_VOLUME_UP "volume-up"
+#define PSWITCH_HK_VOLUME_DOWN "volume-down"
+#define PSWITCH_HK_VOLUME_MUTE "volume-mute"
+#endif                       /* THINKPAD_NORMAL_HOTKEYS */
+#define PSWITCH_TYPE_RADIO 6 /* radio switch */
 
-#define	PSWITCH_EVENT_PRESSED	0	/* button pressed, lid closed, AC off */
-#define	PSWITCH_EVENT_RELEASED	1	/* button released, lid open, AC on */
+#define PSWITCH_EVENT_PRESSED 0  /* button pressed, lid closed, AC off */
+#define PSWITCH_EVENT_RELEASED 1 /* button released, lid open, AC on */
 
 /*
  * This structure describes the state of a power switch.
  */
 struct pswitch_state {
-	char	psws_name[16];		/* power switch name */
-	int32_t	psws_type;		/* type of switch (qualifier) */
-	int32_t	psws_state;		/* state of the switch/event */
+  char psws_name[16]; /* power switch name */
+  int32_t psws_type;  /* type of switch (qualifier) */
+  int32_t psws_state; /* state of the switch/event */
 };
 
 /*
@@ -154,14 +154,14 @@ struct pswitch_state {
  * 	sensor indicator	To handle indicator/integer sensors.
  */
 
-#define PENVSYS_TYPE_TEMP		10
-#define PENVSYS_TYPE_VOLTAGE		11
-#define PENVSYS_TYPE_POWER		12
-#define PENVSYS_TYPE_RESISTANCE 	13
-#define PENVSYS_TYPE_BATTERY		14
-#define PENVSYS_TYPE_FAN		15
-#define PENVSYS_TYPE_DRIVE		16
-#define PENVSYS_TYPE_INDICATOR		17
+#define PENVSYS_TYPE_TEMP 10
+#define PENVSYS_TYPE_VOLTAGE 11
+#define PENVSYS_TYPE_POWER 12
+#define PENVSYS_TYPE_RESISTANCE 13
+#define PENVSYS_TYPE_BATTERY 14
+#define PENVSYS_TYPE_FAN 15
+#define PENVSYS_TYPE_DRIVE 16
+#define PENVSYS_TYPE_INDICATOR 17
 
 /*
  * The following events apply for temperatures, power, resistance,
@@ -183,12 +183,12 @@ struct pswitch_state {
  * 	PENVSYS_EVENT_NORMAL		Normal state in the sensor.
  */
 
-#define PENVSYS_EVENT_NORMAL 		90
-#define PENVSYS_EVENT_CRITICAL 		100
-#define PENVSYS_EVENT_CRITOVER 		110
-#define PENVSYS_EVENT_CRITUNDER 	120
-#define PENVSYS_EVENT_WARNOVER 		130
-#define PENVSYS_EVENT_WARNUNDER 	140
+#define PENVSYS_EVENT_NORMAL 90
+#define PENVSYS_EVENT_CRITICAL 100
+#define PENVSYS_EVENT_CRITOVER 110
+#define PENVSYS_EVENT_CRITUNDER 120
+#define PENVSYS_EVENT_WARNOVER 130
+#define PENVSYS_EVENT_WARNUNDER 140
 
 /*
  * The following events apply for battery sensors:
@@ -205,11 +205,11 @@ struct pswitch_state {
  * 					are discharged.
  */
 
-#define PENVSYS_EVENT_BATT_CRIT		170
-#define PENVSYS_EVENT_BATT_WARN		175
-#define PENVSYS_EVENT_BATT_HIGH		177
-#define PENVSYS_EVENT_BATT_MAX		178
-#define PENVSYS_EVENT_LOW_POWER		180
+#define PENVSYS_EVENT_BATT_CRIT 170
+#define PENVSYS_EVENT_BATT_WARN 175
+#define PENVSYS_EVENT_BATT_HIGH 177
+#define PENVSYS_EVENT_BATT_MAX 178
+#define PENVSYS_EVENT_LOW_POWER 180
 
 /*
  * The following event apply for battery state and drive sensors:
@@ -217,30 +217,30 @@ struct pswitch_state {
  * 	PENVSYS_EVENT_STATE_CHANGED	State has changed.
  *
  */
-#define PENVSYS_EVENT_STATE_CHANGED 	190
+#define PENVSYS_EVENT_STATE_CHANGED 190
 
 /*
  * The following events are used internally to associate multiple
  * external states with a single event monitor
  */
-#define PENVSYS_EVENT_LIMITS		200
-#define PENVSYS_EVENT_CAPACITY		210
+#define PENVSYS_EVENT_LIMITS 200
+#define PENVSYS_EVENT_CAPACITY 210
 
 /*
  * The following pseudo-event is used to force refreshing of a
  * sensor that provides rnd(4) entropy, even if the sensor is not
  * otherwise being monitored.
  */
-#define PENVSYS_EVENT_NULL		220
+#define PENVSYS_EVENT_NULL 220
 
 /*
  * This structure defines the properties of an envsys event.
  */
 struct penvsys_state {
-	char	pes_dvname[16];		/* device name */
-	char	pes_sensname[32];	/* sensor name */
-	char	pes_statedesc[64];	/* sensor state description */
-	int32_t	pes_type;		/* envsys power type */
+  char pes_dvname[16];    /* device name */
+  char pes_sensname[32];  /* sensor name */
+  char pes_statedesc[64]; /* sensor state description */
+  int32_t pes_type;       /* envsys power type */
 };
 
 /*
@@ -249,29 +249,28 @@ struct penvsys_state {
  * We ensure that a message is always exactly 32 bytes long, so that
  * userland doesn't need to issue multiple reads to get a single event.
  */
-#define	POWER_EVENT_MSG_SIZE	32
+#define POWER_EVENT_MSG_SIZE 32
 
-#define	POWER_EVENT_SWITCH_STATE_CHANGE		0
-#define POWER_EVENT_ENVSYS_STATE_CHANGE		1
+#define POWER_EVENT_SWITCH_STATE_CHANGE 0
+#define POWER_EVENT_ENVSYS_STATE_CHANGE 1
 
 typedef struct power_event {
-	int32_t		pev_type;	/* power event type */
-	union {
-		int32_t	 _pev_d_space[(POWER_EVENT_MSG_SIZE /
-				       sizeof(int32_t)) - 1];
+  int32_t pev_type; /* power event type */
+  union {
+    int32_t _pev_d_space[(POWER_EVENT_MSG_SIZE / sizeof(int32_t)) - 1];
 
-		/*
-		 * This field is used for:
-		 *
-		 * 	POWER_EVENT_SWITCH_STATE_CHANGE
-		 */
-		struct pswitch_state _pev_d_switch;
-	} _pev_data;
+    /*
+     * This field is used for:
+     *
+     * 	POWER_EVENT_SWITCH_STATE_CHANGE
+     */
+    struct pswitch_state _pev_d_switch;
+  } _pev_data;
 } power_event_t;
 
-#define pev_switch	_pev_data._pev_d_switch
+#define pev_switch _pev_data._pev_d_switch
 
-#define POWER_EVENT_RECVDICT	_IOWR('P', 1, struct plistref)
+#define POWER_EVENT_RECVDICT _IOWR('P', 1, struct plistref)
 
 /*
  * POWER_IOC_GET_TYPE:
@@ -279,9 +278,9 @@ typedef struct power_event {
  *	Get the power management back-end type.
  */
 struct power_type {
-	char	power_type[32];
+  char power_type[32];
 };
-#define	POWER_IOC_GET_TYPE	_IOR('P', 0, struct power_type)
-#define	POWER_IOC_GET_TYPE_WITH_LOSSAGE _IOR('P', 0, sizeof(struct power_type))
+#define POWER_IOC_GET_TYPE _IOR('P', 0, struct power_type)
+#define POWER_IOC_GET_TYPE_WITH_LOSSAGE _IOR('P', 0, sizeof(struct power_type))
 
 #endif /* _SYS_POWER_H_ */

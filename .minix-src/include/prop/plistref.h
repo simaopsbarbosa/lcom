@@ -30,7 +30,7 @@
  */
 
 #ifndef _PROPLIB_PLISTREF_H_
-#define	_PROPLIB_PLISTREF_H_
+#define _PROPLIB_PLISTREF_H_
 
 /* for size_t */
 #include <sys/types.h>
@@ -41,8 +41,8 @@
  *	boundaries (ioctls, syscalls, etc.).
  */
 struct plistref {
-	void *pref_plist;		/* plist data */
-	size_t pref_len;		/* total length of plist data */
+  void *pref_plist; /* plist data */
+  size_t pref_len;  /* total length of plist data */
 };
 
 #endif /* _PROPLIB_PLISTREF_H_ */

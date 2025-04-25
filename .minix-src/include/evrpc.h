@@ -40,7 +40,7 @@
 
 #include <event.h>
 #include <event2/rpc.h>
-#include <event2/rpc_struct.h>
 #include <event2/rpc_compat.h>
+#include <event2/rpc_struct.h>
 
 #endif /* _EVRPC_H_ */

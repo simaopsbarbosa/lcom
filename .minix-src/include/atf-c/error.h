@@ -41,11 +41,11 @@
  * --------------------------------------------------------------------- */
 
 struct atf_error {
-    bool m_free;
-    const char *m_type;
-    void *m_data;
+  bool m_free;
+  const char *m_type;
+  void *m_data;
 
-    void (*m_format)(struct atf_error *, char *, size_t);
+  void (*m_format)(struct atf_error *, char *, size_t);
 };
 
 atf_error_t atf_error_new(const char *, void *, size_t,

@@ -57,44 +57,44 @@
  */
 
 #ifndef HEADER_RC5_H
-# define HEADER_RC5_H
+#define HEADER_RC5_H
 
-# include <openssl/opensslconf.h>/* OPENSSL_NO_RC5 */
+#include <openssl/opensslconf.h>/* OPENSSL_NO_RC5 */
 
-#ifdef  __cplusplus
+#ifdef __cplusplus
 extern "C" {
 #endif
 
-# ifdef OPENSSL_NO_RC5
-#  error RC5 is disabled.
-# endif
+#ifdef OPENSSL_NO_RC5
+#error RC5 is disabled.
+#endif
 
-# define RC5_ENCRYPT     1
-# define RC5_DECRYPT     0
+#define RC5_ENCRYPT 1
+#define RC5_DECRYPT 0
 
 #if !defined(__NetBSD__) && !defined(__minix)
 /* 32 bit.  For Alpha, things may get weird */
-#  define RC5_32_INT unsigned long
-# else
-#  include <sys/types.h>
-#  define RC5_32_INT uint32_t
-# endif
+#define RC5_32_INT unsigned long
+#else
+#include <sys/types.h>
+#define RC5_32_INT uint32_t
+#endif
 
-# define RC5_32_BLOCK            8
-# define RC5_32_KEY_LENGTH       16/* This is a default, max is 255 */
+#define RC5_32_BLOCK 8
+#define RC5_32_KEY_LENGTH 16 /* This is a default, max is 255 */
 
 /*
  * This are the only values supported.  Tweak the code if you want more The
  * most supported modes will be RC5-32/12/16 RC5-32/16/8
  */
-# define RC5_8_ROUNDS    8
-# define RC5_12_ROUNDS   12
-# define RC5_16_ROUNDS   16
+#define RC5_8_ROUNDS 8
+#define RC5_12_ROUNDS 12
+#define RC5_16_ROUNDS 16
 
 typedef struct rc5_key_st {
-    /* Number of rounds */
-    int rounds;
-    RC5_32_INT data[2 * (RC5_16_ROUNDS + 1)];
+  /* Number of rounds */
+  int rounds;
+  RC5_32_INT data[2 * (RC5_16_ROUNDS + 1)];
 } RC5_32_KEY;
 
 void RC5_32_set_key(RC5_32_KEY *key, int len, const unsigned char *data,
@@ -113,7 +113,7 @@ void RC5_32_ofb64_encrypt(const unsigned char *in, unsigned char *out,
                           long length, RC5_32_KEY *schedule,
                           unsigned char *ivec, int *num);
 
-#ifdef  __cplusplus
+#ifdef __cplusplus
 }
 #endif
 

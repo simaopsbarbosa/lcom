@@ -74,8 +74,7 @@ extern "C" {
    @param member the member variable to test for presences
    @return 1 if it's present or 0 otherwise.
 */
-#define EVTAG_HAS(msg, member) \
-	((msg)->member##_set == 1)
+#define EVTAG_HAS(msg, member) ((msg)->member##_set == 1)
 
 #ifndef _EVENT2_RPC_COMPAT_H_
 
@@ -86,8 +85,8 @@ extern "C" {
    @param member the name of the member variable
    @param value the value to assign
 */
-#define EVTAG_ASSIGN(msg, member, value) \
-	(*(msg)->base->member##_assign)((msg), (value))
+#define EVTAG_ASSIGN(msg, member, value)                                       \
+  (*(msg)->base->member##_assign)((msg), (value))
 /**
    Assigns a value to the member in the message.
 
@@ -96,8 +95,8 @@ extern "C" {
    @param value the value to assign
    @param len the length of the value
 */
-#define EVTAG_ASSIGN_WITH_LEN(msg, member, value, len)	\
-	(*(msg)->base->member##_assign)((msg), (value), (len))
+#define EVTAG_ASSIGN_WITH_LEN(msg, member, value, len)                         \
+  (*(msg)->base->member##_assign)((msg), (value), (len))
 /**
    Returns the value for a member.
 
@@ -106,8 +105,8 @@ extern "C" {
    @param pvalue a pointer to the variable to hold the value
    @return 0 on success, -1 otherwise.
 */
-#define EVTAG_GET(msg, member, pvalue) \
-	(*(msg)->base->member##_get)((msg), (pvalue))
+#define EVTAG_GET(msg, member, pvalue)                                         \
+  (*(msg)->base->member##_get)((msg), (pvalue))
 /**
    Returns the value for a member.
 
@@ -117,31 +116,29 @@ extern "C" {
    @param plen a pointer to the length of the value
    @return 0 on success, -1 otherwise.
 */
-#define EVTAG_GET_WITH_LEN(msg, member, pvalue, plen)	\
-	(*(msg)->base->member##_get)((msg), (pvalue), (plen))
+#define EVTAG_GET_WITH_LEN(msg, member, pvalue, plen)                          \
+  (*(msg)->base->member##_get)((msg), (pvalue), (plen))
 
-#endif  /* _EVENT2_RPC_COMPAT_H_ */
+#endif /* _EVENT2_RPC_COMPAT_H_ */
 
 /**
    Adds a value to an array.
 */
-#define EVTAG_ARRAY_ADD_VALUE(msg, member, value) \
-	(*(msg)->base->member##_add)((msg), (value))
+#define EVTAG_ARRAY_ADD_VALUE(msg, member, value)                              \
+  (*(msg)->base->member##_add)((msg), (value))
 /**
    Allocates a new entry in the array and returns it.
 */
-#define EVTAG_ARRAY_ADD(msg, member) \
-	(*(msg)->base->member##_add)(msg)
+#define EVTAG_ARRAY_ADD(msg, member) (*(msg)->base->member##_add)(msg)
 /**
    Gets a variable at the specified offset from the array.
 */
-#define EVTAG_ARRAY_GET(msg, member, offset, pvalue)	\
-	(*(msg)->base->member##_get)((msg), (offset), (pvalue))
+#define EVTAG_ARRAY_GET(msg, member, offset, pvalue)                           \
+  (*(msg)->base->member##_get)((msg), (offset), (pvalue))
 /**
    Returns the number of entries in the array.
 */
 #define EVTAG_ARRAY_LEN(msg, member) ((msg)->member##_length)
-
 
 struct evbuffer;
 struct event_base;
@@ -170,32 +167,29 @@ struct evrpc_hook_meta;
  * @param replystruct the name of the RPC reply structure
  * @see EVRPC_GENERATE()
  */
-#define EVRPC_HEADER(rpcname, reqstruct, rplystruct) \
-EVRPC_STRUCT(rpcname) {	\
-	struct evrpc_hook_meta *hook_meta; \
-	struct reqstruct* request; \
-	struct rplystruct* reply; \
-	struct evrpc* rpc; \
-	struct evhttp_request* http_req; \
-	struct evbuffer* rpc_data; \
-};								     \
-int evrpc_send_request_##rpcname(struct evrpc_pool *, \
-    struct reqstruct *, struct rplystruct *, \
-    void (*)(struct evrpc_status *, \
-	struct reqstruct *, struct rplystruct *, void *cbarg),	\
-    void *);
+#define EVRPC_HEADER(rpcname, reqstruct, rplystruct)                           \
+  EVRPC_STRUCT(rpcname) {                                                      \
+    struct evrpc_hook_meta *hook_meta;                                         \
+    struct reqstruct *request;                                                 \
+    struct rplystruct *reply;                                                  \
+    struct evrpc *rpc;                                                         \
+    struct evhttp_request *http_req;                                           \
+    struct evbuffer *rpc_data;                                                 \
+  };                                                                           \
+  int evrpc_send_request_##rpcname(                                            \
+      struct evrpc_pool *, struct reqstruct *, struct rplystruct *,            \
+      void (*)(struct evrpc_status *, struct reqstruct *, struct rplystruct *, \
+               void *cbarg),                                                   \
+      void *);
 
 struct evrpc_pool;
 
 /** use EVRPC_GENERATE instead */
 struct evrpc_request_wrapper *evrpc_make_request_ctx(
-	struct evrpc_pool *pool, void *request, void *reply,
-	const char *rpcname,
-	void (*req_marshal)(struct evbuffer*, void *),
-	void (*rpl_clear)(void *),
-	int (*rpl_unmarshal)(void *, struct evbuffer *),
-	void (*cb)(struct evrpc_status *, void *, void *, void *),
-	void *cbarg);
+    struct evrpc_pool *pool, void *request, void *reply, const char *rpcname,
+    void (*req_marshal)(struct evbuffer *, void *), void (*rpl_clear)(void *),
+    int (*rpl_unmarshal)(void *, struct evbuffer *),
+    void (*cb)(struct evrpc_status *, void *, void *, void *), void *cbarg);
 
 /** Creates a context structure that contains rpc specific information.
  *
@@ -211,15 +205,14 @@ struct evrpc_request_wrapper *evrpc_make_request_ctx(
  * @param cb the callback function to call when the RPC has completed
  * @param cbarg the argument to supply to the callback
  */
-#define EVRPC_MAKE_CTX(rpcname, reqstruct, rplystruct, \
-    pool, request, reply, cb, cbarg)					\
-	evrpc_make_request_ctx(pool, request, reply,			\
-	    #rpcname,							\
-	    (void (*)(struct evbuffer *, void *))reqstruct##_marshal,	\
-	    (void (*)(void *))rplystruct##_clear,			\
-	    (int (*)(void *, struct evbuffer *))rplystruct##_unmarshal, \
-	    (void (*)(struct evrpc_status *, void *, void *, void *))cb, \
-	    cbarg)
+#define EVRPC_MAKE_CTX(rpcname, reqstruct, rplystruct, pool, request, reply,   \
+                       cb, cbarg)                                              \
+  evrpc_make_request_ctx(                                                      \
+      pool, request, reply, #rpcname,                                          \
+      (void (*)(struct evbuffer *, void *))reqstruct##_marshal,                \
+      (void (*)(void *))rplystruct##_clear,                                    \
+      (int (*)(void *, struct evbuffer *))rplystruct##_unmarshal,              \
+      (void (*)(struct evrpc_status *, void *, void *, void *))cb, cbarg)
 
 /** Generates the code for receiving and sending an RPC message
  *
@@ -231,20 +224,20 @@ struct evrpc_request_wrapper *evrpc_make_request_ctx(
  * @param replystruct the name of the RPC reply structure
  * @see EVRPC_HEADER()
  */
-#define EVRPC_GENERATE(rpcname, reqstruct, rplystruct)			\
-	int evrpc_send_request_##rpcname(struct evrpc_pool *pool,	\
-	    struct reqstruct *request, struct rplystruct *reply,	\
-	    void (*cb)(struct evrpc_status *,				\
-		struct reqstruct *, struct rplystruct *, void *cbarg),	\
-	    void *cbarg) {						\
-	return evrpc_send_request_generic(pool, request, reply,	\
-	    (void (*)(struct evrpc_status *, void *, void *, void *))cb, \
-	    cbarg,							\
-	    #rpcname,							\
-	    (void (*)(struct evbuffer *, void *))reqstruct##_marshal,	\
-	    (void (*)(void *))rplystruct##_clear,			\
-	    (int (*)(void *, struct evbuffer *))rplystruct##_unmarshal); \
-}
+#define EVRPC_GENERATE(rpcname, reqstruct, rplystruct)                         \
+  int evrpc_send_request_##rpcname(                                            \
+      struct evrpc_pool *pool, struct reqstruct *request,                      \
+      struct rplystruct *reply,                                                \
+      void (*cb)(struct evrpc_status *, struct reqstruct *,                    \
+                 struct rplystruct *, void *cbarg),                            \
+      void *cbarg) {                                                           \
+    return evrpc_send_request_generic(                                         \
+        pool, request, reply,                                                  \
+        (void (*)(struct evrpc_status *, void *, void *, void *))cb, cbarg,    \
+        #rpcname, (void (*)(struct evbuffer *, void *))reqstruct##_marshal,    \
+        (void (*)(void *))rplystruct##_clear,                                  \
+        (int (*)(void *, struct evbuffer *))rplystruct##_unmarshal);           \
+  }
 
 /** Provides access to the HTTP request object underlying an RPC
  *
@@ -272,11 +265,11 @@ void *evrpc_get_reply(struct evrpc_req_generic *req);
  *
  * @param rpc_req the rpc request structure provided to the server callback
  */
-#define EVRPC_REQUEST_DONE(rpc_req) do { \
-  struct evrpc_req_generic *_req = (struct evrpc_req_generic *)(rpc_req); \
-  evrpc_request_done(_req);					\
-} while (/*CONSTCOND*/0)
-
+#define EVRPC_REQUEST_DONE(rpc_req)                                            \
+  do {                                                                         \
+    struct evrpc_req_generic *_req = (struct evrpc_req_generic *)(rpc_req);    \
+    evrpc_request_done(_req);                                                  \
+  } while (/*CONSTCOND*/ 0)
 
 struct evrpc_base;
 struct evhttp;
@@ -317,16 +310,15 @@ void evrpc_free(struct evrpc_base *base);
  * @param cbarg an additional parameter that can be passed to the callback.
  *   The parameter can be used to carry around state.
  */
-#define EVRPC_REGISTER(base, name, request, reply, callback, cbarg)	\
-	evrpc_register_generic(base, #name,				\
-	    (void (*)(struct evrpc_req_generic *, void *))callback, cbarg, \
-	    (void *(*)(void *))request##_new, NULL,			\
-	    (void (*)(void *))request##_free,				\
-	    (int (*)(void *, struct evbuffer *))request##_unmarshal,	\
-	    (void *(*)(void *))reply##_new, NULL,			\
-	    (void (*)(void *))reply##_free, \
-	    (int (*)(void *))reply##_complete, \
-	    (void (*)(struct evbuffer *, void *))reply##_marshal)
+#define EVRPC_REGISTER(base, name, request, reply, callback, cbarg)            \
+  evrpc_register_generic(                                                      \
+      base, #name, (void (*)(struct evrpc_req_generic *, void *))callback,     \
+      cbarg, (void *(*)(void *))request##_new, NULL,                           \
+      (void (*)(void *))request##_free,                                        \
+      (int (*)(void *, struct evbuffer *))request##_unmarshal,                 \
+      (void *(*)(void *))reply##_new, NULL, (void (*)(void *))reply##_free,    \
+      (int (*)(void *))reply##_complete,                                       \
+      (void (*)(struct evbuffer *, void *))reply##_marshal)
 
 /**
    Low level function for registering an RPC with a server.
@@ -336,7 +328,7 @@ void evrpc_free(struct evrpc_base *base);
    @see EVRPC_REGISTER()
 */
 int evrpc_register_rpc(struct evrpc_base *, struct evrpc *,
-    void (*)(struct evrpc_req_generic*, void *), void *);
+                       void (*)(struct evrpc_req_generic *, void *), void *);
 
 /**
  * Unregisters an already registered RPC
@@ -372,8 +364,8 @@ struct evrpc_status;
  * @param cbarg an additional argument to be passed to the client
  * @return 0 on success, -1 on failure
  */
-#define EVRPC_MAKE_REQUEST(name, pool, request, reply, cb, cbarg)	\
-	evrpc_send_request_##name((pool), (request), (reply), (cb), (cbarg))
+#define EVRPC_MAKE_REQUEST(name, pool, request, reply, cb, cbarg)              \
+  evrpc_send_request_##name((pool), (request), (reply), (cb), (cbarg))
 
 /**
    Makes an RPC request based on the provided context.
@@ -415,7 +407,7 @@ void evrpc_pool_free(struct evrpc_pool *pool);
  * @param evcon the connection to add to the pool.
  */
 void evrpc_pool_add_connection(struct evrpc_pool *pool,
-    struct evhttp_connection *evcon);
+                               struct evhttp_connection *evcon);
 
 /**
  * Removes a connection from the pool.
@@ -426,7 +418,7 @@ void evrpc_pool_add_connection(struct evrpc_pool *pool,
  * @param evcon the connection to remove from the pool.
  */
 void evrpc_pool_remove_connection(struct evrpc_pool *pool,
-    struct evhttp_connection *evcon);
+                                  struct evhttp_connection *evcon);
 
 /**
  * Sets the timeout in secs after which a request has to complete.  The
@@ -451,8 +443,8 @@ void evrpc_pool_set_timeout(struct evrpc_pool *pool, int timeout_in_secs);
  */
 
 enum EVRPC_HOOK_TYPE {
-	EVRPC_INPUT,		/**< apply the function to an input hook */
-	EVRPC_OUTPUT		/**< apply the function to an output hook */
+  EVRPC_INPUT, /**< apply the function to an input hook */
+  EVRPC_OUTPUT /**< apply the function to an output hook */
 };
 
 #ifndef WIN32
@@ -469,9 +461,9 @@ enum EVRPC_HOOK_TYPE {
  */
 
 enum EVRPC_HOOK_RESULT {
-	EVRPC_TERMINATE = -1,	/**< indicates the rpc should be terminated */
-	EVRPC_CONTINUE = 0,	/**< continue processing the rpc */
-	EVRPC_PAUSE = 1		/**< pause processing request until resumed */
+  EVRPC_TERMINATE = -1, /**< indicates the rpc should be terminated */
+  EVRPC_CONTINUE = 0,   /**< continue processing the rpc */
+  EVRPC_PAUSE = 1       /**< pause processing request until resumed */
 };
 
 /** adds a processing hook to either an rpc base or rpc pool
@@ -490,10 +482,10 @@ enum EVRPC_HOOK_RESULT {
  * @return a handle to the hook so it can be removed later
  * @see evrpc_remove_hook()
  */
-void *evrpc_add_hook(void *vbase,
-    enum EVRPC_HOOK_TYPE hook_type,
-    int (*cb)(void *, struct evhttp_request *, struct evbuffer *, void *),
-    void *cb_arg);
+void *evrpc_add_hook(void *vbase, enum EVRPC_HOOK_TYPE hook_type,
+                     int (*cb)(void *, struct evhttp_request *,
+                               struct evbuffer *, void *),
+                     void *cb_arg);
 
 /** removes a previously added hook
  *
@@ -503,17 +495,15 @@ void *evrpc_add_hook(void *vbase,
  * @return 1 on success or 0 on failure
  * @see evrpc_add_hook()
  */
-int evrpc_remove_hook(void *vbase,
-    enum EVRPC_HOOK_TYPE hook_type,
-    void *handle);
+int evrpc_remove_hook(void *vbase, enum EVRPC_HOOK_TYPE hook_type,
+                      void *handle);
 
 /** resume a paused request
  *
  * @param vbase a pointer to either struct evrpc_base or struct evrpc_pool
  * @param ctx the context pointer provided to the original hook call
  */
-int
-evrpc_resume_request(void *vbase, void *ctx, enum EVRPC_HOOK_RESULT res);
+int evrpc_resume_request(void *vbase, void *ctx, enum EVRPC_HOOK_RESULT res);
 
 /** adds meta data to request
  *
@@ -526,8 +516,8 @@ evrpc_resume_request(void *vbase, void *ctx, enum EVRPC_HOOK_RESULT res);
  * @param data the data to be associated with the key
  * @param data_size the size of the data
  */
-void evrpc_hook_add_meta(void *ctx, const char *key,
-    const void *data, size_t data_size);
+void evrpc_hook_add_meta(void *ctx, const char *key, const void *data,
+                         size_t data_size);
 
 /** retrieves meta data previously associated
  *
@@ -539,8 +529,8 @@ void evrpc_hook_add_meta(void *ctx, const char *key,
  * @param data_size pointer to the size of the data
  * @return 0 on success or -1 on failure
  */
-int evrpc_hook_find_meta(void *ctx, const char *key,
-    void **data, size_t *data_size);
+int evrpc_hook_find_meta(void *ctx, const char *key, void **data,
+                         size_t *data_size);
 
 /**
  * returns the connection object associated with the request
@@ -557,14 +547,11 @@ struct evhttp_connection *evrpc_hook_get_connection(void *ctx);
 
    @see EVRPC_MAKE_REQUEST()
  */
-int evrpc_send_request_generic(struct evrpc_pool *pool,
-    void *request, void *reply,
-    void (*cb)(struct evrpc_status *, void *, void *, void *),
-    void *cb_arg,
-    const char *rpcname,
-    void (*req_marshal)(struct evbuffer *, void *),
-    void (*rpl_clear)(void *),
-    int (*rpl_unmarshal)(void *, struct evbuffer *));
+int evrpc_send_request_generic(
+    struct evrpc_pool *pool, void *request, void *reply,
+    void (*cb)(struct evrpc_status *, void *, void *, void *), void *cb_arg,
+    const char *rpcname, void (*req_marshal)(struct evbuffer *, void *),
+    void (*rpl_clear)(void *), int (*rpl_unmarshal)(void *, struct evbuffer *));
 
 /**
    Function for registering a generic RPC with the RPC base.
@@ -573,22 +560,24 @@ int evrpc_send_request_generic(struct evrpc_pool *pool,
 
    @see EVRPC_REGISTER()
  */
-int
-evrpc_register_generic(struct evrpc_base *base, const char *name,
-    void (*callback)(struct evrpc_req_generic *, void *), void *cbarg,
-    void *(*req_new)(void *), void *req_new_arg, void (*req_free)(void *),
-    int (*req_unmarshal)(void *, struct evbuffer *),
-    void *(*rpl_new)(void *), void *rpl_new_arg, void (*rpl_free)(void *),
-    int (*rpl_complete)(void *),
-    void (*rpl_marshal)(struct evbuffer *, void *));
+int evrpc_register_generic(struct evrpc_base *base, const char *name,
+                           void (*callback)(struct evrpc_req_generic *, void *),
+                           void *cbarg, void *(*req_new)(void *),
+                           void *req_new_arg, void (*req_free)(void *),
+                           int (*req_unmarshal)(void *, struct evbuffer *),
+                           void *(*rpl_new)(void *), void *rpl_new_arg,
+                           void (*rpl_free)(void *),
+                           int (*rpl_complete)(void *),
+                           void (*rpl_marshal)(struct evbuffer *, void *));
 
 /** accessors for obscure and undocumented functionality */
-struct evrpc_pool* evrpc_request_get_pool(struct evrpc_request_wrapper *ctx);
+struct evrpc_pool *evrpc_request_get_pool(struct evrpc_request_wrapper *ctx);
 void evrpc_request_set_pool(struct evrpc_request_wrapper *ctx,
-    struct evrpc_pool *pool);
+                            struct evrpc_pool *pool);
 void evrpc_request_set_cb(struct evrpc_request_wrapper *ctx,
-    void (*cb)(struct evrpc_status*, void *request, void *reply, void *arg),
-    void *cb_arg);
+                          void (*cb)(struct evrpc_status *, void *request,
+                                     void *reply, void *arg),
+                          void *cb_arg);
 
 #ifdef __cplusplus
 }

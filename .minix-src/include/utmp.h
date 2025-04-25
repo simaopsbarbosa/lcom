@@ -36,28 +36,28 @@
  *	@(#)utmp.h	8.2 (Berkeley) 1/21/94
  */
 
-#ifndef	_UTMP_H_
-#define	_UTMP_H_
+#ifndef _UTMP_H_
+#define _UTMP_H_
 
-#define	_PATH_UTMP	"/var/run/utmp"
-#define	_PATH_WTMP	"/var/log/wtmp"
-#define	_PATH_LASTLOG	"/var/log/lastlog"
+#define _PATH_UTMP "/var/run/utmp"
+#define _PATH_WTMP "/var/log/wtmp"
+#define _PATH_LASTLOG "/var/log/lastlog"
 
-#define	UT_NAMESIZE	8
-#define	UT_LINESIZE	8
-#define	UT_HOSTSIZE	16
+#define UT_NAMESIZE 8
+#define UT_LINESIZE 8
+#define UT_HOSTSIZE 16
 
 struct lastlog {
-	time_t	ll_time;
-	char	ll_line[UT_LINESIZE];
-	char	ll_host[UT_HOSTSIZE];
+  time_t ll_time;
+  char ll_line[UT_LINESIZE];
+  char ll_host[UT_HOSTSIZE];
 };
 
 struct utmp {
-	char	ut_line[UT_LINESIZE];
-	char	ut_name[UT_NAMESIZE];
-	char	ut_host[UT_HOSTSIZE];
-	time_t	ut_time;
+  char ut_line[UT_LINESIZE];
+  char ut_name[UT_NAMESIZE];
+  char ut_host[UT_HOSTSIZE];
+  time_t ut_time;
 };
 
 __BEGIN_DECLS

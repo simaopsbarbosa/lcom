@@ -30,7 +30,7 @@
  */
 
 #ifndef _PROPLIB_PROPLIB_H_
-#define	_PROPLIB_PROPLIB_H_
+#define _PROPLIB_PROPLIB_H_
 
 #include <prop/prop_array.h>
 #include <prop/prop_bool.h>
@@ -44,7 +44,7 @@
 #include <prop/plistref.h>
 
 #ifdef _KERNEL
-void	prop_kern_init(void);
+void prop_kern_init(void);
 #endif
 
 #endif /* _PROPLIB_PROPLIB_H_ */

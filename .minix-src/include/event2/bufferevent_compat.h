@@ -1,5 +1,7 @@
-/*	$NetBSD: bufferevent_compat.h,v 1.1.1.2 2015/01/29 06:38:26 spz Exp $	*/
-/*	$NetBSD: bufferevent_compat.h,v 1.1.1.2 2015/01/29 06:38:26 spz Exp $	*/
+/*	$NetBSD: bufferevent_compat.h,v 1.1.1.2 2015/01/29 06:38:26 spz Exp $
+ */
+/*	$NetBSD: bufferevent_compat.h,v 1.1.1.2 2015/01/29 06:38:26 spz Exp $
+ */
 /*
  * Copyright (c) 2007-2012 Niels Provos, Nick Mathewson
  * Copyright (c) 2000-2007 Niels Provos <provos@citi.umich.edu>
@@ -61,22 +63,22 @@
     Use bufferevent_socket_new() instead.
 
   @param fd the file descriptor from which data is read and written to.
-	 This file descriptor is not allowed to be a pipe(2).
+         This file descriptor is not allowed to be a pipe(2).
   @param readcb callback to invoke when there is data to be read, or NULL if
-	 no callback is desired
+         no callback is desired
   @param writecb callback to invoke when the file descriptor is ready for
-	 writing, or NULL if no callback is desired
+         writing, or NULL if no callback is desired
   @param errorcb callback to invoke when there is an error on the file
-	 descriptor
+         descriptor
   @param cbarg an argument that will be supplied to each of the callbacks
-	 (readcb, writecb, and errorcb)
+         (readcb, writecb, and errorcb)
   @return a pointer to a newly allocated bufferevent struct, or NULL if an
-	  error occurred
+          error occurred
   @see bufferevent_base_set(), bufferevent_free()
   */
-struct bufferevent *bufferevent_new(evutil_socket_t fd,
-    evbuffercb readcb, evbuffercb writecb, everrorcb errorcb, void *cbarg);
-
+struct bufferevent *bufferevent_new(evutil_socket_t fd, evbuffercb readcb,
+                                    evbuffercb writecb, everrorcb errorcb,
+                                    void *cbarg);
 
 /**
   Set the read and write timeout for a buffered event.
@@ -85,18 +87,18 @@ struct bufferevent *bufferevent_new(evutil_socket_t fd,
   @param timeout_read the read timeout
   @param timeout_write the write timeout
  */
-void bufferevent_settimeout(struct bufferevent *bufev,
-    int timeout_read, int timeout_write);
+void bufferevent_settimeout(struct bufferevent *bufev, int timeout_read,
+                            int timeout_write);
 
-#define EVBUFFER_READ		BEV_EVENT_READING
-#define EVBUFFER_WRITE		BEV_EVENT_WRITING
-#define EVBUFFER_EOF		BEV_EVENT_EOF
-#define EVBUFFER_ERROR		BEV_EVENT_ERROR
-#define EVBUFFER_TIMEOUT	BEV_EVENT_TIMEOUT
+#define EVBUFFER_READ BEV_EVENT_READING
+#define EVBUFFER_WRITE BEV_EVENT_WRITING
+#define EVBUFFER_EOF BEV_EVENT_EOF
+#define EVBUFFER_ERROR BEV_EVENT_ERROR
+#define EVBUFFER_TIMEOUT BEV_EVENT_TIMEOUT
 
 /** macro for getting access to the input buffer of a bufferevent */
-#define EVBUFFER_INPUT(x)	bufferevent_get_input(x)
+#define EVBUFFER_INPUT(x) bufferevent_get_input(x)
 /** macro for getting access to the output buffer of a bufferevent */
-#define EVBUFFER_OUTPUT(x)	bufferevent_get_output(x)
+#define EVBUFFER_OUTPUT(x) bufferevent_get_output(x)
 
 #endif

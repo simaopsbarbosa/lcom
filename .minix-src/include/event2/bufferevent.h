@@ -71,8 +71,8 @@
     <dt>SSL-backed bufferevents</dt>
       <dd>A bufferevent that uses the openssl library to send and
           receive data over an encrypted connection. Created with
-	  bufferevent_openssl_socket_new() or
-	  bufferevent_openssl_filter_new().</dd>
+          bufferevent_openssl_socket_new() or
+          bufferevent_openssl_filter_new().</dd>
   </dl>
  */
 
@@ -97,12 +97,12 @@ extern "C" {
 
     @{
 */
-#define BEV_EVENT_READING	0x01	/**< error encountered while reading */
-#define BEV_EVENT_WRITING	0x02	/**< error encountered while writing */
-#define BEV_EVENT_EOF		0x10	/**< eof file reached */
-#define BEV_EVENT_ERROR		0x20	/**< unrecoverable error encountered */
-#define BEV_EVENT_TIMEOUT	0x40	/**< user-specified timeout reached */
-#define BEV_EVENT_CONNECTED	0x80	/**< connect operation finished. */
+#define BEV_EVENT_READING 0x01   /**< error encountered while reading */
+#define BEV_EVENT_WRITING 0x02   /**< error encountered while writing */
+#define BEV_EVENT_EOF 0x10       /**< eof file reached */
+#define BEV_EVENT_ERROR 0x20     /**< unrecoverable error encountered */
+#define BEV_EVENT_TIMEOUT 0x40   /**< user-specified timeout reached */
+#define BEV_EVENT_CONNECTED 0x80 /**< connect operation finished. */
 /**@}*/
 
 /**
@@ -112,7 +112,8 @@ extern "C" {
  */
 struct bufferevent
 #ifdef _EVENT_IN_DOXYGEN
-{}
+{
+}
 #endif
 ;
 struct event_base;
@@ -142,32 +143,33 @@ typedef void (*bufferevent_data_cb)(struct bufferevent *bev, void *ctx);
 
    @param bev the bufferevent for which the error condition was reached
    @param what a conjunction of flags: BEV_EVENT_READING or BEV_EVENT_WRITING
-	  to indicate if the error was encountered on the read or write path,
-	  and one of the following flags: BEV_EVENT_EOF, BEV_EVENT_ERROR,
-	  BEV_EVENT_TIMEOUT, BEV_EVENT_CONNECTED.
+          to indicate if the error was encountered on the read or write path,
+          and one of the following flags: BEV_EVENT_EOF, BEV_EVENT_ERROR,
+          BEV_EVENT_TIMEOUT, BEV_EVENT_CONNECTED.
 
    @param ctx the user-specified context for this bufferevent
 */
-typedef void (*bufferevent_event_cb)(struct bufferevent *bev, short what, void *ctx);
+typedef void (*bufferevent_event_cb)(struct bufferevent *bev, short what,
+                                     void *ctx);
 
 /** Options that can be specified when creating a bufferevent */
 enum bufferevent_options {
-	/** If set, we close the underlying file
-	 * descriptor/bufferevent/whatever when this bufferevent is freed. */
-	BEV_OPT_CLOSE_ON_FREE = (1<<0),
+  /** If set, we close the underlying file
+   * descriptor/bufferevent/whatever when this bufferevent is freed. */
+  BEV_OPT_CLOSE_ON_FREE = (1 << 0),
 
-	/** If set, and threading is enabled, operations on this bufferevent
-	 * are protected by a lock */
-	BEV_OPT_THREADSAFE = (1<<1),
+  /** If set, and threading is enabled, operations on this bufferevent
+   * are protected by a lock */
+  BEV_OPT_THREADSAFE = (1 << 1),
 
-	/** If set, callbacks are run deferred in the event loop. */
-	BEV_OPT_DEFER_CALLBACKS = (1<<2),
+  /** If set, callbacks are run deferred in the event loop. */
+  BEV_OPT_DEFER_CALLBACKS = (1 << 2),
 
-	/** If set, callbacks are executed without locks being held on the
-	* bufferevent.  This option currently requires that
-	* BEV_OPT_DEFER_CALLBACKS also be set; a future version of Libevent
-	* might remove the requirement.*/
-	BEV_OPT_UNLOCK_CALLBACKS = (1<<3)
+  /** If set, callbacks are executed without locks being held on the
+   * bufferevent.  This option currently requires that
+   * BEV_OPT_DEFER_CALLBACKS also be set; a future version of Libevent
+   * might remove the requirement.*/
+  BEV_OPT_UNLOCK_CALLBACKS = (1 << 3)
 };
 
 /**
@@ -175,15 +177,16 @@ enum bufferevent_options {
 
   @param base the event base to associate with the new bufferevent.
   @param fd the file descriptor from which data is read and written to.
-	    This file descriptor is not allowed to be a pipe(2).
-	    It is safe to set the fd to -1, so long as you later
-	    set it with bufferevent_setfd or bufferevent_socket_connect().
+            This file descriptor is not allowed to be a pipe(2).
+            It is safe to set the fd to -1, so long as you later
+            set it with bufferevent_setfd or bufferevent_socket_connect().
   @param options Zero or more BEV_OPT_* flags
   @return a pointer to a newly allocated bufferevent struct, or NULL if an
-	  error occurred
+          error occurred
   @see bufferevent_free()
   */
-struct bufferevent *bufferevent_socket_new(struct event_base *base, evutil_socket_t fd, int options);
+struct bufferevent *bufferevent_socket_new(struct event_base *base,
+                                           evutil_socket_t fd, int options);
 
 /**
    Launch a connect() attempt with a socket-based bufferevent.
@@ -234,7 +237,8 @@ struct evdns_base;
    what you want.
  */
 int bufferevent_socket_connect_hostname(struct bufferevent *,
-    struct evdns_base *, int, const char *, int);
+                                        struct evdns_base *, int, const char *,
+                                        int);
 
 /**
    Return the error code for the last failed DNS lookup attempt made by
@@ -275,7 +279,6 @@ struct event_base *bufferevent_get_base(struct bufferevent *bev);
   */
 int bufferevent_priority_set(struct bufferevent *bufev, int pri);
 
-
 /**
   Deallocate the storage associated with a bufferevent structure.
 
@@ -283,24 +286,23 @@ int bufferevent_priority_set(struct bufferevent *bufev, int pri);
   */
 void bufferevent_free(struct bufferevent *bufev);
 
-
 /**
   Changes the callbacks for a bufferevent.
 
   @param bufev the bufferevent object for which to change callbacks
   @param readcb callback to invoke when there is data to be read, or NULL if
-	 no callback is desired
+         no callback is desired
   @param writecb callback to invoke when the file descriptor is ready for
-	 writing, or NULL if no callback is desired
+         writing, or NULL if no callback is desired
   @param eventcb callback to invoke when there is an event on the file
-	 descriptor
+         descriptor
   @param cbarg an argument that will be supplied to each of the callbacks
-	 (readcb, writecb, and errorcb)
+         (readcb, writecb, and errorcb)
   @see bufferevent_new()
   */
-void bufferevent_setcb(struct bufferevent *bufev,
-    bufferevent_data_cb readcb, bufferevent_data_cb writecb,
-    bufferevent_event_cb eventcb, void *cbarg);
+void bufferevent_setcb(struct bufferevent *bufev, bufferevent_data_cb readcb,
+                       bufferevent_data_cb writecb,
+                       bufferevent_event_cb eventcb, void *cbarg);
 
 /**
   Changes the file descriptor on which the bufferevent operates.
@@ -336,9 +338,7 @@ struct bufferevent *bufferevent_get_underlying(struct bufferevent *bufev);
   @return 0 if successful, or -1 if an error occurred
   @see bufferevent_write_buffer()
   */
-int bufferevent_write(struct bufferevent *bufev,
-    const void *data, size_t size);
-
+int bufferevent_write(struct bufferevent *bufev, const void *data, size_t size);
 
 /**
   Write data from an evbuffer to a bufferevent buffer.	The evbuffer is
@@ -350,7 +350,6 @@ int bufferevent_write(struct bufferevent *bufev,
   @see bufferevent_write()
  */
 int bufferevent_write_buffer(struct bufferevent *bufev, struct evbuffer *buf);
-
 
 /**
   Read data from a bufferevent buffer.
@@ -454,7 +453,8 @@ short bufferevent_get_enabled(struct bufferevent *bufev);
   @param timeout_write the write timeout, or NULL
  */
 int bufferevent_set_timeouts(struct bufferevent *bufev,
-    const struct timeval *timeout_read, const struct timeval *timeout_write);
+                             const struct timeval *timeout_read,
+                             const struct timeval *timeout_write);
 
 /**
   Sets the watermarks for read and write events.
@@ -475,7 +475,7 @@ int bufferevent_set_timeouts(struct bufferevent *bufev,
 */
 
 void bufferevent_setwatermark(struct bufferevent *bufev, short events,
-    size_t lowmark, size_t highmark);
+                              size_t lowmark, size_t highmark);
 
 /**
    Acquire the lock on a bufferevent.  Has no effect if locking was not
@@ -494,14 +494,14 @@ void bufferevent_unlock(struct bufferevent *bufev);
    deal with the incoming data.
 */
 enum bufferevent_flush_mode {
-	/** usually set when processing data */
-	BEV_NORMAL = 0,
+  /** usually set when processing data */
+  BEV_NORMAL = 0,
 
-	/** want to checkpoint all data sent. */
-	BEV_FLUSH = 1,
+  /** want to checkpoint all data sent. */
+  BEV_FLUSH = 1,
 
-	/** encountered EOF on read or done sending data */
-	BEV_FINISHED = 2
+  /** encountered EOF on read or done sending data */
+  BEV_FINISHED = 2
 };
 
 /**
@@ -512,9 +512,8 @@ enum bufferevent_flush_mode {
    @param mode either BEV_NORMAL or BEV_FLUSH or BEV_FINISHED
    @return -1 on failure, 0 if no data was produces, 1 if data was produced
  */
-int bufferevent_flush(struct bufferevent *bufev,
-    short iotype,
-    enum bufferevent_flush_mode mode);
+int bufferevent_flush(struct bufferevent *bufev, short iotype,
+                      enum bufferevent_flush_mode mode);
 
 /**
    @name Filtering support
@@ -525,15 +524,15 @@ int bufferevent_flush(struct bufferevent *bufev,
    Values that filters can return.
  */
 enum bufferevent_filter_result {
-	/** everything is okay */
-	BEV_OK = 0,
+  /** everything is okay */
+  BEV_OK = 0,
 
-	/** the filter needs to read more data before output */
-	BEV_NEED_MORE = 1,
+  /** the filter needs to read more data before output */
+  BEV_NEED_MORE = 1,
 
-	/** the filter encountered a critical error, no further data
-	    can be processed. */
-	BEV_ERROR = 2
+  /** the filter encountered a critical error, no further data
+      can be processed. */
+  BEV_ERROR = 2
 };
 
 /** A callback function to implement a filter for a bufferevent.
@@ -571,13 +570,12 @@ typedef enum bufferevent_filter_result (*bufferevent_filter_cb)(
      this bufferevent is freed.
    @param ctx A context pointer to pass to the filter functions.
  */
-struct bufferevent *
-bufferevent_filter_new(struct bufferevent *underlying,
-		       bufferevent_filter_cb input_filter,
-		       bufferevent_filter_cb output_filter,
-		       int options,
-		       void (*free_context)(void *),
-		       void *ctx);
+struct bufferevent *bufferevent_filter_new(struct bufferevent *underlying,
+                                           bufferevent_filter_cb input_filter,
+                                           bufferevent_filter_cb output_filter,
+                                           int options,
+                                           void (*free_context)(void *),
+                                           void *ctx);
 /**@}*/
 
 /**
@@ -591,7 +589,7 @@ bufferevent_filter_new(struct bufferevent *underlying,
    @return 0 on success, -1 on failure.
  */
 int bufferevent_pair_new(struct event_base *base, int options,
-    struct bufferevent *pair[2]);
+                         struct bufferevent *pair[2]);
 
 /**
    Given one bufferevent returned by bufferevent_pair_new(), returns the
@@ -630,10 +628,9 @@ struct bufferevent_rate_limit_group;
    Note that all rate-limits hare are currently best-effort: future versions
    of Libevent may implement them more tightly.
  */
-struct ev_token_bucket_cfg *ev_token_bucket_cfg_new(
-	size_t read_rate, size_t read_burst,
-	size_t write_rate, size_t write_burst,
-	const struct timeval *tick_len);
+struct ev_token_bucket_cfg *
+ev_token_bucket_cfg_new(size_t read_rate, size_t read_burst, size_t write_rate,
+                        size_t write_burst, const struct timeval *tick_len);
 
 /** Free all storage held in 'cfg'.
 
@@ -654,7 +651,7 @@ void ev_token_bucket_cfg_free(struct ev_token_bucket_cfg *cfg);
    Return 0 on sucess, -1 on failure.
  */
 int bufferevent_set_rate_limit(struct bufferevent *bev,
-    struct ev_token_bucket_cfg *cfg);
+                               struct ev_token_bucket_cfg *cfg);
 
 /**
    Create a new rate-limit group for bufferevents.  A rate-limit group
@@ -673,17 +670,16 @@ int bufferevent_set_rate_limit(struct bufferevent *bev,
    They are: socket-based bufferevents (normal and IOCP-based), and SSL-based
    bufferevents.
  */
-struct bufferevent_rate_limit_group *bufferevent_rate_limit_group_new(
-	struct event_base *base,
-	const struct ev_token_bucket_cfg *cfg);
+struct bufferevent_rate_limit_group *
+bufferevent_rate_limit_group_new(struct event_base *base,
+                                 const struct ev_token_bucket_cfg *cfg);
 /**
    Change the rate-limiting settings for a given rate-limiting group.
 
    Return 0 on success, -1 on failure.
 */
-int bufferevent_rate_limit_group_set_cfg(
-	struct bufferevent_rate_limit_group *,
-	const struct ev_token_bucket_cfg *);
+int bufferevent_rate_limit_group_set_cfg(struct bufferevent_rate_limit_group *,
+                                         const struct ev_token_bucket_cfg *);
 
 /**
    Change the smallest quantum we're willing to allocate to any single
@@ -702,7 +698,7 @@ int bufferevent_rate_limit_group_set_cfg(
    Returns 0 on success, -1 on faulre.
  */
 int bufferevent_rate_limit_group_set_min_share(
-	struct bufferevent_rate_limit_group *, size_t);
+    struct bufferevent_rate_limit_group *, size_t);
 
 /**
    Free a rate-limiting group.  The group must have no members when
@@ -721,7 +717,7 @@ void bufferevent_rate_limit_group_free(struct bufferevent_rate_limit_group *);
    Return 0 on success and -1 on failure.
  */
 int bufferevent_add_to_rate_limit_group(struct bufferevent *bev,
-    struct bufferevent_rate_limit_group *g);
+                                        struct bufferevent_rate_limit_group *g);
 
 /** Remove 'bev' from its current rate-limit group (if any). */
 int bufferevent_remove_from_rate_limit_group(struct bufferevent *bev);
@@ -754,9 +750,9 @@ ev_ssize_t bufferevent_get_max_to_write(struct bufferevent *bev);
    @{
  */
 ev_ssize_t bufferevent_rate_limit_group_get_read_limit(
-	struct bufferevent_rate_limit_group *);
+    struct bufferevent_rate_limit_group *);
 ev_ssize_t bufferevent_rate_limit_group_get_write_limit(
-	struct bufferevent_rate_limit_group *);
+    struct bufferevent_rate_limit_group *);
 /*@}*/
 
 /**
@@ -791,11 +787,10 @@ int bufferevent_decrement_write_limit(struct bufferevent *bev, ev_ssize_t decr);
    @{
  */
 int bufferevent_rate_limit_group_decrement_read(
-	struct bufferevent_rate_limit_group *, ev_ssize_t);
+    struct bufferevent_rate_limit_group *, ev_ssize_t);
 int bufferevent_rate_limit_group_decrement_write(
-	struct bufferevent_rate_limit_group *, ev_ssize_t);
+    struct bufferevent_rate_limit_group *, ev_ssize_t);
 /*@}*/
-
 
 /**
  * Inspect the total bytes read/written on a group.
@@ -804,17 +799,16 @@ int bufferevent_rate_limit_group_decrement_write(
  * ever read on grp, and the variable pointed to by total_written_out to the
  * total number of bytes ever written on grp. */
 void bufferevent_rate_limit_group_get_totals(
-    struct bufferevent_rate_limit_group *grp,
-    ev_uint64_t *total_read_out, ev_uint64_t *total_written_out);
+    struct bufferevent_rate_limit_group *grp, ev_uint64_t *total_read_out,
+    ev_uint64_t *total_written_out);
 
 /**
  * Reset the total bytes read/written on a group.
  *
  * Reset the number of bytes read or written on grp as given by
  * bufferevent_rate_limit_group_reset_totals(). */
-void
-bufferevent_rate_limit_group_reset_totals(
-	struct bufferevent_rate_limit_group *grp);
+void bufferevent_rate_limit_group_reset_totals(
+    struct bufferevent_rate_limit_group *grp);
 
 #ifdef __cplusplus
 }

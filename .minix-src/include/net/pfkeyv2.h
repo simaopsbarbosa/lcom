@@ -49,37 +49,37 @@ you leave this credit intact on any copies of this file.
 #define __PFKEY_V2_H 1
 
 #define PF_KEY_V2 2
-#define PFKEYV2_REVISION        199806L
+#define PFKEYV2_REVISION 199806L
 
-#define SADB_RESERVED    0
-#define SADB_GETSPI      1
-#define SADB_UPDATE      2
-#define SADB_ADD         3
-#define SADB_DELETE      4
-#define SADB_GET         5
-#define SADB_ACQUIRE     6
-#define SADB_REGISTER    7
-#define SADB_EXPIRE      8
-#define SADB_FLUSH       9
-#define SADB_DUMP        10
-#define SADB_X_PROMISC   11
-#define SADB_X_PCHANGE   12
+#define SADB_RESERVED 0
+#define SADB_GETSPI 1
+#define SADB_UPDATE 2
+#define SADB_ADD 3
+#define SADB_DELETE 4
+#define SADB_GET 5
+#define SADB_ACQUIRE 6
+#define SADB_REGISTER 7
+#define SADB_EXPIRE 8
+#define SADB_FLUSH 9
+#define SADB_DUMP 10
+#define SADB_X_PROMISC 11
+#define SADB_X_PCHANGE 12
 
-#define SADB_X_SPDUPDATE  13
-#define SADB_X_SPDADD     14
-#define SADB_X_SPDDELETE  15	/* by policy index */
-#define SADB_X_SPDGET     16
+#define SADB_X_SPDUPDATE 13
+#define SADB_X_SPDADD 14
+#define SADB_X_SPDDELETE 15 /* by policy index */
+#define SADB_X_SPDGET 16
 #define SADB_X_SPDACQUIRE 17
-#define SADB_X_SPDDUMP    18
-#define SADB_X_SPDFLUSH   19
-#define SADB_X_SPDSETIDX  20
-#define SADB_X_SPDEXPIRE  21	/* not yet */
-#define SADB_X_SPDDELETE2 22	/* by policy id */
+#define SADB_X_SPDDUMP 18
+#define SADB_X_SPDFLUSH 19
+#define SADB_X_SPDSETIDX 20
+#define SADB_X_SPDEXPIRE 21  /* not yet */
+#define SADB_X_SPDDELETE2 22 /* by policy id */
 #define SADB_X_NAT_T_NEW_MAPPING 23
 #if 0
-#define	SADB_X_MIGRATE    24	/* KAME */
+#define SADB_X_MIGRATE 24 /* KAME */
 #endif
-#define SADB_MAX          23
+#define SADB_MAX 23
 
 struct sadb_msg {
   uint8_t sadb_msg_version;
@@ -218,7 +218,7 @@ struct sadb_x_sa2 {
   uint8_t sadb_x_sa2_reserved1;
   uint16_t sadb_x_sa2_reserved2;
   uint32_t sadb_x_sa2_sequence;
-  uint32_t sadb_x_sa2_reqid;		/* topmost 16bits are always 0 */
+  uint32_t sadb_x_sa2_reqid; /* topmost 16bits are always 0 */
 };
 
 /* XXX Policy Extension */
@@ -226,8 +226,8 @@ struct sadb_x_sa2 {
 struct sadb_x_policy {
   uint16_t sadb_x_policy_len;
   uint16_t sadb_x_policy_exttype;
-  uint16_t sadb_x_policy_type;		/* See policy type of ipsec.h */
-  uint8_t sadb_x_policy_dir;		/* direction, see ipsec.h */
+  uint16_t sadb_x_policy_type; /* See policy type of ipsec.h */
+  uint8_t sadb_x_policy_dir;   /* direction, see ipsec.h */
   uint8_t sadb_x_policy_reserved;
   uint32_t sadb_x_policy_id;
   uint32_t sadb_x_policy_reserved2;
@@ -244,11 +244,11 @@ struct sadb_x_policy {
  * This structure is aligned 8 bytes.
  */
 struct sadb_x_ipsecrequest {
-  uint16_t sadb_x_ipsecrequest_len;	/* structure length in 64 bits. */
-  uint16_t sadb_x_ipsecrequest_proto;	/* See ipsec.h */
-  uint8_t sadb_x_ipsecrequest_mode;	/* See IPSEC_MODE_XX in ipsec.h. */
-  uint8_t sadb_x_ipsecrequest_level;	/* See IPSEC_LEVEL_XX in ipsec.h */
-  uint16_t sadb_x_ipsecrequest_reqid;	/* See ipsec.h */
+  uint16_t sadb_x_ipsecrequest_len;   /* structure length in 64 bits. */
+  uint16_t sadb_x_ipsecrequest_proto; /* See ipsec.h */
+  uint8_t sadb_x_ipsecrequest_mode;   /* See IPSEC_MODE_XX in ipsec.h. */
+  uint8_t sadb_x_ipsecrequest_level;  /* See IPSEC_LEVEL_XX in ipsec.h */
+  uint16_t sadb_x_ipsecrequest_reqid; /* See ipsec.h */
 
   /*
    * followed by source IP address of SA, and immediately followed by
@@ -286,162 +286,161 @@ struct sadb_x_nat_t_frag {
   uint16_t sadb_x_nat_t_frag_reserved;
 };
 
-
-#define SADB_EXT_RESERVED             0
-#define SADB_EXT_SA                   1
-#define SADB_EXT_LIFETIME_CURRENT     2
-#define SADB_EXT_LIFETIME_HARD        3
-#define SADB_EXT_LIFETIME_SOFT        4
-#define SADB_EXT_ADDRESS_SRC          5
-#define SADB_EXT_ADDRESS_DST          6
-#define SADB_EXT_ADDRESS_PROXY        7
-#define SADB_EXT_KEY_AUTH             8
-#define SADB_EXT_KEY_ENCRYPT          9
-#define SADB_EXT_IDENTITY_SRC         10
-#define SADB_EXT_IDENTITY_DST         11
-#define SADB_EXT_SENSITIVITY          12
-#define SADB_EXT_PROPOSAL             13
-#define SADB_EXT_SUPPORTED_AUTH       14
-#define SADB_EXT_SUPPORTED_ENCRYPT    15
-#define SADB_EXT_SPIRANGE             16
-#define SADB_X_EXT_KMPRIVATE          17
-#define SADB_X_EXT_POLICY             18
-#define SADB_X_EXT_SA2                19
-#define SADB_X_EXT_NAT_T_TYPE         20
-#define SADB_X_EXT_NAT_T_SPORT        21
-#define SADB_X_EXT_NAT_T_DPORT        22
-#define SADB_X_EXT_NAT_T_OA           23	/* compat */
-#define SADB_X_EXT_NAT_T_OAI          23
-#define SADB_X_EXT_NAT_T_OAR          24
-#define SADB_X_EXT_NAT_T_FRAG	      25
+#define SADB_EXT_RESERVED 0
+#define SADB_EXT_SA 1
+#define SADB_EXT_LIFETIME_CURRENT 2
+#define SADB_EXT_LIFETIME_HARD 3
+#define SADB_EXT_LIFETIME_SOFT 4
+#define SADB_EXT_ADDRESS_SRC 5
+#define SADB_EXT_ADDRESS_DST 6
+#define SADB_EXT_ADDRESS_PROXY 7
+#define SADB_EXT_KEY_AUTH 8
+#define SADB_EXT_KEY_ENCRYPT 9
+#define SADB_EXT_IDENTITY_SRC 10
+#define SADB_EXT_IDENTITY_DST 11
+#define SADB_EXT_SENSITIVITY 12
+#define SADB_EXT_PROPOSAL 13
+#define SADB_EXT_SUPPORTED_AUTH 14
+#define SADB_EXT_SUPPORTED_ENCRYPT 15
+#define SADB_EXT_SPIRANGE 16
+#define SADB_X_EXT_KMPRIVATE 17
+#define SADB_X_EXT_POLICY 18
+#define SADB_X_EXT_SA2 19
+#define SADB_X_EXT_NAT_T_TYPE 20
+#define SADB_X_EXT_NAT_T_SPORT 21
+#define SADB_X_EXT_NAT_T_DPORT 22
+#define SADB_X_EXT_NAT_T_OA 23 /* compat */
+#define SADB_X_EXT_NAT_T_OAI 23
+#define SADB_X_EXT_NAT_T_OAR 24
+#define SADB_X_EXT_NAT_T_FRAG 25
 #if 0
-#define	SADB_X_EXT_TAG		      25	/* KAME */
-#define	SADB_X_EXT_SA3		      26	/* KAME */
-#define	SADB_X_EXT_PACKET	      27	/* KAME */
+#define SADB_X_EXT_TAG 25    /* KAME */
+#define SADB_X_EXT_SA3 26    /* KAME */
+#define SADB_X_EXT_PACKET 27 /* KAME */
 #endif
-#define SADB_EXT_MAX                  25
+#define SADB_EXT_MAX 25
 
-#define SADB_SATYPE_UNSPEC	0
-#define SADB_SATYPE_AH		2
-#define SADB_SATYPE_ESP		3
-#define SADB_SATYPE_RSVP	5
-#define SADB_SATYPE_OSPFV2	6
-#define SADB_SATYPE_RIPV2	7
-#define SADB_SATYPE_MIP		8
-#define SADB_X_SATYPE_IPCOMP	9
+#define SADB_SATYPE_UNSPEC 0
+#define SADB_SATYPE_AH 2
+#define SADB_SATYPE_ESP 3
+#define SADB_SATYPE_RSVP 5
+#define SADB_SATYPE_OSPFV2 6
+#define SADB_SATYPE_RIPV2 7
+#define SADB_SATYPE_MIP 8
+#define SADB_X_SATYPE_IPCOMP 9
 /*#define SADB_X_SATYPE_POLICY	10	obsolete, do not reuse */
-#define SADB_X_SATYPE_TCPSIGNATURE	11
-#define SADB_SATYPE_MAX		12
+#define SADB_X_SATYPE_TCPSIGNATURE 11
+#define SADB_SATYPE_MAX 12
 
-#define SADB_SASTATE_LARVAL   0
-#define SADB_SASTATE_MATURE   1
-#define SADB_SASTATE_DYING    2
-#define SADB_SASTATE_DEAD     3
-#define SADB_SASTATE_MAX      3
+#define SADB_SASTATE_LARVAL 0
+#define SADB_SASTATE_MATURE 1
+#define SADB_SASTATE_DYING 2
+#define SADB_SASTATE_DEAD 3
+#define SADB_SASTATE_MAX 3
 
-#define SADB_SAFLAGS_PFS      1
+#define SADB_SAFLAGS_PFS 1
 
 /* RFC2367 numbers - meets RFC2407 */
-#define SADB_AALG_NONE		0
-#define SADB_AALG_MD5HMAC	2
-#define SADB_AALG_SHA1HMAC	3
-#define SADB_AALG_MAX		251
+#define SADB_AALG_NONE 0
+#define SADB_AALG_MD5HMAC 2
+#define SADB_AALG_SHA1HMAC 3
+#define SADB_AALG_MAX 251
 /* private allocations - based on RFC2407/IANA assignment */
-#define SADB_X_AALG_SHA2_256	5
-#define SADB_X_AALG_SHA2_384	6
-#define SADB_X_AALG_SHA2_512	7
+#define SADB_X_AALG_SHA2_256 5
+#define SADB_X_AALG_SHA2_384 6
+#define SADB_X_AALG_SHA2_512 7
 #define SADB_X_AALG_RIPEMD160HMAC 8
 #define SADB_X_AALG_AES_XCBC_MAC 9 /* RFC3566 */
-#define SADB_X_AALG_AES128GMAC	11 /* RFC4543 + Errata1821 */
-#define SADB_X_AALG_AES192GMAC	12
-#define SADB_X_AALG_AES256GMAC	13
+#define SADB_X_AALG_AES128GMAC 11  /* RFC4543 + Errata1821 */
+#define SADB_X_AALG_AES192GMAC 12
+#define SADB_X_AALG_AES256GMAC 13
 /* private allocations should use 249-255 (RFC2407) */
-#define SADB_X_AALG_MD5		249	/* Keyed MD5 */
-#define SADB_X_AALG_SHA		250	/* Keyed SHA */
-#define SADB_X_AALG_NULL	251	/* null authentication */
-#define SADB_X_AALG_TCP_MD5	252	/* Keyed TCP-MD5 (RFC2385) */
+#define SADB_X_AALG_MD5 249     /* Keyed MD5 */
+#define SADB_X_AALG_SHA 250     /* Keyed SHA */
+#define SADB_X_AALG_NULL 251    /* null authentication */
+#define SADB_X_AALG_TCP_MD5 252 /* Keyed TCP-MD5 (RFC2385) */
 
 /* RFC2367 numbers - meets RFC2407 */
-#define SADB_EALG_NONE		0
-#define SADB_EALG_DESCBC	2
-#define SADB_EALG_3DESCBC	3
-#define SADB_EALG_NULL		11
-#define SADB_EALG_MAX		250
+#define SADB_EALG_NONE 0
+#define SADB_EALG_DESCBC 2
+#define SADB_EALG_3DESCBC 3
+#define SADB_EALG_NULL 11
+#define SADB_EALG_MAX 250
 /* private allocations - based on RFC2407/IANA assignment */
-#define SADB_X_EALG_CAST128CBC	6
-#define SADB_X_EALG_BLOWFISHCBC	7
-#define SADB_X_EALG_RIJNDAELCBC	12
-#define SADB_X_EALG_AES		12
-#define SADB_X_EALG_AESCTR	13 /* RFC3686 */
-#define SADB_X_EALG_AESGCM8	18 /* RFC4106 */
-#define SADB_X_EALG_AESGCM12	19
-#define SADB_X_EALG_AESGCM16	20
-#define SADB_X_EALG_CAMELLIACBC	22 /* RFC4312 */
-#define SADB_X_EALG_AESGMAC	23 /* RFC4543 + Errata1821 */
+#define SADB_X_EALG_CAST128CBC 6
+#define SADB_X_EALG_BLOWFISHCBC 7
+#define SADB_X_EALG_RIJNDAELCBC 12
+#define SADB_X_EALG_AES 12
+#define SADB_X_EALG_AESCTR 13  /* RFC3686 */
+#define SADB_X_EALG_AESGCM8 18 /* RFC4106 */
+#define SADB_X_EALG_AESGCM12 19
+#define SADB_X_EALG_AESGCM16 20
+#define SADB_X_EALG_CAMELLIACBC 22 /* RFC4312 */
+#define SADB_X_EALG_AESGMAC 23     /* RFC4543 + Errata1821 */
 /* private allocations should use 249-255 (RFC2407) */
-#define SADB_X_EALG_SKIPJACK    250
+#define SADB_X_EALG_SKIPJACK 250
 
 /* private allocations - based on RFC2407/IANA assignment */
-#define SADB_X_CALG_NONE	0
-#define SADB_X_CALG_OUI		1
-#define SADB_X_CALG_DEFLATE	2
-#define SADB_X_CALG_LZS		3
-#define SADB_X_CALG_MAX		4
+#define SADB_X_CALG_NONE 0
+#define SADB_X_CALG_OUI 1
+#define SADB_X_CALG_DEFLATE 2
+#define SADB_X_CALG_LZS 3
+#define SADB_X_CALG_MAX 4
 
-#define SADB_IDENTTYPE_RESERVED   0
-#define SADB_IDENTTYPE_PREFIX     1
-#define SADB_IDENTTYPE_FQDN       2
-#define SADB_IDENTTYPE_USERFQDN   3
-#define SADB_X_IDENTTYPE_ADDR     4
-#define SADB_IDENTTYPE_MAX        4
+#define SADB_IDENTTYPE_RESERVED 0
+#define SADB_IDENTTYPE_PREFIX 1
+#define SADB_IDENTTYPE_FQDN 2
+#define SADB_IDENTTYPE_USERFQDN 3
+#define SADB_X_IDENTTYPE_ADDR 4
+#define SADB_IDENTTYPE_MAX 4
 
 /* `flags' in sadb_sa structure holds followings */
-#define SADB_X_EXT_NONE		0x0000	/* i.e. new format. */
-#define SADB_X_EXT_OLD		0x0001	/* old format. */
+#define SADB_X_EXT_NONE 0x0000 /* i.e. new format. */
+#define SADB_X_EXT_OLD 0x0001  /* old format. */
 
-#define SADB_X_EXT_IV4B		0x0010	/* IV length of 4 bytes in use */
-#define SADB_X_EXT_DERIV	0x0020	/* DES derived */
-#define SADB_X_EXT_CYCSEQ	0x0040	/* allowing to cyclic sequence. */
+#define SADB_X_EXT_IV4B 0x0010   /* IV length of 4 bytes in use */
+#define SADB_X_EXT_DERIV 0x0020  /* DES derived */
+#define SADB_X_EXT_CYCSEQ 0x0040 /* allowing to cyclic sequence. */
 
-	/* three of followings are exclusive flags each them */
-#define SADB_X_EXT_PSEQ		0x0000	/* sequencial padding for ESP */
-#define SADB_X_EXT_PRAND	0x0100	/* random padding for ESP */
-#define SADB_X_EXT_PZERO	0x0200	/* zero padding for ESP */
-#define SADB_X_EXT_PMASK	0x0300	/* mask for padding flag */
+/* three of followings are exclusive flags each them */
+#define SADB_X_EXT_PSEQ 0x0000  /* sequencial padding for ESP */
+#define SADB_X_EXT_PRAND 0x0100 /* random padding for ESP */
+#define SADB_X_EXT_PZERO 0x0200 /* zero padding for ESP */
+#define SADB_X_EXT_PMASK 0x0300 /* mask for padding flag */
 
 #if 1
-#define SADB_X_EXT_RAWCPI	0x0080	/* use well known CPI (IPComp) */
+#define SADB_X_EXT_RAWCPI 0x0080 /* use well known CPI (IPComp) */
 #endif
 
-#define SADB_KEY_FLAGS_MAX	0x0fff
+#define SADB_KEY_FLAGS_MAX 0x0fff
 
 /* SPI size for PF_KEYv2 */
-#define PFKEY_SPI_SIZE	sizeof(uint32_t)
+#define PFKEY_SPI_SIZE sizeof(uint32_t)
 
 /* Identifier for menber of lifetime structure */
-#define SADB_X_LIFETIME_ALLOCATIONS	0
-#define SADB_X_LIFETIME_BYTES		1
-#define SADB_X_LIFETIME_ADDTIME		2
-#define SADB_X_LIFETIME_USETIME		3
+#define SADB_X_LIFETIME_ALLOCATIONS 0
+#define SADB_X_LIFETIME_BYTES 1
+#define SADB_X_LIFETIME_ADDTIME 2
+#define SADB_X_LIFETIME_USETIME 3
 
 /* The rate for SOFT lifetime against HARD one. */
-#define PFKEY_SOFT_LIFETIME_RATE	80
+#define PFKEY_SOFT_LIFETIME_RATE 80
 
 /* Utilities */
 #define PFKEY_ALIGN8(a) (1 + (((a) - 1) | (8 - 1)))
-#define	PFKEY_EXTLEN(msg) \
-	PFKEY_UNUNIT64(((const struct sadb_ext *)(const void *)(msg))->sadb_ext_len)
-#define PFKEY_ADDR_PREFIX(ext) \
-	(((const struct sadb_address *)(const void *)(ext))->sadb_address_prefixlen)
-#define PFKEY_ADDR_PROTO(ext) \
-	(((const struct sadb_address *)(const void *)(ext))->sadb_address_proto)
-#define PFKEY_ADDR_SADDR(ext) \
-	((struct sockaddr *)(void *)((char *)(void *)(ext) + \
-	sizeof(struct sadb_address)))
+#define PFKEY_EXTLEN(msg)                                                      \
+  PFKEY_UNUNIT64(((const struct sadb_ext *)(const void *)(msg))->sadb_ext_len)
+#define PFKEY_ADDR_PREFIX(ext)                                                 \
+  (((const struct sadb_address *)(const void *)(ext))->sadb_address_prefixlen)
+#define PFKEY_ADDR_PROTO(ext)                                                  \
+  (((const struct sadb_address *)(const void *)(ext))->sadb_address_proto)
+#define PFKEY_ADDR_SADDR(ext)                                                  \
+  ((struct sockaddr *)(void *)((char *)(void *)(ext) +                         \
+                               sizeof(struct sadb_address)))
 
 /* in 64bits */
-#define	PFKEY_UNUNIT64(a)	((a) << 3)
-#define	PFKEY_UNIT64(a)		((a) >> 3)
+#define PFKEY_UNUNIT64(a) ((a) << 3)
+#define PFKEY_UNIT64(a) ((a) >> 3)
 
 #endif /* __PFKEY_V2_H */
 

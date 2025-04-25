@@ -10,13 +10,13 @@
 #ifndef _DDEKIT_TYPES_H
 #define _DDEKIT_TYPES_H
 
-typedef signed char        ddekit_int8_t;
-typedef unsigned char      ddekit_uint8_t;
-typedef signed short int   ddekit_int16_t;
+typedef signed char ddekit_int8_t;
+typedef unsigned char ddekit_uint8_t;
+typedef signed short int ddekit_int16_t;
 typedef unsigned short int ddekit_uint16_t;
-typedef signed int         ddekit_int32_t;
-typedef unsigned int       ddekit_uint32_t;
+typedef signed int ddekit_int32_t;
+typedef unsigned int ddekit_uint32_t;
 
-typedef unsigned long      ddekit_addr_t;
+typedef unsigned long ddekit_addr_t;
 
 #endif

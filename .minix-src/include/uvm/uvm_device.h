@@ -43,18 +43,18 @@
  */
 
 struct uvm_device {
-	struct uvm_object u_obj;	/* the actual VM object */
-	int u_flags;			/* flags [LOCKED BY UDV_LOCK!] */
-	dev_t u_device;		/* our device */
-	LIST_ENTRY(uvm_device) u_list; /* list of device objects */
+  struct uvm_object u_obj;       /* the actual VM object */
+  int u_flags;                   /* flags [LOCKED BY UDV_LOCK!] */
+  dev_t u_device;                /* our device */
+  LIST_ENTRY(uvm_device) u_list; /* list of device objects */
 };
 
 /*
  * u_flags values
  */
 
-#define UVM_DEVICE_HOLD		0x1	/* someone has a "hold" on it */
-#define UVM_DEVICE_WANTED	0x2	/* someone wants to put a "hold" on */
+#define UVM_DEVICE_HOLD 0x1   /* someone has a "hold" on it */
+#define UVM_DEVICE_WANTED 0x2 /* someone wants to put a "hold" on */
 
 #ifdef _KERNEL
 

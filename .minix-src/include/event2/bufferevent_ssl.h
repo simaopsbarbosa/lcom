@@ -1,5 +1,7 @@
-/*	$NetBSD: bufferevent_ssl.h,v 1.1.1.2 2015/01/29 06:38:27 spz Exp $	*/
-/*	$NetBSD: bufferevent_ssl.h,v 1.1.1.2 2015/01/29 06:38:27 spz Exp $	*/
+/*	$NetBSD: bufferevent_ssl.h,v 1.1.1.2 2015/01/29 06:38:27 spz Exp $
+ */
+/*	$NetBSD: bufferevent_ssl.h,v 1.1.1.2 2015/01/29 06:38:27 spz Exp $
+ */
 /*
  * Copyright (c) 2009-2012 Niels Provos and Nick Mathewson
  *
@@ -33,8 +35,8 @@
     OpenSSL support for bufferevents.
  */
 
-#include <event2/event-config.h>
 #include <event2/bufferevent.h>
+#include <event2/event-config.h>
 #include <event2/util.h>
 
 #ifdef __cplusplus
@@ -49,9 +51,9 @@ struct ssl_st;
    SSL bufferevent.
  */
 enum bufferevent_ssl_state {
-	BUFFEREVENT_SSL_OPEN = 0,
-	BUFFEREVENT_SSL_CONNECTING = 1,
-	BUFFEREVENT_SSL_ACCEPTING = 2
+  BUFFEREVENT_SSL_OPEN = 0,
+  BUFFEREVENT_SSL_CONNECTING = 1,
+  BUFFEREVENT_SSL_ACCEPTING = 2
 };
 
 #if defined(_EVENT_HAVE_OPENSSL) || defined(_EVENT_IN_DOXYGEN)
@@ -66,12 +68,9 @@ enum bufferevent_ssl_state {
    @param options One or more bufferevent_options
    @return A new bufferevent on success, or NULL on failure
 */
-struct bufferevent *
-bufferevent_openssl_filter_new(struct event_base *base,
-    struct bufferevent *underlying,
-    struct ssl_st *ssl,
-    enum bufferevent_ssl_state state,
-    int options);
+struct bufferevent *bufferevent_openssl_filter_new(
+    struct event_base *base, struct bufferevent *underlying, struct ssl_st *ssl,
+    enum bufferevent_ssl_state state, int options);
 
 /**
    Create a new SSL bufferevent to send its data over an SSL * on a socket.
@@ -84,15 +83,12 @@ bufferevent_openssl_filter_new(struct event_base *base,
    @return A new bufferevent on success, or NULL on failure.
 */
 struct bufferevent *
-bufferevent_openssl_socket_new(struct event_base *base,
-    evutil_socket_t fd,
-    struct ssl_st *ssl,
-    enum bufferevent_ssl_state state,
-    int options);
+bufferevent_openssl_socket_new(struct event_base *base, evutil_socket_t fd,
+                               struct ssl_st *ssl,
+                               enum bufferevent_ssl_state state, int options);
 
 /** Return the underlying openssl SSL * object for an SSL bufferevent. */
-struct ssl_st *
-bufferevent_openssl_get_ssl(struct bufferevent *bufev);
+struct ssl_st *bufferevent_openssl_get_ssl(struct bufferevent *bufev);
 
 /** Tells a bufferevent to begin SSL renegotiation. */
 int bufferevent_ssl_renegotiate(struct bufferevent *bev);

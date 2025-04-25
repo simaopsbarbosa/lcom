@@ -59,20 +59,20 @@ int(mouse_test_packet)(uint32_t cnt) {
 
     if (is_ipc_notify(ipc_status)) {
       switch (_ENDPOINT_P(msg.m_source)) {
-        case HARDWARE:
-          if (msg.m_notify.interrupts & mask_mouse) {
-            mouse_ih();
-            mouse_sync();
-            if (current_mouse_byte_index == 3) { // 3 bytes from same packet
-              // parse the bytes into a packet
-              generate_packet();
-              // print the packet in user friendly way
-              mouse_print_packet(&pp);
-              current_mouse_byte_index = 0;
-              cnt--;
-            }
+      case HARDWARE:
+        if (msg.m_notify.interrupts & mask_mouse) {
+          mouse_ih();
+          mouse_sync();
+          if (current_mouse_byte_index == 3) { // 3 bytes from same packet
+            // parse the bytes into a packet
+            generate_packet();
+            // print the packet in user friendly way
+            mouse_print_packet(&pp);
+            current_mouse_byte_index = 0;
+            cnt--;
           }
-          break;
+        }
+        break;
       }
     }
   }
@@ -114,26 +114,26 @@ int(mouse_test_async)(uint8_t idle_time) {
 
     if (is_ipc_notify(ipc_status)) {
       switch (_ENDPOINT_P(msg.m_source)) {
-        case HARDWARE:
-          if (msg.m_notify.interrupts & mask_timer) { // timer
-            timer_int_handler();
-            if (count_timer % timer_freq == 0) {
-              seconds++;
-            }
+      case HARDWARE:
+        if (msg.m_notify.interrupts & mask_timer) { // timer
+          timer_int_handler();
+          if (count_timer % timer_freq == 0) {
+            seconds++;
           }
-          if (msg.m_notify.interrupts & mask_mouse) { // mouse
-            mouse_ih();
-            mouse_sync();
-            if (current_mouse_byte_index == 3) { // 3 bytes from same packet
-              // parse the bytes into a packet
-              generate_packet();
-              // print the packet in user friendly way
-              mouse_print_packet(&pp);
-              current_mouse_byte_index = 0;
-            }
-            seconds = 0;
-            count_timer = 0;
+        }
+        if (msg.m_notify.interrupts & mask_mouse) { // mouse
+          mouse_ih();
+          mouse_sync();
+          if (current_mouse_byte_index == 3) { // 3 bytes from same packet
+            // parse the bytes into a packet
+            generate_packet();
+            // print the packet in user friendly way
+            mouse_print_packet(&pp);
+            current_mouse_byte_index = 0;
           }
+          seconds = 0;
+          count_timer = 0;
+        }
       }
     }
   }
@@ -157,13 +157,7 @@ int(mouse_test_async)(uint8_t idle_time) {
 int move_start_X = 0, move_start_Y = 0;
 int move_end_X = 0, move_end_Y = 0;
 
-typedef enum {
-  NOTHING,
-  DRAWING_UP,
-  VERTEX,
-  DRAWING_DOWN,
-  COMPLETED
-} state;
+typedef enum { NOTHING, DRAWING_UP, VERTEX, DRAWING_DOWN, COMPLETED } state;
 
 int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
   uint8_t mask_mouse;
@@ -171,10 +165,12 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
   message msg;
   state s = NOTHING;
 
-  if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT))
+  if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT)) {
     return 1;
-  if (mouse_subscribe_int(&mask_mouse))
+  }
+  if (mouse_subscribe_int(&mask_mouse)) {
     return 1;
+  }
 
   while (s != COMPLETED) {
     if (driver_receive(ANY, &msg, &ipc_status)) {
@@ -194,94 +190,85 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
       mouse_print_packet(&pp);
 
       switch (s) {
-        case NOTHING:
-          // only start if LMB goes down while others up, ignore delta_x/delta_y
-          if (pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
-            move_start_X = move_start_Y = 0;
-            s = DRAWING_UP;
-          }
-          break;
+      case NOTHING:
+        // only start if LMB goes down while others up, ignore delta_x/delta_y
+        if (pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
+          move_start_X = move_start_Y = 0;
+          s = DRAWING_UP;
+        }
+        break;
 
-        case DRAWING_UP:
-          if (pp.lb && !pp.rb && !pp.mb) {
-            if (pp.delta_x < -tolerance || pp.delta_y < -tolerance) {
-              s = NOTHING; // wrong direction, so restart
-            }
-            else {
-              move_start_X += pp.delta_x;
-              move_start_Y += pp.delta_y;
-            }
+      case DRAWING_UP:
+        if (pp.lb && !pp.rb && !pp.mb) {
+          if (pp.delta_x < -tolerance || pp.delta_y < -tolerance) {
+            s = NOTHING; // wrong direction, so restart
+          } else {
+            move_start_X += pp.delta_x;
+            move_start_Y += pp.delta_y;
           }
-          else if (!pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
-            // LMB released, so end first stroke
-            if (move_start_X >= x_len && abs(move_start_Y) > abs(move_start_X)) {
-              s = VERTEX;
-            }
-            else {
-              s = NOTHING;
-            }
-          }
-          else {
-            // any other button change, so restart
+        } else if (!pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
+          // LMB released, so end first stroke
+          if (move_start_X >= x_len && abs(move_start_Y) > abs(move_start_X)) {
+            s = VERTEX;
+          } else {
             s = NOTHING;
           }
-          if (s == NOTHING)
-            move_start_X = move_start_Y = 0;
-          break;
+        } else {
+          // any other button change, so restart
+          s = NOTHING;
+        }
+        if (s == NOTHING) {
+          move_start_X = move_start_Y = 0;
+        }
+        break;
 
-        case VERTEX:
-          if ((pp.lb || pp.mb || pp.rb) && !pp.rb) {
-            // wrong button event before RMB, so restart
+      case VERTEX:
+        if ((pp.lb || pp.mb || pp.rb) && !pp.rb) {
+          // wrong button event before RMB, so restart
+          s = NOTHING;
+        } else if (!pp.lb && !pp.mb && !pp.rb) {
+          // pure motion: must be within residual tolerance
+          if (abs(pp.delta_x) > tolerance || abs(pp.delta_y) > tolerance) {
             s = NOTHING;
           }
-          else if (!pp.lb && !pp.mb && !pp.rb) {
-            // pure motion: must be within residual tolerance
-            if (abs(pp.delta_x) > tolerance || abs(pp.delta_y) > tolerance) {
-              s = NOTHING;
-            }
-          }
-          else if (pp.rb && !pp.lb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
-            // RMB pressed, so start second stroke
-            move_end_X = move_end_Y = 0;
-            s = DRAWING_DOWN;
-          }
-          if (s == NOTHING) {
-            move_start_X = move_start_Y = 0;
-          }
-          break;
+        } else if (pp.rb && !pp.lb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
+          // RMB pressed, so start second stroke
+          move_end_X = move_end_Y = 0;
+          s = DRAWING_DOWN;
+        }
+        if (s == NOTHING) {
+          move_start_X = move_start_Y = 0;
+        }
+        break;
 
-        case DRAWING_DOWN:
-          if (pp.rb && !pp.lb && !pp.mb) {
-            // must be generally right & down within tol
-            if (pp.delta_x < -tolerance || pp.delta_y > tolerance) {
-              s = NOTHING;
-            }
-            else {
-              move_end_X += pp.delta_x;
-              move_end_Y += pp.delta_y;
-            }
+      case DRAWING_DOWN:
+        if (pp.rb && !pp.lb && !pp.mb) {
+          // must be generally right & down within tol
+          if (pp.delta_x < -tolerance || pp.delta_y > tolerance) {
+            s = NOTHING;
+          } else {
+            move_end_X += pp.delta_x;
+            move_end_Y += pp.delta_y;
           }
-          else if (!pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
-            // RMB released, so end second stroke
-            if (move_end_X >= x_len && abs(move_end_Y) > abs(move_end_X)) {
-              s = COMPLETED;
-            }
-            else {
-              s = NOTHING;
-            }
-          }
-          else {
-            // any other button event, so restart
+        } else if (!pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
+          // RMB released, so end second stroke
+          if (move_end_X >= x_len && abs(move_end_Y) > abs(move_end_X)) {
+            s = COMPLETED;
+          } else {
             s = NOTHING;
           }
-          if (s == NOTHING) {
-            move_start_X = move_start_Y = 0;
-            move_end_X = move_end_Y = 0;
-          }
-          break;
+        } else {
+          // any other button event, so restart
+          s = NOTHING;
+        }
+        if (s == NOTHING) {
+          move_start_X = move_start_Y = 0;
+          move_end_X = move_end_Y = 0;
+        }
+        break;
 
-        case COMPLETED:
-          break;
+      case COMPLETED:
+        break;
       }
     }
   }

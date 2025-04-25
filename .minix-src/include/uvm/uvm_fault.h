@@ -39,15 +39,14 @@
  * then call uvmfault_lookup on it.
  */
 
-
 struct uvm_faultinfo {
-	struct vm_map *orig_map;		/* IN: original map */
-	vaddr_t orig_rvaddr;		/* IN: original rounded VA */
-	vsize_t orig_size;		/* IN: original size of interest */
-	struct vm_map *map;			/* map (could be a submap) */
-	unsigned int mapv;		/* map's version number */
-	struct vm_map_entry *entry;		/* map entry (from 'map') */
-	vsize_t size;			/* size of interest */
+  struct vm_map *orig_map;    /* IN: original map */
+  vaddr_t orig_rvaddr;        /* IN: original rounded VA */
+  vsize_t orig_size;          /* IN: original size of interest */
+  struct vm_map *map;         /* map (could be a submap) */
+  unsigned int mapv;          /* map's version number */
+  struct vm_map_entry *entry; /* map entry (from 'map') */
+  vsize_t size;               /* size of interest */
 };
 
 #ifdef _KERNEL
@@ -57,7 +56,7 @@ struct uvm_faultinfo {
  */
 
 int uvmfault_anonget(struct uvm_faultinfo *, struct vm_amap *,
-		     struct vm_anon *);
+                     struct vm_anon *);
 
 int uvm_fault_wire(struct vm_map *, vaddr_t, vaddr_t, vm_prot_t, int);
 void uvm_fault_unwire(struct vm_map *, vaddr_t, vaddr_t);

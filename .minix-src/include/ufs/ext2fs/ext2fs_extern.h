@@ -1,4 +1,5 @@
-/*	$NetBSD: ext2fs_extern.h,v 1.48 2015/03/27 17:27:56 riastradh Exp $	*/
+/*	$NetBSD: ext2fs_extern.h,v 1.48 2015/03/27 17:27:56 riastradh Exp $
+ */
 
 /*-
  * Copyright (c) 1991, 1993, 1994
@@ -79,20 +80,19 @@ struct mbuf;
 struct componentname;
 struct ufs_lookup_results;
 
-extern struct pool ext2fs_inode_pool;		/* memory pool for inodes */
-extern struct pool ext2fs_dinode_pool;		/* memory pool for dinodes */
+extern struct pool ext2fs_inode_pool;  /* memory pool for inodes */
+extern struct pool ext2fs_dinode_pool; /* memory pool for dinodes */
 
-#define	EXT2FS_ITIMES(ip, acc, mod, cre) \
-	while ((ip)->i_flag & (IN_ACCESS | IN_CHANGE | IN_UPDATE | IN_MODIFY)) \
-		ext2fs_itimes(ip, acc, mod, cre)
+#define EXT2FS_ITIMES(ip, acc, mod, cre)                                       \
+  while ((ip)->i_flag & (IN_ACCESS | IN_CHANGE | IN_UPDATE | IN_MODIFY))       \
+  ext2fs_itimes(ip, acc, mod, cre)
 
 __BEGIN_DECLS
 
 /* ext2fs_alloc.c */
-int ext2fs_alloc(struct inode *, daddr_t, daddr_t , kauth_cred_t,
-		   daddr_t *);
-int ext2fs_realloccg(struct inode *, daddr_t, daddr_t, int, int ,
-			  kauth_cred_t, struct buf **);
+int ext2fs_alloc(struct inode *, daddr_t, daddr_t, kauth_cred_t, daddr_t *);
+int ext2fs_realloccg(struct inode *, daddr_t, daddr_t, int, int, kauth_cred_t,
+                     struct buf **);
 int ext2fs_valloc(struct vnode *, int, kauth_cred_t, struct vnode **);
 /* XXX ondisk32 */
 daddr_t ext2fs_blkpref(struct inode *, daddr_t, int, int32_t *);
@@ -100,8 +100,8 @@ void ext2fs_blkfree(struct inode *, daddr_t);
 int ext2fs_vfree(struct vnode *, ino_t, int);
 
 /* ext2fs_balloc.c */
-int ext2fs_balloc(struct inode *, daddr_t, int, kauth_cred_t,
-			struct buf **, int);
+int ext2fs_balloc(struct inode *, daddr_t, int, kauth_cred_t, struct buf **,
+                  int);
 int ext2fs_gop_alloc(struct vnode *, off_t, off_t, int, kauth_cred_t);
 
 /* ext2fs_bmap.c */
@@ -113,7 +113,7 @@ int ext2fs_setsize(struct inode *, uint64_t);
 uint64_t ext2fs_nblock(struct inode *);
 int ext2fs_setnblock(struct inode *, uint64_t);
 int ext2fs_update(struct vnode *, const struct timespec *,
-    const struct timespec *, int);
+                  const struct timespec *, int);
 int ext2fs_truncate(struct vnode *, off_t, int, kauth_cred_t);
 int ext2fs_inactive(void *);
 
@@ -121,19 +121,18 @@ int ext2fs_inactive(void *);
 int ext2fs_readdir(void *);
 int ext2fs_lookup(void *);
 int ext2fs_direnter(struct inode *, struct vnode *,
-			 const struct ufs_lookup_results *,
-			 struct componentname *);
+                    const struct ufs_lookup_results *, struct componentname *);
 int ext2fs_dirremove(struct vnode *, const struct ufs_lookup_results *,
-		     struct componentname *);
+                     struct componentname *);
 int ext2fs_dirrewrite(struct inode *, const struct ufs_lookup_results *,
-			   struct inode *, struct componentname *);
+                      struct inode *, struct componentname *);
 int ext2fs_dirempty(struct inode *, ino_t, kauth_cred_t);
 
 /* ext2fs_subr.c */
 int ext2fs_blkatoff(struct vnode *, off_t, char **, struct buf **);
 void ext2fs_fragacct(struct m_ext2fs *, int, int32_t[], int);
 void ext2fs_itimes(struct inode *, const struct timespec *,
-    const struct timespec *, const struct timespec *);
+                   const struct timespec *, const struct timespec *);
 
 /* ext2fs_vfsops.c */
 VFS_PROTOS(ext2fs);
@@ -167,14 +166,14 @@ int ext2fs_readlink(void *);
 int ext2fs_advlock(void *);
 int ext2fs_fsync(void *);
 int ext2fs_vinit(struct mount *, int (**specops)(void *),
-		      int (**fifoops)(void *), struct vnode **);
+                 int (**fifoops)(void *), struct vnode **);
 int ext2fs_makeinode(int, struct vnode *, struct vnode **,
-			  struct componentname *cnp);
+                     struct componentname *cnp);
 int ext2fs_reclaim(void *);
 
 __END_DECLS
 
-#define IS_EXT2_VNODE(vp)   (vp->v_tag == VT_EXT2FS)
+#define IS_EXT2_VNODE(vp) (vp->v_tag == VT_EXT2FS)
 
 extern int (**ext2fs_vnodeop_p)(void *);
 extern int (**ext2fs_specop_p)(void *);

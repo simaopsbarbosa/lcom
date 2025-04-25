@@ -39,32 +39,31 @@
  * on with modular arithmetic.  These macros can be
  * used to compare such integers.
  */
-#define	SEQ_LT(a,b)	((int)((a)-(b)) < 0)
-#define	SEQ_LEQ(a,b)	((int)((a)-(b)) <= 0)
-#define	SEQ_GT(a,b)	((int)((a)-(b)) > 0)
-#define	SEQ_GEQ(a,b)	((int)((a)-(b)) >= 0)
-#define SEQ_MIN(a, b)	((SEQ_LT(a, b)) ? (a) : (b))
-#define SEQ_MAX(a, b)	((SEQ_GT(a, b)) ? (a) : (b))
+#define SEQ_LT(a, b) ((int)((a) - (b)) < 0)
+#define SEQ_LEQ(a, b) ((int)((a) - (b)) <= 0)
+#define SEQ_GT(a, b) ((int)((a) - (b)) > 0)
+#define SEQ_GEQ(a, b) ((int)((a) - (b)) >= 0)
+#define SEQ_MIN(a, b) ((SEQ_LT(a, b)) ? (a) : (b))
+#define SEQ_MAX(a, b) ((SEQ_GT(a, b)) ? (a) : (b))
 
-#define	SEQ_SUB(a,b)	((long)((a)-(b)))
+#define SEQ_SUB(a, b) ((long)((a) - (b)))
 
 /*
  * Macros to initialize tcp sequence numbers for
  * send and receive from initial send and receive
  * sequence numbers.
  */
-#define	tcp_rcvseqinit(tp) \
-	(tp)->rcv_adv = (tp)->rcv_nxt = (tp)->irs + 1
+#define tcp_rcvseqinit(tp) (tp)->rcv_adv = (tp)->rcv_nxt = (tp)->irs + 1
 
-#define	tcp_sendseqinit(tp) \
-	(tp)->snd_una = (tp)->snd_nxt = (tp)->snd_max = (tp)->snd_up = \
-	    (tp)->snd_recover = (tp)->snd_high = (tp)->snd_fack = (tp)->iss
+#define tcp_sendseqinit(tp)                                                    \
+  (tp)->snd_una = (tp)->snd_nxt = (tp)->snd_max = (tp)->snd_up =               \
+      (tp)->snd_recover = (tp)->snd_high = (tp)->snd_fack = (tp)->iss
 
 #define TCP_ISS_RANDOM_MASK 0x00ffffff /* bits of randomness in a TCP ISS */
-#define TCP_ISSINCR         0x01000000 /* increment per time and per conn */
+#define TCP_ISSINCR 0x01000000         /* increment per time and per conn */
 
 #ifdef _KERNEL
-extern tcp_seq	 tcp_iss_seq;		/* tcp initial seq # */
+extern tcp_seq tcp_iss_seq; /* tcp initial seq # */
 #endif
 
 #endif /* !_NETINET_TCP_SEQ_H_ */

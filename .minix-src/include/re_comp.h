@@ -34,8 +34,8 @@
 #include <sys/cdefs.h>
 
 __BEGIN_DECLS
-char   *re_comp(const char *);
-int	re_exec(const char *);
+char *re_comp(const char *);
+int re_exec(const char *);
 __END_DECLS
 
 #endif /* _RE_COMP_H_ */

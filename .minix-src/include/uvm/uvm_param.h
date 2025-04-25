@@ -64,17 +64,17 @@
  *	Machine independent virtual memory parameters.
  */
 
-#ifndef	_VM_PARAM_
-#define	_VM_PARAM_
+#ifndef _VM_PARAM_
+#define _VM_PARAM_
 
 #ifdef _KERNEL_OPT
 #include "opt_modular.h"
 #include "opt_uvm.h"
 #endif
 #ifdef _KERNEL
-#include <sys/types.h>
 #include <machine/vmparam.h>
 #include <sys/resourcevar.h>
+#include <sys/types.h>
 #endif
 
 #if defined(_KERNEL)
@@ -95,11 +95,11 @@
  */
 
 #if !defined(MIN_PAGE_SIZE)
-#define	MIN_PAGE_SIZE	PAGE_SIZE
+#define MIN_PAGE_SIZE PAGE_SIZE
 #endif /* ! MIN_PAGE_SIZE */
 
 #if !defined(MAX_PAGE_SIZE)
-#define	MAX_PAGE_SIZE	PAGE_SIZE
+#define MAX_PAGE_SIZE PAGE_SIZE
 #endif /* ! MAX_PAGE_SIZE */
 
 #else /* ! PAGE_SIZE */
@@ -136,7 +136,7 @@
  * non-constant PAGE_SIZE, et al for LKMs.
  */
 #if (MIN_PAGE_SIZE != MAX_PAGE_SIZE)
-#define	__uvmexp_pagesize
+#define __uvmexp_pagesize
 #if defined(_LKM) || defined(_MODULE)
 #undef PAGE_SIZE
 #undef PAGE_MASK
@@ -152,56 +152,57 @@
 extern const int *const uvmexp_pagesize;
 extern const int *const uvmexp_pagemask;
 extern const int *const uvmexp_pageshift;
-#define	PAGE_SIZE	(*uvmexp_pagesize)	/* size of page */
-#define	PAGE_MASK	(*uvmexp_pagemask)	/* size of page - 1 */
-#define	PAGE_SHIFT	(*uvmexp_pageshift)	/* bits to shift for pages */
-#endif /* PAGE_SIZE */
+#define PAGE_SIZE (*uvmexp_pagesize)   /* size of page */
+#define PAGE_MASK (*uvmexp_pagemask)   /* size of page - 1 */
+#define PAGE_SHIFT (*uvmexp_pageshift) /* bits to shift for pages */
+#endif                                 /* PAGE_SIZE */
 
 #endif /* _KERNEL */
 
 /*
  * CTL_VM identifiers
  */
-#define	VM_METER	1		/* struct vmmeter */
-#define	VM_LOADAVG	2		/* struct loadavg */
-#define	VM_UVMEXP	3		/* struct uvmexp */
-#define	VM_NKMEMPAGES	4		/* kmem_map pages */
-#define	VM_UVMEXP2	5		/* struct uvmexp_sysctl */
-#define	VM_ANONMIN	6
-#define	VM_EXECMIN	7
-#define	VM_FILEMIN	8
-#define	VM_MAXSLP	9
-#define	VM_USPACE	10
-#define	VM_ANONMAX	11
-#define	VM_EXECMAX	12
-#define	VM_FILEMAX	13
-#define	VM_MINADDRESS	14
-#define	VM_MAXADDRESS	15
-#define	VM_PROC		16		/* process information */
+#define VM_METER 1      /* struct vmmeter */
+#define VM_LOADAVG 2    /* struct loadavg */
+#define VM_UVMEXP 3     /* struct uvmexp */
+#define VM_NKMEMPAGES 4 /* kmem_map pages */
+#define VM_UVMEXP2 5    /* struct uvmexp_sysctl */
+#define VM_ANONMIN 6
+#define VM_EXECMIN 7
+#define VM_FILEMIN 8
+#define VM_MAXSLP 9
+#define VM_USPACE 10
+#define VM_ANONMAX 11
+#define VM_EXECMAX 12
+#define VM_FILEMAX 13
+#define VM_MINADDRESS 14
+#define VM_MAXADDRESS 15
+#define VM_PROC 16 /* process information */
 
-#define	VM_MAXID	17		/* number of valid vm ids */
+#define VM_MAXID 17 /* number of valid vm ids */
 
-#define VM_PROC_MAP	1		/* struct kinfo_vmentry */
+#define VM_PROC_MAP 1 /* struct kinfo_vmentry */
 
-#define	CTL_VM_NAMES { \
-	{ 0, 0 }, \
-	{ "vmmeter", CTLTYPE_STRUCT }, \
-	{ "loadavg", CTLTYPE_STRUCT }, \
-	{ "uvmexp", CTLTYPE_STRUCT }, \
-	{ "nkmempages", CTLTYPE_INT }, \
-	{ "uvmexp2", CTLTYPE_STRUCT }, \
-	{ "anonmin", CTLTYPE_INT }, \
-	{ "execmin", CTLTYPE_INT }, \
-	{ "filemin", CTLTYPE_INT }, \
-	{ "maxslp", CTLTYPE_INT }, \
-	{ "uspace", CTLTYPE_INT }, \
-	{ "anonmax", CTLTYPE_INT }, \
-	{ "execmax", CTLTYPE_INT }, \
-	{ "filemax", CTLTYPE_INT }, \
-	{ "minaddress", CTLTYPE_LONG }, \
-	{ "maxaddress", CTLTYPE_LONG }, \
-	{ "proc", CTLTYPE_STRUCT }, \
-}
+#define CTL_VM_NAMES                                                           \
+  {                                                                            \
+      {0, 0},                                                                  \
+      {"vmmeter", CTLTYPE_STRUCT},                                             \
+      {"loadavg", CTLTYPE_STRUCT},                                             \
+      {"uvmexp", CTLTYPE_STRUCT},                                              \
+      {"nkmempages", CTLTYPE_INT},                                             \
+      {"uvmexp2", CTLTYPE_STRUCT},                                             \
+      {"anonmin", CTLTYPE_INT},                                                \
+      {"execmin", CTLTYPE_INT},                                                \
+      {"filemin", CTLTYPE_INT},                                                \
+      {"maxslp", CTLTYPE_INT},                                                 \
+      {"uspace", CTLTYPE_INT},                                                 \
+      {"anonmax", CTLTYPE_INT},                                                \
+      {"execmax", CTLTYPE_INT},                                                \
+      {"filemax", CTLTYPE_INT},                                                \
+      {"minaddress", CTLTYPE_LONG},                                            \
+      {"maxaddress", CTLTYPE_LONG},                                            \
+      {"proc", CTLTYPE_STRUCT},                                                \
+  }
 
 #ifndef ASSEMBLER
 /*
@@ -209,42 +210,40 @@ extern const int *const uvmexp_pageshift;
  *	No rounding is used.
  */
 #ifdef _KERNEL
-#define	atop(x)		(((paddr_t)(x)) >> PAGE_SHIFT)
-#define	ptoa(x)		(((paddr_t)(x)) << PAGE_SHIFT)
+#define atop(x) (((paddr_t)(x)) >> PAGE_SHIFT)
+#define ptoa(x) (((paddr_t)(x)) << PAGE_SHIFT)
 
 /*
  * Round off or truncate to the nearest page.  These will work
  * for either addresses or counts (i.e., 1 byte rounds to 1 page).
  */
-#define	round_page(x)	(((x) + PAGE_MASK) & ~PAGE_MASK)
-#define	trunc_page(x)	((x) & ~PAGE_MASK)
+#define round_page(x) (((x) + PAGE_MASK) & ~PAGE_MASK)
+#define trunc_page(x) ((x) & ~PAGE_MASK)
 
 #ifndef VM_DEFAULT_ADDRESS_BOTTOMUP
-#define VM_DEFAULT_ADDRESS_BOTTOMUP(da, sz) \
-    round_page((vaddr_t)(da) + (vsize_t)maxdmap)
+#define VM_DEFAULT_ADDRESS_BOTTOMUP(da, sz)                                    \
+  round_page((vaddr_t)(da) + (vsize_t)maxdmap)
 #endif
 
 #ifndef VM_DEFAULT_ADDRESS_TOPDOWN
-#define VM_DEFAULT_ADDRESS_TOPDOWN(da, sz) \
-    trunc_page(VM_MAXUSER_ADDRESS - MAXSSIZ - (sz))
+#define VM_DEFAULT_ADDRESS_TOPDOWN(da, sz)                                     \
+  trunc_page(VM_MAXUSER_ADDRESS - MAXSSIZ - (sz))
 #endif
 
-extern int		ubc_nwins;	/* number of UBC mapping windows */
-extern int		ubc_winshift;	/* shift for a UBC mapping window */
-extern u_int		uvm_emap_size;	/* size of emap */
+extern int ubc_nwins;       /* number of UBC mapping windows */
+extern int ubc_winshift;    /* shift for a UBC mapping window */
+extern u_int uvm_emap_size; /* size of emap */
 
 #else
 /* out-of-kernel versions of round_page and trunc_page */
 #if !defined(__minix)
-#define	round_page(x) \
-	((((vaddr_t)(x) + (vm_page_size - 1)) / vm_page_size) * \
-	    vm_page_size)
-#define	trunc_page(x) \
-	((((vaddr_t)(x)) / vm_page_size) * vm_page_size)
+#define round_page(x)                                                          \
+  ((((vaddr_t)(x) + (vm_page_size - 1)) / vm_page_size) * vm_page_size)
+#define trunc_page(x) ((((vaddr_t)(x)) / vm_page_size) * vm_page_size)
 #else
 /* LSC: Minix always uses the same definition of those. */
-#define	round_page(x)	(((x) + PAGE_MASK) & ~PAGE_MASK)
-#define	trunc_page(x)	((x) & ~PAGE_MASK)
+#define round_page(x) (((x) + PAGE_MASK) & ~PAGE_MASK)
+#define trunc_page(x) ((x) & ~PAGE_MASK)
 #endif /* !defined(__minix) */
 
 #endif /* _KERNEL */
@@ -255,9 +254,9 @@ extern u_int		uvm_emap_size;	/* size of emap */
 
 typedef unsigned int uvm_flag_t;
 
-typedef int vm_inherit_t;	/* XXX: inheritance codes */
-typedef off_t voff_t;		/* XXX: offset within a uvm_object */
-typedef voff_t pgoff_t;		/* XXX: number of pages within a uvm object */
+typedef int vm_inherit_t; /* XXX: inheritance codes */
+typedef off_t voff_t;     /* XXX: offset within a uvm_object */
+typedef voff_t pgoff_t;   /* XXX: number of pages within a uvm object */
 
 #endif /* ASSEMBLER */
 #endif /* _VM_PARAM_ */

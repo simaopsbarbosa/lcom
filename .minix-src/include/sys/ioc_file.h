@@ -6,6 +6,6 @@
 
 #include <minix/ioctl.h>
 
-#define FIONREAD	_IOR('f', 1, int)
+#define FIONREAD _IOR('f', 1, int)
 
 #endif /* _SYS_IOC_FILE_H */

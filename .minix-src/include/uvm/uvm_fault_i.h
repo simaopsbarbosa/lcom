@@ -38,23 +38,22 @@
  * uvmfault_unlockmaps: unlock the maps
  */
 
-static inline void
-uvmfault_unlockmaps(struct uvm_faultinfo *ufi, bool write_locked)
-{
-	/*
-	 * ufi can be NULL when this isn't really a fault,
-	 * but merely paging in anon data.
-	 */
+static inline void uvmfault_unlockmaps(struct uvm_faultinfo *ufi,
+                                       bool write_locked) {
+  /*
+   * ufi can be NULL when this isn't really a fault,
+   * but merely paging in anon data.
+   */
 
-	if (ufi == NULL) {
-		return;
-	}
+  if (ufi == NULL) {
+    return;
+  }
 
-	if (write_locked) {
-		vm_map_unlock(ufi->map);
-	} else {
-		vm_map_unlock_read(ufi->map);
-	}
+  if (write_locked) {
+    vm_map_unlock(ufi->map);
+  } else {
+    vm_map_unlock_read(ufi->map);
+  }
 }
 
 /*
@@ -63,16 +62,15 @@ uvmfault_unlockmaps(struct uvm_faultinfo *ufi, bool write_locked)
  * => maps must be read-locked (not write-locked).
  */
 
-static inline void
-uvmfault_unlockall(struct uvm_faultinfo *ufi, struct vm_amap *amap,
-    struct uvm_object *uobj)
-{
+static inline void uvmfault_unlockall(struct uvm_faultinfo *ufi,
+                                      struct vm_amap *amap,
+                                      struct uvm_object *uobj) {
 
-	if (uobj)
-		mutex_exit(uobj->vmobjlock);
-	if (amap)
-		amap_unlock(amap);
-	uvmfault_unlockmaps(ufi, false);
+  if (uobj)
+    mutex_exit(uobj->vmobjlock);
+  if (amap)
+    amap_unlock(amap);
+  uvmfault_unlockmaps(ufi, false);
 }
 
 /*
@@ -90,73 +88,70 @@ uvmfault_unlockall(struct uvm_faultinfo *ufi, struct vm_amap *amap,
  *	map and the submap is unnecessary).
  */
 
-static inline bool
-uvmfault_lookup(struct uvm_faultinfo *ufi, bool write_lock)
-{
-	struct vm_map *tmpmap;
+static inline bool uvmfault_lookup(struct uvm_faultinfo *ufi, bool write_lock) {
+  struct vm_map *tmpmap;
 
-	/*
-	 * init ufi values for lookup.
-	 */
+  /*
+   * init ufi values for lookup.
+   */
 
-	ufi->map = ufi->orig_map;
-	ufi->size = ufi->orig_size;
+  ufi->map = ufi->orig_map;
+  ufi->size = ufi->orig_size;
 
-	/*
-	 * keep going down levels until we are done.   note that there can
-	 * only be two levels so we won't loop very long.
-	 */
+  /*
+   * keep going down levels until we are done.   note that there can
+   * only be two levels so we won't loop very long.
+   */
 
-	for (;;) {
-		/*
-		 * lock map
-		 */
-		if (write_lock) {
-			vm_map_lock(ufi->map);
-		} else {
-			vm_map_lock_read(ufi->map);
-		}
+  for (;;) {
+    /*
+     * lock map
+     */
+    if (write_lock) {
+      vm_map_lock(ufi->map);
+    } else {
+      vm_map_lock_read(ufi->map);
+    }
 
-		/*
-		 * lookup
-		 */
-		if (!uvm_map_lookup_entry(ufi->map, ufi->orig_rvaddr,
-		    &ufi->entry)) {
-			uvmfault_unlockmaps(ufi, write_lock);
-			return(false);
-		}
+    /*
+     * lookup
+     */
+    if (!uvm_map_lookup_entry(ufi->map, ufi->orig_rvaddr, &ufi->entry)) {
+      uvmfault_unlockmaps(ufi, write_lock);
+      return (false);
+    }
 
-		/*
-		 * reduce size if necessary
-		 */
-		if (ufi->entry->end - ufi->orig_rvaddr < ufi->size)
-			ufi->size = ufi->entry->end - ufi->orig_rvaddr;
+    /*
+     * reduce size if necessary
+     */
+    if (ufi->entry->end - ufi->orig_rvaddr < ufi->size)
+      ufi->size = ufi->entry->end - ufi->orig_rvaddr;
 
-		/*
-		 * submap?    replace map with the submap and lookup again.
-		 * note: VAs in submaps must match VAs in main map.
-		 */
-		if (UVM_ET_ISSUBMAP(ufi->entry)) {
-			tmpmap = ufi->entry->object.sub_map;
-			if (write_lock) {
-				vm_map_unlock(ufi->map);
-			} else {
-				vm_map_unlock_read(ufi->map);
-			}
-			ufi->map = tmpmap;
-			continue;
-		}
+    /*
+     * submap?    replace map with the submap and lookup again.
+     * note: VAs in submaps must match VAs in main map.
+     */
+    if (UVM_ET_ISSUBMAP(ufi->entry)) {
+      tmpmap = ufi->entry->object.sub_map;
+      if (write_lock) {
+        vm_map_unlock(ufi->map);
+      } else {
+        vm_map_unlock_read(ufi->map);
+      }
+      ufi->map = tmpmap;
+      continue;
+    }
 
-		/*
-		 * got it!
-		 */
+    /*
+     * got it!
+     */
 
-		ufi->mapv = ufi->map->timestamp;
-		return(true);
+    ufi->mapv = ufi->map->timestamp;
+    return (true);
 
-	}	/* while loop */
+  } /* while loop */
 
-	/*NOTREACHED*/
+  /*NOTREACHED*/
 }
 
 /*
@@ -166,33 +161,31 @@ uvmfault_lookup(struct uvm_faultinfo *ufi, bool write_lock)
  * => if a success (true) maps will be locked after call.
  */
 
-static inline bool
-uvmfault_relock(struct uvm_faultinfo *ufi)
-{
-	/*
-	 * ufi can be NULL when this isn't really a fault,
-	 * but merely paging in anon data.
-	 */
+static inline bool uvmfault_relock(struct uvm_faultinfo *ufi) {
+  /*
+   * ufi can be NULL when this isn't really a fault,
+   * but merely paging in anon data.
+   */
 
-	if (ufi == NULL) {
-		return true;
-	}
+  if (ufi == NULL) {
+    return true;
+  }
 
-	uvmexp.fltrelck++;
+  uvmexp.fltrelck++;
 
-	/*
-	 * relock map.   fail if version mismatch (in which case nothing
-	 * gets locked).
-	 */
+  /*
+   * relock map.   fail if version mismatch (in which case nothing
+   * gets locked).
+   */
 
-	vm_map_lock_read(ufi->map);
-	if (ufi->mapv != ufi->map->timestamp) {
-		vm_map_unlock_read(ufi->map);
-		return(false);
-	}
+  vm_map_lock_read(ufi->map);
+  if (ufi->mapv != ufi->map->timestamp) {
+    vm_map_unlock_read(ufi->map);
+    return (false);
+  }
 
-	uvmexp.fltrelckok++;
-	return(true);
+  uvmexp.fltrelckok++;
+  return (true);
 }
 
 #endif /* _UVM_UVM_FAULT_I_H_ */

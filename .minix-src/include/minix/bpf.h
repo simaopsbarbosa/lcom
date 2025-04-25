@@ -23,20 +23,20 @@
  * unfortunately (necessarily) change the ioctl call number.
  */
 struct minix_bpf_program {
-	u_int mbf_len;
-	struct bpf_insn mbf_insns[BPF_MAXINSNS];
+  u_int mbf_len;
+  struct bpf_insn mbf_insns[BPF_MAXINSNS];
 };
 
-#define MINIX_BIOCSETF		_IOW_BIG(2, struct minix_bpf_program)
+#define MINIX_BIOCSETF _IOW_BIG(2, struct minix_bpf_program)
 
 /* BIOCGDLTLIST: retrieve list of possible data link types. */
-#define MINIX_BPF_MAXDLT	256
+#define MINIX_BPF_MAXDLT 256
 
 struct minix_bpf_dltlist {
-	struct bpf_dltlist mbfl_dltlist;		/* MUST be first */
-	u_int mbfl_list[MINIX_BPF_MAXDLT];
+  struct bpf_dltlist mbfl_dltlist; /* MUST be first */
+  u_int mbfl_list[MINIX_BPF_MAXDLT];
 };
 
-#define MINIX_BIOCGDLTLIST	_IOWR('B', 119, struct minix_bpf_dltlist)
+#define MINIX_BIOCGDLTLIST _IOWR('B', 119, struct minix_bpf_dltlist)
 
 #endif /* !_MINIX_BPF_H */

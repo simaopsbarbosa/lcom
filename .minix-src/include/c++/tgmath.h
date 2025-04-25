@@ -26,4 +26,4 @@
 #pragma GCC system_header
 #endif
 
-#endif  // _LIBCPP_TGMATH_H
+#endif // _LIBCPP_TGMATH_H

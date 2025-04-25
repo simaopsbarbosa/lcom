@@ -47,34 +47,34 @@
 typedef uint16_t comp_t;
 
 struct acct {
-	char	  ac_comm[16];	/* command name */
-	comp_t	  ac_utime;	/* user time */
-	comp_t	  ac_stime;	/* system time */
-	comp_t	  ac_etime;	/* elapsed time */
-	time_t	  ac_btime;	/* starting time */
-	uid_t	  ac_uid;	/* user id */
-	gid_t	  ac_gid;	/* group id */
-	uint16_t  ac_mem;	/* average memory usage */
-	comp_t	  ac_io;	/* count of IO blocks */
-	dev_t	  ac_tty;	/* controlling tty */
+  char ac_comm[16]; /* command name */
+  comp_t ac_utime;  /* user time */
+  comp_t ac_stime;  /* system time */
+  comp_t ac_etime;  /* elapsed time */
+  time_t ac_btime;  /* starting time */
+  uid_t ac_uid;     /* user id */
+  gid_t ac_gid;     /* group id */
+  uint16_t ac_mem;  /* average memory usage */
+  comp_t ac_io;     /* count of IO blocks */
+  dev_t ac_tty;     /* controlling tty */
 
-#define	AFORK	0x01		/* fork'd but not exec'd */
-#define	ASU	0x02		/* used super-user permissions */
-#define	ACOMPAT	0x04		/* used compatibility mode */
-#define	ACORE	0x08		/* dumped core */
-#define	AXSIG	0x10		/* killed by a signal */
-	uint8_t   ac_flag;	/* accounting flags */
+#define AFORK 0x01   /* fork'd but not exec'd */
+#define ASU 0x02     /* used super-user permissions */
+#define ACOMPAT 0x04 /* used compatibility mode */
+#define ACORE 0x08   /* dumped core */
+#define AXSIG 0x10   /* killed by a signal */
+  uint8_t ac_flag;   /* accounting flags */
 };
 
 /*
  * 1/AHZ is the granularity of the data encoded in the comp_t fields.
  * This is not necessarily equal to hz.
  */
-#define	AHZ	64
+#define AHZ 64
 
 #ifdef _KERNEL
-void	acct_init(void);
-int	acct_process(struct lwp *);
+void acct_init(void);
+int acct_process(struct lwp *);
 #endif
 
 #endif /* !_SYS_ACCT_H_ */

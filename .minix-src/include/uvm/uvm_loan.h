@@ -36,8 +36,8 @@
  * flags for uvm_loan()
  */
 
-#define UVM_LOAN_TOANON		0x1		/* loan to anon */
-#define UVM_LOAN_TOPAGE		0x2		/* loan to page */
+#define UVM_LOAN_TOANON 0x1 /* loan to anon */
+#define UVM_LOAN_TOPAGE 0x2 /* loan to page */
 
 /*
  * loan prototypes
@@ -46,8 +46,7 @@
 void uvm_loan_init(void);
 int uvm_loan(struct vm_map *, vaddr_t, vsize_t, void *, int);
 void uvm_unloan(void *, int, int);
-int uvm_loanuobjpages(struct uvm_object *, voff_t, int,
-    struct vm_page **);
+int uvm_loanuobjpages(struct uvm_object *, voff_t, int, struct vm_page **);
 struct vm_page *uvm_loanbreak(struct vm_page *);
 int uvm_loanbreak_anon(struct vm_anon *, struct uvm_object *);
 

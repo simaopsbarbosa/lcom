@@ -81,11 +81,12 @@
  * => map must be locked by caller
  */
 
-#define UVM_MAP_CLIP_START(MAP,ENTRY,VA) { \
-	if ((VA) > (ENTRY)->start && (VA) < (ENTRY)->end) { \
-		uvm_map_clip_start(MAP,ENTRY,VA); \
-	} \
-}
+#define UVM_MAP_CLIP_START(MAP, ENTRY, VA)                                     \
+  {                                                                            \
+    if ((VA) > (ENTRY)->start && (VA) < (ENTRY)->end) {                        \
+      uvm_map_clip_start(MAP, ENTRY, VA);                                      \
+    }                                                                          \
+  }
 
 /*
  * UVM_MAP_CLIP_END: ensure that the entry ends at or before
@@ -94,28 +95,29 @@
  * => map must be locked by caller
  */
 
-#define UVM_MAP_CLIP_END(MAP,ENTRY,VA) { \
-	if ((VA) > (ENTRY)->start && (VA) < (ENTRY)->end) { \
-		uvm_map_clip_end(MAP,ENTRY,VA); \
-	} \
-}
+#define UVM_MAP_CLIP_END(MAP, ENTRY, VA)                                       \
+  {                                                                            \
+    if ((VA) > (ENTRY)->start && (VA) < (ENTRY)->end) {                        \
+      uvm_map_clip_end(MAP, ENTRY, VA);                                        \
+    }                                                                          \
+  }
 
 /*
  * extract flags
  */
-#define UVM_EXTRACT_REMOVE	0x01	/* remove mapping from old map */
-#define UVM_EXTRACT_CONTIG	0x02	/* try to keep it contig */
-#define UVM_EXTRACT_QREF	0x04	/* use quick refs */
-#define UVM_EXTRACT_FIXPROT	0x08	/* set prot to maxprot as we go */
-#define UVM_EXTRACT_RESERVED	0x10	/* caller did uvm_map_reserve() */
+#define UVM_EXTRACT_REMOVE 0x01   /* remove mapping from old map */
+#define UVM_EXTRACT_CONTIG 0x02   /* try to keep it contig */
+#define UVM_EXTRACT_QREF 0x04     /* use quick refs */
+#define UVM_EXTRACT_FIXPROT 0x08  /* set prot to maxprot as we go */
+#define UVM_EXTRACT_RESERVED 0x10 /* caller did uvm_map_reserve() */
 
 #endif /* _KERNEL */
 
-#include <sys/rbtree.h>
-#include <sys/pool.h>
-#include <sys/rwlock.h>
-#include <sys/mutex.h>
 #include <sys/condvar.h>
+#include <sys/mutex.h>
+#include <sys/pool.h>
+#include <sys/rbtree.h>
+#include <sys/rwlock.h>
 
 #include <uvm/uvm_anon.h>
 
@@ -126,36 +128,35 @@
  * Also included is control information for virtual copy operations.
  */
 struct vm_map_entry {
-	struct rb_node		rb_node;	/* tree information */
-	vsize_t			gap;		/* free space after */
-	vsize_t			maxgap;		/* space in subtree */
-	struct vm_map_entry	*prev;		/* previous entry */
-	struct vm_map_entry	*next;		/* next entry */
-	vaddr_t			start;		/* start address */
-	vaddr_t			end;		/* end address */
-	union {
-		struct uvm_object *uvm_obj;	/* uvm object */
-		struct vm_map	*sub_map;	/* belongs to another map */
-	} object;				/* object I point to */
-	voff_t			offset;		/* offset into object */
-	int			etype;		/* entry type */
-	vm_prot_t		protection;	/* protection code */
-	vm_prot_t		max_protection;	/* maximum protection */
-	vm_inherit_t		inheritance;	/* inheritance */
-	int			wired_count;	/* can be paged if == 0 */
-	struct vm_aref		aref;		/* anonymous overlay */
-	int			advice;		/* madvise advice */
-	uint32_t		map_attrib;	/* uvm-external map attributes */
+  struct rb_node rb_node;    /* tree information */
+  vsize_t gap;               /* free space after */
+  vsize_t maxgap;            /* space in subtree */
+  struct vm_map_entry *prev; /* previous entry */
+  struct vm_map_entry *next; /* next entry */
+  vaddr_t start;             /* start address */
+  vaddr_t end;               /* end address */
+  union {
+    struct uvm_object *uvm_obj; /* uvm object */
+    struct vm_map *sub_map;     /* belongs to another map */
+  } object;                     /* object I point to */
+  voff_t offset;                /* offset into object */
+  int etype;                    /* entry type */
+  vm_prot_t protection;         /* protection code */
+  vm_prot_t max_protection;     /* maximum protection */
+  vm_inherit_t inheritance;     /* inheritance */
+  int wired_count;              /* can be paged if == 0 */
+  struct vm_aref aref;          /* anonymous overlay */
+  int advice;                   /* madvise advice */
+  uint32_t map_attrib;          /* uvm-external map attributes */
 #define uvm_map_entry_stop_copy flags
-	u_int8_t		flags;		/* flags */
+  u_int8_t flags; /* flags */
 
-#define	UVM_MAP_KERNEL		0x01		/* kernel map entry */
-#define	UVM_MAP_STATIC		0x04		/* special static entries */
-#define	UVM_MAP_NOMERGE		0x08		/* this entry is not mergable */
-
+#define UVM_MAP_KERNEL 0x01  /* kernel map entry */
+#define UVM_MAP_STATIC 0x04  /* special static entries */
+#define UVM_MAP_NOMERGE 0x08 /* this entry is not mergable */
 };
 
-#define	VM_MAPENT_ISWIRED(entry)	((entry)->wired_count != 0)
+#define VM_MAPENT_ISWIRED(entry) ((entry)->wired_count != 0)
 
 /*
  *	Maps are doubly-linked lists of map entries, kept sorted
@@ -206,20 +207,20 @@ struct vm_map_entry {
  *					a "top down" manner.
  */
 struct vm_map {
-	struct pmap *		pmap;		/* Physical map */
-	krwlock_t		lock;		/* Non-intrsafe lock */
-	struct lwp *		busy;		/* LWP holding map busy */
-	kmutex_t		misc_lock;	/* Lock for ref_count, cv */
-	kcondvar_t		cv;		/* For signalling */
-	int			flags;		/* flags */
-	struct rb_tree		rb_tree;	/* Tree for entries */
-	struct vm_map_entry	header;		/* List of entries */
-	int			nentries;	/* Number of entries */
-	vsize_t			size;		/* virtual size */
-	int			ref_count;	/* Reference count */
-	struct vm_map_entry *	hint;		/* hint for quick lookups */
-	struct vm_map_entry *	first_free;	/* First free space hint */
-	unsigned int		timestamp;	/* Version number */
+  struct pmap *pmap;               /* Physical map */
+  krwlock_t lock;                  /* Non-intrsafe lock */
+  struct lwp *busy;                /* LWP holding map busy */
+  kmutex_t misc_lock;              /* Lock for ref_count, cv */
+  kcondvar_t cv;                   /* For signalling */
+  int flags;                       /* flags */
+  struct rb_tree rb_tree;          /* Tree for entries */
+  struct vm_map_entry header;      /* List of entries */
+  int nentries;                    /* Number of entries */
+  vsize_t size;                    /* virtual size */
+  int ref_count;                   /* Reference count */
+  struct vm_map_entry *hint;       /* hint for quick lookups */
+  struct vm_map_entry *first_free; /* First free space hint */
+  unsigned int timestamp;          /* Version number */
 };
 
 #if defined(_KERNEL)
@@ -228,26 +229,26 @@ struct vm_map {
 
 #endif /* defined(_KERNEL) */
 
-#define	VM_MAP_IS_KERNEL(map)	(vm_map_pmap(map) == pmap_kernel())
+#define VM_MAP_IS_KERNEL(map) (vm_map_pmap(map) == pmap_kernel())
 
 /* vm_map flags */
-#define	VM_MAP_PAGEABLE		0x01		/* ro: entries are pageable */
-#define	VM_MAP_WIREFUTURE	0x04		/* rw: wire future mappings */
-#define	VM_MAP_DYING		0x20		/* rw: map is being destroyed */
-#define	VM_MAP_TOPDOWN		0x40		/* ro: arrange map top-down */
-#define	VM_MAP_WANTVA		0x100		/* rw: want va */
+#define VM_MAP_PAGEABLE 0x01   /* ro: entries are pageable */
+#define VM_MAP_WIREFUTURE 0x04 /* rw: wire future mappings */
+#define VM_MAP_DYING 0x20      /* rw: map is being destroyed */
+#define VM_MAP_TOPDOWN 0x40    /* ro: arrange map top-down */
+#define VM_MAP_WANTVA 0x100    /* rw: want va */
 
 #ifdef _KERNEL
 struct uvm_map_args {
-	struct vm_map_entry *uma_prev;
+  struct vm_map_entry *uma_prev;
 
-	vaddr_t uma_start;
-	vsize_t uma_size;
+  vaddr_t uma_start;
+  vsize_t uma_size;
 
-	struct uvm_object *uma_uobj;
-	voff_t uma_uoffset;
+  struct uvm_object *uma_uobj;
+  voff_t uma_uoffset;
 
-	uvm_flag_t uma_flags;
+  uvm_flag_t uma_flags;
 };
 #endif /* _KERNEL */
 
@@ -260,83 +261,76 @@ struct uvm_map_args {
 #include <sys/proc.h>
 
 #ifdef PMAP_GROWKERNEL
-extern vaddr_t	uvm_maxkaddr;
+extern vaddr_t uvm_maxkaddr;
 #endif
 
 /*
  * protos: the following prototypes define the interface to vm_map
  */
 
-void		uvm_map_deallocate(struct vm_map *);
+void uvm_map_deallocate(struct vm_map *);
 
-int		uvm_map_willneed(struct vm_map *, vaddr_t, vaddr_t);
-int		uvm_map_clean(struct vm_map *, vaddr_t, vaddr_t, int);
-void		uvm_map_clip_start(struct vm_map *, struct vm_map_entry *,
-		    vaddr_t);
-void		uvm_map_clip_end(struct vm_map *, struct vm_map_entry *,
-		    vaddr_t);
-int		uvm_map_extract(struct vm_map *, vaddr_t, vsize_t,
-		    struct vm_map *, vaddr_t *, int);
-struct vm_map_entry *
-		uvm_map_findspace(struct vm_map *, vaddr_t, vsize_t,
-		    vaddr_t *, struct uvm_object *, voff_t, vsize_t, int);
-int		uvm_map_inherit(struct vm_map *, vaddr_t, vaddr_t,
-		    vm_inherit_t);
-int		uvm_map_advice(struct vm_map *, vaddr_t, vaddr_t, int);
-void		uvm_map_init(void);
-void		uvm_map_init_caches(void);
-bool		uvm_map_lookup_entry(struct vm_map *, vaddr_t,
-		    struct vm_map_entry **);
-void		uvm_map_reference(struct vm_map *);
-int		uvm_map_reserve(struct vm_map *, vsize_t, vaddr_t, vsize_t,
-		    vaddr_t *, uvm_flag_t);
-void		uvm_map_setup(struct vm_map *, vaddr_t, vaddr_t, int);
-int		uvm_map_submap(struct vm_map *, vaddr_t, vaddr_t,
-		    struct vm_map *);
-void		uvm_unmap1(struct vm_map *, vaddr_t, vaddr_t, int);
-#define	uvm_unmap(map, s, e)	uvm_unmap1((map), (s), (e), 0)
-void		uvm_unmap_detach(struct vm_map_entry *,int);
-void		uvm_unmap_remove(struct vm_map *, vaddr_t, vaddr_t,
-		    struct vm_map_entry **, int);
+int uvm_map_willneed(struct vm_map *, vaddr_t, vaddr_t);
+int uvm_map_clean(struct vm_map *, vaddr_t, vaddr_t, int);
+void uvm_map_clip_start(struct vm_map *, struct vm_map_entry *, vaddr_t);
+void uvm_map_clip_end(struct vm_map *, struct vm_map_entry *, vaddr_t);
+int uvm_map_extract(struct vm_map *, vaddr_t, vsize_t, struct vm_map *,
+                    vaddr_t *, int);
+struct vm_map_entry *uvm_map_findspace(struct vm_map *, vaddr_t, vsize_t,
+                                       vaddr_t *, struct uvm_object *, voff_t,
+                                       vsize_t, int);
+int uvm_map_inherit(struct vm_map *, vaddr_t, vaddr_t, vm_inherit_t);
+int uvm_map_advice(struct vm_map *, vaddr_t, vaddr_t, int);
+void uvm_map_init(void);
+void uvm_map_init_caches(void);
+bool uvm_map_lookup_entry(struct vm_map *, vaddr_t, struct vm_map_entry **);
+void uvm_map_reference(struct vm_map *);
+int uvm_map_reserve(struct vm_map *, vsize_t, vaddr_t, vsize_t, vaddr_t *,
+                    uvm_flag_t);
+void uvm_map_setup(struct vm_map *, vaddr_t, vaddr_t, int);
+int uvm_map_submap(struct vm_map *, vaddr_t, vaddr_t, struct vm_map *);
+void uvm_unmap1(struct vm_map *, vaddr_t, vaddr_t, int);
+#define uvm_unmap(map, s, e) uvm_unmap1((map), (s), (e), 0)
+void uvm_unmap_detach(struct vm_map_entry *, int);
+void uvm_unmap_remove(struct vm_map *, vaddr_t, vaddr_t, struct vm_map_entry **,
+                      int);
 
-int		uvm_map_prepare(struct vm_map *, vaddr_t, vsize_t,
-		    struct uvm_object *, voff_t, vsize_t, uvm_flag_t,
-		    struct uvm_map_args *);
-int		uvm_map_enter(struct vm_map *, const struct uvm_map_args *,
-		    struct vm_map_entry *);
+int uvm_map_prepare(struct vm_map *, vaddr_t, vsize_t, struct uvm_object *,
+                    voff_t, vsize_t, uvm_flag_t, struct uvm_map_args *);
+int uvm_map_enter(struct vm_map *, const struct uvm_map_args *,
+                  struct vm_map_entry *);
 
-int		uvm_mapent_trymerge(struct vm_map *,
-		    struct vm_map_entry *, int);
-#define	UVM_MERGE_COPYING	1
+int uvm_mapent_trymerge(struct vm_map *, struct vm_map_entry *, int);
+#define UVM_MERGE_COPYING 1
 
-bool		vm_map_starved_p(struct vm_map *);
+bool vm_map_starved_p(struct vm_map *);
 
 /*
  * VM map locking operations.
  */
 
-bool		vm_map_lock_try(struct vm_map *);
-void		vm_map_lock(struct vm_map *);
-void		vm_map_unlock(struct vm_map *);
-void		vm_map_unbusy(struct vm_map *);
-void		vm_map_lock_read(struct vm_map *);
-void		vm_map_unlock_read(struct vm_map *);
-void		vm_map_busy(struct vm_map *);
-bool		vm_map_locked_p(struct vm_map *);
+bool vm_map_lock_try(struct vm_map *);
+void vm_map_lock(struct vm_map *);
+void vm_map_unlock(struct vm_map *);
+void vm_map_unbusy(struct vm_map *);
+void vm_map_lock_read(struct vm_map *);
+void vm_map_unlock_read(struct vm_map *);
+void vm_map_busy(struct vm_map *);
+bool vm_map_locked_p(struct vm_map *);
 
-void		uvm_map_lock_entry(struct vm_map_entry *);
-void		uvm_map_unlock_entry(struct vm_map_entry *);
+void uvm_map_lock_entry(struct vm_map_entry *);
+void uvm_map_unlock_entry(struct vm_map_entry *);
 
 #endif /* _KERNEL */
 
 /*
  *	Functions implemented as macros
  */
-#define		vm_map_min(map)		((map)->header.end)
-#define		vm_map_max(map)		((map)->header.start)
-#define		vm_map_setmin(map, v)	((map)->header.end = (v))
-#define		vm_map_setmax(map, v)	((map)->header.start = (v))
+#define vm_map_min(map) ((map)->header.end)
+#define vm_map_max(map) ((map)->header.start)
+#define vm_map_setmin(map, v) ((map)->header.end = (v))
+#define vm_map_setmax(map, v) ((map)->header.start = (v))
 
-#define		vm_map_pmap(map)	((map)->pmap)
+#define vm_map_pmap(map) ((map)->pmap)
 
 #endif /* _UVM_UVM_MAP_H_ */

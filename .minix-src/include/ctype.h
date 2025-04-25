@@ -43,56 +43,56 @@
 #include <sys/featuretest.h>
 
 __BEGIN_DECLS
-int	isalnum(int);
-int	isalpha(int);
-int	iscntrl(int);
-int	isdigit(int);
-int	isgraph(int);
-int	islower(int);
-int	isprint(int);
-int	ispunct(int);
-int	isspace(int);
-int	isupper(int);
-int	isxdigit(int);
-int	tolower(int);
-int	toupper(int);
+int isalnum(int);
+int isalpha(int);
+int iscntrl(int);
+int isdigit(int);
+int isgraph(int);
+int islower(int);
+int isprint(int);
+int ispunct(int);
+int isspace(int);
+int isupper(int);
+int isxdigit(int);
+int tolower(int);
+int toupper(int);
 
 #if (_POSIX_C_SOURCE - 0) >= 200809L || defined(_NETBSD_SOURCE)
-#  ifndef __LOCALE_T_DECLARED
-typedef struct _locale		*locale_t;
-#  define __LOCALE_T_DECLARED
-#  endif
+#ifndef __LOCALE_T_DECLARED
+typedef struct _locale *locale_t;
+#define __LOCALE_T_DECLARED
+#endif
 
-int	isalnum_l(int, locale_t);
-int	isalpha_l(int, locale_t);
-int	isblank_l(int, locale_t);
-int	iscntrl_l(int, locale_t);
-int	isdigit_l(int, locale_t);
-int	isgraph_l(int, locale_t);
-int	islower_l(int, locale_t);
-int	isprint_l(int, locale_t);
-int	ispunct_l(int, locale_t);
-int	isspace_l(int, locale_t);
-int	isupper_l(int, locale_t);
-int	isxdigit_l(int, locale_t);
-int	tolower_l(int, locale_t);
-int	toupper_l(int, locale_t);
+int isalnum_l(int, locale_t);
+int isalpha_l(int, locale_t);
+int isblank_l(int, locale_t);
+int iscntrl_l(int, locale_t);
+int isdigit_l(int, locale_t);
+int isgraph_l(int, locale_t);
+int islower_l(int, locale_t);
+int isprint_l(int, locale_t);
+int ispunct_l(int, locale_t);
+int isspace_l(int, locale_t);
+int isupper_l(int, locale_t);
+int isxdigit_l(int, locale_t);
+int tolower_l(int, locale_t);
+int toupper_l(int, locale_t);
 #endif
 
 #if defined(_XOPEN_SOURCE) || defined(_NETBSD_SOURCE)
-int	isascii(int);
-int	toascii(int);
-int	_tolower(int);
-int	_toupper(int);
+int isascii(int);
+int toascii(int);
+int _tolower(int);
+int _toupper(int);
 #endif
 
-#if defined(_ISOC99_SOURCE) || (_POSIX_C_SOURCE - 0) > 200112L || \
+#if defined(_ISOC99_SOURCE) || (_POSIX_C_SOURCE - 0) > 200112L ||              \
     (_XOPEN_SOURCE - 0) > 600 || defined(_NETBSD_SOURCE)
-int	isblank(int);
+int isblank(int);
 #endif
 __END_DECLS
 
-#if defined(_NETBSD_SOURCE) && !defined(_CTYPE_NOINLINE) && \
+#if defined(_NETBSD_SOURCE) && !defined(_CTYPE_NOINLINE) &&                    \
     !defined(__cplusplus)
 #include <sys/ctype_inline.h>
 #else

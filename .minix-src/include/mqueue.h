@@ -3,7 +3,7 @@
 /*
  * Copyright (c) 2007, Mindaugas Rasiukevicius <rmind at NetBSD org>
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -39,22 +39,22 @@
 #include <sys/mqueue.h>
 
 __BEGIN_DECLS
-int	mq_close(mqd_t);
-int	mq_getattr(mqd_t, struct mq_attr *);
-int	mq_notify(mqd_t, const struct sigevent *);
-mqd_t	mq_open(const char *, int, ...);
-ssize_t	mq_receive(mqd_t, char *, size_t, unsigned *);
-int	mq_send(mqd_t, const char *, size_t, unsigned);
-int	mq_setattr(mqd_t, const struct mq_attr * __restrict,
-		    struct mq_attr * __restrict);
+int mq_close(mqd_t);
+int mq_getattr(mqd_t, struct mq_attr *);
+int mq_notify(mqd_t, const struct sigevent *);
+mqd_t mq_open(const char *, int, ...);
+ssize_t mq_receive(mqd_t, char *, size_t, unsigned *);
+int mq_send(mqd_t, const char *, size_t, unsigned);
+int mq_setattr(mqd_t, const struct mq_attr *__restrict,
+               struct mq_attr *__restrict);
 #ifndef __LIBC12_SOURCE__
-ssize_t	mq_timedreceive(mqd_t, char * __restrict, size_t,
-    unsigned * __restrict, const struct timespec * __restrict)
+ssize_t mq_timedreceive(mqd_t, char *__restrict, size_t, unsigned *__restrict,
+                        const struct timespec *__restrict)
     __RENAME(__mq_timedreceive50);
-int	mq_timedsend(mqd_t, const char *, size_t, unsigned,
-    const struct timespec *) __RENAME(__mq_timedsend50);
+int mq_timedsend(mqd_t, const char *, size_t, unsigned, const struct timespec *)
+    __RENAME(__mq_timedsend50);
 #endif
-int	mq_unlink(const char *);
+int mq_unlink(const char *);
 __END_DECLS
 
-#endif	/* _MQUEUE_H_ */
+#endif /* _MQUEUE_H_ */

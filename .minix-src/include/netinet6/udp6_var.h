@@ -68,54 +68,55 @@
  * UDP Kernel structures and variables.
  */
 
-#define	UDP6_STAT_IPACKETS	0	/* total input packets */
-#define	UDP6_STAT_HDROPS	1	/* packet shorter than header */
-#define	UDP6_STAT_BADSUM	2	/* checksum error */
-#define	UDP6_STAT_NOSUM		3	/* no checksum */
-#define	UDP6_STAT_BADLEN	4	/* data length larger than packet */
-#define	UDP6_STAT_NOPORT	5	/* no socket on port */
-#define	UDP6_STAT_NOPORTMCAST	6	/* of above, arrived as multicast */
-#define	UDP6_STAT_FULLSOCK	7	/* not delivered, input socket full */
-#define	UDP6_STAT_PCBCACHEMISS	8	/* input packets missing pcb cache */
-#define	UDP6_STAT_OPACKETS	9	/* total output packets */
+#define UDP6_STAT_IPACKETS 0     /* total input packets */
+#define UDP6_STAT_HDROPS 1       /* packet shorter than header */
+#define UDP6_STAT_BADSUM 2       /* checksum error */
+#define UDP6_STAT_NOSUM 3        /* no checksum */
+#define UDP6_STAT_BADLEN 4       /* data length larger than packet */
+#define UDP6_STAT_NOPORT 5       /* no socket on port */
+#define UDP6_STAT_NOPORTMCAST 6  /* of above, arrived as multicast */
+#define UDP6_STAT_FULLSOCK 7     /* not delivered, input socket full */
+#define UDP6_STAT_PCBCACHEMISS 8 /* input packets missing pcb cache */
+#define UDP6_STAT_OPACKETS 9     /* total output packets */
 
-#define	UDP6_NSTATS		10
+#define UDP6_NSTATS 10
 
 /*
  * Names for UDP6 sysctl objects
  */
-#define	UDP6CTL_SENDSPACE	1	/* default send buffer */
-#define	UDP6CTL_RECVSPACE	2	/* default recv buffer */
-#define	UDP6CTL_LOOPBACKCKSUM	3	/* do UDP checksum on loopback? */
-#define	UDP6CTL_STATS		4	/* udp6 statistics */
-#define	UDP6CTL_MAXID		5
+#define UDP6CTL_SENDSPACE 1     /* default send buffer */
+#define UDP6CTL_RECVSPACE 2     /* default recv buffer */
+#define UDP6CTL_LOOPBACKCKSUM 3 /* do UDP checksum on loopback? */
+#define UDP6CTL_STATS 4         /* udp6 statistics */
+#define UDP6CTL_MAXID 5
 
-#define UDP6CTL_NAMES { \
-	{ 0, 0 }, \
-	{ "sendspace", CTLTYPE_INT }, \
-	{ "recvspace", CTLTYPE_INT }, \
-	{ "do_loopback_cksum", CTLTYPE_INT }, \
-	{ "stats", CTLTYPE_STRUCT }, \
-}
+#define UDP6CTL_NAMES                                                          \
+  {                                                                            \
+      {0, 0},                                                                  \
+      {"sendspace", CTLTYPE_INT},                                              \
+      {"recvspace", CTLTYPE_INT},                                              \
+      {"do_loopback_cksum", CTLTYPE_INT},                                      \
+      {"stats", CTLTYPE_STRUCT},                                               \
+  }
 
 #ifdef _KERNEL
 
 extern const struct pr_usrreqs udp6_usrreqs;
 
-void	*udp6_ctlinput(int, const struct sockaddr *, void *);
-int	udp6_ctloutput(int, struct socket *, struct sockopt *);
-void	udp6_init(void);
-int	udp6_input(struct mbuf **, int *, int);
-int	udp6_output(struct in6pcb *, struct mbuf *, struct sockaddr_in6 *,
-    struct mbuf *, struct lwp *);
-int	udp6_sysctl(int *, u_int, void *, size_t *, void *, size_t);
-int	udp6_usrreq(struct socket *, int, struct mbuf *, struct mbuf *,
-    struct mbuf *, struct lwp *);
-int	udp6_realinput(int, struct sockaddr_in6 *, struct sockaddr_in6 *,
-    struct mbuf *, int);
-int	udp6_input_checksum(struct mbuf *, const struct udphdr *, int, int);
+void *udp6_ctlinput(int, const struct sockaddr *, void *);
+int udp6_ctloutput(int, struct socket *, struct sockopt *);
+void udp6_init(void);
+int udp6_input(struct mbuf **, int *, int);
+int udp6_output(struct in6pcb *, struct mbuf *, struct sockaddr_in6 *,
+                struct mbuf *, struct lwp *);
+int udp6_sysctl(int *, u_int, void *, size_t *, void *, size_t);
+int udp6_usrreq(struct socket *, int, struct mbuf *, struct mbuf *,
+                struct mbuf *, struct lwp *);
+int udp6_realinput(int, struct sockaddr_in6 *, struct sockaddr_in6 *,
+                   struct mbuf *, int);
+int udp6_input_checksum(struct mbuf *, const struct udphdr *, int, int);
 
-void	udp6_statinc(u_int);
+void udp6_statinc(u_int);
 #endif /* _KERNEL */
 
 #endif /* !_NETINET6_UDP6_VAR_H_ */

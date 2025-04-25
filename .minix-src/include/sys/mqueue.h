@@ -3,7 +3,7 @@
 /*
  * Copyright (c) 2007-2009 Mindaugas Rasiukevicius <rmind at NetBSD org>
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -30,16 +30,16 @@
 #define _SYS_MQUEUE_H_
 
 /* Maximal number of mqueue descriptors, that process could open */
-#define	MQ_OPEN_MAX		512
+#define MQ_OPEN_MAX 512
 
 /* Maximal priority of the message */
-#define	MQ_PRIO_MAX		32
+#define MQ_PRIO_MAX 32
 
 struct mq_attr {
-	long	mq_flags;	/* Flags of message queue */
-	long	mq_maxmsg;	/* Maximum number of messages */
-	long	mq_msgsize;	/* Maximum size of the message */
-	long	mq_curmsgs;	/* Count of the queued messages */
+  long mq_flags;   /* Flags of message queue */
+  long mq_maxmsg;  /* Maximum number of messages */
+  long mq_msgsize; /* Maximum size of the message */
+  long mq_curmsgs; /* Count of the queued messages */
 };
 
 /* Internal kernel data */
@@ -47,10 +47,10 @@ struct mq_attr {
 
 #include <sys/condvar.h>
 #include <sys/mutex.h>
+#include <sys/param.h>
 #include <sys/queue.h>
 #include <sys/selinfo.h>
 #include <sys/types.h>
-#include <sys/param.h>
 
 /*
  * Flags below are used in mq_flags for internal purposes.
@@ -58,64 +58,64 @@ struct mq_attr {
  */
 
 /* Message queue is unlinked */
-#define	MQ_UNLINKED		0x10000000
+#define MQ_UNLINKED 0x10000000
 /* There are receive-waiters */
-#define	MQ_RECEIVE		0x20000000
+#define MQ_RECEIVE 0x20000000
 
 /* Maximal length of mqueue name */
-#define	MQ_NAMELEN		(KERNEL_NAME_MAX + 1)
+#define MQ_NAMELEN (KERNEL_NAME_MAX + 1)
 
 /* Default size of the message */
-#define	MQ_DEF_MSGSIZE		1024
+#define MQ_DEF_MSGSIZE 1024
 
 /* Size/bits and index of reserved queue */
-#define	MQ_PQSIZE		32
-#define	MQ_PQRESQ		0
+#define MQ_PQSIZE 32
+#define MQ_PQRESQ 0
 
 /* Structure of the message queue. */
 typedef struct mqueue {
-	char *			mq_name;
-	kmutex_t		mq_mtx;
-	kcondvar_t		mq_send_cv;
-	kcondvar_t		mq_recv_cv;
-	struct mq_attr		mq_attrib;
-	/* Notification */
-	struct selinfo		mq_rsel;
-	struct selinfo		mq_wsel;
-	struct sigevent		mq_sig_notify;
-	struct proc *		mq_notify_proc;
-	/* Permissions */
-	mode_t			mq_mode;
-	uid_t			mq_euid;
-	gid_t			mq_egid;
-	/* Reference counter, queue array and bitmap */
-	u_int			mq_refcnt;
-	TAILQ_HEAD(, mq_msg)	mq_head[1 + MQ_PQSIZE];
-	uint32_t		mq_bitmap;
-	/* Entry of the global list */
-	LIST_ENTRY(mqueue)	mq_list;
-	/* Time stamps */
-	struct timespec		mq_atime;
-	struct timespec		mq_mtime;
-	struct timespec		mq_btime;
+  char *mq_name;
+  kmutex_t mq_mtx;
+  kcondvar_t mq_send_cv;
+  kcondvar_t mq_recv_cv;
+  struct mq_attr mq_attrib;
+  /* Notification */
+  struct selinfo mq_rsel;
+  struct selinfo mq_wsel;
+  struct sigevent mq_sig_notify;
+  struct proc *mq_notify_proc;
+  /* Permissions */
+  mode_t mq_mode;
+  uid_t mq_euid;
+  gid_t mq_egid;
+  /* Reference counter, queue array and bitmap */
+  u_int mq_refcnt;
+  TAILQ_HEAD(, mq_msg) mq_head[1 + MQ_PQSIZE];
+  uint32_t mq_bitmap;
+  /* Entry of the global list */
+  LIST_ENTRY(mqueue) mq_list;
+  /* Time stamps */
+  struct timespec mq_atime;
+  struct timespec mq_mtime;
+  struct timespec mq_btime;
 } mqueue_t;
 
 /* Structure of the message. */
 typedef struct mq_msg {
-	TAILQ_ENTRY(mq_msg)	msg_queue;
-	size_t			msg_len;
-	u_int			msg_prio;
-	uint8_t			msg_ptr[1];
+  TAILQ_ENTRY(mq_msg) msg_queue;
+  size_t msg_len;
+  u_int msg_prio;
+  uint8_t msg_ptr[1];
 } mq_msg_t;
 
 /* Prototypes */
-void	mqueue_print_list(void (*pr)(const char *, ...) __printflike(1, 2));
-int	mq_send1(mqd_t, const char *, size_t, u_int, struct timespec *);
-int	mq_recv1(mqd_t, void *, size_t, u_int *, struct timespec *, ssize_t *);
-int	mqueue_get(mqd_t mqd, int fflag, mqueue_t **mqret);
-int	mq_handle_open(struct lwp *l, const char *, int, mode_t,
-	    struct mq_attr*, register_t *retval);
+void mqueue_print_list(void (*pr)(const char *, ...) __printflike(1, 2));
+int mq_send1(mqd_t, const char *, size_t, u_int, struct timespec *);
+int mq_recv1(mqd_t, void *, size_t, u_int *, struct timespec *, ssize_t *);
+int mqueue_get(mqd_t mqd, int fflag, mqueue_t **mqret);
+int mq_handle_open(struct lwp *l, const char *, int, mode_t, struct mq_attr *,
+                   register_t *retval);
 
-#endif	/* _KERNEL */
+#endif /* _KERNEL */
 
-#endif	/* _SYS_MQUEUE_H_ */
+#endif /* _SYS_MQUEUE_H_ */

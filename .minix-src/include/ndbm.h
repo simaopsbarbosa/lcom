@@ -35,54 +35,54 @@
  */
 
 #ifndef _NDBM_H_
-#define	_NDBM_H_
+#define _NDBM_H_
 
+#include <db.h>
+#include <stdint.h>
 #include <sys/cdefs.h>
 #include <sys/featuretest.h>
-#include <stdint.h>
-#include <db.h>
 
 #if defined(_NETBSD_SOURCE)
 /* Map dbm interface onto db(3). */
-#define DBM_RDONLY	O_RDONLY
+#define DBM_RDONLY O_RDONLY
 #endif
 
 /* Flags to dbm_store(). */
-#define DBM_INSERT      0
-#define DBM_REPLACE     1
+#define DBM_INSERT 0
+#define DBM_REPLACE 1
 
 #if defined(_NETBSD_SOURCE)
 /*
  * The db(3) support for ndbm(3) always appends this suffix to the
  * file name to avoid overwriting the user's original database.
  */
-#define	DBM_SUFFIX	".db"
+#define DBM_SUFFIX ".db"
 #endif
 
 typedef struct {
-	void	*dptr;
-	size_t	 dsize;		/* XPG4.2 */
+  void *dptr;
+  size_t dsize; /* XPG4.2 */
 } datum;
 
 typedef DB DBM;
 #if defined(_NETBSD_SOURCE)
-#define	dbm_pagfno(a)	DBM_PAGFNO_NOT_AVAILABLE
+#define dbm_pagfno(a) DBM_PAGFNO_NOT_AVAILABLE
 #endif
 
 __BEGIN_DECLS
-void	 dbm_close(DBM *);
-DBM	*dbm_open(const char *, int, mode_t);
-int	 dbm_error(DBM *);
-int	 dbm_clearerr(DBM *);
+void dbm_close(DBM *);
+DBM *dbm_open(const char *, int, mode_t);
+int dbm_error(DBM *);
+int dbm_clearerr(DBM *);
 #if defined(_NETBSD_SOURCE)
-int	 dbm_dirfno(DBM *);
+int dbm_dirfno(DBM *);
 #endif
 #ifndef __LIBC12_SOURCE__
-int	 dbm_delete(DBM *, datum)		__RENAME(__dbm_delete13);
-datum	 dbm_fetch(DBM *, datum)		__RENAME(__dbm_fetch13);
-datum	 dbm_firstkey(DBM *)			__RENAME(__dbm_firstkey13);
-datum	 dbm_nextkey(DBM *)			__RENAME(__dbm_nextkey13);
-int	 dbm_store(DBM *, datum, datum, int)	__RENAME(__dbm_store13);
+int dbm_delete(DBM *, datum) __RENAME(__dbm_delete13);
+datum dbm_fetch(DBM *, datum) __RENAME(__dbm_fetch13);
+datum dbm_firstkey(DBM *) __RENAME(__dbm_firstkey13);
+datum dbm_nextkey(DBM *) __RENAME(__dbm_nextkey13);
+int dbm_store(DBM *, datum, datum, int) __RENAME(__dbm_store13);
 #endif
 __END_DECLS
 

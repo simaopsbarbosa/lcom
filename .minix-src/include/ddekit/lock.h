@@ -7,7 +7,7 @@ struct ddekit_lock;
 typedef struct ddekit_lock *ddekit_lock_t;
 
 /* Initialize a DDEKit unlocked lock. */
-#define ddekit_lock_init	ddekit_lock_init_unlocked
+#define ddekit_lock_init ddekit_lock_init_unlocked
 
 /* Initialize a DDEKit unlocked lock. */
 void ddekit_lock_init_unlocked(ddekit_lock_t *mtx);

@@ -53,29 +53,29 @@
 /*
  * Message types.
  */
-#define KGDB_MEM_R	'm'
-#define KGDB_MEM_W	'M'
-#define KGDB_REG_R	'g'
-#define KGDB_REG_W	'G'
-#define KGDB_CONT	'c'
-#define KGDB_STEP	's'
-#define KGDB_KILL	'k'
-#define KGDB_DETACH	'D'
-#define KGDB_SIGNAL	'?'
-#define KGDB_DEBUG	'd'
+#define KGDB_MEM_R 'm'
+#define KGDB_MEM_W 'M'
+#define KGDB_REG_R 'g'
+#define KGDB_REG_W 'G'
+#define KGDB_CONT 'c'
+#define KGDB_STEP 's'
+#define KGDB_KILL 'k'
+#define KGDB_DETACH 'D'
+#define KGDB_SIGNAL '?'
+#define KGDB_DEBUG 'd'
 
 /*
  * start of frame/end of frame
  */
-#define KGDB_START	'$'
-#define KGDB_END	'#'
-#define KGDB_GOODP	'+'
-#define KGDB_BADP	'-'
+#define KGDB_START '$'
+#define KGDB_END '#'
+#define KGDB_GOODP '+'
+#define KGDB_BADP '-'
 
-#ifdef	_KERNEL
+#ifdef _KERNEL
 
-#include <ddb/db_run.h>
 #include <ddb/db_access.h>
+#include <ddb/db_run.h>
 
 /*
  * Functions and variables exported from kgdb_stub.c
@@ -100,5 +100,5 @@ void kgdb_entry_notice(int, db_regs_t *);
 void kgdb_getregs(db_regs_t *, kgdb_reg_t *);
 void kgdb_setregs(db_regs_t *, kgdb_reg_t *);
 
-#endif	/* _KERNEL */
+#endif /* _KERNEL */
 #endif /* !_SYS_KGDB_H_ */

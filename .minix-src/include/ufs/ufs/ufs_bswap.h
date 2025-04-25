@@ -36,59 +36,38 @@
 
 /* Macros to access UFS flags */
 #ifdef FFS_EI
-#define	UFS_MPNEEDSWAP(ump)	((ump)->um_flags & UFS_NEEDSWAP)
-#define UFS_FSNEEDSWAP(fs)	((fs)->fs_flags & FS_SWAPPED)
-#define	UFS_IPNEEDSWAP(ip)	UFS_MPNEEDSWAP((ip)->i_ump)
+#define UFS_MPNEEDSWAP(ump) ((ump)->um_flags & UFS_NEEDSWAP)
+#define UFS_FSNEEDSWAP(fs) ((fs)->fs_flags & FS_SWAPPED)
+#define UFS_IPNEEDSWAP(ip) UFS_MPNEEDSWAP((ip)->i_ump)
 #else
-#define	UFS_MPNEEDSWAP(ump)	(0)
-#define UFS_FSNEEDSWAP(fs)	(0)
-#define	UFS_IPNEEDSWAP(ip)	(0)
+#define UFS_MPNEEDSWAP(ump) (0)
+#define UFS_FSNEEDSWAP(fs) (0)
+#define UFS_IPNEEDSWAP(ip) (0)
 #endif
 
 #if !defined(_KERNEL) || defined(FFS_EI)
 /* inlines for access to swapped data */
-static inline u_int16_t
-ufs_rw16(uint16_t a, int ns)
-{
-	return ((ns) ? bswap16(a) : (a));
+static inline u_int16_t ufs_rw16(uint16_t a, int ns) {
+  return ((ns) ? bswap16(a) : (a));
 }
 
-static inline u_int32_t
-ufs_rw32(uint32_t a, int ns)
-{
-	return ((ns) ? bswap32(a) : (a));
+static inline u_int32_t ufs_rw32(uint32_t a, int ns) {
+  return ((ns) ? bswap32(a) : (a));
 }
 
-static inline u_int64_t
-ufs_rw64(uint64_t a, int ns)
-{
-	return ((ns) ? bswap64(a) : (a));
+static inline u_int64_t ufs_rw64(uint64_t a, int ns) {
+  return ((ns) ? bswap64(a) : (a));
 }
 #else
-static inline u_int16_t
-ufs_rw16(uint16_t a, int ns)
-{
-	return a;
-}
+static inline u_int16_t ufs_rw16(uint16_t a, int ns) { return a; }
 
-static inline u_int32_t
-ufs_rw32(uint32_t a, int ns)
-{
-	return a;
-}
+static inline u_int32_t ufs_rw32(uint32_t a, int ns) { return a; }
 
-static inline u_int64_t
-ufs_rw64(uint64_t a, int ns)
-{
-	return a;
-}
+static inline u_int64_t ufs_rw64(uint64_t a, int ns) { return a; }
 #endif
 
-#define ufs_add16(a, b, ns) \
-	(a) = ufs_rw16(ufs_rw16((a), (ns)) + (b), (ns))
-#define ufs_add32(a, b, ns) \
-	(a) = ufs_rw32(ufs_rw32((a), (ns)) + (b), (ns))
-#define ufs_add64(a, b, ns) \
-	(a) = ufs_rw64(ufs_rw64((a), (ns)) + (b), (ns))
+#define ufs_add16(a, b, ns) (a) = ufs_rw16(ufs_rw16((a), (ns)) + (b), (ns))
+#define ufs_add32(a, b, ns) (a) = ufs_rw32(ufs_rw32((a), (ns)) + (b), (ns))
+#define ufs_add64(a, b, ns) (a) = ufs_rw64(ufs_rw64((a), (ns)) + (b), (ns))
 
 #endif /* !_UFS_UFS_BSWAP_H_ */

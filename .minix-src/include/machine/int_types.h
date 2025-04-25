@@ -31,8 +31,8 @@
  *	from: @(#)types.h	7.5 (Berkeley) 3/9/91
  */
 
-#ifndef	_I386_INT_TYPES_H_
-#define	_I386_INT_TYPES_H_
+#ifndef _I386_INT_TYPES_H_
+#define _I386_INT_TYPES_H_
 
 #ifdef __UINTPTR_TYPE__
 #include <sys/common_int_types.h>
@@ -46,31 +46,31 @@
 
 /* 7.18.1.1 Exact-width integer types */
 
-typedef	signed char		 __int8_t;
-typedef	unsigned char		__uint8_t;
-typedef	short int		__int16_t;
-typedef	unsigned short int     __uint16_t;
-typedef	int			__int32_t;
-typedef	unsigned int	       __uint32_t;
+typedef signed char __int8_t;
+typedef unsigned char __uint8_t;
+typedef short int __int16_t;
+typedef unsigned short int __uint16_t;
+typedef int __int32_t;
+typedef unsigned int __uint32_t;
 #ifdef __COMPILER_INT64__
-typedef	__COMPILER_INT64__	__int64_t;
-typedef	__COMPILER_UINT64__    __uint64_t;
+typedef __COMPILER_INT64__ __int64_t;
+typedef __COMPILER_UINT64__ __uint64_t;
 #else
 /* LONGLONG */
-typedef	long long int		__int64_t;
+typedef long long int __int64_t;
 /* LONGLONG */
-typedef	unsigned long long int __uint64_t;
+typedef unsigned long long int __uint64_t;
 #endif
 
 #if !defined(__minix)
-#define	__BIT_TYPES_DEFINED__
+#define __BIT_TYPES_DEFINED__
 #endif /* !defined(__minix) */
 
 /* 7.18.1.4 Integer types capable of holding object pointers */
 
-typedef	int		       __intptr_t;
-typedef	unsigned int	      __uintptr_t;
+typedef int __intptr_t;
+typedef unsigned int __uintptr_t;
 
 #endif
 
-#endif	/* !_I386_INT_TYPES_H_ */
+#endif /* !_I386_INT_TYPES_H_ */

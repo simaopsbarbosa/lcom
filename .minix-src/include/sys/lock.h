@@ -65,11 +65,11 @@
  *	@(#)lock.h	8.12 (Berkeley) 5/19/95
  */
 
-#ifndef	_SYS_LOCK_H_
-#define	_SYS_LOCK_H_
+#ifndef _SYS_LOCK_H_
+#define _SYS_LOCK_H_
 
-#include <sys/stdint.h>
 #include <sys/mutex.h>
+#include <sys/stdint.h>
 
 #include <machine/lock.h>
 
@@ -79,34 +79,34 @@
  * From <machine/lock.h>.
  */
 #ifndef SPINLOCK_SPIN_HOOK
-#define	SPINLOCK_SPIN_HOOK
+#define SPINLOCK_SPIN_HOOK
 #endif
 #ifndef SPINLOCK_BACKOFF_HOOK
-#define	SPINLOCK_BACKOFF_HOOK		nullop(NULL)
+#define SPINLOCK_BACKOFF_HOOK nullop(NULL)
 #endif
-#ifndef	SPINLOCK_BACKOFF_MIN
-#define	SPINLOCK_BACKOFF_MIN	4
+#ifndef SPINLOCK_BACKOFF_MIN
+#define SPINLOCK_BACKOFF_MIN 4
 #endif
-#ifndef	SPINLOCK_BACKOFF_MAX
-#define	SPINLOCK_BACKOFF_MAX	128
+#ifndef SPINLOCK_BACKOFF_MAX
+#define SPINLOCK_BACKOFF_MAX 128
 #endif
 
-#define	SPINLOCK_BACKOFF(count)					\
-do {								\
-	int __i;						\
-	for (__i = (count); __i != 0; __i--) {			\
-		SPINLOCK_BACKOFF_HOOK;				\
-	}							\
-	if ((count) < SPINLOCK_BACKOFF_MAX)			\
-		(count) += (count);				\
-} while (/* CONSTCOND */ 0);
+#define SPINLOCK_BACKOFF(count)                                                \
+  do {                                                                         \
+    int __i;                                                                   \
+    for (__i = (count); __i != 0; __i--) {                                     \
+      SPINLOCK_BACKOFF_HOOK;                                                   \
+    }                                                                          \
+    if ((count) < SPINLOCK_BACKOFF_MAX)                                        \
+      (count) += (count);                                                      \
+  } while (/* CONSTCOND */ 0);
 
-#define	SPINLOCK_RUN_HOOK(count)	((count) >= SPINLOCK_BACKOFF_MAX)
+#define SPINLOCK_RUN_HOOK(count) ((count) >= SPINLOCK_BACKOFF_MAX)
 
 #ifdef LOCKDEBUG
-#define	SPINLOCK_SPINOUT(spins)		((spins)++ > 0x0fffffff)
+#define SPINLOCK_SPINOUT(spins) ((spins)++ > 0x0fffffff)
 #else
-#define	SPINLOCK_SPINOUT(spins)		((void)(spins), 0)
+#define SPINLOCK_SPINOUT(spins) ((void)(spins), 0)
 #endif
 
 extern __cpu_simple_lock_t kernel_lock[];

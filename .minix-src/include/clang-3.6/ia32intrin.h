@@ -1,4 +1,5 @@
-/* ===-------- ia32intrin.h ---------------------------------------------------===
+/* ===-------- ia32intrin.h
+ *---------------------------------------------------===
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -29,70 +30,66 @@
 #define __IA32INTRIN_H
 
 #ifdef __x86_64__
-static __inline__ unsigned long long __attribute__((__always_inline__, __nodebug__))
-__readeflags(void)
-{
+static __inline__ unsigned long long
+    __attribute__((__always_inline__, __nodebug__))
+    __readeflags(void) {
   unsigned long long __res = 0;
-  __asm__ __volatile__ ("pushf\n\t"
-                        "popq %0\n"
-                        :"=r"(__res)
-                        :
-                        :
-                       );
+  __asm__ __volatile__("pushf\n\t"
+                       "popq %0\n"
+                       : "=r"(__res)
+                       :
+                       :);
   return __res;
 }
 
 static __inline__ void __attribute__((__always_inline__, __nodebug__))
-__writeeflags(unsigned long long __f)
-{
-  __asm__ __volatile__ ("pushq %0\n\t"
-                        "popf\n"
-                        :
-                        :"r"(__f)
-                        :"flags"
-                       );
+__writeeflags(unsigned long long __f) {
+  __asm__ __volatile__("pushq %0\n\t"
+                       "popf\n"
+                       :
+                       : "r"(__f)
+                       : "flags");
 }
 
-#else /* !__x86_64__ */
+#else  /* !__x86_64__ */
 static __inline__ unsigned int __attribute__((__always_inline__, __nodebug__))
-__readeflags(void)
-{
+__readeflags(void) {
   unsigned int __res = 0;
-  __asm__ __volatile__ ("pushf\n\t"
-                        "popl %0\n"
-                        :"=r"(__res)
-                        :
-                        :
-                       );
+  __asm__ __volatile__("pushf\n\t"
+                       "popl %0\n"
+                       : "=r"(__res)
+                       :
+                       :);
   return __res;
 }
 
 static __inline__ void __attribute__((__always_inline__, __nodebug__))
-__writeeflags(unsigned int __f)
-{
-  __asm__ __volatile__ ("pushl %0\n\t"
-                        "popf\n"
-                        :
-                        :"r"(__f)
-                        :"flags"
-                       );
+__writeeflags(unsigned int __f) {
+  __asm__ __volatile__("pushl %0\n\t"
+                       "popf\n"
+                       :
+                       : "r"(__f)
+                       : "flags");
 }
 #endif /* !__x86_64__ */
 
-static __inline__ unsigned long long __attribute__((__always_inline__, __nodebug__))
-__rdpmc(int __A) {
+static __inline__ unsigned long long
+    __attribute__((__always_inline__, __nodebug__))
+    __rdpmc(int __A) {
   return __builtin_ia32_rdpmc(__A);
 }
 
 /* __rdtsc */
-static __inline__ unsigned long long __attribute__((__always_inline__, __nodebug__))
-__rdtsc(void) {
+static __inline__ unsigned long long
+    __attribute__((__always_inline__, __nodebug__))
+    __rdtsc(void) {
   return __builtin_ia32_rdtsc();
 }
 
 /* __rdtscp */
-static __inline__ unsigned long long __attribute__((__always_inline__, __nodebug__))
-__rdtscp(unsigned int *__A) {
+static __inline__ unsigned long long
+    __attribute__((__always_inline__, __nodebug__))
+    __rdtscp(unsigned int *__A) {
   return __builtin_ia32_rdtscp(__A);
 }
 

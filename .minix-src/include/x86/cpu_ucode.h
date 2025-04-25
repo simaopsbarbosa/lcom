@@ -14,7 +14,7 @@
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- *      
+ *
  * THIS SOFTWARE IS PROVIDED BY THE NETBSD FOUNDATION, INC. AND CONTRIBUTORS
  * ``AS IS'' AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
  * TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
@@ -24,7 +24,7 @@
  * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
  * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
  * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
- * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE  
+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
@@ -33,19 +33,19 @@
 
 #define CPU_UCODE_LOADER_AMD 0
 struct cpu_ucode_version_amd {
-	uint64_t version;
+  uint64_t version;
 };
 
 #define CPU_UCODE_LOADER_INTEL1 1
 struct cpu_ucode_version_intel1 {
-	uint32_t ucodeversion;
-	int platformid;
+  uint32_t ucodeversion;
+  int platformid;
 };
 
 #ifdef _KERNEL
+#include <dev/firmload.h>
 #include <sys/cpu.h>
 #include <sys/cpuio.h>
-#include <dev/firmload.h>
 
 int cpu_ucode_amd_get_version(struct cpu_ucode_version *);
 #ifdef COMPAT_60
@@ -60,29 +60,29 @@ int cpu_ucode_intel_apply(struct cpu_ucode_softc *, int);
 #endif /* _KERNEL */
 
 struct intel1_ucode_header {
-	uint32_t	uh_header_ver;
-	uint32_t	uh_rev;
-	uint32_t	uh_date;
-	uint32_t	uh_signature;
-	uint32_t	uh_checksum;
-	uint32_t	uh_loader_rev;
-	uint32_t	uh_proc_flags;
-	uint32_t	uh_data_size;
-	uint32_t	uh_total_size;
-	uint32_t	uh_reserved[3];
+  uint32_t uh_header_ver;
+  uint32_t uh_rev;
+  uint32_t uh_date;
+  uint32_t uh_signature;
+  uint32_t uh_checksum;
+  uint32_t uh_loader_rev;
+  uint32_t uh_proc_flags;
+  uint32_t uh_data_size;
+  uint32_t uh_total_size;
+  uint32_t uh_reserved[3];
 };
 
 struct intel1_ucode_proc_signature {
-	uint32_t	ups_signature;
-	uint32_t	ups_proc_flags;
-	uint32_t	ups_checksum;
+  uint32_t ups_signature;
+  uint32_t ups_proc_flags;
+  uint32_t ups_checksum;
 };
 
 struct intel1_ucode_ext_table {
-	uint32_t	uet_count;
-	uint32_t	uet_checksum;
-	uint32_t	uet_reserved[3];
-	struct intel1_ucode_proc_signature uet_proc_sig[1];
+  uint32_t uet_count;
+  uint32_t uet_checksum;
+  uint32_t uet_reserved[3];
+  struct intel1_ucode_proc_signature uet_proc_sig[1];
 };
 
 #endif

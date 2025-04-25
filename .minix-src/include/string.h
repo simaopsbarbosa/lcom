@@ -32,12 +32,12 @@
  */
 
 #ifndef _STRING_H_
-#define	_STRING_H_
+#define _STRING_H_
 #include <machine/ansi.h>
 
-#ifdef	_BSD_SIZE_T_
-typedef	_BSD_SIZE_T_	size_t;
-#undef	_BSD_SIZE_T_
+#ifdef _BSD_SIZE_T_
+typedef _BSD_SIZE_T_ size_t;
+#undef _BSD_SIZE_T_
 #endif
 
 #include <sys/null.h>
@@ -46,44 +46,44 @@ typedef	_BSD_SIZE_T_	size_t;
 #include <sys/featuretest.h>
 
 __BEGIN_DECLS
-void	*memchr(const void *, int, size_t);
-int	 memcmp(const void *, const void *, size_t);
-void	*memcpy(void * __restrict, const void * __restrict, size_t);
-void	*memmove(void *, const void *, size_t);
-void	*memset(void *, int, size_t);
-char	*strcat(char * __restrict, const char * __restrict);
-char	*strchr(const char *, int);
-int	 strcmp(const char *, const char *);
-int	 strcoll(const char *, const char *);
-char	*strcpy(char * __restrict, const char * __restrict);
-size_t	 strcspn(const char *, const char *);
+void *memchr(const void *, int, size_t);
+int memcmp(const void *, const void *, size_t);
+void *memcpy(void *__restrict, const void *__restrict, size_t);
+void *memmove(void *, const void *, size_t);
+void *memset(void *, int, size_t);
+char *strcat(char *__restrict, const char *__restrict);
+char *strchr(const char *, int);
+int strcmp(const char *, const char *);
+int strcoll(const char *, const char *);
+char *strcpy(char *__restrict, const char *__restrict);
+size_t strcspn(const char *, const char *);
 __aconst char *strerror(int);
-size_t	 strlen(const char *);
-char	*strncat(char * __restrict, const char * __restrict, size_t);
-int	 strncmp(const char *, const char *, size_t);
-char	*strncpy(char * __restrict, const char * __restrict, size_t);
-char	*strpbrk(const char *, const char *);
-char	*strrchr(const char *, int);
-size_t	 strspn(const char *, const char *);
-char	*strstr(const char *, const char *);
-char	*strtok(char * __restrict, const char * __restrict);
-#if (_POSIX_C_SOURCE - 0 >= 199506L) || (_XOPEN_SOURCE - 0 >= 500) || \
+size_t strlen(const char *);
+char *strncat(char *__restrict, const char *__restrict, size_t);
+int strncmp(const char *, const char *, size_t);
+char *strncpy(char *__restrict, const char *__restrict, size_t);
+char *strpbrk(const char *, const char *);
+char *strrchr(const char *, int);
+size_t strspn(const char *, const char *);
+char *strstr(const char *, const char *);
+char *strtok(char *__restrict, const char *__restrict);
+#if (_POSIX_C_SOURCE - 0 >= 199506L) || (_XOPEN_SOURCE - 0 >= 500) ||          \
     defined(_REENTRANT) || defined(_NETBSD_SOURCE)
-char	*strtok_r(char *, const char *, char **);
-int	 strerror_r(int, char *, size_t);
+char *strtok_r(char *, const char *, char **);
+int strerror_r(int, char *, size_t);
 #endif /* _POSIX_C_SOURCE >= 199506 || XOPEN_SOURCE >= 500 || ... */
-size_t	 strxfrm(char * __restrict, const char * __restrict, size_t);
+size_t strxfrm(char *__restrict, const char *__restrict, size_t);
 
 #if defined(_XOPEN_SOURCE) || defined(_NETBSD_SOURCE)
-void	*memccpy(void *, const void *, int, size_t);
-char	*strdup(const char *);
+void *memccpy(void *, const void *, int, size_t);
+char *strdup(const char *);
 #endif
 
-#if (_POSIX_C_SOURCE - 0 >= 200809L) || (_XOPEN_SOURCE - 0 >= 700) || \
+#if (_POSIX_C_SOURCE - 0 >= 200809L) || (_XOPEN_SOURCE - 0 >= 700) ||          \
     defined(_NETBSD_SOURCE)
-char	*stpcpy(char * __restrict, const char * __restrict);
-char	*stpncpy(char * __restrict, const char * __restrict, size_t);
-size_t	strnlen(const char *, size_t);
+char *stpcpy(char *__restrict, const char *__restrict);
+char *stpncpy(char *__restrict, const char *__restrict, size_t);
+size_t strnlen(const char *, size_t);
 #ifndef __STRSIGNAL_DECLARED
 #define __STRSIGNAL_DECLARED
 /* also in unistd.h */
@@ -93,30 +93,30 @@ __aconst char *strsignal(int);
 __END_DECLS
 
 #if defined(_NETBSD_SOURCE)
-#include <strings.h>		/* for backwards-compatibilty */
+#include <strings.h> /* for backwards-compatibilty */
 __BEGIN_DECLS
-void	*memmem(const void *, size_t, const void *, size_t);
-char	*strcasestr(const char *, const char *);
-size_t	 strlcat(char *, const char *, size_t);
-size_t	 strlcpy(char *, const char *, size_t);
-char	*strsep(char **, const char *);
-char	*stresep(char **, const char *, int);
-char	*strndup(const char *, size_t);
-char	*strnstr(const char *, const char *, size_t);
-void	*memrchr(const void *, int, size_t);
-void	*explicit_memset(void *, int, size_t);
-int	consttime_memequal(const void *, const void *, size_t);
+void *memmem(const void *, size_t, const void *, size_t);
+char *strcasestr(const char *, const char *);
+size_t strlcat(char *, const char *, size_t);
+size_t strlcpy(char *, const char *, size_t);
+char *strsep(char **, const char *);
+char *stresep(char **, const char *, int);
+char *strndup(const char *, size_t);
+char *strnstr(const char *, const char *, size_t);
+void *memrchr(const void *, int, size_t);
+void *explicit_memset(void *, int, size_t);
+int consttime_memequal(const void *, const void *, size_t);
 __END_DECLS
 #endif
 
 #if (_POSIX_C_SOURCE - 0) >= 200809L || defined(_NETBSD_SOURCE)
-#  ifndef __LOCALE_T_DECLARED
-typedef struct _locale		*locale_t;
-#  define __LOCALE_T_DECLARED
-#  endif
+#ifndef __LOCALE_T_DECLARED
+typedef struct _locale *locale_t;
+#define __LOCALE_T_DECLARED
+#endif
 __BEGIN_DECLS
-int	 strcoll_l(const char *, const char *, locale_t);
-size_t	 strxfrm_l(char * __restrict, const char * __restrict, size_t, locale_t);
+int strcoll_l(const char *, const char *, locale_t);
+size_t strxfrm_l(char *__restrict, const char *__restrict, size_t, locale_t);
 __aconst char *strerror_l(int, locale_t);
 __END_DECLS
 #endif /* _POSIX_C_SOURCE || _NETBSD_SOURCE */

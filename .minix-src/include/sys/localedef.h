@@ -34,52 +34,52 @@
 #define _SYS_LOCALEDEF_H_
 
 typedef struct {
-	const char *yesexpr;
-	const char *noexpr;
-	const char *yesstr;
-	const char *nostr;
+  const char *yesexpr;
+  const char *noexpr;
+  const char *yesstr;
+  const char *nostr;
 } _MessagesLocale;
 
 typedef struct {
-	const char *int_curr_symbol;
-	const char *currency_symbol;
-	const char *mon_decimal_point;
-	const char *mon_thousands_sep;
-	const char *mon_grouping;
-	const char *positive_sign;
-	const char *negative_sign;
-	char int_frac_digits;
-	char frac_digits;
-	char p_cs_precedes;
-	char p_sep_by_space;
-	char n_cs_precedes;
-	char n_sep_by_space;
-	char p_sign_posn;
-	char n_sign_posn;
-	char int_p_cs_precedes;
-	char int_n_cs_precedes;
-	char int_p_sep_by_space;
-	char int_n_sep_by_space;
-	char int_p_sign_posn;
-	char int_n_sign_posn;
+  const char *int_curr_symbol;
+  const char *currency_symbol;
+  const char *mon_decimal_point;
+  const char *mon_thousands_sep;
+  const char *mon_grouping;
+  const char *positive_sign;
+  const char *negative_sign;
+  char int_frac_digits;
+  char frac_digits;
+  char p_cs_precedes;
+  char p_sep_by_space;
+  char n_cs_precedes;
+  char n_sep_by_space;
+  char p_sign_posn;
+  char n_sign_posn;
+  char int_p_cs_precedes;
+  char int_n_cs_precedes;
+  char int_p_sep_by_space;
+  char int_n_sep_by_space;
+  char int_p_sign_posn;
+  char int_n_sign_posn;
 } _MonetaryLocale;
 
 typedef struct {
-	const char *decimal_point;
-	const char *thousands_sep;
-	const char *grouping;
+  const char *decimal_point;
+  const char *thousands_sep;
+  const char *grouping;
 } _NumericLocale;
 
 typedef struct {
-	const char *abday[7];
-	const char *day[7];
-	const char *abmon[12];
-	const char *mon[12];
-	const char *am_pm[2];
-	const char *d_t_fmt;
-	const char *d_fmt;
-	const char *t_fmt;
-	const char *t_fmt_ampm;
+  const char *abday[7];
+  const char *day[7];
+  const char *abmon[12];
+  const char *mon[12];
+  const char *am_pm[2];
+  const char *d_t_fmt;
+  const char *d_fmt;
+  const char *t_fmt;
+  const char *t_fmt_ampm;
 } _TimeLocale;
 
 #endif /* !_SYS_LOCALEDEF_H_ */

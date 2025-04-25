@@ -1,7 +1,7 @@
 /*	$NetBSD: fpu.h,v 1.6 2014/02/25 22:16:52 dsl Exp $	*/
 
-#ifndef	_X86_FPU_H_
-#define	_X86_FPU_H_
+#ifndef _X86_FPU_H_
+#define _X86_FPU_H_
 
 #include <x86/cpu_extended_state.h>
 

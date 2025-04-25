@@ -35,7 +35,8 @@ int main() {
   printf("s[1]=%d\n", s[1]);       // 1
   printf("*(s+1)=%d\n", *(s + 1)); // 1
 
-  // pointer arithmetic -> summing or subtracting a pointer will change the pointer to the next or previous memory address (depending on the size of the base type)
+  // pointer arithmetic -> summing or subtracting a pointer will change the pointer to the next or
+  // previous memory address (depending on the size of the base type)
 
   printf("*p=%d\n", *p);     // 5
   printf("p[0]=%d\n", p[0]); // same thing -> 5
@@ -44,13 +45,13 @@ int main() {
   printf("sizeof(d)=%u\n", sizeof(d)); // 8 (size of address of 64-bit system)
 
   *p = 0;
-  char *cp = (char *) p;
+  char *cp = (char *)p;
   cp[0] = 'A';             // 65 in ASCII
   printf("*cp=%c\n", *cp); // A
   printf("*p=%d\n", *p);   // 65
 
-  print_array(s, 100); 
-  print_array(d, 100);  // both print the arrays 
+  print_array(s, 100);
+  print_array(d, 100); // both print the arrays
 
   free(d); // never forget to free dynamiccly allocated memory
 

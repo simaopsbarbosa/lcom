@@ -30,10 +30,10 @@
  */
 
 #ifndef _DEV_PCI_TWEIO_H_
-#define	_DEV_PCI_TWEIO_H_
+#define _DEV_PCI_TWEIO_H_
 
-#include <sys/ioccom.h>
 #include <dev/pci/twereg.h>
+#include <sys/ioccom.h>
 
 /*
  * User-space command
@@ -42,69 +42,69 @@
  * driver, and cannot be filled in by the consumer.
  */
 struct twe_usercommand {
-	struct twe_cmd	tu_cmd;		/* command ready for the controller */
-	void		*tu_data;	/* pointer to data in userspace */
-	size_t		tu_size;	/* userspace data length */
+  struct twe_cmd tu_cmd; /* command ready for the controller */
+  void *tu_data;         /* pointer to data in userspace */
+  size_t tu_size;        /* userspace data length */
 };
 
-#define TWEIO_COMMAND	_IOWR('T', 100, struct twe_usercommand)
+#define TWEIO_COMMAND _IOWR('T', 100, struct twe_usercommand)
 
 /*
  * Command queue statistics
  */
-#define	TWEQ_FREE	0
-#define	TWEQ_BIO	1
-#define	TWEQ_READY	2
-#define	TWEQ_BUSY	3
-#define	TWEQ_COMPLETE	4
-#define	TWEQ_COUNT	5	/* total number of queues */
+#define TWEQ_FREE 0
+#define TWEQ_BIO 1
+#define TWEQ_READY 2
+#define TWEQ_BUSY 3
+#define TWEQ_COMPLETE 4
+#define TWEQ_COUNT 5 /* total number of queues */
 
 struct twe_qstat {
-	u_int32_t	q_length;
-	u_int32_t	q_max;
+  u_int32_t q_length;
+  u_int32_t q_max;
 };
 
 /*
  * Statistics request
  */
 union twe_statrequest {
-	u_int32_t		ts_item;
-	struct twe_qstat	ts_qstat;
+  u_int32_t ts_item;
+  struct twe_qstat ts_qstat;
 };
 
-#define	TWEIO_STATS	_IOWR('T', 101, union twe_statrequest)
+#define TWEIO_STATS _IOWR('T', 101, union twe_statrequest)
 
 /*
  * AEN listen
  */
-#define	TWEIO_AEN_POLL	_IOR('T', 102, int)
-#define	TWEIO_AEN_WAIT	_IOR('T', 103, int)
+#define TWEIO_AEN_POLL _IOR('T', 102, int)
+#define TWEIO_AEN_WAIT _IOR('T', 103, int)
 
 /*
  * Controller parameter access
  */
 struct twe_paramcommand {
-	u_int16_t	tp_table_id;
-	u_int8_t	tp_param_id;
-	void		*tp_data;
-	u_int8_t	tp_size;
+  u_int16_t tp_table_id;
+  u_int8_t tp_param_id;
+  void *tp_data;
+  u_int8_t tp_size;
 };
 
-#define	TWEIO_SET_PARAM	_IOW('T', 104, struct twe_paramcommand)
-#define	TWEIO_GET_PARAM	_IOW('T', 105, struct twe_paramcommand)
+#define TWEIO_SET_PARAM _IOW('T', 104, struct twe_paramcommand)
+#define TWEIO_GET_PARAM _IOW('T', 105, struct twe_paramcommand)
 
 /*
  * Request a controller soft-reset
  */
-#define	TWEIO_RESET	_IO('T', 106)
+#define TWEIO_RESET _IO('T', 106)
 
 /*
  * Request a drive addition or deletion
  */
 struct twe_drivecommand {
-	int		td_unit;
+  int td_unit;
 };
-#define	TWEIO_ADD_UNIT	_IOW('U', 107, struct twe_drivecommand)
-#define	TWEIO_DEL_UNIT	_IOW('U', 108, struct twe_drivecommand)
+#define TWEIO_ADD_UNIT _IOW('U', 107, struct twe_drivecommand)
+#define TWEIO_DEL_UNIT _IOW('U', 108, struct twe_drivecommand)
 
 #endif /* _DEV_PCI_TWEIO_H_ */

@@ -37,70 +37,66 @@
 /*
  * Structure per communications domain.
  */
+#include <net/route.h>
 #include <sys/mbuf.h>
 #include <sys/socket.h>
-#include <net/route.h>
 
 /*
  * Forward structure declarations for function prototypes [sic].
  */
-struct	lwp;
-struct	mbuf;
-struct	ifnet;
-struct	ifqueue;
-struct  sockaddr;
+struct lwp;
+struct mbuf;
+struct ifnet;
+struct ifqueue;
+struct sockaddr;
 
 LIST_HEAD(dom_rtlist, route);
 
-struct	domain {
-	int	dom_family;		/* AF_xxx */
-	const char *dom_name;
-	void	(*dom_init)		/* initialize domain data structures */
-			(void);
-	int	(*dom_externalize)	/* externalize access rights */
-			(struct mbuf *, struct lwp *, int);
-	void	(*dom_dispose)		/* dispose of internalized rights */
-			(struct mbuf *);
-	const struct protosw *dom_protosw, *dom_protoswNPROTOSW;
-	int	(*dom_rtattach)		/* initialize routing table */
-			(rtbl_t **, int);
-	int	dom_rtoffset;		/* an arg to rtattach, in bits */
-	int	dom_maxrtkey;		/* for routing layer */
-	void	(*dom_if_up)		/* ifnet brought up */
-			(struct ifnet *);
-	void	(*dom_if_down)		/* ifnet brought down */
-			(struct ifnet *);
-	void	*(*dom_ifattach)	/* attach af-dependent data on ifnet */
-			(struct ifnet *);
-	void	(*dom_ifdetach)		/* detach af-dependent data on ifnet */
-			(struct ifnet *, void *);
-	void	(*dom_if_link_state_change)
-			(struct ifnet *, int);
-	const void *(*dom_sockaddr_const_addr)(const struct sockaddr *,
-					       socklen_t *);
-	void	*(*dom_sockaddr_addr)(struct sockaddr *, socklen_t *);
-	int	(*dom_sockaddr_cmp)(const struct sockaddr *,
-	                            const struct sockaddr *);
-	struct sockaddr *(*dom_sockaddr_externalize)(struct sockaddr *,
-	                                             socklen_t,
-						     const struct sockaddr *);
-	const struct sockaddr *dom_sa_any;
-	struct ifqueue *dom_ifqueues[2]; /* ifqueue for domain */
-	STAILQ_ENTRY(domain) dom_link;
-	struct	mowner dom_mowner;
-	uint_fast8_t	dom_sa_cmpofs;
-	uint_fast8_t	dom_sa_cmplen;
-	struct dom_rtlist dom_rtcache;
+struct domain {
+  int dom_family; /* AF_xxx */
+  const char *dom_name;
+  void(*dom_init) /* initialize domain data structures */
+      (void);
+  int(*dom_externalize) /* externalize access rights */
+      (struct mbuf *, struct lwp *, int);
+  void(*dom_dispose) /* dispose of internalized rights */
+      (struct mbuf *);
+  const struct protosw *dom_protosw, *dom_protoswNPROTOSW;
+  int(*dom_rtattach) /* initialize routing table */
+      (rtbl_t **, int);
+  int dom_rtoffset; /* an arg to rtattach, in bits */
+  int dom_maxrtkey; /* for routing layer */
+  void(*dom_if_up)  /* ifnet brought up */
+      (struct ifnet *);
+  void(*dom_if_down) /* ifnet brought down */
+      (struct ifnet *);
+  void *(*dom_ifattach) /* attach af-dependent data on ifnet */
+      (struct ifnet *);
+  void(*dom_ifdetach) /* detach af-dependent data on ifnet */
+      (struct ifnet *, void *);
+  void (*dom_if_link_state_change)(struct ifnet *, int);
+  const void *(*dom_sockaddr_const_addr)(const struct sockaddr *, socklen_t *);
+  void *(*dom_sockaddr_addr)(struct sockaddr *, socklen_t *);
+  int (*dom_sockaddr_cmp)(const struct sockaddr *, const struct sockaddr *);
+  struct sockaddr *(*dom_sockaddr_externalize)(struct sockaddr *, socklen_t,
+                                               const struct sockaddr *);
+  const struct sockaddr *dom_sa_any;
+  struct ifqueue *dom_ifqueues[2]; /* ifqueue for domain */
+  STAILQ_ENTRY(domain) dom_link;
+  struct mowner dom_mowner;
+  uint_fast8_t dom_sa_cmpofs;
+  uint_fast8_t dom_sa_cmplen;
+  struct dom_rtlist dom_rtcache;
 };
 
-STAILQ_HEAD(domainhead,domain);
+STAILQ_HEAD(domainhead, domain);
 
 #ifdef _KERNEL
-#define	DOMAIN_DEFINE(name)	\
-	extern struct domain name; \
-	__link_set_add_data(domains, name)
+#define DOMAIN_DEFINE(name)                                                    \
+  extern struct domain name;                                                   \
+  __link_set_add_data(domains, name)
 
-#define	DOMAIN_FOREACH(dom)	STAILQ_FOREACH(dom, &domains, dom_link)
+#define DOMAIN_FOREACH(dom) STAILQ_FOREACH(dom, &domains, dom_link)
 extern struct domainhead domains;
 void domain_attach(struct domain *);
 void domaininit(bool);

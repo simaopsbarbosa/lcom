@@ -60,8 +60,8 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef	_I386_PMAP_H_
-#define	_I386_PMAP_H_
+#ifndef _I386_PMAP_H_
+#define _I386_PMAP_H_
 
 #if defined(_KERNEL_OPT)
 #include "opt_user_ldt.h"
@@ -190,7 +190,7 @@
  * only a 2-level PTP (similar to the non-PAE case). L2 PD is now 4 contiguous
  * pages long (corresponding to the 4 entries of the L3), and the different
  * index/slots (like PDP_PDE) are adapted accordingly.
- * 
+ *
  * Kernel space remains in L3[3], L3[0-2] maps the user VA space. Switching
  * between pmaps consists in modifying the first 3 entries of the CPU's L3 page.
  *
@@ -206,28 +206,28 @@
 /*
  * Mask to get rid of the sign-extended part of addresses.
  */
-#define VA_SIGN_MASK		0
-#define VA_SIGN_NEG(va)		((va) | VA_SIGN_MASK)
+#define VA_SIGN_MASK 0
+#define VA_SIGN_NEG(va) ((va) | VA_SIGN_MASK)
 /*
  * XXXfvdl this one's not right.
  */
-#define VA_SIGN_POS(va)		((va) & ~VA_SIGN_MASK)
+#define VA_SIGN_POS(va) ((va) & ~VA_SIGN_MASK)
 
 /*
  * the following defines identify the slots used as described above.
  */
 #ifdef PAE
-#define L2_SLOT_PTE	(KERNBASE/NBPD_L2-4) /* 1532: for recursive PDP map */
-#define L2_SLOT_KERN	(KERNBASE/NBPD_L2)   /* 1536: start of kernel space */
-#else /* PAE */
-#define L2_SLOT_PTE	(KERNBASE/NBPD_L2-1) /* 767: for recursive PDP map */
-#define L2_SLOT_KERN	(KERNBASE/NBPD_L2)   /* 768: start of kernel space */
-#endif /* PAE */
+#define L2_SLOT_PTE (KERNBASE / NBPD_L2 - 4) /* 1532: for recursive PDP map */
+#define L2_SLOT_KERN (KERNBASE / NBPD_L2)    /* 1536: start of kernel space */
+#else                                        /* PAE */
+#define L2_SLOT_PTE (KERNBASE / NBPD_L2 - 1) /* 767: for recursive PDP map */
+#define L2_SLOT_KERN (KERNBASE / NBPD_L2)    /* 768: start of kernel space */
+#endif                                       /* PAE */
 
-#define	L2_SLOT_KERNBASE L2_SLOT_KERN
+#define L2_SLOT_KERNBASE L2_SLOT_KERN
 
-#define PDIR_SLOT_KERN	L2_SLOT_KERN
-#define PDIR_SLOT_PTE	L2_SLOT_PTE
+#define PDIR_SLOT_KERN L2_SLOT_KERN
+#define PDIR_SLOT_PTE L2_SLOT_PTE
 
 /*
  * the following defines give the virtual addresses of various MMU
@@ -237,165 +237,149 @@
  * PDP_PDE: the VA of the PDE that points back to the PDP
  */
 
-#define PTE_BASE  ((pt_entry_t *) (PDIR_SLOT_PTE * NBPD_L2))
+#define PTE_BASE ((pt_entry_t *)(PDIR_SLOT_PTE * NBPD_L2))
 
-#define L1_BASE		PTE_BASE
+#define L1_BASE PTE_BASE
 
 #define L2_BASE ((pd_entry_t *)((char *)L1_BASE + L2_SLOT_PTE * NBPD_L1))
 
-#define PDP_PDE		(L2_BASE + PDIR_SLOT_PTE)
+#define PDP_PDE (L2_BASE + PDIR_SLOT_PTE)
 
-#define PDP_BASE	L2_BASE
+#define PDP_BASE L2_BASE
 
 /* largest value (-1 for APTP space) */
-#define NKL2_MAX_ENTRIES	(NTOPLEVEL_PDES - (KERNBASE/NBPD_L2) - 1)
-#define NKL1_MAX_ENTRIES	(unsigned long)(NKL2_MAX_ENTRIES * NPDPG)
+#define NKL2_MAX_ENTRIES (NTOPLEVEL_PDES - (KERNBASE / NBPD_L2) - 1)
+#define NKL1_MAX_ENTRIES (unsigned long)(NKL2_MAX_ENTRIES * NPDPG)
 
-#define NKL2_KIMG_ENTRIES	0	/* XXX unused */
+#define NKL2_KIMG_ENTRIES 0 /* XXX unused */
 
-#define NKL2_START_ENTRIES	0	/* XXX computed on runtime */
-#define NKL1_START_ENTRIES	0	/* XXX unused */
+#define NKL2_START_ENTRIES 0 /* XXX computed on runtime */
+#define NKL1_START_ENTRIES 0 /* XXX unused */
 
 #ifndef XEN
-#define NTOPLEVEL_PDES		(PAGE_SIZE * PDP_SIZE / (sizeof (pd_entry_t)))
-#else	/* !XEN */
-#ifdef  PAE
-#define NTOPLEVEL_PDES		1964	/* 1964-2047 reserved by Xen */
-#else	/* PAE */
-#define NTOPLEVEL_PDES		1008	/* 1008-1023 reserved by Xen */
-#endif	/* PAE */
-#endif  /* !XEN */
-#define NPDPG			(PAGE_SIZE / sizeof (pd_entry_t))
+#define NTOPLEVEL_PDES (PAGE_SIZE * PDP_SIZE / (sizeof(pd_entry_t)))
+#else /* !XEN */
+#ifdef PAE
+#define NTOPLEVEL_PDES 1964 /* 1964-2047 reserved by Xen */
+#else                       /* PAE */
+#define NTOPLEVEL_PDES 1008 /* 1008-1023 reserved by Xen */
+#endif                      /* PAE */
+#endif                      /* !XEN */
+#define NPDPG (PAGE_SIZE / sizeof(pd_entry_t))
 
-#define PTP_MASK_INITIALIZER	{ L1_FRAME, L2_FRAME }
-#define PTP_SHIFT_INITIALIZER	{ L1_SHIFT, L2_SHIFT }
-#define NKPTP_INITIALIZER	{ NKL1_START_ENTRIES, NKL2_START_ENTRIES }
-#define NKPTPMAX_INITIALIZER	{ NKL1_MAX_ENTRIES, NKL2_MAX_ENTRIES }
-#define NBPD_INITIALIZER	{ NBPD_L1, NBPD_L2 }
-#define PDES_INITIALIZER	{ L2_BASE }
+#define PTP_MASK_INITIALIZER {L1_FRAME, L2_FRAME}
+#define PTP_SHIFT_INITIALIZER {L1_SHIFT, L2_SHIFT}
+#define NKPTP_INITIALIZER {NKL1_START_ENTRIES, NKL2_START_ENTRIES}
+#define NKPTPMAX_INITIALIZER {NKL1_MAX_ENTRIES, NKL2_MAX_ENTRIES}
+#define NBPD_INITIALIZER {NBPD_L1, NBPD_L2}
+#define PDES_INITIALIZER {L2_BASE}
 
-#define PTP_LEVELS	2
+#define PTP_LEVELS 2
 
 /*
  * PG_AVAIL usage: we make use of the ignored bits of the PTE
  */
 
-#define PG_W		PG_AVAIL1	/* "wired" mapping */
-#define PG_PVLIST	PG_AVAIL2	/* mapping has entry on pvlist */
-#define PG_X		PG_AVAIL3	/* executable mapping */
+#define PG_W PG_AVAIL1      /* "wired" mapping */
+#define PG_PVLIST PG_AVAIL2 /* mapping has entry on pvlist */
+#define PG_X PG_AVAIL3      /* executable mapping */
 
 /*
  * Number of PTE's per cache line.  4 byte pte, 32-byte cache line
  * Used to avoid false sharing of cache lines.
  */
 #ifdef PAE
-#define NPTECL		4
+#define NPTECL 4
 #else
-#define NPTECL		8
+#define NPTECL 8
 #endif
 
 #include <x86/pmap.h>
 
 #ifndef XEN
-#define pmap_pa2pte(a)			(a)
-#define pmap_pte2pa(a)			((a) & PG_FRAME)
-#define pmap_pte_set(p, n)		do { *(p) = (n); } while (0)
-#define pmap_pte_flush()		/* nothing */
+#define pmap_pa2pte(a) (a)
+#define pmap_pte2pa(a) ((a) & PG_FRAME)
+#define pmap_pte_set(p, n)                                                     \
+  do {                                                                         \
+    *(p) = (n);                                                                \
+  } while (0)
+#define pmap_pte_flush() /* nothing */
 
 #ifdef PAE
-#define pmap_pte_cas(p, o, n)		atomic_cas_64((p), (o), (n))
-#define pmap_pte_testset(p, n)		\
-    atomic_swap_64((volatile uint64_t *)p, n)
-#define pmap_pte_setbits(p, b)		\
-    atomic_or_64((volatile uint64_t *)p, b)
-#define pmap_pte_clearbits(p, b)	\
-    atomic_and_64((volatile uint64_t *)p, ~(b))
+#define pmap_pte_cas(p, o, n) atomic_cas_64((p), (o), (n))
+#define pmap_pte_testset(p, n) atomic_swap_64((volatile uint64_t *)p, n)
+#define pmap_pte_setbits(p, b) atomic_or_64((volatile uint64_t *)p, b)
+#define pmap_pte_clearbits(p, b) atomic_and_64((volatile uint64_t *)p, ~(b))
 #else /* PAE */
-#define pmap_pte_cas(p, o, n)		atomic_cas_32((p), (o), (n))
-#define pmap_pte_testset(p, n)		\
-    atomic_swap_ulong((volatile unsigned long *)p, n)
-#define pmap_pte_setbits(p, b)		\
-    atomic_or_ulong((volatile unsigned long *)p, b)
-#define pmap_pte_clearbits(p, b)	\
-    atomic_and_ulong((volatile unsigned long *)p, ~(b))
+#define pmap_pte_cas(p, o, n) atomic_cas_32((p), (o), (n))
+#define pmap_pte_testset(p, n) atomic_swap_ulong((volatile unsigned long *)p, n)
+#define pmap_pte_setbits(p, b) atomic_or_ulong((volatile unsigned long *)p, b)
+#define pmap_pte_clearbits(p, b)                                               \
+  atomic_and_ulong((volatile unsigned long *)p, ~(b))
 #endif /* PAE */
 
 #else /* XEN */
 extern kmutex_t pte_lock;
 
-static __inline pt_entry_t
-pmap_pa2pte(paddr_t pa)
-{
-	return (pt_entry_t)xpmap_ptom_masked(pa);
+static __inline pt_entry_t pmap_pa2pte(paddr_t pa) {
+  return (pt_entry_t)xpmap_ptom_masked(pa);
 }
 
-static __inline paddr_t
-pmap_pte2pa(pt_entry_t pte)
-{
-	return xpmap_mtop_masked(pte & PG_FRAME);
+static __inline paddr_t pmap_pte2pa(pt_entry_t pte) {
+  return xpmap_mtop_masked(pte & PG_FRAME);
 }
-static __inline void
-pmap_pte_set(pt_entry_t *pte, pt_entry_t npte)
-{
-	int s = splvm();
-	xpq_queue_pte_update(xpmap_ptetomach(pte), npte);
-	splx(s);
+static __inline void pmap_pte_set(pt_entry_t *pte, pt_entry_t npte) {
+  int s = splvm();
+  xpq_queue_pte_update(xpmap_ptetomach(pte), npte);
+  splx(s);
 }
 
-static __inline pt_entry_t
-pmap_pte_cas(volatile pt_entry_t *ptep, pt_entry_t o, pt_entry_t n)
-{
-	pt_entry_t opte;
+static __inline pt_entry_t pmap_pte_cas(volatile pt_entry_t *ptep, pt_entry_t o,
+                                        pt_entry_t n) {
+  pt_entry_t opte;
 
-	mutex_enter(&pte_lock);
-	opte = *ptep;
-	if (opte == o) {
-		xpq_queue_pte_update(xpmap_ptetomach(__UNVOLATILE(ptep)), n);
-		xpq_flush_queue();
-	}
-	mutex_exit(&pte_lock);
-	return opte;
+  mutex_enter(&pte_lock);
+  opte = *ptep;
+  if (opte == o) {
+    xpq_queue_pte_update(xpmap_ptetomach(__UNVOLATILE(ptep)), n);
+    xpq_flush_queue();
+  }
+  mutex_exit(&pte_lock);
+  return opte;
 }
 
-static __inline pt_entry_t
-pmap_pte_testset(volatile pt_entry_t *pte, pt_entry_t npte)
-{
-	pt_entry_t opte;
+static __inline pt_entry_t pmap_pte_testset(volatile pt_entry_t *pte,
+                                            pt_entry_t npte) {
+  pt_entry_t opte;
 
-	mutex_enter(&pte_lock);
-	opte = *pte;
-	xpq_queue_pte_update(xpmap_ptetomach(__UNVOLATILE(pte)),
-	    npte);
-	xpq_flush_queue();
-	mutex_exit(&pte_lock);
-	return opte;
+  mutex_enter(&pte_lock);
+  opte = *pte;
+  xpq_queue_pte_update(xpmap_ptetomach(__UNVOLATILE(pte)), npte);
+  xpq_flush_queue();
+  mutex_exit(&pte_lock);
+  return opte;
 }
 
-static __inline void
-pmap_pte_setbits(volatile pt_entry_t *pte, pt_entry_t bits)
-{
-	mutex_enter(&pte_lock);
-	xpq_queue_pte_update(xpmap_ptetomach(__UNVOLATILE(pte)), (*pte) | bits);
-	xpq_flush_queue();
-	mutex_exit(&pte_lock);
+static __inline void pmap_pte_setbits(volatile pt_entry_t *pte,
+                                      pt_entry_t bits) {
+  mutex_enter(&pte_lock);
+  xpq_queue_pte_update(xpmap_ptetomach(__UNVOLATILE(pte)), (*pte) | bits);
+  xpq_flush_queue();
+  mutex_exit(&pte_lock);
 }
 
-static __inline void
-pmap_pte_clearbits(volatile pt_entry_t *pte, pt_entry_t bits)
-{	
-	mutex_enter(&pte_lock);
-	xpq_queue_pte_update(xpmap_ptetomach(__UNVOLATILE(pte)),
-	    (*pte) & ~bits);
-	xpq_flush_queue();
-	mutex_exit(&pte_lock);
+static __inline void pmap_pte_clearbits(volatile pt_entry_t *pte,
+                                        pt_entry_t bits) {
+  mutex_enter(&pte_lock);
+  xpq_queue_pte_update(xpmap_ptetomach(__UNVOLATILE(pte)), (*pte) & ~bits);
+  xpq_flush_queue();
+  mutex_exit(&pte_lock);
 }
 
-static __inline void
-pmap_pte_flush(void)
-{
-	int s = splvm();
-	xpq_flush_queue();
-	splx(s);
+static __inline void pmap_pte_flush(void) {
+  int s = splvm();
+  xpq_flush_queue();
+  splx(s);
 }
 
 #endif
@@ -404,18 +388,18 @@ struct vm_map;
 struct trapframe;
 struct pcb;
 
-int	pmap_exec_fixup(struct vm_map *, struct trapframe *, struct pcb *);
-void	pmap_ldt_cleanup(struct lwp *);
+int pmap_exec_fixup(struct vm_map *, struct trapframe *, struct pcb *);
+void pmap_ldt_cleanup(struct lwp *);
 
 #include <x86/pmap_pv.h>
 
-#define	__HAVE_VM_PAGE_MD
-#define	VM_MDPAGE_INIT(pg) \
-	memset(&(pg)->mdpage, 0, sizeof((pg)->mdpage)); \
-	PMAP_PAGE_INIT(&(pg)->mdpage.mp_pp)
+#define __HAVE_VM_PAGE_MD
+#define VM_MDPAGE_INIT(pg)                                                     \
+  memset(&(pg)->mdpage, 0, sizeof((pg)->mdpage));                              \
+  PMAP_PAGE_INIT(&(pg)->mdpage.mp_pp)
 
 struct vm_page_md {
-	struct pmap_page mp_pp;
+  struct pmap_page mp_pp;
 };
 
-#endif	/* _I386_PMAP_H_ */
+#endif /* _I386_PMAP_H_ */

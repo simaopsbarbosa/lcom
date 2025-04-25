@@ -29,40 +29,41 @@
 #ifndef _SYS_INTRIO_H_
 #define _SYS_INTRIO_H_
 
-#include <sys/types.h>
 #include <sys/intr.h>
 #include <sys/sched.h>
+#include <sys/types.h>
 
 #define INTRIO_LIST_VERSION 1
 
 struct intrio_set {
-	char intrid[INTRIDBUF];
-	cpuset_t *cpuset;
-	size_t cpuset_size;
+  char intrid[INTRIDBUF];
+  cpuset_t *cpuset;
+  size_t cpuset_size;
 };
 
 struct intrio_list_line_cpu {
-	bool illc_assigned;
-	uint64_t illc_count;
+  bool illc_assigned;
+  uint64_t illc_count;
 };
 
 struct intrio_list_line {
-	char ill_intrid[INTRIDBUF];
-	char ill_xname[INTRDEVNAMEBUF];
-	struct intrio_list_line_cpu ill_cpu[1]; /* Array size is overwritten to ncpu. */
+  char ill_intrid[INTRIDBUF];
+  char ill_xname[INTRDEVNAMEBUF];
+  struct intrio_list_line_cpu
+      ill_cpu[1]; /* Array size is overwritten to ncpu. */
 };
 
 struct intrio_list {
-	int il_version; /* Version number of this struct. */
-	int il_ncpus;
-	int il_nintrs;
-	size_t il_bufsize;
+  int il_version; /* Version number of this struct. */
+  int il_ncpus;
+  int il_nintrs;
+  size_t il_bufsize;
 
-	size_t il_linesize;
-	off_t il_lineoffset;
-/*
- * struct intrio_list_line il_lines[interrupt_num] must be followed here.
- */
+  size_t il_linesize;
+  off_t il_lineoffset;
+  /*
+   * struct intrio_list_line il_lines[interrupt_num] must be followed here.
+   */
 };
 
 #endif /* !_SYS_INTRIO_H_ */

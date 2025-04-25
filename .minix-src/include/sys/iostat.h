@@ -37,35 +37,35 @@
  * Disk device structures.
  */
 
-#include <sys/time.h>
 #include <sys/queue.h>
+#include <sys/time.h>
 
-#define	IOSTATNAMELEN	16
+#define IOSTATNAMELEN 16
 
 /* types of drives we can have */
-#define IOSTAT_DISK	0
-#define IOSTAT_TAPE	1
-#define IOSTAT_NFS	2
+#define IOSTAT_DISK 0
+#define IOSTAT_TAPE 1
+#define IOSTAT_NFS 2
 
 /* The following structure is 64-bit alignment safe */
 struct io_sysctl {
-	char		name[IOSTATNAMELEN];
-	int32_t		busy;
-	int32_t		type;
-	u_int64_t	xfer;
-	u_int64_t	seek;
-	u_int64_t	bytes;
-	u_int32_t	attachtime_sec;
-	u_int32_t	attachtime_usec;
-	u_int32_t	timestamp_sec;
-	u_int32_t	timestamp_usec;
-	u_int32_t	time_sec;
-	u_int32_t	time_usec;
-	/* New separate read/write stats */
-	u_int64_t	rxfer;
-	u_int64_t	rbytes;
-	u_int64_t	wxfer;
-	u_int64_t	wbytes;
+  char name[IOSTATNAMELEN];
+  int32_t busy;
+  int32_t type;
+  u_int64_t xfer;
+  u_int64_t seek;
+  u_int64_t bytes;
+  u_int32_t attachtime_sec;
+  u_int32_t attachtime_usec;
+  u_int32_t timestamp_sec;
+  u_int32_t timestamp_usec;
+  u_int32_t time_sec;
+  u_int32_t time_usec;
+  /* New separate read/write stats */
+  u_int64_t rxfer;
+  u_int64_t rbytes;
+  u_int64_t wxfer;
+  u_int64_t wbytes;
 };
 
 /*
@@ -74,35 +74,35 @@ struct io_sysctl {
  */
 
 struct io_stats {
-	char		io_name[IOSTATNAMELEN];  /* device name */
-	void		*io_parent; /* pointer to what we are attached to */
-	int		io_type;   /* type of device the state belong to */
-	int		io_busy;	/* busy counter */
-	u_int64_t	io_rxfer;	/* total number of read transfers */
-	u_int64_t	io_wxfer;	/* total number of write transfers */
-	u_int64_t	io_seek;	/* total independent seek operations */
-	u_int64_t	io_rbytes;	/* total bytes read */
-	u_int64_t	io_wbytes;	/* total bytes written */
-	struct timeval	io_attachtime;	/* time disk was attached */
-	struct timeval	io_timestamp;	/* timestamp of last unbusy */
-	struct timeval	io_time;	/* total time spent busy */
-	TAILQ_ENTRY(io_stats) io_link;
+  char io_name[IOSTATNAMELEN];  /* device name */
+  void *io_parent;              /* pointer to what we are attached to */
+  int io_type;                  /* type of device the state belong to */
+  int io_busy;                  /* busy counter */
+  u_int64_t io_rxfer;           /* total number of read transfers */
+  u_int64_t io_wxfer;           /* total number of write transfers */
+  u_int64_t io_seek;            /* total independent seek operations */
+  u_int64_t io_rbytes;          /* total bytes read */
+  u_int64_t io_wbytes;          /* total bytes written */
+  struct timeval io_attachtime; /* time disk was attached */
+  struct timeval io_timestamp;  /* timestamp of last unbusy */
+  struct timeval io_time;       /* total time spent busy */
+  TAILQ_ENTRY(io_stats) io_link;
 };
 
 /*
  * drivelist_head is defined here so that user-land has access to it.
  */
-TAILQ_HEAD(iostatlist_head, io_stats);	/* the iostatlist is a TAILQ */
+TAILQ_HEAD(iostatlist_head, io_stats); /* the iostatlist is a TAILQ */
 
 #ifdef _KERNEL
-void	iostat_init(void);
-void	iostat_busy(struct io_stats *);
-void	iostat_unbusy(struct io_stats *, long, int);
-bool	iostat_isbusy(struct io_stats *);
+void iostat_init(void);
+void iostat_busy(struct io_stats *);
+void iostat_unbusy(struct io_stats *, long, int);
+bool iostat_isbusy(struct io_stats *);
 struct io_stats *iostat_find(const char *);
 struct io_stats *iostat_alloc(int32_t, void *, const char *);
-void	iostat_free(struct io_stats *);
-void	iostat_seek(struct io_stats *);
+void iostat_free(struct io_stats *);
+void iostat_seek(struct io_stats *);
 #endif
 
 #endif /* _SYS_IOSTAT_H_ */

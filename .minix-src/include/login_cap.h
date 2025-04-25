@@ -37,28 +37,28 @@
 #ifndef _LOGIN_CAP_H_
 #define _LOGIN_CAP_H_
 
-#define	LOGIN_DEFCLASS		"default"
-#define	LOGIN_DEFSERVICE	"login"
-#define	LOGIN_DEFUMASK		022
-#define	_PATH_LOGIN_CONF	"/etc/login.conf"
+#define LOGIN_DEFCLASS "default"
+#define LOGIN_DEFSERVICE "login"
+#define LOGIN_DEFUMASK 022
+#define _PATH_LOGIN_CONF "/etc/login.conf"
 
-#define	LOGIN_OSETGROUP		0x0001	/* Obsolete setgroup */
-#define	LOGIN_SETLOGIN		0x0002	/* Set login */
-#define	LOGIN_SETPATH		0x0004	/* Set path */
-#define	LOGIN_SETPRIORITY	0x0008	/* Set priority */
-#define	LOGIN_SETRESOURCES	0x0010	/* Set resource limits */
-#define	LOGIN_SETUMASK		0x0020	/* Set umask */
-#define	LOGIN_SETUSER		0x0040	/* Set user */
-#define	LOGIN_SETENV		0x0080	/* Set user environment */
-#define	LOGIN_SETGID		0x0100	/* Set group id */
-#define	LOGIN_SETGROUPS		0x0200	/* Set group membership (initgroups) */
-#define	LOGIN_SETALL		0x03fe	/* Set all. 0x0001 is obsolete! */
-#define	LOGIN_SETGROUP		(LOGIN_SETGID|LOGIN_SETGROUPS) /* Set group */
+#define LOGIN_OSETGROUP 0x0001    /* Obsolete setgroup */
+#define LOGIN_SETLOGIN 0x0002     /* Set login */
+#define LOGIN_SETPATH 0x0004      /* Set path */
+#define LOGIN_SETPRIORITY 0x0008  /* Set priority */
+#define LOGIN_SETRESOURCES 0x0010 /* Set resource limits */
+#define LOGIN_SETUMASK 0x0020     /* Set umask */
+#define LOGIN_SETUSER 0x0040      /* Set user */
+#define LOGIN_SETENV 0x0080       /* Set user environment */
+#define LOGIN_SETGID 0x0100       /* Set group id */
+#define LOGIN_SETGROUPS 0x0200    /* Set group membership (initgroups) */
+#define LOGIN_SETALL 0x03fe       /* Set all. 0x0001 is obsolete! */
+#define LOGIN_SETGROUP (LOGIN_SETGID | LOGIN_SETGROUPS) /* Set group */
 
 typedef struct {
-	char	*lc_class;
-	char	*lc_cap;
-	char	*lc_style;
+  char *lc_class;
+  char *lc_cap;
+  char *lc_style;
 } login_cap_t;
 
 typedef int (*envfunc_t)(void *, const char *, const char *, int);
@@ -72,21 +72,21 @@ login_cap_t *login_getclass(const char *);
 login_cap_t *login_getpwclass(const struct passwd *)
     __RENAME(__login_getpwclass50);
 #endif
-void	 login_close(login_cap_t *);
-int	 login_getcapbool(login_cap_t *, const char *, u_int);
-quad_t	 login_getcapnum(login_cap_t *, const char *, quad_t, quad_t);
-quad_t	 login_getcapsize(login_cap_t *, const char *, quad_t, quad_t);
-char	*login_getcapstr(login_cap_t *, const char *, char *, char *);
-quad_t	 login_getcaptime(login_cap_t *, const char *, quad_t, quad_t);
+void login_close(login_cap_t *);
+int login_getcapbool(login_cap_t *, const char *, u_int);
+quad_t login_getcapnum(login_cap_t *, const char *, quad_t, quad_t);
+quad_t login_getcapsize(login_cap_t *, const char *, quad_t, quad_t);
+char *login_getcapstr(login_cap_t *, const char *, char *, char *);
+quad_t login_getcaptime(login_cap_t *, const char *, quad_t, quad_t);
 
-int	setclasscontext(const char *, u_int);
+int setclasscontext(const char *, u_int);
 #ifndef __LIBC12_SOURCE__
-int	setusercontext(login_cap_t *, struct passwd *, uid_t, u_int)
+int setusercontext(login_cap_t *, struct passwd *, uid_t, u_int)
     __RENAME(__setusercontext50);
 #endif
-void	setuserpath(login_cap_t *, const char *, envfunc_t, void *);
-int	setuserenv(login_cap_t *, envfunc_t, void *);
+void setuserpath(login_cap_t *, const char *, envfunc_t, void *);
+int setuserenv(login_cap_t *, envfunc_t, void *);
 
 __END_DECLS
 
-#endif	/* !_LOGIN_CAP_H_ */
+#endif /* !_LOGIN_CAP_H_ */

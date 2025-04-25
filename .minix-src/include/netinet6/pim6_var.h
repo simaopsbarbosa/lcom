@@ -41,29 +41,30 @@
  * Modified by Pavlin Ivanov Radoslavov, USC/ISI, May 1998
  */
 
-#define	PIM6_STAT_RCV_TOTAL	0	/* total PIM messages received */
-#define	PIM6_STAT_RCV_TOOSHORT	1	/* received with too few bytes */
-#define	PIM6_STAT_RCV_BADSUM	2	/* received with bad checksum */
-#define	PIM6_STAT_RCV_BADVERSION 3	/* received bad PIM version */
-#define	PIM6_STAT_RCV_REGISTERS	4	/* received registers */
-#define	PIM6_STAT_RCV_BADREGISTERS 5	/* received invalid registers */
-#define	PIM6_STAT_SND_REGISTERS	6	/* sent registers */
+#define PIM6_STAT_RCV_TOTAL 0        /* total PIM messages received */
+#define PIM6_STAT_RCV_TOOSHORT 1     /* received with too few bytes */
+#define PIM6_STAT_RCV_BADSUM 2       /* received with bad checksum */
+#define PIM6_STAT_RCV_BADVERSION 3   /* received bad PIM version */
+#define PIM6_STAT_RCV_REGISTERS 4    /* received registers */
+#define PIM6_STAT_RCV_BADREGISTERS 5 /* received invalid registers */
+#define PIM6_STAT_SND_REGISTERS 6    /* sent registers */
 
-#define	PIM6_NSTATS		7
+#define PIM6_NSTATS 7
 
 #if defined(_KERNEL)
-void	pim6_init(void);
-int	pim6_input(struct mbuf **, int*, int);
+void pim6_init(void);
+int pim6_input(struct mbuf **, int *, int);
 #endif /* _KERNEL */
 
 /*
  * Names for PIM sysctl objects
  */
-#define PIM6CTL_STATS		1	/* statistics (read-only) */
-#define PIM6CTL_MAXID		2
+#define PIM6CTL_STATS 1 /* statistics (read-only) */
+#define PIM6CTL_MAXID 2
 
-#define PIM6CTL_NAMES { \
-	{ 0, 0 }, \
-	{ "stats", CTLTYPE_STRUCT }, \
-}
+#define PIM6CTL_NAMES                                                          \
+  {                                                                            \
+      {0, 0},                                                                  \
+      {"stats", CTLTYPE_STRUCT},                                               \
+  }
 #endif /* !_NETINET6_PIM6_VAR_H_ */

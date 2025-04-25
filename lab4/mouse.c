@@ -6,7 +6,7 @@ uint8_t current_mouse_byte;
 int current_mouse_byte_index = 0;
 uint8_t read_bytes[3];
 
-void (mouse_ih)() {
+void(mouse_ih)() {
   if (KBC_read_output(KBC_OUT_CMD, &current_mouse_byte, 1)) {
     printf("[ERROR] could not read byte from mouse\n");
   }
@@ -52,11 +52,15 @@ int mouse_write_command(uint8_t command) {
   uint8_t response;
 
   while (attempts > 0) {
-    if (KBC_write_command(KBC_IN_CMD, MOUSE_WRITE_BYTE)) return 1;
-    if (KBC_write_command(KBC_OUT_CMD, command)) return 1;
+    if (KBC_write_command(KBC_IN_CMD, MOUSE_WRITE_BYTE))
+      return 1;
+    if (KBC_write_command(KBC_OUT_CMD, command))
+      return 1;
     tickdelay(micros_to_ticks(WAIT_KBC));
-    if (util_sys_inb(KBC_OUT_CMD, &response)) return 1;
-    if (response == ACKNOWLEDGMENT) return 0;
+    if (util_sys_inb(KBC_OUT_CMD, &response))
+      return 1;
+    if (response == ACKNOWLEDGMENT)
+      return 0;
     attempts--;
   }
 

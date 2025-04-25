@@ -37,48 +37,49 @@
 /* Floppy diskette definitions */
 
 enum fdformat_result {
-	FDFORMAT_SUCCESS,
-	FDFORMAT_MEDIA_ERROR,		/* hardware reported a formatting
-					   error */
-	FDFORMAT_CONFIG_ERROR		/* something bogus in parameters */
+  FDFORMAT_SUCCESS,
+  FDFORMAT_MEDIA_ERROR, /* hardware reported a formatting
+                           error */
+  FDFORMAT_CONFIG_ERROR /* something bogus in parameters */
 };
 
 #define FDFORMAT_VERSION 19961120
 
 struct fdformat_cmd {
-	u_int formatcmd_version;	/* FDFORMAT_VERSION */
-	int head;		/* IN */
-	int cylinder;		/* IN */
+  u_int formatcmd_version; /* FDFORMAT_VERSION */
+  int head;                /* IN */
+  int cylinder;            /* IN */
 };
 
 struct fdformat_parms {
-/* list of items taken from i386 formatting glop (NEC 765);
-   should be made the union of support needed for other devices. */
-    u_int fdformat_version;	/* rev this when needed; write drivers to
-				   allow forward compatibility, please,
-				   and add elements to the end of the
-				   structure */
-    u_int nbps;				/* number of bytes per sector */
-    u_int ncyl;				/* number of cylinders */
-    u_int nspt;				/* sectors per track */
-    u_int ntrk;				/* number of heads/tracks per cyl */
-    u_int stepspercyl;			/* steps per cylinder */
-    u_int gaplen;			/* formatting gap length */
-    u_int fillbyte;			/* formatting fill byte */
-    u_int xfer_rate;			/* in bits per second; driver
-					   must convert */
-    u_int interleave;			/* interleave factor */
+  /* list of items taken from i386 formatting glop (NEC 765);
+     should be made the union of support needed for other devices. */
+  u_int fdformat_version; /* rev this when needed; write drivers to
+                             allow forward compatibility, please,
+                             and add elements to the end of the
+                             structure */
+  u_int nbps;             /* number of bytes per sector */
+  u_int ncyl;             /* number of cylinders */
+  u_int nspt;             /* sectors per track */
+  u_int ntrk;             /* number of heads/tracks per cyl */
+  u_int stepspercyl;      /* steps per cylinder */
+  u_int gaplen;           /* formatting gap length */
+  u_int fillbyte;         /* formatting fill byte */
+  u_int xfer_rate;        /* in bits per second; driver
+                             must convert */
+  u_int interleave;       /* interleave factor */
 };
 
+#define FDOPT_NORETRY 0x0001 /* no retries on failure (cleared on close) */
+#define FDOPT_SILENT 0x0002  /* no error messages (cleared on close) */
 
-#define FDOPT_NORETRY 0x0001	/* no retries on failure (cleared on close) */
-#define FDOPT_SILENT  0x0002	/* no error messages (cleared on close) */
+#define FDIOCGETOPTS _IOR('d', 114, int) /* drive options, see previous */
+#define FDIOCSETOPTS _IOW('d', 115, int)
 
-#define FDIOCGETOPTS  _IOR('d', 114, int) /* drive options, see previous */
-#define FDIOCSETOPTS  _IOW('d', 115, int)
-
-#define FDIOCSETFORMAT _IOW('d', 116, struct fdformat_parms) /* set format parms */
-#define FDIOCGETFORMAT _IOR('d', 117, struct fdformat_parms) /* get format parms */
+#define FDIOCSETFORMAT                                                         \
+  _IOW('d', 116, struct fdformat_parms) /* set format parms */
+#define FDIOCGETFORMAT                                                         \
+  _IOR('d', 117, struct fdformat_parms) /* get format parms */
 #define FDIOCFORMAT_TRACK _IOW('d', 118, struct fdformat_cmd) /* do it */
 
 #endif /* _SYS_FDIO_H_ */

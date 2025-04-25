@@ -30,7 +30,7 @@
  */
 
 #ifndef _SYS_MUTEX_H_
-#define	_SYS_MUTEX_H_
+#define _SYS_MUTEX_H_
 
 /*
  * There are 2 types of mutexes:
@@ -140,42 +140,42 @@
 #endif
 
 #if !defined(_KERNEL)
-#include <sys/types.h>
 #include <sys/inttypes.h>
+#include <sys/types.h>
 #endif
 
 typedef enum kmutex_type_t {
-	MUTEX_SPIN = 0,		/* To get a spin mutex at IPL_NONE */
-	MUTEX_ADAPTIVE = 1,	/* For porting code written for Solaris */
-	MUTEX_DEFAULT = 2,	/* The only native, endorsed type */
-	MUTEX_DRIVER = 3,	/* For porting code written for Solaris */
-	MUTEX_NODEBUG = 4	/* Disables LOCKDEBUG; use with care */
+  MUTEX_SPIN = 0,     /* To get a spin mutex at IPL_NONE */
+  MUTEX_ADAPTIVE = 1, /* For porting code written for Solaris */
+  MUTEX_DEFAULT = 2,  /* The only native, endorsed type */
+  MUTEX_DRIVER = 3,   /* For porting code written for Solaris */
+  MUTEX_NODEBUG = 4   /* Disables LOCKDEBUG; use with care */
 } kmutex_type_t;
 
 typedef struct kmutex kmutex_t;
 
 #if defined(__MUTEX_PRIVATE)
 
-#define	MUTEX_THREAD			((uintptr_t)-16L)
+#define MUTEX_THREAD ((uintptr_t)-16L)
 
-#define	MUTEX_BIT_SPIN			0x01
-#define	MUTEX_BIT_WAITERS		0x02
+#define MUTEX_BIT_SPIN 0x01
+#define MUTEX_BIT_WAITERS 0x02
 
 #if defined(LOCKDEBUG)
-#define	MUTEX_BIT_NODEBUG		0x04	/* LOCKDEBUG disabled */
+#define MUTEX_BIT_NODEBUG 0x04 /* LOCKDEBUG disabled */
 #else
-#define	MUTEX_BIT_NODEBUG		0x00	/* do nothing */
-#endif	/* LOCKDEBUG */
+#define MUTEX_BIT_NODEBUG 0x00 /* do nothing */
+#endif                         /* LOCKDEBUG */
 
-#define	MUTEX_SPIN_IPL(mtx)		((mtx)->mtx_ipl)
-#define	MUTEX_SPIN_OLDSPL(ci)		((ci)->ci_mtx_oldspl)
+#define MUTEX_SPIN_IPL(mtx) ((mtx)->mtx_ipl)
+#define MUTEX_SPIN_OLDSPL(ci) ((ci)->ci_mtx_oldspl)
 
-void	mutex_vector_enter(kmutex_t *);
-void	mutex_vector_exit(kmutex_t *);
-void	mutex_spin_retry(kmutex_t *);
-void	mutex_wakeup(kmutex_t *);
+void mutex_vector_enter(kmutex_t *);
+void mutex_vector_exit(kmutex_t *);
+void mutex_spin_retry(kmutex_t *);
+void mutex_wakeup(kmutex_t *);
 
-#endif	/* __MUTEX_PRIVATE */
+#endif /* __MUTEX_PRIVATE */
 
 #ifdef _KERNEL
 #include <sys/intr.h>
@@ -187,29 +187,29 @@ void	mutex_wakeup(kmutex_t *);
  * Return true if no spin mutexes are held by the current CPU.
  */
 #ifndef MUTEX_NO_SPIN_ACTIVE_P
-#define	MUTEX_NO_SPIN_ACTIVE_P(ci)	((ci)->ci_mtx_count == 0)
+#define MUTEX_NO_SPIN_ACTIVE_P(ci) ((ci)->ci_mtx_count == 0)
 #endif
 
 #ifdef _KERNEL
 
-void	mutex_init(kmutex_t *, kmutex_type_t, int);
-void	mutex_destroy(kmutex_t *);
+void mutex_init(kmutex_t *, kmutex_type_t, int);
+void mutex_destroy(kmutex_t *);
 
-void	mutex_enter(kmutex_t *);
-void	mutex_exit(kmutex_t *);
+void mutex_enter(kmutex_t *);
+void mutex_exit(kmutex_t *);
 
-void	mutex_spin_enter(kmutex_t *);
-void	mutex_spin_exit(kmutex_t *);
+void mutex_spin_enter(kmutex_t *);
+void mutex_spin_exit(kmutex_t *);
 
-int	mutex_tryenter(kmutex_t *);
+int mutex_tryenter(kmutex_t *);
 
-int	mutex_owned(kmutex_t *);
-lwp_t	*mutex_owner(kmutex_t *);
+int mutex_owned(kmutex_t *);
+lwp_t *mutex_owner(kmutex_t *);
 
-void	mutex_obj_init(void);
+void mutex_obj_init(void);
 kmutex_t *mutex_obj_alloc(kmutex_type_t, int);
-void	mutex_obj_hold(kmutex_t *);
-bool	mutex_obj_free(kmutex_t *);
+void mutex_obj_hold(kmutex_t *);
+bool mutex_obj_free(kmutex_t *);
 
 #endif /* _KERNEL */
 

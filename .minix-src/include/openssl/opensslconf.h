@@ -1,44 +1,43 @@
 /* opensslconf.h */
 /* WARNING: Generated automatically from opensslconf.h.in by Configure. */
 
-#ifdef  __cplusplus
+#ifdef __cplusplus
 extern "C" {
 #endif
 /* OpenSSL was configured with the following options: */
 #ifndef OPENSSL_DOING_MAKEDEPEND
 
-
 #ifndef OPENSSL_NO_EC_NISTP_64_GCC_128
-# define OPENSSL_NO_EC_NISTP_64_GCC_128
+#define OPENSSL_NO_EC_NISTP_64_GCC_128
 #endif
 #ifndef OPENSSL_NO_GMP
-# define OPENSSL_NO_GMP
+#define OPENSSL_NO_GMP
 #endif
 #ifndef OPENSSL_NO_JPAKE
-# define OPENSSL_NO_JPAKE
+#define OPENSSL_NO_JPAKE
 #endif
 #ifndef OPENSSL_NO_KRB5
-# define OPENSSL_NO_KRB5
+#define OPENSSL_NO_KRB5
 #endif
 #if !defined(__NetBSD__) && !defined(__minix)
 #ifndef OPENSSL_NO_MD2
-# define OPENSSL_NO_MD2
+#define OPENSSL_NO_MD2
 #endif
 #ifndef OPENSSL_NO_RC5
-# define OPENSSL_NO_RC5
+#define OPENSSL_NO_RC5
 #endif
 #ifndef OPENSSL_NO_RFC3779
-# define OPENSSL_NO_RFC3779
+#define OPENSSL_NO_RFC3779
 #endif
 #ifndef OPENSSL_NO_STORE
-# define OPENSSL_NO_STORE
+#define OPENSSL_NO_STORE
 #endif
 #ifndef OPENSSL_NO_UNIT_TEST
-# define OPENSSL_NO_UNIT_TEST
+#define OPENSSL_NO_UNIT_TEST
 #endif
 #else /* __NetBSD__ */
 #ifndef OPENSSL_NO_SCTP
-# define OPENSSL_NO_SCTP
+#define OPENSSL_NO_SCTP
 #endif
 #endif /* __NetBSD__ */
 
@@ -47,10 +46,10 @@ extern "C" {
 #endif /* OPENSSL_DOING_MAKEDEPEND */
 
 #ifndef OPENSSL_THREADS
-# define OPENSSL_THREADS
+#define OPENSSL_THREADS
 #endif
 #ifndef OPENSSL_NO_DYNAMIC_ENGINE
-# define OPENSSL_NO_DYNAMIC_ENGINE
+#define OPENSSL_NO_DYNAMIC_ENGINE
 #endif
 
 /* The OPENSSL_NO_* macros are also defined as NO_* if the application
@@ -58,36 +57,36 @@ extern "C" {
    who haven't had the time to do the appropriate changes in their
    applications.  */
 #ifdef OPENSSL_ALGORITHM_DEFINES
-# if defined(OPENSSL_NO_EC_NISTP_64_GCC_128) && !defined(NO_EC_NISTP_64_GCC_128)
-#  define NO_EC_NISTP_64_GCC_128
-# endif
-# if defined(OPENSSL_NO_GMP) && !defined(NO_GMP)
-#  define NO_GMP
-# endif
-# if defined(OPENSSL_NO_JPAKE) && !defined(NO_JPAKE)
-#  define NO_JPAKE
-# endif
-# if defined(OPENSSL_NO_KRB5) && !defined(NO_KRB5)
-#  define NO_KRB5
-# endif
-# if defined(OPENSSL_NO_MD2) && !defined(NO_MD2)
-#  define NO_MD2
-# endif
-# if defined(OPENSSL_NO_RC5) && !defined(NO_RC5)
-#  define NO_RC5
-# endif
-# if defined(OPENSSL_NO_RFC3779) && !defined(NO_RFC3779)
-#  define NO_RFC3779
-# endif
-# if defined(OPENSSL_NO_SCTP) && !defined(NO_SCTP)
-#  define NO_SCTP
-# endif
-# if defined(OPENSSL_NO_STORE) && !defined(NO_STORE)
-#  define NO_STORE
-# endif
-# if defined(OPENSSL_NO_UNIT_TEST) && !defined(NO_UNIT_TEST)
-#  define NO_UNIT_TEST
-# endif
+#if defined(OPENSSL_NO_EC_NISTP_64_GCC_128) && !defined(NO_EC_NISTP_64_GCC_128)
+#define NO_EC_NISTP_64_GCC_128
+#endif
+#if defined(OPENSSL_NO_GMP) && !defined(NO_GMP)
+#define NO_GMP
+#endif
+#if defined(OPENSSL_NO_JPAKE) && !defined(NO_JPAKE)
+#define NO_JPAKE
+#endif
+#if defined(OPENSSL_NO_KRB5) && !defined(NO_KRB5)
+#define NO_KRB5
+#endif
+#if defined(OPENSSL_NO_MD2) && !defined(NO_MD2)
+#define NO_MD2
+#endif
+#if defined(OPENSSL_NO_RC5) && !defined(NO_RC5)
+#define NO_RC5
+#endif
+#if defined(OPENSSL_NO_RFC3779) && !defined(NO_RFC3779)
+#define NO_RFC3779
+#endif
+#if defined(OPENSSL_NO_SCTP) && !defined(NO_SCTP)
+#define NO_SCTP
+#endif
+#if defined(OPENSSL_NO_STORE) && !defined(NO_STORE)
+#define NO_STORE
+#endif
+#if defined(OPENSSL_NO_UNIT_TEST) && !defined(NO_UNIT_TEST)
+#define NO_UNIT_TEST
+#endif
 #endif
 
 /* crypto/opensslconf.h.in */
@@ -215,45 +214,46 @@ extern "C" {
 /* These default values were supplied by
  * Peter Gutman <pgut001@cs.auckland.ac.nz>
  * They are only used if nothing else has been defined */
-#if !defined(DES_PTR) && !defined(DES_RISC1) && !defined(DES_RISC2) && !defined(DES_UNROLL)
+#if !defined(DES_PTR) && !defined(DES_RISC1) && !defined(DES_RISC2) &&         \
+    !defined(DES_UNROLL)
 /* Special defines which change the way the code is built depending on the
    CPU and OS.  For SGI machines you can use _MIPS_SZLONG (32 or 64) to find
    even newer MIPS CPU's, but at the moment one size fits all for
    optimization options.  Older Sparc's work better with only UNROLL, but
    there's no way to tell at compile time what it is you're running on */
- 
-#if defined( sun )		/* Newer Sparc's */
-#  define DES_PTR
-#  define DES_RISC1
-#  define DES_UNROLL
-#elif defined( __ultrix )	/* Older MIPS */
-#  define DES_PTR
-#  define DES_RISC2
-#  define DES_UNROLL
-#elif defined( __osf1__ )	/* Alpha */
-#  define DES_PTR
-#  define DES_RISC2
-#elif defined ( _AIX )		/* RS6000 */
-  /* Unknown */
-#elif defined( __hpux )		/* HP-PA */
-  /* Unknown */
-#elif defined( __aux )		/* 68K */
-  /* Unknown */
-#elif defined( __dgux )		/* 88K (but P6 in latest boxes) */
-#  define DES_UNROLL
-#elif defined( __sgi )		/* Newer MIPS */
-#  define DES_PTR
-#  define DES_RISC2
-#  define DES_UNROLL
-#elif defined(i386) || defined(__i386__)	/* x86 boxes, should be gcc */
-#  define DES_PTR
-#  define DES_RISC1
-#  define DES_UNROLL
+
+#if defined(sun) /* Newer Sparc's */
+#define DES_PTR
+#define DES_RISC1
+#define DES_UNROLL
+#elif defined(__ultrix) /* Older MIPS */
+#define DES_PTR
+#define DES_RISC2
+#define DES_UNROLL
+#elif defined(__osf1__) /* Alpha */
+#define DES_PTR
+#define DES_RISC2
+#elif defined(_AIX)   /* RS6000 */
+/* Unknown */
+#elif defined(__hpux) /* HP-PA */
+/* Unknown */
+#elif defined(__aux)  /* 68K */
+/* Unknown */
+#elif defined(__dgux) /* 88K (but P6 in latest boxes) */
+#define DES_UNROLL
+#elif defined(__sgi) /* Newer MIPS */
+#define DES_PTR
+#define DES_RISC2
+#define DES_UNROLL
+#elif defined(i386) || defined(__i386__) /* x86 boxes, should be gcc */
+#define DES_PTR
+#define DES_RISC1
+#define DES_UNROLL
 #endif /* Systems-specific speed defines */
 #endif
 
 #endif /* DES_DEFAULT_OPTIONS */
 #endif /* HEADER_DES_LOCL_H */
-#ifdef  __cplusplus
+#ifdef __cplusplus
 }
 #endif

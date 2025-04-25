@@ -115,49 +115,49 @@ struct uvm_faultinfo;
 
 struct uvm_pagerops {
 
-	/* init pager */
-	void	(*pgo_init)(void);
+  /* init pager */
+  void (*pgo_init)(void);
 
-	/* add reference to obj */
-	void	(*pgo_reference)(struct uvm_object *);
+  /* add reference to obj */
+  void (*pgo_reference)(struct uvm_object *);
 
-	/* drop reference to obj */
-	void	(*pgo_detach)(struct uvm_object *);
+  /* drop reference to obj */
+  void (*pgo_detach)(struct uvm_object *);
 
-	/* special non-standard fault processing */
-	int	(*pgo_fault)(struct uvm_faultinfo *, vaddr_t, struct vm_page **,
-			     int, int, vm_prot_t, int);
+  /* special non-standard fault processing */
+  int (*pgo_fault)(struct uvm_faultinfo *, vaddr_t, struct vm_page **, int, int,
+                   vm_prot_t, int);
 
-	/* get/read pages */
-	int	(*pgo_get)(struct uvm_object *, voff_t, struct vm_page **,
-			   int *, int, vm_prot_t, int, int);
+  /* get/read pages */
+  int (*pgo_get)(struct uvm_object *, voff_t, struct vm_page **, int *, int,
+                 vm_prot_t, int, int);
 
-	/* put/write pages */
-	int	(*pgo_put)(struct uvm_object *, voff_t, voff_t, int);
+  /* put/write pages */
+  int (*pgo_put)(struct uvm_object *, voff_t, voff_t, int);
 };
 
 /* pager flags [mostly for flush] */
 
-#define PGO_CLEANIT	0x001	/* write dirty pages to backing store */
-#define PGO_SYNCIO	0x002	/* use sync I/O */
-#define PGO_DEACTIVATE	0x004	/* deactivate flushed pages */
-#define PGO_FREE	0x008	/* free flushed pages */
+#define PGO_CLEANIT 0x001    /* write dirty pages to backing store */
+#define PGO_SYNCIO 0x002     /* use sync I/O */
+#define PGO_DEACTIVATE 0x004 /* deactivate flushed pages */
+#define PGO_FREE 0x008       /* free flushed pages */
 /* if PGO_FREE is not set then the pages stay where they are. */
 
-#define PGO_ALLPAGES	0x010	/* flush whole object/get all pages */
-#define PGO_JOURNALLOCKED 0x020	/* journal is already locked [put] */
-#define PGO_LOCKED	0x040	/* fault data structures are locked [get] */
-#define PGO_BUSYFAIL	0x080	/* fail if a page is busy [put] */
-#define PGO_OVERWRITE	0x200	/* pages will be overwritten before unlocked */
-#define PGO_PASTEOF	0x400	/* allow allocation of pages past EOF */
-#define PGO_NOBLOCKALLOC 0x800	/* backing block allocation is not needed */
-#define PGO_NOTIMESTAMP 0x1000	/* don't mark object accessed/modified */
-#define PGO_RECLAIM	0x2000	/* object is being reclaimed */
-#define PGO_GLOCKHELD	0x4000	/* genfs_node's lock is already held */
-#define PGO_LAZY	0x8000	/* equivalent of MNT_LAZY / FSYNC_LAZY */
+#define PGO_ALLPAGES 0x010      /* flush whole object/get all pages */
+#define PGO_JOURNALLOCKED 0x020 /* journal is already locked [put] */
+#define PGO_LOCKED 0x040        /* fault data structures are locked [get] */
+#define PGO_BUSYFAIL 0x080      /* fail if a page is busy [put] */
+#define PGO_OVERWRITE 0x200     /* pages will be overwritten before unlocked */
+#define PGO_PASTEOF 0x400       /* allow allocation of pages past EOF */
+#define PGO_NOBLOCKALLOC 0x800  /* backing block allocation is not needed */
+#define PGO_NOTIMESTAMP 0x1000  /* don't mark object accessed/modified */
+#define PGO_RECLAIM 0x2000      /* object is being reclaimed */
+#define PGO_GLOCKHELD 0x4000    /* genfs_node's lock is already held */
+#define PGO_LAZY 0x8000         /* equivalent of MNT_LAZY / FSYNC_LAZY */
 
 /* page we are not interested in getting */
-#define PGO_DONTCARE ((struct vm_page *) -1L)	/* [get only] */
+#define PGO_DONTCARE ((struct vm_page *)-1L) /* [get only] */
 
 #ifdef _KERNEL
 
@@ -165,18 +165,18 @@ struct uvm_pagerops {
  * prototypes
  */
 
-void	uvm_pager_init(void);
-void	uvm_pager_realloc_emerg(void);
+void uvm_pager_init(void);
+void uvm_pager_realloc_emerg(void);
 struct vm_page *uvm_pageratop(vaddr_t);
-vaddr_t	uvm_pagermapin(struct vm_page **, int, int);
-void	uvm_pagermapout(vaddr_t, int);
+vaddr_t uvm_pagermapin(struct vm_page **, int, int);
+void uvm_pagermapout(vaddr_t, int);
 
 extern size_t pager_map_size;
 
 /* Flags to uvm_pagermapin() */
-#define	UVMPAGER_MAPIN_WAITOK	0x01	/* it's okay to wait */
-#define	UVMPAGER_MAPIN_READ	0x02	/* device -> host */
-#define	UVMPAGER_MAPIN_WRITE	0x00	/* host -> device (pseudo flag) */
+#define UVMPAGER_MAPIN_WAITOK 0x01 /* it's okay to wait */
+#define UVMPAGER_MAPIN_READ 0x02   /* device -> host */
+#define UVMPAGER_MAPIN_WRITE 0x00  /* host -> device (pseudo flag) */
 
 #endif /* _KERNEL */
 

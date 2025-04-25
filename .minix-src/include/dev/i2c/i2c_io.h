@@ -36,7 +36,7 @@
  */
 
 #ifndef _DEV_I2C_I2C_IO_H_
-#define	_DEV_I2C_I2C_IO_H_
+#define _DEV_I2C_I2C_IO_H_
 
 #include <sys/ioccom.h>
 
@@ -44,23 +44,22 @@
 typedef uint16_t i2c_addr_t;
 
 /* High-level I2C operations. */
-#define	I2C_OPMASK_STOP		1
-#define	I2C_OPMASK_WRITE	2
-#define	I2C_OPMASK_BLKMODE	4
+#define I2C_OPMASK_STOP 1
+#define I2C_OPMASK_WRITE 2
+#define I2C_OPMASK_BLKMODE 4
 
-#define	I2C_OP_STOP_P(x)	(((int)(x) & I2C_OPMASK_STOP) != 0)
-#define	I2C_OP_WRITE_P(x)	(((int)(x) & I2C_OPMASK_WRITE) != 0)
-#define	I2C_OP_READ_P(x)	(!I2C_OP_WRITE_P(x))
-#define	I2C_OP_BLKMODE_P(x)	(((int)(x) & I2C_OPMASK_BLKMODE) != 0)
+#define I2C_OP_STOP_P(x) (((int)(x) & I2C_OPMASK_STOP) != 0)
+#define I2C_OP_WRITE_P(x) (((int)(x) & I2C_OPMASK_WRITE) != 0)
+#define I2C_OP_READ_P(x) (!I2C_OP_WRITE_P(x))
+#define I2C_OP_BLKMODE_P(x) (((int)(x) & I2C_OPMASK_BLKMODE) != 0)
 
 typedef enum {
-        I2C_OP_READ		= 0,
-        I2C_OP_READ_WITH_STOP	= I2C_OPMASK_STOP,
-        I2C_OP_WRITE		= I2C_OPMASK_WRITE,
-        I2C_OP_WRITE_WITH_STOP	= I2C_OPMASK_WRITE   | I2C_OPMASK_STOP,
-        I2C_OP_READ_BLOCK	= I2C_OPMASK_BLKMODE | I2C_OPMASK_STOP,
-        I2C_OP_WRITE_BLOCK	= I2C_OPMASK_BLKMODE | I2C_OPMASK_WRITE |
-					I2C_OPMASK_STOP,
+  I2C_OP_READ = 0,
+  I2C_OP_READ_WITH_STOP = I2C_OPMASK_STOP,
+  I2C_OP_WRITE = I2C_OPMASK_WRITE,
+  I2C_OP_WRITE_WITH_STOP = I2C_OPMASK_WRITE | I2C_OPMASK_STOP,
+  I2C_OP_READ_BLOCK = I2C_OPMASK_BLKMODE | I2C_OPMASK_STOP,
+  I2C_OP_WRITE_BLOCK = I2C_OPMASK_BLKMODE | I2C_OPMASK_WRITE | I2C_OPMASK_STOP,
 } i2c_op_t;
 
 /*
@@ -91,21 +90,21 @@ typedef enum {
  *	User ioctl to execute an i2c operation.
  */
 typedef struct i2c_ioctl_exec {
-	i2c_op_t iie_op;		/* operation to perform */
-	i2c_addr_t iie_addr;		/* address of device */
-	const void *iie_cmd;		/* pointer to command */
-	size_t iie_cmdlen;		/* length of command */
-	void *iie_buf;			/* pointer to data buffer */
-	size_t iie_buflen;		/* length of data buffer */
+  i2c_op_t iie_op;     /* operation to perform */
+  i2c_addr_t iie_addr; /* address of device */
+  const void *iie_cmd; /* pointer to command */
+  size_t iie_cmdlen;   /* length of command */
+  void *iie_buf;       /* pointer to data buffer */
+  size_t iie_buflen;   /* length of data buffer */
 } i2c_ioctl_exec_t;
 #if defined(__minix)
-#define	I2C_EXEC_MAX_CMDLEN	128
-#define	I2C_EXEC_MAX_BUFLEN	128
+#define I2C_EXEC_MAX_CMDLEN 128
+#define I2C_EXEC_MAX_BUFLEN 128
 #else
-#define	I2C_EXEC_MAX_CMDLEN	32
-#define	I2C_EXEC_MAX_BUFLEN	32
+#define I2C_EXEC_MAX_CMDLEN 32
+#define I2C_EXEC_MAX_BUFLEN 32
 #endif /* defined(__minix) */
 
-#define	I2C_IOCTL_EXEC		 _IOW('I', 0, i2c_ioctl_exec_t)
+#define I2C_IOCTL_EXEC _IOW('I', 0, i2c_ioctl_exec_t)
 
 #endif /* _DEV_I2C_I2C_IO_H_ */

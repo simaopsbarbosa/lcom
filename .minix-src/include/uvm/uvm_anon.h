@@ -45,20 +45,20 @@
  */
 
 struct vm_anon {
-	kmutex_t		*an_lock;	/* Lock for an_ref */
-	union {
-		uintptr_t	au_ref;		/* Reference count [an_lock] */
-		struct vm_anon	*au_link;	/* Link for deferred free */
-	} an_u;
-#define	an_ref	an_u.au_ref
-#define	an_link	an_u.au_link
-	struct vm_page		*an_page;	/* If in RAM [an_lock] */
-#if defined(VMSWAP) || 1 /* XXX libkvm */
-	/*
-	 * Drum swap slot # (if != 0) [an_lock.  also, it is ok to read
-	 * an_swslot if we hold an_page PG_BUSY].
-	 */
-	int			an_swslot;
+  kmutex_t *an_lock; /* Lock for an_ref */
+  union {
+    uintptr_t au_ref;        /* Reference count [an_lock] */
+    struct vm_anon *au_link; /* Link for deferred free */
+  } an_u;
+#define an_ref an_u.au_ref
+#define an_link an_u.au_link
+  struct vm_page *an_page; /* If in RAM [an_lock] */
+#if defined(VMSWAP) || 1   /* XXX libkvm */
+  /*
+   * Drum swap slot # (if != 0) [an_lock.  also, it is ok to read
+   * an_swslot if we hold an_page PG_BUSY].
+   */
+  int an_swslot;
 #endif
 };
 
@@ -84,8 +84,8 @@ struct vm_anon {
  */
 
 struct vm_aref {
-	int ar_pageoff;			/* page offset into amap we start */
-	struct vm_amap *ar_amap;	/* pointer to amap */
+  int ar_pageoff;          /* page offset into amap we start */
+  struct vm_amap *ar_amap; /* pointer to amap */
 };
 
 /*
@@ -106,9 +106,9 @@ void uvm_anon_init(void);
 struct vm_page *uvm_anon_lockloanpg(struct vm_anon *);
 #if defined(VMSWAP)
 void uvm_anon_dropswap(struct vm_anon *);
-#else /* defined(VMSWAP) */
-#define	uvm_anon_dropswap(a)	/* nothing */
-#endif /* defined(VMSWAP) */
+#else                        /* defined(VMSWAP) */
+#define uvm_anon_dropswap(a) /* nothing */
+#endif                       /* defined(VMSWAP) */
 void uvm_anon_release(struct vm_anon *);
 bool uvm_anon_pagein(struct vm_amap *, struct vm_anon *);
 #endif /* _KERNEL */

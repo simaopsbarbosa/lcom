@@ -58,26 +58,26 @@
  * SUCH DAMAGE.
  *
  *	@(#)select.h	8.2 (Berkeley) 1/4/94
-*	from: NetBSD: select.h,v 1.21 2005/03/10 00:25:45 kleink Exp
+ *	from: NetBSD: select.h,v 1.21 2005/03/10 00:25:45 kleink Exp
  */
 
 #ifndef _SYS_SELINFO_H_
-#define	_SYS_SELINFO_H_
+#define _SYS_SELINFO_H_
 
-#include <sys/event.h>		/* for struct klist */
+#include <sys/event.h> /* for struct klist */
 
 /*
  * Used to maintain information about processes that wish to be
  * notified when I/O becomes possible.
  */
 struct selinfo {
-	struct klist	sel_klist;	/* knotes attached to this selinfo */
-	void		*sel_cluster;	/* current cluster association */
-	struct lwp	*sel_lwp;	/* first LWP to be notified */
-	uintptr_t	sel_fdinfo;	/* selected descriptor by first LWP */
-	SLIST_ENTRY(selinfo) sel_chain;	/* entry on LWP's list of selinfo */
-	uint32_t	sel_collision;	/* mask of colliding cpus */
-	uint32_t	sel_reserved[3];/* reserved for future expansion */
+  struct klist sel_klist;         /* knotes attached to this selinfo */
+  void *sel_cluster;              /* current cluster association */
+  struct lwp *sel_lwp;            /* first LWP to be notified */
+  uintptr_t sel_fdinfo;           /* selected descriptor by first LWP */
+  SLIST_ENTRY(selinfo) sel_chain; /* entry on LWP's list of selinfo */
+  uint32_t sel_collision;         /* mask of colliding cpus */
+  uint32_t sel_reserved[3];       /* reserved for future expansion */
 };
 
 #endif /* !_SYS_SELINFO_H_ */

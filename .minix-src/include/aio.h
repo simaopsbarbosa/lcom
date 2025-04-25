@@ -3,7 +3,7 @@
 /*
  * Copyright (c) 2007, Mindaugas Rasiukevicius <rmind at NetBSD org>
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -26,8 +26,8 @@
  * SUCH DAMAGE.
  */
 
-#ifndef	_AIO_H_
-#define	_AIO_H_
+#ifndef _AIO_H_
+#define _AIO_H_
 
 #include <fcntl.h>
 #include <signal.h>
@@ -39,18 +39,18 @@
 #include <sys/aio.h>
 
 __BEGIN_DECLS
-int	aio_cancel(int, struct aiocb *);
-int	aio_error(const struct aiocb *);
-int	aio_fsync(int, struct aiocb *);
-int	aio_read(struct aiocb *);
-ssize_t	aio_return(struct aiocb *);
+int aio_cancel(int, struct aiocb *);
+int aio_error(const struct aiocb *);
+int aio_fsync(int, struct aiocb *);
+int aio_read(struct aiocb *);
+ssize_t aio_return(struct aiocb *);
 #ifndef __LIBC12_SOURCE__
-int	aio_suspend(const struct aiocb * const [], int,
-    const struct timespec *) __RENAME(__aio_suspend50);
+int aio_suspend(const struct aiocb *const[], int, const struct timespec *)
+    __RENAME(__aio_suspend50);
 #endif
-int	aio_write(struct aiocb *);
-int	lio_listio(int, struct aiocb * const * __restrict,
-		    int, struct sigevent * __restrict);
+int aio_write(struct aiocb *);
+int lio_listio(int, struct aiocb *const *__restrict, int,
+               struct sigevent *__restrict);
 __END_DECLS
 
-#endif	/* _AIO_H_ */
+#endif /* _AIO_H_ */

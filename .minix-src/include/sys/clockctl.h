@@ -40,38 +40,38 @@
 #include <sys/timex.h>
 
 struct clockctl_settimeofday {
-	const struct timeval *tv;
-	const void *tzp;
+  const struct timeval *tv;
+  const void *tzp;
 };
 
 #define CLOCKCTL_SETTIMEOFDAY _IOW('C', 0x5, struct clockctl_settimeofday)
 
 struct clockctl_adjtime {
-	const struct timeval *delta;
-	struct timeval *olddelta;
+  const struct timeval *delta;
+  struct timeval *olddelta;
 };
 
 #define CLOCKCTL_ADJTIME _IOWR('C', 0x6, struct clockctl_adjtime)
 
 struct clockctl_clock_settime {
-	clockid_t clock_id;
-	const struct timespec *tp;
+  clockid_t clock_id;
+  const struct timespec *tp;
 };
 
 #define CLOCKCTL_CLOCK_SETTIME _IOW('C', 0x7, struct clockctl_clock_settime)
 
 struct clockctl_ntp_adjtime {
-	struct timex *tp;
-	register_t retval;
+  struct timex *tp;
+  register_t retval;
 };
 
 #define CLOCKCTL_NTP_ADJTIME _IOWR('C', 0x8, struct clockctl_ntp_adjtime)
 
 #ifdef _KERNEL
-void    clockctlattach(int);
-int     clockctlopen(dev_t, int, int, struct lwp *);
-int     clockctlclose(dev_t, int, int, struct lwp *);
-int     clockctlioctl(dev_t, u_long, void *, int, struct lwp *);
+void clockctlattach(int);
+int clockctlopen(dev_t, int, int, struct lwp *);
+int clockctlclose(dev_t, int, int, struct lwp *);
+int clockctlioctl(dev_t, u_long, void *, int, struct lwp *);
 #endif
 
 #endif /* _SYS_CLOCKCTL_H_ */

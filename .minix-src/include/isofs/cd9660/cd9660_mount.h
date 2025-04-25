@@ -1,4 +1,5 @@
-/*	$NetBSD: cd9660_mount.h,v 1.6 2005/12/03 17:34:43 christos Exp $	*/
+/*	$NetBSD: cd9660_mount.h,v 1.6 2005/12/03 17:34:43 christos Exp $
+ */
 /*
  * Copyright (c) 1995
  *	The Regents of the University of California.  All rights reserved.
@@ -42,18 +43,19 @@
  * Arguments to mount ISO 9660 filesystems.
  */
 struct iso_args {
-	const char	*fspec;		/* block special device to mount */
-	struct	export_args30 _pad1; /* compat with old userland tools */
-	int	flags;			/* mounting flags, see below */
+  const char *fspec;          /* block special device to mount */
+  struct export_args30 _pad1; /* compat with old userland tools */
+  int flags;                  /* mounting flags, see below */
 };
-#define	ISOFSMNT_NORRIP		0x00000001 /* disable Rock Ridge Ext.*/
-#define	ISOFSMNT_GENS		0x00000002 /* enable generation numbers */
-#define	ISOFSMNT_EXTATT		0x00000004 /* enable extended attributes */
-#define	ISOFSMNT_NOJOLIET	0x00000008 /* disable Joliet extensions */
-#define	ISOFSMNT_NOCASETRANS	0x00000010 /* do not make names lower case */
-#define	ISOFSMNT_RRCASEINS	0x00000020 /* case insensitive Rock Ridge */
+#define ISOFSMNT_NORRIP 0x00000001      /* disable Rock Ridge Ext.*/
+#define ISOFSMNT_GENS 0x00000002        /* enable generation numbers */
+#define ISOFSMNT_EXTATT 0x00000004      /* enable extended attributes */
+#define ISOFSMNT_NOJOLIET 0x00000008    /* disable Joliet extensions */
+#define ISOFSMNT_NOCASETRANS 0x00000010 /* do not make names lower case */
+#define ISOFSMNT_RRCASEINS 0x00000020   /* case insensitive Rock Ridge */
 
-#define ISOFSMNT_BITS "\177\20" \
-    "b\00norrip\0b\01gens\0b\02extatt\0b\03nojoliet\0" \
-    "b\04nocasetrans\0b\05rrcaseins\0"
+#define ISOFSMNT_BITS                                                          \
+  "\177\20"                                                                    \
+  "b\00norrip\0b\01gens\0b\02extatt\0b\03nojoliet\0"                           \
+  "b\04nocasetrans\0b\05rrcaseins\0"
 #endif /* _ISOFS_CD9660_CD9660_MOUNT_H_ */

@@ -59,15 +59,16 @@ int(kbd_test_scan)() {
     // check if it's a hardware interrupt notification
     if (is_ipc_notify(ipc_status)) {
       switch (_ENDPOINT_P(msg.m_source)) {
-        case HARDWARE:
-          // check if it's a keyboard interrupt
-          if (msg.m_notify.interrupts & irq_set) {
-            kbc_ih(); // handle keyboard interrupt
-            // print the scancode
-            if (kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1, &scancode) != 0) {
-              printf("[ERROR] can't print scancode\n");
-            }
+      case HARDWARE:
+        // check if it's a keyboard interrupt
+        if (msg.m_notify.interrupts & irq_set) {
+          kbc_ih(); // handle keyboard interrupt
+          // print the scancode
+          if (kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1,
+                                 &scancode) != 0) {
+            printf("[ERROR] can't print scancode\n");
           }
+        }
       }
     }
   }
@@ -95,7 +96,8 @@ int(kbd_test_poll)() {
       continue;
     }
     // print the scancode
-    if (kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1, &scancode) != 0) {
+    if (kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1, &scancode) !=
+        0) {
       printf("[ERROR] can't print scancode\n");
     }
   }
@@ -136,18 +138,18 @@ int(kbd_test_timed_scan)(uint8_t n) {
 
     if (is_ipc_notify(ipc_status)) {
       switch (_ENDPOINT_P(msg.m_source)) {
-        case HARDWARE:
-          if (msg.m_notify.interrupts & irq_kbc) { // keyboard interrupt
-            kbc_ih();
-            kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1, &scancode);
-            timer = 0;
-            count_timer = 0;
-          }
-          if (msg.m_notify.interrupts & irq_timer) { // timer interrrupt
-            timer_int_handler();
-            if (count_timer % 60 == 0)
-              timer++;
-          }
+      case HARDWARE:
+        if (msg.m_notify.interrupts & irq_kbc) { // keyboard interrupt
+          kbc_ih();
+          kbd_print_scancode(!(scancode & MAKE_CODE), scancode == TWO_BYTES ? 2 : 1, &scancode);
+          timer = 0;
+          count_timer = 0;
+        }
+        if (msg.m_notify.interrupts & irq_timer) { // timer interrrupt
+          timer_int_handler();
+          if (count_timer % 60 == 0)
+            timer++;
+        }
       }
     }
   }

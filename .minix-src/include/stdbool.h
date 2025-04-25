@@ -30,18 +30,18 @@
  */
 
 #ifndef _SYS_STDBOOL_H_
-#define	_SYS_STDBOOL_H_
+#define _SYS_STDBOOL_H_
 
 #ifndef __bool_true_false_are_defined
 #ifndef __cplusplus
-#define	bool	_Bool
+#define bool _Bool
 
-#define	true	1
-#define	false	0
+#define true 1
+#define false 0
 
 #endif /* __cplusplus */
 
-#define	__bool_true_false_are_defined	1
+#define __bool_true_false_are_defined 1
 #endif
 
 #endif /* _SYS_STDBOOL_H_ */

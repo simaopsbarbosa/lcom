@@ -36,27 +36,27 @@
  *	@(#)filio.h	8.1 (Berkeley) 3/28/94
  */
 
-#ifndef	_SYS_FILIO_H_
-#define	_SYS_FILIO_H_
+#ifndef _SYS_FILIO_H_
+#define _SYS_FILIO_H_
 
 #include <sys/ioccom.h>
 
 /* Generic file-descriptor ioctl's. */
-#define	FIOCLEX		 _IO('f', 1)		/* set close on exec on fd */
-#define	FIONCLEX	 _IO('f', 2)		/* remove close on exec */
-#define	FIONREAD	_IOR('f', 127, int)	/* get # bytes to read */
-#define	FIONBIO		_IOW('f', 126, int)	/* set/clear non-blocking i/o */
-#define	FIOASYNC	_IOW('f', 125, int)	/* set/clear async i/o */
-#define	FIOSETOWN	_IOW('f', 124, int)	/* set owner */
-#define	FIOGETOWN	_IOR('f', 123, int)	/* get owner */
-#define	OFIOGETBMAP	_IOWR('f', 122, uint32_t) /* get underlying block no. */
-#define	FIOGETBMAP	_IOWR('f', 122, daddr_t) /* get underlying block no. */
-#define	FIONWRITE	_IOR('f', 121, int)	/* get # bytes outstanding
-						 * in send queue. */
-#define	FIONSPACE	_IOR('f', 120, int)	/* get space in send queue. */
-
+#define FIOCLEX _IO('f', 1)                   /* set close on exec on fd */
+#define FIONCLEX _IO('f', 2)                  /* remove close on exec */
+#define FIONREAD _IOR('f', 127, int)          /* get # bytes to read */
+#define FIONBIO _IOW('f', 126, int)           /* set/clear non-blocking i/o */
+#define FIOASYNC _IOW('f', 125, int)          /* set/clear async i/o */
+#define FIOSETOWN _IOW('f', 124, int)         /* set owner */
+#define FIOGETOWN _IOR('f', 123, int)         /* get owner */
+#define OFIOGETBMAP _IOWR('f', 122, uint32_t) /* get underlying block no. */
+#define FIOGETBMAP _IOWR('f', 122, daddr_t)   /* get underlying block no. */
+#define FIONWRITE                                                              \
+  _IOR('f', 121, int)                 /* get # bytes outstanding               \
+                                       * in send queue. */
+#define FIONSPACE _IOR('f', 120, int) /* get space in send queue. */
 
 /* Ugly symbol for compatibility with other operating systems */
-#define	FIBMAP		FIOGETBMAP
+#define FIBMAP FIOGETBMAP
 
 #endif /* !_SYS_FILIO_H_ */

@@ -8,8 +8,8 @@
 #ifndef _SYS_ELF_CORE_H_
 #define _SYS_ELF_CORE_H_
 
-#include <sys/param.h>
 #include <machine/stackframe.h>
+#include <sys/param.h>
 
 /* MINIX core file format:
  *
@@ -27,24 +27,23 @@ typedef struct stackframe_s gregset_t; /* General purpose registers */
  * with MINIX ELF core dumps.
  */
 
-#define ELF_NOTE_MINIX_ELFCORE_NAME	"MINIX-CORE"
-#define NT_MINIX_ELFCORE_INFO		1
-#define NT_MINIX_ELFCORE_GREGS		2
+#define ELF_NOTE_MINIX_ELFCORE_NAME "MINIX-CORE"
+#define NT_MINIX_ELFCORE_INFO 1
+#define NT_MINIX_ELFCORE_GREGS 2
 
-#define MINIX_ELFCORE_VERSION		1  /* Current version of minix_elfcore_info_t */
-#define RESERVED_SIZE                   5
+#define MINIX_ELFCORE_VERSION 1 /* Current version of minix_elfcore_info_t */
+#define RESERVED_SIZE 5
 
 typedef struct minix_elfcore_info {
   /* Version 1 fields */
-  uint32_t	mei_version;		/* Version number of struct */
-  uint32_t	mei_meisize;		/* sizeof(minix_elfcore_info_t) */
-  uint32_t	mei_signo;		/* killing signal */
-  int32_t	mei_pid;		/* Process ID */
-  int8_t        mei_command[MAXCOMLEN]; /* Command */
-  uint32_t      flags;                  /* Flags */
-  int32_t       reserved[RESERVED_SIZE];/* Reserved space*/
+  uint32_t mei_version;            /* Version number of struct */
+  uint32_t mei_meisize;            /* sizeof(minix_elfcore_info_t) */
+  uint32_t mei_signo;              /* killing signal */
+  int32_t mei_pid;                 /* Process ID */
+  int8_t mei_command[MAXCOMLEN];   /* Command */
+  uint32_t flags;                  /* Flags */
+  int32_t reserved[RESERVED_SIZE]; /* Reserved space*/
   /* Put below version 2 fields */
 } minix_elfcore_info_t;
 
 #endif /* _SYS_ELF_CORE_H_ */
-

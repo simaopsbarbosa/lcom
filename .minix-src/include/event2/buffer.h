@@ -55,7 +55,7 @@
 
   - evbuffer_add() and evbuffer_add_buffer() do not mix very well:
     if you use them, you will wind up with fragmented memory in your
-	buffer.
+        buffer.
 
   - For high-performance code, you may want to avoid copying data into and out
     of buffers.  You can skip the copy step by using
@@ -96,7 +96,8 @@ extern "C" {
 */
 struct evbuffer
 #ifdef _EVENT_IN_DOXYGEN
-{}
+{
+}
 #endif
 ;
 
@@ -109,13 +110,13 @@ struct evbuffer
     evbuffer_ptr_set.
  */
 struct evbuffer_ptr {
-	ev_ssize_t pos;
+  ev_ssize_t pos;
 
-	/* Do not alter the values of fields. */
-	struct {
-		void *chain;
-		size_t pos_in_chain;
-	} _internal;
+  /* Do not alter the values of fields. */
+  struct {
+    void *chain;
+    size_t pos_in_chain;
+  } _internal;
 };
 
 /** Describes a single extent of memory inside an evbuffer.  Used for
@@ -129,10 +130,10 @@ struct evbuffer_ptr {
 #define _EVBUFFER_IOVEC_IS_NATIVE
 #else
 struct evbuffer_iovec {
-	/** The start of the extent of memory. */
-	void *iov_base;
-	/** The length of the extent of memory. */
-	size_t iov_len;
+  /** The start of the extent of memory. */
+  void *iov_base;
+  /** The length of the extent of memory. */
+  size_t iov_len;
 };
 #endif
 
@@ -140,7 +141,7 @@ struct evbuffer_iovec {
   Allocate storage for a new evbuffer.
 
   @return a pointer to a newly allocated evbuffer struct, or NULL if an error
-	occurred
+        occurred
  */
 struct evbuffer *evbuffer_new(void);
 /**
@@ -175,7 +176,6 @@ void evbuffer_lock(struct evbuffer *buf);
    with evbuffer_enable_locking.
 */
 void evbuffer_unlock(struct evbuffer *buf);
-
 
 /** If this flag is set, then we will not use evbuffer_peek(),
  * evbuffer_remove(), evbuffer_remove_buffer(), and so on to read bytes
@@ -278,9 +278,8 @@ int evbuffer_expand(struct evbuffer *buf, size_t datlen);
    @return the number of provided extents, or -1 on error.
    @see evbuffer_commit_space()
 */
-int
-evbuffer_reserve_space(struct evbuffer *buf, ev_ssize_t size,
-    struct evbuffer_iovec *vec, int n_vec);
+int evbuffer_reserve_space(struct evbuffer *buf, ev_ssize_t size,
+                           struct evbuffer_iovec *vec, int n_vec);
 
 /**
    Commits previously reserved space.
@@ -303,8 +302,8 @@ evbuffer_reserve_space(struct evbuffer *buf, ev_ssize_t size,
    @return 0 on success, -1 on error
    @see evbuffer_reserve_space()
 */
-int evbuffer_commit_space(struct evbuffer *buf,
-    struct evbuffer_iovec *vec, int n_vecs);
+int evbuffer_commit_space(struct evbuffer *buf, struct evbuffer_iovec *vec,
+                          int n_vecs);
 
 /**
   Append data to the end of an evbuffer.
@@ -315,7 +314,6 @@ int evbuffer_commit_space(struct evbuffer *buf,
   @return 0 on success, -1 on failure.
  */
 int evbuffer_add(struct evbuffer *buf, const void *data, size_t datlen);
-
 
 /**
   Read data from an evbuffer and drain the bytes read.
@@ -341,7 +339,8 @@ int evbuffer_remove(struct evbuffer *buf, void *data, size_t datlen);
   @param datlen the maximum size of the destination buffer
   @return the number of bytes read, or -1 if we can't drain the buffer.
  */
-ev_ssize_t evbuffer_copyout(struct evbuffer *buf, void *data_out, size_t datlen);
+ev_ssize_t evbuffer_copyout(struct evbuffer *buf, void *data_out,
+                            size_t datlen);
 
 /**
   Read data from an evbuffer into another evbuffer, draining
@@ -357,28 +356,28 @@ ev_ssize_t evbuffer_copyout(struct evbuffer *buf, void *data_out, size_t datlen)
   @return the number of bytes read
  */
 int evbuffer_remove_buffer(struct evbuffer *src, struct evbuffer *dst,
-    size_t datlen);
+                           size_t datlen);
 
 /** Used to tell evbuffer_readln what kind of line-ending to look for.
  */
 enum evbuffer_eol_style {
-	/** Any sequence of CR and LF characters is acceptable as an
-	 * EOL.
-	 *
-	 * Note that this style can produce ambiguous results: the
-	 * sequence "CRLF" will be treated as a single EOL if it is
-	 * all in the buffer at once, but if you first read a CR from
-	 * the network and later read an LF from the network, it will
-	 * be treated as two EOLs.
-	 */
-	EVBUFFER_EOL_ANY,
-	/** An EOL is an LF, optionally preceded by a CR.  This style is
-	 * most useful for implementing text-based internet protocols. */
-	EVBUFFER_EOL_CRLF,
-	/** An EOL is a CR followed by an LF. */
-	EVBUFFER_EOL_CRLF_STRICT,
-	/** An EOL is a LF. */
-	EVBUFFER_EOL_LF
+  /** Any sequence of CR and LF characters is acceptable as an
+   * EOL.
+   *
+   * Note that this style can produce ambiguous results: the
+   * sequence "CRLF" will be treated as a single EOL if it is
+   * all in the buffer at once, but if you first read a CR from
+   * the network and later read an LF from the network, it will
+   * be treated as two EOLs.
+   */
+  EVBUFFER_EOL_ANY,
+  /** An EOL is an LF, optionally preceded by a CR.  This style is
+   * most useful for implementing text-based internet protocols. */
+  EVBUFFER_EOL_CRLF,
+  /** An EOL is a CR followed by an LF. */
+  EVBUFFER_EOL_CRLF_STRICT,
+  /** An EOL is a LF. */
+  EVBUFFER_EOL_LF
 };
 
 /**
@@ -396,7 +395,7 @@ enum evbuffer_eol_style {
  * @return pointer to a single line, or NULL if an error occurred
  */
 char *evbuffer_readln(struct evbuffer *buffer, size_t *n_read_out,
-    enum evbuffer_eol_style eol_style);
+                      enum evbuffer_eol_style eol_style);
 
 /**
   Move all data from one evbuffer into another evbuffer.
@@ -418,8 +417,8 @@ int evbuffer_add_buffer(struct evbuffer *outbuf, struct evbuffer *inbuf);
 
    @see evbuffer_add_reference()
  */
-typedef void (*evbuffer_ref_cleanup_cb)(const void *data,
-    size_t datalen, void *extra);
+typedef void (*evbuffer_ref_cleanup_cb)(const void *data, size_t datalen,
+                                        void *extra);
 
 /**
   Reference memory into an evbuffer without copying.
@@ -432,13 +431,13 @@ typedef void (*evbuffer_ref_cleanup_cb)(const void *data,
   @param data the memory to reference
   @param datlen how memory to reference
   @param cleanupfn callback to be invoked when the memory is no longer
-	referenced by this evbuffer.
+        referenced by this evbuffer.
   @param cleanupfn_arg optional argument to the cleanup callback
   @return 0 if successful, or -1 if an error occurred
  */
-int evbuffer_add_reference(struct evbuffer *outbuf,
-    const void *data, size_t datlen,
-    evbuffer_ref_cleanup_cb cleanupfn, void *cleanupfn_arg);
+int evbuffer_add_reference(struct evbuffer *outbuf, const void *data,
+                           size_t datlen, evbuffer_ref_cleanup_cb cleanupfn,
+                           void *cleanupfn_arg);
 
 /**
   Copy data from a file into the evbuffer for writing to a socket.
@@ -462,7 +461,7 @@ int evbuffer_add_reference(struct evbuffer *outbuf,
 */
 
 int evbuffer_add_file(struct evbuffer *outbuf, int fd, ev_off_t offset,
-    ev_off_t length);
+                      ev_off_t length);
 
 /**
   Append a formatted string to the end of an evbuffer.
@@ -478,9 +477,9 @@ int evbuffer_add_file(struct evbuffer *outbuf, int fd, ev_off_t offset,
  */
 int evbuffer_add_printf(struct evbuffer *buf, const char *fmt, ...)
 #ifdef __GNUC__
-  __attribute__((format(printf, 2, 3)))
+    __attribute__((format(printf, 2, 3)))
 #endif
-;
+    ;
 
 /**
   Append a va_list formatted string to the end of an evbuffer.
@@ -492,10 +491,9 @@ int evbuffer_add_printf(struct evbuffer *buf, const char *fmt, ...)
  */
 int evbuffer_add_vprintf(struct evbuffer *buf, const char *fmt, va_list ap)
 #ifdef __GNUC__
-	__attribute__((format(printf, 2, 0)))
+    __attribute__((format(printf, 2, 0)))
 #endif
-;
-
+    ;
 
 /**
   Remove a specified number of bytes data from the beginning of an evbuffer.
@@ -505,7 +503,6 @@ int evbuffer_add_vprintf(struct evbuffer *buf, const char *fmt, va_list ap)
   @return 0 on success, -1 on failure.
  */
 int evbuffer_drain(struct evbuffer *buf, size_t len);
-
 
 /**
   Write the contents of an evbuffer to a file descriptor.
@@ -527,12 +524,12 @@ int evbuffer_write(struct evbuffer *buffer, evutil_socket_t fd);
   @param buffer the evbuffer to be written and drained
   @param fd the file descriptor to be written to
   @param howmuch the largest allowable number of bytes to write, or -1
-	to write as many bytes as we can.
+        to write as many bytes as we can.
   @return the number of bytes written, or -1 if an error occurred
   @see evbuffer_read()
  */
 int evbuffer_write_atmost(struct evbuffer *buffer, evutil_socket_t fd,
-						  ev_ssize_t howmuch);
+                          ev_ssize_t howmuch);
 
 /**
   Read from a file descriptor and store the result in an evbuffer.
@@ -556,7 +553,9 @@ int evbuffer_read(struct evbuffer *buffer, evutil_socket_t fd, int howmuch);
      first occurrence of the string in the buffer after 'start'.  The 'pos'
      field of the result is -1 if the string was not found.
  */
-struct evbuffer_ptr evbuffer_search(struct evbuffer *buffer, const char *what, size_t len, const struct evbuffer_ptr *start);
+struct evbuffer_ptr evbuffer_search(struct evbuffer *buffer, const char *what,
+                                    size_t len,
+                                    const struct evbuffer_ptr *start);
 
 /**
    Search for a string within part of an evbuffer.
@@ -572,18 +571,21 @@ struct evbuffer_ptr evbuffer_search(struct evbuffer *buffer, const char *what, s
      first occurrence of the string in the buffer after 'start'.  The 'pos'
      field of the result is -1 if the string was not found.
  */
-struct evbuffer_ptr evbuffer_search_range(struct evbuffer *buffer, const char *what, size_t len, const struct evbuffer_ptr *start, const struct evbuffer_ptr *end);
+struct evbuffer_ptr evbuffer_search_range(struct evbuffer *buffer,
+                                          const char *what, size_t len,
+                                          const struct evbuffer_ptr *start,
+                                          const struct evbuffer_ptr *end);
 
 /**
    Defines how to adjust an evbuffer_ptr by evbuffer_ptr_set()
 
    @see evbuffer_ptr_set() */
 enum evbuffer_ptr_how {
-	/** Sets the pointer to the position; can be called on with an
-	    uninitialized evbuffer_ptr. */
-	EVBUFFER_PTR_SET,
-	/** Advances the pointer by adding to the current position. */
-	EVBUFFER_PTR_ADD
+  /** Sets the pointer to the position; can be called on with an
+      uninitialized evbuffer_ptr. */
+  EVBUFFER_PTR_SET,
+  /** Advances the pointer by adding to the current position. */
+  EVBUFFER_PTR_ADD
 };
 
 /**
@@ -598,9 +600,8 @@ enum evbuffer_ptr_how {
    @param how determines how the pointer should be manipulated.
    @returns 0 on success or -1 otherwise
 */
-int
-evbuffer_ptr_set(struct evbuffer *buffer, struct evbuffer_ptr *ptr,
-    size_t position, enum evbuffer_ptr_how how);
+int evbuffer_ptr_set(struct evbuffer *buffer, struct evbuffer_ptr *ptr,
+                     size_t position, enum evbuffer_ptr_how how);
 
 /**
    Search for an end-of-line string within an evbuffer.
@@ -617,8 +618,9 @@ evbuffer_ptr_set(struct evbuffer *buffer, struct evbuffer_ptr *ptr,
      field of the result is -1 if the string was not found.
  */
 struct evbuffer_ptr evbuffer_search_eol(struct evbuffer *buffer,
-    struct evbuffer_ptr *start, size_t *eol_len_out,
-    enum evbuffer_eol_style eol_style);
+                                        struct evbuffer_ptr *start,
+                                        size_t *eol_len_out,
+                                        enum evbuffer_eol_style eol_style);
 
 /** Function to peek at data inside an evbuffer without removing it or
     copying it out.
@@ -649,22 +651,21 @@ struct evbuffer_ptr evbuffer_search_eol(struct evbuffer *buffer,
        requested.
  */
 int evbuffer_peek(struct evbuffer *buffer, ev_ssize_t len,
-    struct evbuffer_ptr *start_at,
-    struct evbuffer_iovec *vec_out, int n_vec);
-
+                  struct evbuffer_ptr *start_at, struct evbuffer_iovec *vec_out,
+                  int n_vec);
 
 /** Structure passed to an evbuffer_cb_func evbuffer callback
 
     @see evbuffer_cb_func, evbuffer_add_cb()
  */
 struct evbuffer_cb_info {
-	/** The number of bytes in this evbuffer when callbacks were last
-	 * invoked. */
-	size_t orig_size;
-	/** The number of bytes added since callbacks were last invoked. */
-	size_t n_added;
-	/** The number of bytes removed since callbacks were last invoked. */
-	size_t n_deleted;
+  /** The number of bytes in this evbuffer when callbacks were last
+   * invoked. */
+  size_t orig_size;
+  /** The number of bytes added since callbacks were last invoked. */
+  size_t n_added;
+  /** The number of bytes removed since callbacks were last invoked. */
+  size_t n_deleted;
 };
 
 /** Type definition for a callback that is invoked whenever data is added or
@@ -686,7 +687,9 @@ struct evbuffer_cb_info {
     @param info a structure describing how the buffer changed.
     @param arg a pointer to user data
 */
-typedef void (*evbuffer_cb_func)(struct evbuffer *buffer, const struct evbuffer_cb_info *info, void *arg);
+typedef void (*evbuffer_cb_func)(struct evbuffer *buffer,
+                                 const struct evbuffer_cb_info *info,
+                                 void *arg);
 
 struct evbuffer_cb_entry;
 /** Add a new callback to an evbuffer.
@@ -696,11 +699,12 @@ struct evbuffer_cb_entry;
 
   @param buffer the evbuffer to be monitored
   @param cb the callback function to invoke when the evbuffer is modified,
-	or NULL to remove all callbacks.
+        or NULL to remove all callbacks.
   @param cbarg an argument to be provided to the callback function
   @return a handle to the callback on success, or NULL on failure.
  */
-struct evbuffer_cb_entry *evbuffer_add_cb(struct evbuffer *buffer, evbuffer_cb_func cb, void *cbarg);
+struct evbuffer_cb_entry *evbuffer_add_cb(struct evbuffer *buffer,
+                                          evbuffer_cb_func cb, void *cbarg);
 
 /** Remove a callback from an evbuffer, given a handle returned from
     evbuffer_add_cb.
@@ -711,7 +715,7 @@ struct evbuffer_cb_entry *evbuffer_add_cb(struct evbuffer *buffer, evbuffer_cb_f
     found.
  */
 int evbuffer_remove_cb_entry(struct evbuffer *buffer,
-			     struct evbuffer_cb_entry *ent);
+                             struct evbuffer_cb_entry *ent);
 
 /** Remove a callback from an evbuffer, given the function and argument
     used to add it.
@@ -719,7 +723,8 @@ int evbuffer_remove_cb_entry(struct evbuffer *buffer,
     @return 0 if a callback was removed, or -1 if no matching callback was
     found.
  */
-int evbuffer_remove_cb(struct evbuffer *buffer, evbuffer_cb_func cb, void *cbarg);
+int evbuffer_remove_cb(struct evbuffer *buffer, evbuffer_cb_func cb,
+                       void *cbarg);
 
 /** If this flag is not set, then a callback is temporarily disabled, and
  * should not be invoked.
@@ -735,8 +740,8 @@ int evbuffer_remove_cb(struct evbuffer *buffer, evbuffer_cb_func cb, void *cbarg
     @param flags EVBUFFER_CB_ENABLED to re-enable the callback.
     @return 0 on success, -1 on failure.
  */
-int evbuffer_cb_set_flags(struct evbuffer *buffer,
-			  struct evbuffer_cb_entry *cb, ev_uint32_t flags);
+int evbuffer_cb_set_flags(struct evbuffer *buffer, struct evbuffer_cb_entry *cb,
+                          ev_uint32_t flags);
 
 /** Change the flags that are set for a callback on a buffer by removing some
 
@@ -746,7 +751,7 @@ int evbuffer_cb_set_flags(struct evbuffer *buffer,
     @return 0 on success, -1 on failure.
  */
 int evbuffer_cb_clear_flags(struct evbuffer *buffer,
-			  struct evbuffer_cb_entry *cb, ev_uint32_t flags);
+                            struct evbuffer_cb_entry *cb, ev_uint32_t flags);
 
 #if 0
 /** Postpone calling a given callback until unsuspend is called later.
@@ -775,7 +780,7 @@ void evbuffer_cb_unsuspend(struct evbuffer *buffer, struct evbuffer_cb_entry *cb
 
   @param buf the evbuffer to make contiguous
   @param size the number of bytes to make contiguous, or -1 to make the
-	entire buffer contiguous.
+        entire buffer contiguous.
   @return a pointer to the contiguous memory array
 */
 
@@ -800,7 +805,7 @@ int evbuffer_prepend(struct evbuffer *buf, const void *data, size_t size);
   @param src the evbuffer to prepend; it will be emptied as a result
   @return 0 if successful, or -1 otherwise
 */
-int evbuffer_prepend_buffer(struct evbuffer *dst, struct evbuffer* src);
+int evbuffer_prepend_buffer(struct evbuffer *dst, struct evbuffer *src);
 
 /**
    Prevent calls that modify an evbuffer from succeeding. A buffer may

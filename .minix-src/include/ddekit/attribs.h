@@ -3,14 +3,12 @@
 
 #ifdef __ACK__
 
-
 #else
 
-#define DDEKIT_USED        __attribute__((used))
+#define DDEKIT_USED __attribute__((used))
 #define DDEKIT_CONSTRUCTOR __attribute__((constructor))
 
-
 #define DDEKIT_PUBLIC PUBLIC
-#define DDEKIT_PRIVATE static 
+#define DDEKIT_PRIVATE static
 #endif
 #endif

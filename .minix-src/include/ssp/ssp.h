@@ -34,52 +34,53 @@
 #include <sys/cdefs.h>
 
 #if !defined(__cplusplus)
-# if _FORTIFY_SOURCE > 0 && !defined(__lint__) && \
-     (__OPTIMIZE__ > 0 || defined(__clang__)) && __GNUC_PREREQ__(4, 1)
-#  if _FORTIFY_SOURCE > 1
-#   define __SSP_FORTIFY_LEVEL 2
-#  else
-#   define __SSP_FORTIFY_LEVEL 1
-#  endif
-# else
-#  define __SSP_FORTIFY_LEVEL 0
-# endif
+#if _FORTIFY_SOURCE > 0 && !defined(__lint__) &&                               \
+    (__OPTIMIZE__ > 0 || defined(__clang__)) && __GNUC_PREREQ__(4, 1)
+#if _FORTIFY_SOURCE > 1
+#define __SSP_FORTIFY_LEVEL 2
 #else
-# define __SSP_FORTIFY_LEVEL 0
+#define __SSP_FORTIFY_LEVEL 1
+#endif
+#else
+#define __SSP_FORTIFY_LEVEL 0
+#endif
+#else
+#define __SSP_FORTIFY_LEVEL 0
 #endif
 
 /* __ssp_real is used by the implementation in libc */
 #if __SSP_FORTIFY_LEVEL == 0
-#define __ssp_real_(fun)	fun
+#define __ssp_real_(fun) fun
 #else
-#define __ssp_real_(fun)	__ssp_real_ ## fun
+#define __ssp_real_(fun) __ssp_real_##fun
 #endif
-#define __ssp_real(fun)		__ssp_real_(fun)
+#define __ssp_real(fun) __ssp_real_(fun)
 
 #define __ssp_inline static __inline __attribute__((__always_inline__))
 
 #define __ssp_bos(ptr) __builtin_object_size(ptr, __SSP_FORTIFY_LEVEL > 1)
 #define __ssp_bos0(ptr) __builtin_object_size(ptr, 0)
 
-#define __ssp_check(buf, len, bos) \
-	if (bos(buf) != (size_t)-1 && len > bos(buf)) \
-		__chk_fail()
-#define __ssp_redirect_raw(rtype, fun, symbol, args, call, cond, bos) \
-rtype __ssp_real_(fun) args __RENAME(symbol); \
-__ssp_inline rtype fun args __RENAME(__ssp_protected_ ## fun); \
-__ssp_inline rtype fun args { \
-	if (cond) \
-		__ssp_check(__buf, __len, bos); \
-	return __ssp_real_(fun) call; \
-}
+#define __ssp_check(buf, len, bos)                                             \
+  if (bos(buf) != (size_t)-1 && len > bos(buf))                                \
+  __chk_fail()
+#define __ssp_redirect_raw(rtype, fun, symbol, args, call, cond, bos)          \
+  rtype __ssp_real_(fun)                                                       \
+  args __RENAME(symbol);                                                       \
+  __ssp_inline rtype fun args __RENAME(__ssp_protected_##fun);                 \
+  __ssp_inline rtype fun args {                                                \
+    if (cond)                                                                  \
+      __ssp_check(__buf, __len, bos);                                          \
+    return __ssp_real_(fun) call;                                              \
+  }
 
-#define __ssp_redirect(rtype, fun, args, call) \
-    __ssp_redirect_raw(rtype, fun, fun, args, call, 1, __ssp_bos)
-#define __ssp_redirect0(rtype, fun, args, call) \
-    __ssp_redirect_raw(rtype, fun, fun, args, call, 1, __ssp_bos0)
+#define __ssp_redirect(rtype, fun, args, call)                                 \
+  __ssp_redirect_raw(rtype, fun, fun, args, call, 1, __ssp_bos)
+#define __ssp_redirect0(rtype, fun, args, call)                                \
+  __ssp_redirect_raw(rtype, fun, fun, args, call, 1, __ssp_bos0)
 
-#define __ssp_overlap(a, b, l) \
-    (((a) <= (b) && (b) < (a) + (l)) || ((b) <= (a) && (a) < (b) + (l)))
+#define __ssp_overlap(a, b, l)                                                 \
+  (((a) <= (b) && (b) < (a) + (l)) || ((b) <= (a) && (a) < (b) + (l)))
 
 __BEGIN_DECLS
 void __stack_chk_fail(void) __dead;
