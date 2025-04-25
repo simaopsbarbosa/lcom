@@ -96,13 +96,13 @@ int(mouse_test_async)(uint8_t idle_time) {
   uint8_t timer_freq = sys_hz();
   uint8_t seconds = 0;
 
+  if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT) != 0) {
+    return 1;
+  }
   if (mouse_subscribe_int(&mask_mouse) != 0) {
     return 1;
   }
   if (timer_subscribe_int(&mask_timer) != 0) {
-    return 1;
-  }
-  if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT) != 0) {
     return 1;
   }
 
@@ -139,10 +139,10 @@ int(mouse_test_async)(uint8_t idle_time) {
   }
 
   // reset timer and mouse
-  if (mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) {
+  if (mouse_unsubscribe_int() != 0) {
     return 1;
   }
-  if (mouse_unsubscribe_int() != 0) {
+  if (mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) {
     return 1;
   }
   if (timer_unsubscribe_int() != 0) {

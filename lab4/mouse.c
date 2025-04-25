@@ -52,12 +52,12 @@ int mouse_write_command(uint8_t command) {
   uint8_t response;
 
   while (attempts > 0) {
-    attempts--;
     if (KBC_write_command(KBC_IN_CMD, MOUSE_WRITE_BYTE)) return 1;
     if (KBC_write_command(KBC_OUT_CMD, command)) return 1;
     tickdelay(micros_to_ticks(WAIT_KBC));
     if (util_sys_inb(KBC_OUT_CMD, &response)) return 1;
-    if (response == ACK) return 0;
+    if (response == ACKNOWLEDGMENT) return 0;
+    attempts--;
   }
 
   return 1;
