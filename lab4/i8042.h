@@ -23,8 +23,8 @@
 #define MOUSE_RB BIT(1)
 #define MOUSE_MB BIT(2)
 #define IS_FIRST_BYTE BIT(3)
-#define MOUSE_X_SIGNAL BIT(4)
-#define MOUSE_Y_SIGNAL BIT(5)
+#define MSB_X_DELTA BIT(4)
+#define MSB_Y_DELTA BIT(5)
 #define MOUSE_X_OVERFLOW BIT(6)
 #define MOUSE_Y_OVERFLOW BIT(7)
 #define MOUSE_WRITE_BYTE 0xD4

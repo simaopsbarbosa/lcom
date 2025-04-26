@@ -189,9 +189,15 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
       generate_packet();
       mouse_print_packet(&pp);
 
+      if (pp.x_ov || pp.y_ov) {
+        s = NOTHING;
+        move_start_X = move_start_Y = 0;
+        move_end_X = move_end_Y = 0;
+        continue;
+      }
+
       switch (s) {
       case NOTHING:
-        // only start if LMB goes down while others up, ignore delta_x/delta_y
         if (pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
           move_start_X = move_start_Y = 0;
           s = DRAWING_UP;
@@ -201,20 +207,18 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
       case DRAWING_UP:
         if (pp.lb && !pp.rb && !pp.mb) {
           if (pp.delta_x < -tolerance || pp.delta_y < -tolerance) {
-            s = NOTHING; // wrong direction, so restart
+            s = NOTHING;
           } else {
             move_start_X += pp.delta_x;
             move_start_Y += pp.delta_y;
           }
         } else if (!pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
-          // LMB released, so end first stroke
           if (move_start_X >= x_len && abs(move_start_Y) > abs(move_start_X)) {
             s = VERTEX;
           } else {
             s = NOTHING;
           }
         } else {
-          // any other button change, so restart
           s = NOTHING;
         }
         if (s == NOTHING) {
@@ -223,16 +227,13 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
         break;
 
       case VERTEX:
-        if ((pp.lb || pp.mb || pp.rb) && !pp.rb) {
-          // wrong button event before RMB, so restart
+        if ((pp.lb || pp.mb) && !pp.rb) {
           s = NOTHING;
         } else if (!pp.lb && !pp.mb && !pp.rb) {
-          // pure motion: must be within residual tolerance
           if (abs(pp.delta_x) > tolerance || abs(pp.delta_y) > tolerance) {
             s = NOTHING;
           }
         } else if (pp.rb && !pp.lb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
-          // RMB pressed, so start second stroke
           move_end_X = move_end_Y = 0;
           s = DRAWING_DOWN;
         }
@@ -243,7 +244,6 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
 
       case DRAWING_DOWN:
         if (pp.rb && !pp.lb && !pp.mb) {
-          // must be generally right & down within tol
           if (pp.delta_x < -tolerance || pp.delta_y > tolerance) {
             s = NOTHING;
           } else {
@@ -251,14 +251,12 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
             move_end_Y += pp.delta_y;
           }
         } else if (!pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
-          // RMB released, so end second stroke
           if (move_end_X >= x_len && abs(move_end_Y) > abs(move_end_X)) {
             s = COMPLETED;
           } else {
             s = NOTHING;
           }
         } else {
-          // any other button event, so restart
           s = NOTHING;
         }
         if (s == NOTHING) {
@@ -273,7 +271,6 @@ int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
     }
   }
 
-  // reset timer and mouse
   if (mouse_unsubscribe_int() != 0) {
     return 1;
   }
