@@ -6,7 +6,10 @@
     "lab2.h": "c",
     "mouse.h": "c",
     "stdbool.h": "c",
-    "lab4.h": "c"
+    "lab4.h": "c",
+    "lab5.h": "c",
+    "stdint.h": "c",
+    "vbe.h": "c"
   },
   "ros.distro": "jazzy"
 }

@@ -1,8 +1,6 @@
 #include <stdint.h>
 #include <lcom/lcf.h>
 
-
-
 uint32_t sys_inb_count = 0;
 
 int(util_get_LSB)(uint16_t val, uint8_t *lsb) {

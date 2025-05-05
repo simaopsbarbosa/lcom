@@ -1,3 +1,4 @@
+#include <lcom/lcf.h>
 #include "kbd.h"
 
 int kbd_hook_id = 1;
@@ -28,7 +29,7 @@ int (kbd_enable_interrupts)(){
     return 1;
   }
   cmd |= BIT(0);
-  if(kbc_write_command(KBC_WRITE_COMMAND, cmd) != 0){
+  if(kbc_write_command(KBC_WRITE_COMMAND,cmd) != 0){
     printf("Error : enables interrupts write command.");
     return 1;
   }

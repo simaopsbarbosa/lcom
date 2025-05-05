@@ -1,3 +1,4 @@
+#include <lcom/lcf.h>
 #include "KBC.h"
 
 uint8_t scancode;
@@ -20,7 +21,7 @@ int kbc_read_out_buf(uint8_t status, uint8_t *output, uint8_t mouse){
             printf("Error: READ OUT BUF Timeout error.");
             return 1;
         }
-        if((status & IS_MOUSE_DATA) >> 5 != mouse){
+        if(((status & IS_MOUSE_DATA) ? 1 : 0) != mouse) {
             printf("Error: READ OUT BUF Non expeted mouse value.");
         }
         return 0;
@@ -78,7 +79,7 @@ int (kbc_write_command)(uint8_t write_cmd ,uint8_t cmd_byte){
         printf("Error : WRITE COMMAND Could not issue command.");
         return 1;
     }
-    if(sys_outb(KBC_ARG_REG,cmd_byte) != 0) {
+    if(sys_outb(KBC_ARG_REG, cmd_byte) != 0) {
         printf("Error : WRITE COMMAND Could not write argument.");
         return 1;
     }

@@ -1,3 +1,4 @@
+#include <lcom/lcf.h>
 #include "mouse.h"
 #include "KBC.h"
 
@@ -129,23 +130,37 @@ void (mouse_fill_packet)() {
 }
 
 int (mouse_write)(uint8_t command) {
-    uint8_t attempts = 0, mouse_response;
+    uint8_t response = 0;
+    int attempts = KBC_ATTEMPTS;
 
-    while (attempts < KBC_ATTEMPTS && mouse_response != ACK) {
-        if(kbc_write_command(KBC_STAT_REG,WRITE_BYTE_MOUSE) != 0){
-            printf("ERROR : MOUSE COMMAND WRITE ERROR");
+    while (attempts--) {
+        if (kbc_issue_command(WRITE_BYTE_MOUSE) != 0) {
+            printf("mouse_write: Failed to issue WRITE_BYTE_MOUSE.\n");
             return 1;
         }
-        tickdelay(micros_to_ticks(KBC_DELAY));
-        if (util_sys_inb(KBC_OUT_BUF_REG, &mouse_response)){
-            printf("ERROR : MOUSE COMMAND RESPONSE ERROR");
+
+        if (sys_outb(KBC_ARG_REG, command) != 0) {
+            printf("mouse_write: Failed to send mouse command byte.\n");
             return 1;
-        };
-        attempts++;
-        if (mouse_response == ACK) return 0;
+        }
+
+        if (kbc_output_handler(&response, 1) != 0) {
+            printf("mouse_write: Failed to read mouse response.\n");
+            return 1;
+        }
+
+        if (response == ACK)
+            return 0;
+        else if (response == NACK)
+            continue; 
+        else {
+            printf("mouse_write: Invalid mouse response 0x%X.\n", response);
+            return 1;
+        }
     }
-    return 0;
+    return 1;
 }
+
 
 void (mouse_ih)() {
     kbc_output_handler(&current_byte,1);

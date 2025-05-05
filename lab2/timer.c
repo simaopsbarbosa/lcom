@@ -109,7 +109,7 @@ switch (field) {
   default:
     return 1;
 }
-if(timer_print_config(timer, field, conf) != 0){
+if(timer_print_config(timer, field, conf) != 0) {
 return 1;
 }
 return 0;
