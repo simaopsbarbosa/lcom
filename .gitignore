@@ -3,3 +3,4 @@
 **/*.o
 **/trace.txt
 **/output.txt
+**/.gdbinit

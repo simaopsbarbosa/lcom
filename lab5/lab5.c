@@ -13,6 +13,7 @@
 
 extern vbe_mode_info_t mode_info;
 extern uint8_t scancode;
+extern uint32_t counter;
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -216,25 +217,10 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
     return 1;
   }
 
-  if (get_frame_buffer(0x105) != 0) {
-    return 1;
-  }
-
-  if (enable_graphic_mode(0x105) != 0) {
-    return 1;
-  }
-
-  uint16_t x = xi;
-  uint16_t y = yi;
-
-  bool isHorizontal = yi == yf;
-
-  int counter = 0;
-
   int ipc_status;
   message msg;
-  uint8_t mask_keyboard;
-  uint8_t mask_timer;
+  uint8_t mask_keyboard = 0;
+  uint8_t mask_timer = 0;
 
   if (keyboard_subscribe_interrupts(&mask_keyboard) != 0) {
     printf("[ERROR] can't subscribe to keyboard \n");
@@ -250,67 +236,94 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
     return 1;
   }
 
-  while (scancode != ESC_KEY && (x < xf || y < yf)) {
+  uint16_t x = xi;
+  uint16_t y = yi;
+  bool isHorizontal = yi == yf;
+  int counter = 0;
+
+  if (get_frame_buffer(0x105) != 0) {
+    return 1;
+  }
+
+  if (enable_graphic_mode(0x105) != 0) {
+    return 1;
+  }
+
+  if (vg_draw_xpm(xpm, xi, yi) != 0) {
+    printf("[ERROR] vg_draw_xpm() failed while drawing initial position \n");
+    return 1;
+  }
+
+  bool done = false;
+  while (scancode != ESC_KEY) {
+
     if (driver_receive(ANY, &msg, &ipc_status) != 0) {
       printf("[ERROR] driver_receive() failed \n");
       continue;
     }
+
     if (is_ipc_notify(ipc_status)) { 
       switch (_ENDPOINT_P(msg.m_source)) {
       case HARDWARE:
+
         if (msg.m_notify.interrupts & mask_keyboard) {
           kbc_ih();
         }
-        if (msg.m_notify.interrupts & mask_timer) {
-          timer_int_handler();
 
-          // new frame -> clear image, draw image, then update position
+        if (msg.m_notify.interrupts & mask_timer) {
           
-          if (vg_draw_rectangle(x, y, 100, 100, 0xffffff) != 0) {
-            printf("[ERROR] vg_draw_rectangle() failed \n");
-            return 1;
-          }
-          
-          if (vg_draw_xpm(xpm, x, y) != 0) {
-            printf("[ERROR] vg_draw_xpm() failed \n");
-            return 1;
-          }
-          
-          if (speed > 0) {
-            if (isHorizontal) {
-              if (x < xf) {
-                x = x + speed;
-              }
-            } else {
-              if (y < yf) {
-                y = y + speed;
-              }
+          if (!done) {
+            if (vg_draw_rectangle(x, y, 100, 100, 0) != 0) {
+              printf("[ERROR] vg_draw_rectangle() failed \n");
+              return 1;
             }
-          } 
-          
-          if (speed < 0) {
-            if (counter == speed) {
+            
+            if (speed > 0) {
               if (isHorizontal) {
-                if (x < xf) {
-                  x = x + speed;
+                x = x + speed;
+                if (x > xf) {
+                  x = xf;
                 }
               } else {
-                if (y < yf) {
-                  y = y + speed;
+                y = y + speed;
+                if (y > yf) {
+                  y = yf;
                 }
               }
-              counter = 0;
-            } else {
+            } 
+            
+            if (speed < 0) {
               counter++;
+              if (counter == -speed) {
+                if (isHorizontal) {
+                  x = x + 1;
+                  if (x > xf) {
+                    x = xf;
+                  }
+                } else {
+                  y = y + 1;
+                  if (y > yf) {
+                    y = yf;
+                  }
+                }
+                counter = 0;
+              }
+            }
+
+            if (vg_draw_xpm(xpm, x, y) != 0) {
+              printf("[ERROR] vg_draw_xpm() failed \n");
+              return 1;
             }
           }
-
         }
-        break;
-      default:
-        break;
       }
     }
+    done = (x == xf && y == yf);
+  }
+
+  if (vg_exit() != 0) {
+    printf("[ERROR] vg_exit() failed \n");
+    return 1;
   }
 
   if (timer_unsubscribe_int() != 0) {
@@ -323,10 +336,5 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
     return 1;
   }
   
-  if (vg_exit() != 0) {
-    printf("[ERROR] vg_exit() failed \n");
-    return 1;
-  }
-
   return 0;
 }

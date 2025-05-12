@@ -6,7 +6,7 @@
 
 // the extern keyword is used when you want to access a global variable that is defined in another
 // file
-extern int count; // var count is initialized in timer.c
+extern int counter; // var counter is initialized in timer.c
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -64,7 +64,7 @@ int(timer_test_int)(uint8_t time) {
       case HARDWARE:                             /* hardware interrupt notification */
         if (msg.m_notify.interrupts & irq_set) { /* subscribed interrupt */
           timer_int_handler();
-          if (count % 60 == 0) {
+          if (counter % 60 == 0) {
             timer_print_elapsed_time();
             time--;
           }

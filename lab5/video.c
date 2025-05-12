@@ -82,21 +82,21 @@ int vg_draw_pixel(uint16_t x, uint16_t y, uint32_t color) {
 
 int(vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
   if (x >= mode_info.XResolution) {
-    printf("[ERROR] video_draw_hline() failed : x is out of bounds \n");
+    printf("[ERROR] vg_draw_hline() failed : x is out of bounds \n");
     return 1;
   }
   if (y >= mode_info.YResolution) {
-    printf("[ERROR] video_draw_hline() failed : y is out of bounds \n");
+    printf("[ERROR] vg_draw_hline() failed : y is out of bounds \n");
     return 1;
   }
   if (len == 0) {
-    printf("[ERROR] video_draw_hline() failed : length is zero \n");
+    printf("[ERROR] vg_draw_hline() failed : length is zero \n");
     return 1;
   }
 
   for (uint16_t i = x; i < x + len; i++) {
     if (vg_draw_pixel(i, y, color)) {
-      printf("[ERROR] video_draw_hline() failed : vg_draw_pixel() failed \n");
+      printf("[ERROR] vg_draw_hline() failed : vg_draw_pixel() failed \n");
       return 1;
     }
   }
@@ -106,21 +106,21 @@ int(vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
 
 int(vg_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color) {
   if (x >= mode_info.XResolution) {
-    printf("[ERROR] video_draw_rectangle() failed : x is out of bounds \n");
+    printf("[ERROR] vg_draw_rectangle() failed : x is out of bounds \n");
     return 1;
   }
   if (y >= mode_info.YResolution) {
-    printf("[ERROR] video_draw_rectangle() failed : y is out of bounds \n");
+    printf("[ERROR] vg_draw_rectangle() failed : y is out of bounds \n");
     return 1;
   }
   if (width == 0 || height == 0) {
-    printf("[ERROR] video_draw_rectangle() failed : width or height is zero \n");
+    printf("[ERROR] vg_draw_rectangle() failed : width or height is zero \n");
     return 1;
   }
 
   for (uint16_t i = y; i < y + height; i++) {
     if (vg_draw_hline(x, i, width, color)) {
-      printf("[ERROR] video_draw_rectangle() failed : vg_draw_hline() failed \n");
+      printf("[ERROR] vg_draw_rectangle() failed : vg_draw_hline() failed \n");
       return 1;
     }
   }
