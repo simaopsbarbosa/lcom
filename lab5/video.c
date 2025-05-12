@@ -30,7 +30,7 @@ int get_frame_buffer(uint16_t mode) {
   phys_addr.mr_base = mode_info.PhysBasePtr;
   uint32_t frame_size =
       mode_info.XResolution * mode_info.YResolution * (mode_info.BitsPerPixel + 7) >> 3;
-  phys_addr.mr_limit = phys_addr.mr_base + frame_size; // todo: check if this line is necessary
+  phys_addr.mr_limit = phys_addr.mr_base + frame_size;
 
   if (sys_privctl(SELF, SYS_PRIV_ADD_MEM, &phys_addr)) {
     printf("[ERROR] sys_privctl() failed \n");
@@ -52,6 +52,8 @@ uint32_t get_normalized_color(uint32_t color) {
   if (mode_info.BitsPerPixel == 32) {
     res = color;
   } else {
+    // this mask ensures that the color value doesn't contain 
+    // bits beyond what the current video mode can display
     res = color & (BIT(mode_info.BitsPerPixel) - 1);
   }
   return res;
@@ -77,7 +79,7 @@ int vg_draw_pixel(uint16_t x, uint16_t y, uint32_t color) {
   return 0;
 }
 
-int (vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
+int(vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
   if (x >= mode_info.XResolution) {
     printf("[ERROR] video_draw_hline() failed : x is out of bounds \n");
     return 1;
@@ -101,7 +103,7 @@ int (vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
   return 0;
 }
 
-int (vg_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color) {
+int(vg_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color) {
   if (x >= mode_info.XResolution) {
     printf("[ERROR] video_draw_rectangle() failed : x is out of bounds \n");
     return 1;
@@ -125,5 +127,14 @@ int (vg_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height,
   return 0;
 }
 
+uint32_t get_red_component(uint32_t color) {
+  return ((1 << mode_info.RedMaskSize) - 1) & (color >> mode_info.RedFieldPosition);
+}
 
+uint32_t get_green_component(uint32_t color) {
+  return ((1 << mode_info.GreenMaskSize) - 1) & (color >> mode_info.GreenFieldPosition);
+}
 
+uint32_t get_blue_component(uint32_t color) {
+  return ((1 << mode_info.BlueMaskSize) - 1) & (color >> mode_info.BlueFieldPosition);
+}

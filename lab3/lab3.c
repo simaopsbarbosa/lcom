@@ -125,7 +125,7 @@ int(kbd_test_timed_scan)(uint8_t n) {
   }
 
   if (keyboard_subscribe_interrupts(&irq_kbc) != 0) {
-    printf("[ERROR] Can't subscribe to timer\n");
+    printf("[ERROR] Can't subscribe to keyboard\n");
     return 1;
   }
 

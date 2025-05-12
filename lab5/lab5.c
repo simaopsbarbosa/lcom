@@ -38,6 +38,41 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
+int wait_for_ESC_KEY() {
+  int ipc_status;
+  message msg;
+  uint8_t mask_keyboard;
+
+  if (keyboard_subscribe_interrupts(&mask_keyboard) != 0) {
+    printf("[ERROR] can't subscribe to keyboard \n");
+    return 1;
+  }
+
+  while (scancode != ESC_KEY) {
+    if (driver_receive(ANY, &msg, &ipc_status) != 0) {
+      printf("[ERROR] driver_receive() failed \n");
+      continue;
+    }
+    if (is_ipc_notify(ipc_status)) { 
+      switch (_ENDPOINT_P(msg.m_source)) {
+      case HARDWARE:
+        if (msg.m_notify.interrupts & mask_keyboard)
+          kbc_ih();
+        break;
+      default:
+        break;
+      }
+    }
+  }
+
+  if (keyboard_unsubscribe_interrupts() != 0) {
+    printf("[ERROR] can't unsubscribe to keyboard \n");
+    return 1;
+  }
+
+  return 0;
+}
+
 int(video_test_init)(uint16_t mode, uint8_t delay) {
   if (enable_graphic_mode(mode) != 0) {
     printf("[ERROR] enable_graphic_mode() failed\n");
@@ -68,43 +103,19 @@ int(video_test_rectangle)(uint16_t mode, uint16_t x, uint16_t y, uint16_t width,
     return 1;
   }
 
-  int ipc_status;
-  message msg;
-  uint8_t mask_keyboard;
-
-  if (keyboard_subscribe_interrupts(&mask_keyboard) != 0) {
-    return 1;
-  }
-
-  while (scancode != ESC_KEY) {
-    if (driver_receive(ANY, &msg, &ipc_status) != 0) {
-      printf("[ERROR] driver_receive() failed \n");
-      continue;
-    }
-    if (is_ipc_notify(ipc_status)) {
-      switch (_ENDPOINT_P(msg.m_source)) {
-      case HARDWARE:
-        if (msg.m_notify.interrupts & mask_keyboard)
-          kbc_ih();
-        break;
-      default:
-        break;
-      }
-    }
-  }
-
-  if (keyboard_unsubscribe_interrupts() != 0) {
+  if (wait_for_ESC_KEY() != 0) {
     return 1;
   }
 
   if (vg_exit() != 0) {
+    printf("[ERROR] vg_exit() failed\n");
     return 1;
   }
 
   return 0;
 }
 
-int(video_test_pattern)(uint16_t mode, uint8_t no_rectangles, uint32_t first, uint8_t step) {
+int (video_test_pattern)(uint16_t mode, uint8_t no_rectangles, uint32_t first, uint8_t step) {
   if (get_frame_buffer(mode) != 0) {
     return 1;
   }
@@ -112,38 +123,42 @@ int(video_test_pattern)(uint16_t mode, uint8_t no_rectangles, uint32_t first, ui
     return 1;
   }
 
-  
-
-  int ipc_status;
-  message msg;
-  uint8_t mask_keyboard;
-
-  if (keyboard_subscribe_interrupts(&mask_keyboard) != 0) {
+  if (no_rectangles == 0) {
+    printf("[ERROR] no_rectangles cannot be 0 \n");
     return 1;
   }
 
-  while (scancode != ESC_KEY) {
-    if (driver_receive(ANY, &msg, &ipc_status) != 0) {
-      printf("[ERROR] driver_receive() failed \n");
-      continue;
-    }
-    if (is_ipc_notify(ipc_status)) {
-      switch (_ENDPOINT_P(msg.m_source)) {
-      case HARDWARE:
-        if (msg.m_notify.interrupts & mask_keyboard)
-          kbc_ih();
-        break;
-      default:
-        break;
+  int width = mode_info.XResolution / no_rectangles;
+  int height = mode_info.YResolution / no_rectangles;
+
+  for (uint32_t i = 0; i < no_rectangles; i++) {
+    for (uint32_t j = 0; j < no_rectangles; j++) {
+      uint32_t color;
+
+      if (mode_info.MemoryModel == INDEXED_COLOR) {
+        // indexed mode
+        color = (first + (i * no_rectangles + j) * step) % (1 << mode_info.BitsPerPixel);
+      } else {
+        // direct mode
+        uint32_t R = (get_red_component(first) + j * step) % (1 << mode_info.RedMaskSize);
+        uint32_t G = (get_green_component(first) + i * step) % (1 << mode_info.GreenMaskSize);
+        uint32_t B = (get_blue_component(first) + (i + j) * step) % (1 << mode_info.BlueMaskSize);
+
+        color = (R << mode_info.RedFieldPosition) | (G << mode_info.GreenFieldPosition) | (B << mode_info.BlueFieldPosition);
+      }
+
+      if (vg_draw_rectangle(j * width, i * height, width, height, color)) {
+        return 1;
       }
     }
   }
 
-  if (keyboard_unsubscribe_interrupts() != 0) {
+  if (wait_for_ESC_KEY() != 0) {
     return 1;
   }
 
   if (vg_exit() != 0) {
+    printf("[ERROR] vg_exit() failed\n");
     return 1;
   }
 
