@@ -56,8 +56,9 @@ int wait_for_ESC_KEY() {
     if (is_ipc_notify(ipc_status)) { 
       switch (_ENDPOINT_P(msg.m_source)) {
       case HARDWARE:
-        if (msg.m_notify.interrupts & mask_keyboard)
+        if (msg.m_notify.interrupts & mask_keyboard) {
           kbc_ih();
+        }
         break;
       default:
         break;
@@ -175,14 +176,14 @@ int(video_test_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {
     return 1;
   }
 
+
+
   if (vg_draw_xpm(xpm, x, y) != 0) {
     printf("[ERROR] vg_draw_xpm() failed \n");
     return 1;
   }
 
-  if (wait_for_ESC_KEY() != 0) {
-    return 1;
-  }
+  
 
   if (vg_exit() != 0) {
     printf("[ERROR] vg_exit() failed \n");
@@ -194,6 +195,27 @@ int(video_test_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {
 
 int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint16_t yf,
                      int16_t speed, uint8_t fr_rate) {
+
+  if (xi < 0 || yi < 0 || xf < 0 || yf < 0) {
+    printf("[ERROR] xi, yi, xf, yf cannot be negative \n");
+    return 1;
+  }
+
+  if (xi > 1023 || yi > 767 || xf > 1023 || yf > 767) {
+    printf("[ERROR] xi, yi, xf, yf cannot be greater than screen resolution \n");
+    return 1;
+  }
+
+  if (speed == 0) {
+    printf("[ERROR] speed cannot be 0 \n");
+    return 1;
+  }
+
+  if (fr_rate == 0) {
+    printf("[ERROR] fr_rate cannot be 0 \n");
+    return 1;
+  }
+
   if (get_frame_buffer(0x105) != 0) {
     return 1;
   }
@@ -205,15 +227,102 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
   uint16_t x = xi;
   uint16_t y = yi;
 
-  if (vg_draw_xpm(xpm, x, y) != 0) {
-    printf("[ERROR] vg_draw_xpm() failed \n");
+  bool isHorizontal = yi == yf;
+
+  int counter = 0;
+
+  int ipc_status;
+  message msg;
+  uint8_t mask_keyboard;
+  uint8_t mask_timer;
+
+  if (keyboard_subscribe_interrupts(&mask_keyboard) != 0) {
+    printf("[ERROR] can't subscribe to keyboard \n");
+    return 1;
+  }
+ 
+  if (timer_subscribe_int(&mask_timer) != 0) {
     return 1;
   }
 
-  if (wait_for_ESC_KEY() != 0) {
+  if (timer_set_frequency(0, fr_rate) != 0) {
+    printf("[ERROR] timer_set_frequency() failed\n");
     return 1;
   }
 
+  while (scancode != ESC_KEY && (x < xf || y < yf)) {
+    if (driver_receive(ANY, &msg, &ipc_status) != 0) {
+      printf("[ERROR] driver_receive() failed \n");
+      continue;
+    }
+    if (is_ipc_notify(ipc_status)) { 
+      switch (_ENDPOINT_P(msg.m_source)) {
+      case HARDWARE:
+        if (msg.m_notify.interrupts & mask_keyboard) {
+          kbc_ih();
+        }
+        if (msg.m_notify.interrupts & mask_timer) {
+          timer_int_handler();
+
+          // new frame -> clear image, draw image, then update position
+          
+          if (vg_draw_rectangle(x, y, 100, 100, 0xffffff) != 0) {
+            printf("[ERROR] vg_draw_rectangle() failed \n");
+            return 1;
+          }
+          
+          if (vg_draw_xpm(xpm, x, y) != 0) {
+            printf("[ERROR] vg_draw_xpm() failed \n");
+            return 1;
+          }
+          
+          if (speed > 0) {
+            if (isHorizontal) {
+              if (x < xf) {
+                x = x + speed;
+              }
+            } else {
+              if (y < yf) {
+                y = y + speed;
+              }
+            }
+          } 
+          
+          if (speed < 0) {
+            if (counter == speed) {
+              if (isHorizontal) {
+                if (x < xf) {
+                  x = x + speed;
+                }
+              } else {
+                if (y < yf) {
+                  y = y + speed;
+                }
+              }
+              counter = 0;
+            } else {
+              counter++;
+            }
+          }
+
+        }
+        break;
+      default:
+        break;
+      }
+    }
+  }
+
+  if (timer_unsubscribe_int() != 0) {
+    printf("[ERROR] can't unsubscribe to timer \n");
+    return 1;
+  }
+
+  if (keyboard_unsubscribe_interrupts() != 0) {
+    printf("[ERROR] can't unsubscribe to keyboard \n");
+    return 1;
+  }
+  
   if (vg_exit() != 0) {
     printf("[ERROR] vg_exit() failed \n");
     return 1;
