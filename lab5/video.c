@@ -73,6 +73,7 @@ int vg_draw_pixel(uint16_t x, uint16_t y, uint32_t color) {
   uint32_t index = (mode_info.XResolution * y + x) * bytes_per_pixel;
 
   if (memcpy(&frame_buffer[index], &color, bytes_per_pixel) == NULL) {
+    printf("[ERROR] vg_draw_pixel() failed : memcpy() null \n");
     return 1;
   };
 
@@ -121,6 +122,24 @@ int(vg_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, 
     if (vg_draw_hline(x, i, width, color)) {
       printf("[ERROR] video_draw_rectangle() failed : vg_draw_hline() failed \n");
       return 1;
+    }
+  }
+
+  return 0;
+}
+
+int vg_draw_xpm(xpm_map_t xpm, uint16_t x, uint16_t y) {
+
+  xpm_image_t img;
+  uint8_t *sprite_color = xpm_load(xpm, XPM_INDEXED, &img);
+
+  for (int h = 0 ; h < img.height ; h++) {
+    for (int w = 0 ; w < img.width ; w++) {
+      if (vg_draw_pixel(x + w, y + h, *sprite_color) != 0) {
+        printf("[ERROR] vg_draw_pixel() failed \n");
+        return 1;
+      }
+      sprite_color++;
     }
   }
 

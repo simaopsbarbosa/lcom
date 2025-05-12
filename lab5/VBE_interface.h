@@ -1,12 +1,6 @@
 #ifndef __LCOM_VBE_INTERFACE_H
 #define __LCOM_VBE_INTERFACE_H
 
-#define VBE_768p_INDEXED 0x105
-#define VBE_480p_DC 0x110
-#define VBE_600p_DC 0x115
-#define VBE_1024p_DC 0x11A
-#define VBE_864p_DC 0x14C
-
 #define VBE_MODE_SET 0x4F02
 #define VBE_LINEAR_FB BIT(14)
 

@@ -166,17 +166,58 @@ int (video_test_pattern)(uint16_t mode, uint8_t no_rectangles, uint32_t first, u
 }
 
 int(video_test_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {
-  /* To be completed */
-  printf("%s(%8p, %u, %u): under construction\n", __func__, xpm, x, y);
 
-  return 1;
+  if (get_frame_buffer(0x105) != 0) {
+    return 1;
+  }
+
+  if (enable_graphic_mode(0x105) != 0) {
+    return 1;
+  }
+
+  if (vg_draw_xpm(xpm, x, y) != 0) {
+    printf("[ERROR] vg_draw_xpm() failed \n");
+    return 1;
+  }
+
+  if (wait_for_ESC_KEY() != 0) {
+    return 1;
+  }
+
+  if (vg_exit() != 0) {
+    printf("[ERROR] vg_exit() failed \n");
+    return 1;
+  }
+
+  return 0;
 }
 
 int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint16_t yf,
                      int16_t speed, uint8_t fr_rate) {
-  /* To be completed */
-  printf("%s(%8p, %u, %u, %u, %u, %d, %u): under construction\n", __func__, xpm, xi, yi, xf, yf,
-         speed, fr_rate);
+  if (get_frame_buffer(0x105) != 0) {
+    return 1;
+  }
 
-  return 1;
+  if (enable_graphic_mode(0x105) != 0) {
+    return 1;
+  }
+
+  uint16_t x = xi;
+  uint16_t y = yi;
+
+  if (vg_draw_xpm(xpm, x, y) != 0) {
+    printf("[ERROR] vg_draw_xpm() failed \n");
+    return 1;
+  }
+
+  if (wait_for_ESC_KEY() != 0) {
+    return 1;
+  }
+
+  if (vg_exit() != 0) {
+    printf("[ERROR] vg_exit() failed \n");
+    return 1;
+  }
+
+  return 0;
 }
