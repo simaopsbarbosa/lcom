@@ -212,8 +212,8 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
     return 1;
   }
 
-  if (fr_rate == 0) {
-    printf("[ERROR] fr_rate cannot be 0 \n");
+  if (fr_rate == 0 || 60 % fr_rate != 0) {
+    printf("[ERROR] fr_rate must be a divisor of 60 \n");
     return 1;
   }
 
@@ -226,7 +226,7 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
     printf("[ERROR] can't subscribe to keyboard \n");
     return 1;
   }
- 
+
   if (timer_subscribe_int(&mask_timer) != 0) {
     return 1;
   }
@@ -239,7 +239,8 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
   uint16_t x = xi;
   uint16_t y = yi;
   bool isHorizontal = yi == yf;
-  int counter = 0;
+  int frame_counter = 0; 
+  int frames_per_update = 60 / fr_rate; 
 
   if (get_frame_buffer(0x105) != 0) {
     return 1;
@@ -262,7 +263,7 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
       continue;
     }
 
-    if (is_ipc_notify(ipc_status)) { 
+    if (is_ipc_notify(ipc_status)) {
       switch (_ENDPOINT_P(msg.m_source)) {
       case HARDWARE:
 
@@ -271,13 +272,16 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
         }
 
         if (msg.m_notify.interrupts & mask_timer) {
-          
-          if (!done) {
+          frame_counter++;
+
+          if (frame_counter >= frames_per_update) {
+            frame_counter = 0;
+
             if (vg_draw_rectangle(x, y, 100, 100, 0) != 0) {
               printf("[ERROR] vg_draw_rectangle() failed \n");
               return 1;
             }
-            
+
             if (speed > 0) {
               if (isHorizontal) {
                 x = x + speed;
@@ -286,27 +290,23 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
                 }
               } else {
                 y = y + speed;
-                if (y > yf) {
+                if (y > yf) { 
                   y = yf;
                 }
               }
             } 
-            
+
             if (speed < 0) {
-              counter++;
-              if (counter == -speed) {
-                if (isHorizontal) {
-                  x = x + 1;
-                  if (x > xf) {
-                    x = xf;
-                  }
-                } else {
-                  y = y + 1;
-                  if (y > yf) {
-                    y = yf;
-                  }
+              if (isHorizontal) {
+                x = x + 1;
+                if (x > xf) {
+                  x = xf;
                 }
-                counter = 0;
+              } else {
+                y = x + 1;
+                if (y > yf) {
+                  y = yf;
+                }
               }
             }
 
@@ -314,11 +314,11 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
               printf("[ERROR] vg_draw_xpm() failed \n");
               return 1;
             }
+            done = (x == xf && y == yf);
           }
         }
       }
     }
-    done = (x == xf && y == yf);
   }
 
   if (vg_exit() != 0) {
@@ -335,6 +335,6 @@ int(video_test_move)(xpm_map_t xpm, uint16_t xi, uint16_t yi, uint16_t xf, uint1
     printf("[ERROR] can't unsubscribe to keyboard \n");
     return 1;
   }
-  
+
   return 0;
 }
