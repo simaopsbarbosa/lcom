@@ -26,7 +26,7 @@ int keyboard_restore() {
   uint8_t commandByte;
 
   // read the current command byte from the keyboard controller
-  if (KBC_write_command(KBC_STATUS_REG, KBC_READ_CMD) != 0)
+  if (KBC_write_command(KBC_IN_CMD, KBC_READ_CMD) != 0)
     return 1;
 
   // retrieve the command byte from the output buffer
@@ -37,7 +37,7 @@ int keyboard_restore() {
   commandByte = commandByte | ENABLE_INT;
 
   // prepare to write the modified command byte back to the controller
-  if (KBC_write_command(KBC_STATUS_REG, KBC_OUT_CMD) != 0)
+  if (KBC_write_command(KBC_IN_CMD, KBC_OUT_CMD) != 0)
     return 1;
 
   // write the modified command byte to the controller

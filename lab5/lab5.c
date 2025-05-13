@@ -178,13 +178,14 @@ int(video_test_xpm)(xpm_map_t xpm, uint16_t x, uint16_t y) {
   }
 
 
-
   if (vg_draw_xpm(xpm, x, y) != 0) {
     printf("[ERROR] vg_draw_xpm() failed \n");
     return 1;
   }
 
-  
+  if (wait_for_ESC_KEY() != 0) {
+    return 1;
+  }
 
   if (vg_exit() != 0) {
     printf("[ERROR] vg_exit() failed \n");
