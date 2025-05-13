@@ -11,7 +11,8 @@ typedef struct {
   int d; // depth
 } Volume;
 
-typedef union { // Unions are composed of data types that store each field in the same initial memory position.
+typedef union { // Unions are composed of data types that store each field in the same initial
+                // memory position.
   int i;
   char c[10];
   Plane p;
@@ -53,7 +54,10 @@ int main() {
   Plane p = {5, 2};
   Volume v = {p, 3};
   print_plane(&p);
-  print_plane((Plane *) &v); // we can print plane on a Volume because the memory is stored ordered by the declaration of fields and since the first member of Volume is a Plane, by casting the pointer of the Volume variable, it will be interpreted as a Plane
+  print_plane((Plane *)&v); // we can print plane on a Volume because the memory is stored ordered
+                            // by the declaration of fields and since the first member of Volume
+                            // is a Plane, by casting the pointer of the Volume variable, it will
+                            // be interpreted as a Plane
   print_volume(&v);
 
   // CHALLANGE 3
@@ -65,11 +69,13 @@ int main() {
   // the problem with this and create_plane() function:
   /*
     The Plane plane variable inside create_plane() is allocated on the stack.
-    When the function returns, the stack frame is destroyed, and the memory allocated to plane is invalid.
-    Returning a pointer to this local variable results in accessing deallocated memory, leading to undefined behavior.
+    When the function returns, the stack frame is destroyed, and the memory allocated to plane is
+    invalid. Returning a pointer to this local variable results in accessing deallocated memory,
+    leading to undefined behavior.
 
     the solution:
-    We need to allocate memory for the Plane structure dynamically so that it persists beyond the function's execution. We can do this using malloc().
+    We need to allocate memory for the Plane structure dynamically so that it persists beyond the
+    function's execution. We can do this using malloc().
   */
 
   // CHALLANGE 4
@@ -89,7 +95,7 @@ int main() {
   printf("m.i=%d\n", m.i); // 5
   print_plane(&m.p);
   strcpy(m.c, "Hello!\n");
-  printf("%s", m.c); // %s - format for a string
+  printf("%s", m.c);       // %s - format for a string
   printf("m.i=%d\n", m.i); // 1819043144
 
   return 0;

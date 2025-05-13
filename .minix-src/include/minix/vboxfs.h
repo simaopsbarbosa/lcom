@@ -5,8 +5,8 @@
 
 #include <minix/sffs.h>
 
-int vboxfs_init(char *share, const struct sffs_table **tablep,
-	int *case_insens, int *read_only);
+int vboxfs_init(char *share, const struct sffs_table **tablep, int *case_insens,
+                int *read_only);
 void vboxfs_cleanup(void);
 
 #endif /* _MINIX_VBOXFS_H */

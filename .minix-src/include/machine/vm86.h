@@ -1,6 +1,6 @@
 /*	$NetBSD: vm86.h,v 1.19 2009/11/21 03:11:01 rmind Exp $	*/
 
-#undef	VM86_USE_VIF
+#undef VM86_USE_VIF
 
 /*-
  * Copyright (c) 1996 The NetBSD Foundation, Inc.
@@ -31,22 +31,23 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
-#define SETFLAGS(targ, new, newmask) (targ) = ((targ) & ~(newmask)) | ((new) & (newmask))
+#define SETFLAGS(targ, new, newmask)                                           \
+  (targ) = ((targ) & ~(newmask)) | ((new) & (newmask))
 
-#define VM86_TYPE(x)	((x) & 0xff)
-#define VM86_ARG(x)	(((x) & 0xff00) >> 8)
-#define	VM86_MAKEVAL(type,arg) ((type) | (((arg) & 0xff) << 8))
-#define		VM86_STI	0
-#define		VM86_INTx	1
-#define		VM86_SIGNAL	2
-#define		VM86_UNKNOWN	3
+#define VM86_TYPE(x) ((x) & 0xff)
+#define VM86_ARG(x) (((x) & 0xff00) >> 8)
+#define VM86_MAKEVAL(type, arg) ((type) | (((arg) & 0xff) << 8))
+#define VM86_STI 0
+#define VM86_INTx 1
+#define VM86_SIGNAL 2
+#define VM86_UNKNOWN 3
 
-#define	VM86_REALFLAGS	(~PSL_USERSTATIC)
-#define	VM86_VIRTFLAGS	(PSL_USERSTATIC & ~(PSL_MBO | PSL_MBZ))
+#define VM86_REALFLAGS (~PSL_USERSTATIC)
+#define VM86_VIRTFLAGS (PSL_USERSTATIC & ~(PSL_MBO | PSL_MBZ))
 
-struct vm86_kern {			/* kernel uses this stuff */
-	__gregset_t regs;
-	unsigned long ss_cpu_type;
+struct vm86_kern { /* kernel uses this stuff */
+  __gregset_t regs;
+  unsigned long ss_cpu_type;
 };
 #define cpu_type substr.ss_cpu_type
 
@@ -54,19 +55,19 @@ struct vm86_kern {			/* kernel uses this stuff */
  * Kernel keeps copy of user-mode address of this, but doesn't copy it in.
  */
 struct vm86_struct {
-	struct vm86_kern substr;
-	unsigned long screen_bitmap;	/* not used/supported (yet) */
-	unsigned long flags;		/* not used/supported (yet) */
-	unsigned char int_byuser[32];	/* 256 bits each: pass control to user */
-	unsigned char int21_byuser[32];	/* otherwise, handle directly */
+  struct vm86_kern substr;
+  unsigned long screen_bitmap;    /* not used/supported (yet) */
+  unsigned long flags;            /* not used/supported (yet) */
+  unsigned char int_byuser[32];   /* 256 bits each: pass control to user */
+  unsigned char int21_byuser[32]; /* otherwise, handle directly */
 };
 
-#define VCPU_086		0
-#define VCPU_186		1
-#define VCPU_286		2
-#define VCPU_386		3
-#define VCPU_486		4
-#define VCPU_586		5
+#define VCPU_086 0
+#define VCPU_186 1
+#define VCPU_286 2
+#define VCPU_386 3
+#define VCPU_486 4
+#define VCPU_586 5
 
 #ifdef _KERNEL
 int x86_vm86(struct lwp *, char *, register_t *);
@@ -80,87 +81,75 @@ static __inline int get_vflags(struct lwp *);
 static __inline void set_vflags_short(struct lwp *, int);
 static __inline int get_vflags_short(struct lwp *);
 
-static __inline void
-clr_vif(struct lwp *l)
-{
-	struct pcb *pcb = lwp_getpcb(l);
+static __inline void clr_vif(struct lwp *l) {
+  struct pcb *pcb = lwp_getpcb(l);
 
 #ifndef VM86_USE_VIF
-	pcb->vm86_eflags &= ~PSL_I;
+  pcb->vm86_eflags &= ~PSL_I;
 #else
-	pcb->vm86_eflags &= ~PSL_VIF;
+  pcb->vm86_eflags &= ~PSL_VIF;
 #endif
 }
 
-static __inline void
-set_vif(struct lwp *l)
-{
-	struct pcb *pcb = lwp_getpcb(l);
+static __inline void set_vif(struct lwp *l) {
+  struct pcb *pcb = lwp_getpcb(l);
 
 #ifndef VM86_USE_VIF
-	pcb->vm86_eflags |= PSL_I;
-	if ((pcb->vm86_eflags & (PSL_I|PSL_VIP)) == (PSL_I|PSL_VIP))
+  pcb->vm86_eflags |= PSL_I;
+  if ((pcb->vm86_eflags & (PSL_I | PSL_VIP)) == (PSL_I | PSL_VIP))
 #else
-	pcb->vm86_eflags |= PSL_VIF;
-	if ((pcb->vm86_eflags & (PSL_VIF|PSL_VIP)) == (PSL_VIF|PSL_VIP))
+  pcb->vm86_eflags |= PSL_VIF;
+  if ((pcb->vm86_eflags & (PSL_VIF | PSL_VIP)) == (PSL_VIF | PSL_VIP))
 #endif
-		vm86_return(l, VM86_STI);
+    vm86_return(l, VM86_STI);
 }
 
-static __inline void
-set_vflags(struct lwp *l, int flags)
-{
-	struct trapframe *tf = l->l_md.md_regs;
-	struct pcb *pcb = lwp_getpcb(l);
+static __inline void set_vflags(struct lwp *l, int flags) {
+  struct trapframe *tf = l->l_md.md_regs;
+  struct pcb *pcb = lwp_getpcb(l);
 
-	flags &= ~pcb->vm86_flagmask;
-	SETFLAGS(pcb->vm86_eflags, flags, VM86_VIRTFLAGS);
-	SETFLAGS(tf->tf_eflags, flags, VM86_REALFLAGS);
+  flags &= ~pcb->vm86_flagmask;
+  SETFLAGS(pcb->vm86_eflags, flags, VM86_VIRTFLAGS);
+  SETFLAGS(tf->tf_eflags, flags, VM86_REALFLAGS);
 #ifndef VM86_USE_VIF
-	if ((pcb->vm86_eflags & (PSL_I|PSL_VIP)) == (PSL_I|PSL_VIP))
+  if ((pcb->vm86_eflags & (PSL_I | PSL_VIP)) == (PSL_I | PSL_VIP))
 #else
-	if ((pcb->vm86_eflags & (PSL_VIF|PSL_VIP)) == (PSL_VIF|PSL_VIP))
+  if ((pcb->vm86_eflags & (PSL_VIF | PSL_VIP)) == (PSL_VIF | PSL_VIP))
 #endif
-		vm86_return(l, VM86_STI);
+    vm86_return(l, VM86_STI);
 }
 
-static __inline int
-get_vflags(struct lwp *l)
-{
-	struct trapframe *tf = l->l_md.md_regs;
-	struct pcb *pcb = lwp_getpcb(l);
-	int flags = PSL_MBO;
+static __inline int get_vflags(struct lwp *l) {
+  struct trapframe *tf = l->l_md.md_regs;
+  struct pcb *pcb = lwp_getpcb(l);
+  int flags = PSL_MBO;
 
-	SETFLAGS(flags, pcb->vm86_eflags, VM86_VIRTFLAGS);
-	SETFLAGS(flags, tf->tf_eflags, VM86_REALFLAGS);
-	return (flags);
+  SETFLAGS(flags, pcb->vm86_eflags, VM86_VIRTFLAGS);
+  SETFLAGS(flags, tf->tf_eflags, VM86_REALFLAGS);
+  return (flags);
 }
 
-static __inline void
-set_vflags_short(struct lwp *l, int flags)
-{
-	struct trapframe *tf = l->l_md.md_regs;
-	struct pcb *pcb = lwp_getpcb(l);
+static __inline void set_vflags_short(struct lwp *l, int flags) {
+  struct trapframe *tf = l->l_md.md_regs;
+  struct pcb *pcb = lwp_getpcb(l);
 
-	flags &= ~pcb->vm86_flagmask;
-	SETFLAGS(pcb->vm86_eflags, flags, VM86_VIRTFLAGS & 0xffff);
-	SETFLAGS(tf->tf_eflags, flags, VM86_REALFLAGS & 0xffff);
+  flags &= ~pcb->vm86_flagmask;
+  SETFLAGS(pcb->vm86_eflags, flags, VM86_VIRTFLAGS & 0xffff);
+  SETFLAGS(tf->tf_eflags, flags, VM86_REALFLAGS & 0xffff);
 #ifndef VM86_USE_VIF
-	if ((pcb->vm86_eflags & (PSL_I|PSL_VIP)) == (PSL_I|PSL_VIP))
-		vm86_return(l, VM86_STI);
+  if ((pcb->vm86_eflags & (PSL_I | PSL_VIP)) == (PSL_I | PSL_VIP))
+    vm86_return(l, VM86_STI);
 #endif
 }
 
-static __inline int
-get_vflags_short(struct lwp *l)
-{
-	struct trapframe *tf = l->l_md.md_regs;
-	struct pcb *pcb = lwp_getpcb(l);
-	int flags = PSL_MBO;
+static __inline int get_vflags_short(struct lwp *l) {
+  struct trapframe *tf = l->l_md.md_regs;
+  struct pcb *pcb = lwp_getpcb(l);
+  int flags = PSL_MBO;
 
-	SETFLAGS(flags, pcb->vm86_eflags, VM86_VIRTFLAGS & 0xffff);
-	SETFLAGS(flags, tf->tf_eflags, VM86_REALFLAGS & 0xffff);
-	return (flags);
+  SETFLAGS(flags, pcb->vm86_eflags, VM86_VIRTFLAGS & 0xffff);
+  SETFLAGS(flags, tf->tf_eflags, VM86_REALFLAGS & 0xffff);
+  return (flags);
 }
 #else
 int i386_vm86(struct vm86_struct *vmcp);

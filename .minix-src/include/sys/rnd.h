@@ -31,7 +31,7 @@
  */
 
 #ifndef _SYS_RND_H_
-#define	_SYS_RND_H_
+#define _SYS_RND_H_
 
 #ifdef _KERNEL
 
@@ -39,15 +39,15 @@
 
 struct file;
 
-#define	RND_DEV_RANDOM	0	/* minor for blocking until unpredictable */
-#define	RND_DEV_URANDOM	1	/* minor for randomly generating data */
+#define RND_DEV_RANDOM 0  /* minor for blocking until unpredictable */
+#define RND_DEV_URANDOM 1 /* minor for randomly generating data */
 
-void		rnd_init(void);
-void		rnd_init_softint(void);
-void		rnd_seed(void *, size_t);
-int		rnd_system_ioctl(struct file *, u_long, void *);
+void rnd_init(void);
+void rnd_init_softint(void);
+void rnd_seed(void *, size_t);
+int rnd_system_ioctl(struct file *, u_long, void *);
 
-extern int	rnd_initial_entropy;
+extern int rnd_initial_entropy;
 
 #endif /* _KERNEL */
 

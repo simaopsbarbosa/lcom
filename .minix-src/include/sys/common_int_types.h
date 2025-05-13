@@ -1,4 +1,5 @@
-/*	$NetBSD: common_int_types.h,v 1.1 2014/07/25 21:43:13 joerg Exp $	*/
+/*	$NetBSD: common_int_types.h,v 1.1 2014/07/25 21:43:13 joerg Exp $
+ */
 
 /*-
  * Copyright (c) 2014 The NetBSD Foundation, Inc.
@@ -42,20 +43,20 @@
 
 /* 7.18.1.1 Exact-width integer types */
 
-typedef	__INT8_TYPE__		   __int8_t;
-typedef	__UINT8_TYPE__		  __uint8_t;
-typedef	__INT16_TYPE__		  __int16_t;
-typedef	__UINT16_TYPE__		 __uint16_t;
-typedef	__INT32_TYPE__		  __int32_t;
-typedef	__UINT32_TYPE__		 __uint32_t;
-typedef	__INT64_TYPE__		  __int64_t;
-typedef	__UINT64_TYPE__		 __uint64_t;
+typedef __INT8_TYPE__ __int8_t;
+typedef __UINT8_TYPE__ __uint8_t;
+typedef __INT16_TYPE__ __int16_t;
+typedef __UINT16_TYPE__ __uint16_t;
+typedef __INT32_TYPE__ __int32_t;
+typedef __UINT32_TYPE__ __uint32_t;
+typedef __INT64_TYPE__ __int64_t;
+typedef __UINT64_TYPE__ __uint64_t;
 
-#define	__BIT_TYPES_DEFINED__
+#define __BIT_TYPES_DEFINED__
 
 /* 7.18.1.4 Integer types capable of holding object pointers */
 
-typedef	__INTPTR_TYPE__		 __intptr_t;
-typedef	__UINTPTR_TYPE__	__uintptr_t;
+typedef __INTPTR_TYPE__ __intptr_t;
+typedef __UINTPTR_TYPE__ __uintptr_t;
 
 #endif /* _SYS_COMMON_INT_TYPES_H_ */

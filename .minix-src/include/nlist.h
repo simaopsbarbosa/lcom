@@ -37,7 +37,7 @@
  */
 
 #ifndef _NLIST_H_
-#define	_NLIST_H_
+#define _NLIST_H_
 
 #include <sys/cdefs.h>
 
@@ -47,48 +47,48 @@
  */
 struct nlist {
 #ifdef _AOUT_INCLUDE_
-	union {
-		__aconst char *n_name;	/* symbol name (in memory) */
-		long n_strx;		/* file string table offset (on disk) */
-	} n_un;
-# define N_NAME(nlp)	((nlp)->n_un.n_name)
+  union {
+    __aconst char *n_name; /* symbol name (in memory) */
+    long n_strx;           /* file string table offset (on disk) */
+  } n_un;
+#define N_NAME(nlp) ((nlp)->n_un.n_name)
 #else
-	const char *n_name;		/* symbol name (in memory) */
-# define N_NAME(nlp)	((nlp)->n_name)
+  const char *n_name; /* symbol name (in memory) */
+#define N_NAME(nlp) ((nlp)->n_name)
 #endif
 
-#define	N_UNDF	0x00		/* undefined */
-#define	N_ABS	0x02		/* absolute address */
-#define	N_TEXT	0x04		/* text segment */
-#define	N_DATA	0x06		/* data segment */
-#define	N_BSS	0x08		/* bss segment */
-#define	N_INDR	0x0a		/* alias definition */
-#define	N_SIZE	0x0c		/* pseudo type, defines a symbol's size */
-#define	N_COMM	0x12		/* common reference */
-#define N_SETA	0x14		/* absolute set element symbol */
-#define N_SETT	0x16		/* text set element symbol */
-#define N_SETD	0x18		/* data set element symbol */
-#define N_SETB	0x1a		/* bss set element symbol */
-#define N_SETV	0x1c		/* set vector symbol */
-#define	N_FN	0x1e		/* file name (N_EXT on) */
-#define	N_WARN	0x1e		/* warning message (N_EXT off) */
+#define N_UNDF 0x00 /* undefined */
+#define N_ABS 0x02  /* absolute address */
+#define N_TEXT 0x04 /* text segment */
+#define N_DATA 0x06 /* data segment */
+#define N_BSS 0x08  /* bss segment */
+#define N_INDR 0x0a /* alias definition */
+#define N_SIZE 0x0c /* pseudo type, defines a symbol's size */
+#define N_COMM 0x12 /* common reference */
+#define N_SETA 0x14 /* absolute set element symbol */
+#define N_SETT 0x16 /* text set element symbol */
+#define N_SETD 0x18 /* data set element symbol */
+#define N_SETB 0x1a /* bss set element symbol */
+#define N_SETV 0x1c /* set vector symbol */
+#define N_FN 0x1e   /* file name (N_EXT on) */
+#define N_WARN 0x1e /* warning message (N_EXT off) */
 
-#define	N_EXT	0x01		/* external (global) bit, OR'ed in */
-#define	N_TYPE	0x1e		/* mask for all the type bits */
-	unsigned char n_type;	/* type defines */
+#define N_EXT 0x01      /* external (global) bit, OR'ed in */
+#define N_TYPE 0x1e     /* mask for all the type bits */
+  unsigned char n_type; /* type defines */
 
-	char n_other;		/* spare */
-#define	n_hash	n_desc		/* used internally by ld(1); XXX */
-	short n_desc;		/* used by stab entries */
-	unsigned long n_value;	/* address/value of the symbol */
+  char n_other;          /* spare */
+#define n_hash n_desc    /* used internally by ld(1); XXX */
+  short n_desc;          /* used by stab entries */
+  unsigned long n_value; /* address/value of the symbol */
 };
 
-#define	N_FORMAT	"%08x"	/* namelist value format; XXX */
-#define	N_STAB		0x0e0	/* mask for debugger symbols -- stab(5) */
+#define N_FORMAT "%08x" /* namelist value format; XXX */
+#define N_STAB 0x0e0    /* mask for debugger symbols -- stab(5) */
 
 __BEGIN_DECLS
 int nlist(const char *, struct nlist *);
-int __fdnlist(int, struct nlist *);		/* XXX for libkvm */
+int __fdnlist(int, struct nlist *); /* XXX for libkvm */
 __END_DECLS
 
 #endif /* !_NLIST_H_ */

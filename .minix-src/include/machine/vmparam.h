@@ -37,8 +37,8 @@
 #ifndef _I386_VMPARAM_H_
 #define _I386_VMPARAM_H_
 
-#include <sys/tree.h>
 #include <sys/mutex.h>
+#include <sys/tree.h>
 
 /*
  * Machine dependent constants for 386.
@@ -48,9 +48,9 @@
  * Page size on the IA-32 is not variable in the traditional sense.
  * We override the PAGE_* definitions to compile-time constants.
  */
-#define	PAGE_SHIFT	12
-#define	PAGE_SIZE	(1 << PAGE_SHIFT)
-#define	PAGE_MASK	(PAGE_SIZE - 1)
+#define PAGE_SHIFT 12
+#define PAGE_SIZE (1 << PAGE_SHIFT)
+#define PAGE_MASK (PAGE_SIZE - 1)
 
 /*
  * Virtual address space arrangement. On 386, both user and kernel
@@ -58,28 +58,29 @@
  * USRSTACK is the top (end) of the user stack. Immediately above the
  * user stack is the page table map, and then kernel address space.
  */
-#define	USRSTACK	VM_MAXUSER_ADDRESS
+#define USRSTACK VM_MAXUSER_ADDRESS
 
 /*
  * Virtual memory related constants, all in bytes
  */
-#define	MAXTSIZ		(256*1024*1024)		/* max text size */
+#define MAXTSIZ (256 * 1024 * 1024) /* max text size */
 #ifndef DFLDSIZ
-#define	DFLDSIZ		(256*1024*1024)		/* initial data size limit */
+#define DFLDSIZ (256 * 1024 * 1024) /* initial data size limit */
 #endif
 #ifndef MAXDSIZ
-#define	MAXDSIZ		(3U*1024*1024*1024)	/* 3G max data size */
+#define MAXDSIZ (3U * 1024 * 1024 * 1024) /* 3G max data size */
 #endif
 #ifndef MAXDSIZ_BU
-#define	MAXDSIZ_BU	(2U*1024*1024*1024 +	/* 2.5G max data size for */ \
-			 1U* 512*1024*1024)	/* bottom-up allocation */ \
-						/* could be a bit more */
+#define MAXDSIZ_BU                                                             \
+  (2U * 1024 * 1024 * 1024 + /* 2.5G max data size for */                      \
+   1U * 512 * 1024 *                                                           \
+       1024) /* bottom-up allocation */ /* could be a bit more */
 #endif
-#ifndef	DFLSSIZ
-#define	DFLSSIZ		(2*1024*1024)		/* initial stack size limit */
+#ifndef DFLSSIZ
+#define DFLSSIZ (2 * 1024 * 1024) /* initial stack size limit */
 #endif
-#ifndef	MAXSSIZ
-#define	MAXSSIZ		(64*1024*1024)		/* max stack size */
+#ifndef MAXSSIZ
+#define MAXSSIZ (64 * 1024 * 1024) /* max stack size */
 #endif
 
 /*
@@ -88,24 +89,25 @@
  * that excludes some of the address space (currently just the stack).
  * I386_MAX_EXE_ADDR is the upper boundary for the smaller segment.
  */
-#define I386_MAX_EXE_ADDR	(USRSTACK - MAXSSIZ)
+#define I386_MAX_EXE_ADDR (USRSTACK - MAXSSIZ)
 
 /*
  * Size of User Raw I/O map
  */
-#define	USRIOSIZE 	300
+#define USRIOSIZE 300
 
 /*
  * Mach derived constants
  */
 
 /* user/kernel map constants */
-#define VM_MIN_ADDRESS		((vaddr_t)0)
-#define	VM_MAXUSER_ADDRESS	((vaddr_t)(PDIR_SLOT_PTE << L2_SHIFT))
-#define	VM_MAX_ADDRESS		\
-	((vaddr_t)((PDIR_SLOT_PTE << L2_SHIFT) + (PDIR_SLOT_PTE << L1_SHIFT)))
-#define	VM_MIN_KERNEL_ADDRESS	((vaddr_t)(PDIR_SLOT_KERN << L2_SHIFT))
-#define	VM_MAX_KERNEL_ADDRESS	((vaddr_t)((PDIR_SLOT_KERN + NKL2_MAX_ENTRIES) << L2_SHIFT))
+#define VM_MIN_ADDRESS ((vaddr_t)0)
+#define VM_MAXUSER_ADDRESS ((vaddr_t)(PDIR_SLOT_PTE << L2_SHIFT))
+#define VM_MAX_ADDRESS                                                         \
+  ((vaddr_t)((PDIR_SLOT_PTE << L2_SHIFT) + (PDIR_SLOT_PTE << L1_SHIFT)))
+#define VM_MIN_KERNEL_ADDRESS ((vaddr_t)(PDIR_SLOT_KERN << L2_SHIFT))
+#define VM_MAX_KERNEL_ADDRESS                                                  \
+  ((vaddr_t)((PDIR_SLOT_KERN + NKL2_MAX_ENTRIES) << L2_SHIFT))
 
 /*
  * The address to which unspecified mapping requests default
@@ -115,31 +117,30 @@
 #include "opt_xen.h"
 #endif
 #define __USE_TOPDOWN_VM
-#define VM_DEFAULT_ADDRESS_TOPDOWN(da, sz) \
-    trunc_page(USRSTACK - MAXSSIZ - (sz))
-#define VM_DEFAULT_ADDRESS_BOTTOMUP(da, sz) \
-    round_page((vaddr_t)(da) + (vsize_t)MIN(maxdmap, MAXDSIZ_BU))
+#define VM_DEFAULT_ADDRESS_TOPDOWN(da, sz) trunc_page(USRSTACK - MAXSSIZ - (sz))
+#define VM_DEFAULT_ADDRESS_BOTTOMUP(da, sz)                                    \
+  round_page((vaddr_t)(da) + (vsize_t)MIN(maxdmap, MAXDSIZ_BU))
 
 /* XXX max. amount of KVM to be used by buffers. */
 #ifndef VM_MAX_KERNEL_BUF
-#define VM_MAX_KERNEL_BUF	(384 * 1024 * 1024)
+#define VM_MAX_KERNEL_BUF (384 * 1024 * 1024)
 #endif
 
 /* virtual sizes (bytes) for various kernel submaps */
-#define VM_PHYS_SIZE		(USRIOSIZE*PAGE_SIZE)
+#define VM_PHYS_SIZE (USRIOSIZE * PAGE_SIZE)
 
-#define VM_PHYSSEG_STRAT	VM_PSTRAT_BIGFIRST
+#define VM_PHYSSEG_STRAT VM_PSTRAT_BIGFIRST
 
 #ifdef XEN
-#define	VM_PHYSSEG_MAX		1
-#define	VM_NFREELIST		1
+#define VM_PHYSSEG_MAX 1
+#define VM_NFREELIST 1
 #else
-#define	VM_PHYSSEG_MAX		32	/* 1 "hole" + 31 free lists */
-#define	VM_NFREELIST		4
-#define	VM_FREELIST_FIRST16	3
-#define	VM_FREELIST_FIRST1G	2
-#define	VM_FREELIST_FIRST4G	1
+#define VM_PHYSSEG_MAX 32 /* 1 "hole" + 31 free lists */
+#define VM_NFREELIST 4
+#define VM_FREELIST_FIRST16 3
+#define VM_FREELIST_FIRST1G 2
+#define VM_FREELIST_FIRST4G 1
 #endif /* XEN */
-#define	VM_FREELIST_DEFAULT	0
+#define VM_FREELIST_DEFAULT 0
 
 #endif /* _I386_VMPARAM_H_ */

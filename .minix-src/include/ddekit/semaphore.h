@@ -3,7 +3,6 @@
 
 #include <ddekit/ddekit.h>
 
-
 /** \defgroup DDEKit_synchronization */
 
 struct ddekit_sem;
@@ -44,7 +43,7 @@ int ddekit_sem_down_try(ddekit_sem_t *sem);
  */
 int ddekit_sem_down_timed(ddekit_sem_t *sem, int timo);
 
-/** Semaphore up method. 
+/** Semaphore up method.
  *
  * \ingroup DDEKit_synchronization
  */

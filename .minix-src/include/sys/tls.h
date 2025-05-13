@@ -31,8 +31,8 @@
 #ifndef _SYS_TLS_H_
 #define _SYS_TLS_H_
 
-#include <sys/cdefs.h>
 #include <machine/types.h>
+#include <sys/cdefs.h>
 
 #if defined(__HAVE_TLS_VARIANT_I) || defined(__HAVE_TLS_VARIANT_II)
 
@@ -42,19 +42,19 @@
 
 struct tls_tcb {
 #ifdef __HAVE_TLS_VARIANT_I
-	void	**tcb_dtv;
-	void	*tcb_pthread;
+  void **tcb_dtv;
+  void *tcb_pthread;
 #else
-	void	*tcb_self;
-	void	**tcb_dtv;
-	void	*tcb_pthread;
+  void *tcb_self;
+  void **tcb_dtv;
+  void *tcb_pthread;
 #endif
 };
 
 __BEGIN_PUBLIC_DECLS
-struct tls_tcb	*_rtld_tls_allocate(void);
-void	 	 _rtld_tls_free(struct tls_tcb *);
-void		 _rtld_tls_static_setup(void);
+struct tls_tcb *_rtld_tls_allocate(void);
+void _rtld_tls_free(struct tls_tcb *);
+void _rtld_tls_static_setup(void);
 __END_PUBLIC_DECLS
 #endif /* __HAVE_TLS_VARIANT_I || __HAVE_TLS_VARIANT_II */
 

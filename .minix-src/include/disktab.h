@@ -31,15 +31,15 @@
  *	@(#)disktab.h	8.1 (Berkeley) 6/2/93
  */
 
-#ifndef	_DISKTAB_H_
-#define	_DISKTAB_H_
+#ifndef _DISKTAB_H_
+#define _DISKTAB_H_
 
 #include <sys/cdefs.h>
 
 /*
  * Disk description table, see disktab(5)
  */
-#define	_PATH_DISKTAB	"/etc/disktab"
+#define _PATH_DISKTAB "/etc/disktab"
 
 __BEGIN_DECLS
 int setdisktab(const char *);

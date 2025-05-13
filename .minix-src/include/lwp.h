@@ -33,35 +33,35 @@
 #define _LWP_H_
 
 #include <sys/cdefs.h>
+#include <sys/time.h>
 #include <sys/types.h>
 #include <sys/ucontext.h>
-#include <sys/time.h>
 
 struct lwpctl;
 
 __BEGIN_DECLS
-lwpid_t	_lwp_self(void);
-int	_lwp_create(const ucontext_t *, unsigned  long, lwpid_t *);
-int	_lwp_exit(void);
-int	_lwp_wait(lwpid_t, lwpid_t *);
-int	_lwp_suspend(lwpid_t);
-int	_lwp_continue(lwpid_t);
-int	_lwp_wakeup(lwpid_t);
-void	_lwp_makecontext(ucontext_t *, void (*)(void *), void *, void *, 
-	    caddr_t, size_t);
-void	*_lwp_getprivate(void);
-void	_lwp_setprivate(void *);
-int	_lwp_kill(lwpid_t, int);
-int	_lwp_detach(lwpid_t);
+lwpid_t _lwp_self(void);
+int _lwp_create(const ucontext_t *, unsigned long, lwpid_t *);
+int _lwp_exit(void);
+int _lwp_wait(lwpid_t, lwpid_t *);
+int _lwp_suspend(lwpid_t);
+int _lwp_continue(lwpid_t);
+int _lwp_wakeup(lwpid_t);
+void _lwp_makecontext(ucontext_t *, void (*)(void *), void *, void *, caddr_t,
+                      size_t);
+void *_lwp_getprivate(void);
+void _lwp_setprivate(void *);
+int _lwp_kill(lwpid_t, int);
+int _lwp_detach(lwpid_t);
 #ifndef __LIBC12_SOURCE__
-int	_lwp_park(clockid_t, int, const struct timespec *, lwpid_t,
-    const void *, const void *) __RENAME(___lwp_park60);
+int _lwp_park(clockid_t, int, const struct timespec *, lwpid_t, const void *,
+              const void *) __RENAME(___lwp_park60);
 #endif
-int	_lwp_unpark(lwpid_t, const void *);
-ssize_t	_lwp_unpark_all(const lwpid_t *, size_t, const void *);
-int	_lwp_setname(lwpid_t, const char *);
-int	_lwp_getname(lwpid_t, char *, size_t);
-int	_lwp_ctl(int, struct lwpctl **);
+int _lwp_unpark(lwpid_t, const void *);
+ssize_t _lwp_unpark_all(const lwpid_t *, size_t, const void *);
+int _lwp_setname(lwpid_t, const char *);
+int _lwp_getname(lwpid_t, char *, size_t);
+int _lwp_ctl(int, struct lwpctl **);
 __END_DECLS
 
 #endif /* !_LWP_H_ */

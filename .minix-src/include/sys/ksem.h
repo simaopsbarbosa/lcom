@@ -34,29 +34,29 @@
 struct timespec;
 
 #ifdef _KERNEL
-#define	KSEM_MAX	128
+#define KSEM_MAX 128
 
 typedef struct ksem {
-	LIST_ENTRY(ksem)	ks_entry;	/* global list entry */
-	kmutex_t		ks_lock;	/* lock on this ksem */
-	kcondvar_t		ks_cv;		/* condition variable */
-	u_int			ks_ref;		/* number of references */
-	u_int			ks_value;	/* current value */
-	u_int			ks_waiters;	/* number of waiters */
-	char *			ks_name;	/* name, if named */
-	size_t			ks_namelen;	/* length of name */
-	int			ks_flags;	/* for KS_UNLINKED */
-	mode_t			ks_mode;	/* protection bits */
-	uid_t			ks_uid;		/* creator uid */
-	gid_t			ks_gid;		/* creator gid */
+  LIST_ENTRY(ksem) ks_entry; /* global list entry */
+  kmutex_t ks_lock;          /* lock on this ksem */
+  kcondvar_t ks_cv;          /* condition variable */
+  u_int ks_ref;              /* number of references */
+  u_int ks_value;            /* current value */
+  u_int ks_waiters;          /* number of waiters */
+  char *ks_name;             /* name, if named */
+  size_t ks_namelen;         /* length of name */
+  int ks_flags;              /* for KS_UNLINKED */
+  mode_t ks_mode;            /* protection bits */
+  uid_t ks_uid;              /* creator uid */
+  gid_t ks_gid;              /* creator gid */
 } ksem_t;
 
 int do_ksem_init(struct lwp *, unsigned int, intptr_t *, copyout_t);
 int do_ksem_open(struct lwp *, const char *, int, mode_t, unsigned int,
-    intptr_t *, copyout_t);
+                 intptr_t *, copyout_t);
 int do_ksem_wait(struct lwp *, intptr_t, bool, struct timespec *);
 
-extern int	ksem_max;
+extern int ksem_max;
 #endif
 
 #ifdef _LIBC
@@ -67,7 +67,7 @@ int _ksem_getvalue(intptr_t, int *);
 int _ksem_init(unsigned int, intptr_t *);
 int _ksem_open(const char *, int, mode_t, unsigned int, intptr_t *);
 int _ksem_post(intptr_t);
-int _ksem_timedwait(intptr_t, const struct timespec * __restrict);
+int _ksem_timedwait(intptr_t, const struct timespec *__restrict);
 int _ksem_trywait(intptr_t);
 int _ksem_unlink(const char *);
 int _ksem_wait(intptr_t);

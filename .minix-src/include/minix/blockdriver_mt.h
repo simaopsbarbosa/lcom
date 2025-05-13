@@ -1,10 +1,10 @@
 #ifndef _MINIX_BLOCKDRIVER_MT_H
 #define _MINIX_BLOCKDRIVER_MT_H
 
-#define BLOCKDRIVER_MT_API 1	/* do not expose the singlethreaded API */
+#define BLOCKDRIVER_MT_API 1 /* do not expose the singlethreaded API */
 #include <minix/blockdriver.h>
 
-#define BLOCKDRIVER_MAX_DEVICES		32
+#define BLOCKDRIVER_MAX_DEVICES 32
 
 void blockdriver_mt_task(struct blockdriver *driver_tab);
 void blockdriver_mt_sleep(void);

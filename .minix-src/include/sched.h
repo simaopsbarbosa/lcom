@@ -40,23 +40,23 @@
 #include <time.h>
 
 __BEGIN_DECLS
-int	sched_setparam(pid_t, const struct sched_param *);
-int	sched_getparam(pid_t, struct sched_param *);
-int	sched_setscheduler(pid_t, int, const struct sched_param *);
-int	sched_getscheduler(pid_t);
-int	sched_get_priority_max(int);
-int	sched_get_priority_min(int);
+int sched_setparam(pid_t, const struct sched_param *);
+int sched_getparam(pid_t, struct sched_param *);
+int sched_setscheduler(pid_t, int, const struct sched_param *);
+int sched_getscheduler(pid_t);
+int sched_get_priority_max(int);
+int sched_get_priority_min(int);
 #ifndef __LIBC12_SOURCE__
-int	sched_rr_get_interval(pid_t, struct timespec *)
+int sched_rr_get_interval(pid_t, struct timespec *)
     __RENAME(__sched_rr_get_interval50);
 #endif
 
-int	sched_yield(void);
-int	__libc_thr_yield(void);
+int sched_yield(void);
+int __libc_thr_yield(void);
 __END_DECLS
 
 #ifndef __LIBPTHREAD_SOURCE__
-#define sched_yield		__libc_thr_yield
+#define sched_yield __libc_thr_yield
 #endif /* __LIBPTHREAD_SOURCE__ */
 
 #if defined(_NETBSD_SOURCE)
@@ -64,12 +64,12 @@ __END_DECLS
 __BEGIN_DECLS
 
 /* Process affinity functions (not portable) */
-int	sched_getaffinity_np(pid_t, size_t, cpuset_t *);
-int	sched_setaffinity_np(pid_t, size_t, cpuset_t *);
+int sched_getaffinity_np(pid_t, size_t, cpuset_t *);
+int sched_setaffinity_np(pid_t, size_t, cpuset_t *);
 
 /* Historical functions, not defined in standard */
-pid_t	 clone(int (*)(void *), void *, int, void *);
-pid_t	__clone(int (*)(void *), void *, int, void *);
+pid_t clone(int (*)(void *), void *, int, void *);
+pid_t __clone(int (*)(void *), void *, int, void *);
 
 __END_DECLS
 

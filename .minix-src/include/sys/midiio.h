@@ -47,30 +47,28 @@
  * in UART mode?
  */
 typedef struct {
-	unsigned	char cmd;
-	char		nr_args, nr_returns;
-	unsigned char	data[30];
+  unsigned char cmd;
+  char nr_args, nr_returns;
+  unsigned char data[30];
 } mpu_command_rec;
 
-#define MIDI_PRETIME		_IOWR('m', 0, int)
-#define MIDI_MPUMODE		_IOWR('m', 1, int)
-#define MIDI_MPUCMD		_IOWR('m', 2, mpu_command_rec)
-
+#define MIDI_PRETIME _IOWR('m', 0, int)
+#define MIDI_MPUMODE _IOWR('m', 1, int)
+#define MIDI_MPUCMD _IOWR('m', 2, mpu_command_rec)
 
 /* The MPU401 command acknowledge and active sense command */
-#define MIDI_ACK	0xfe
-
+#define MIDI_ACK 0xfe
 
 /* Sequencer */
-#define SEQUENCER_RESET			_IO  ('Q', 0)
-#define SEQUENCER_SYNC			_IO  ('Q', 1)
-#define SEQUENCER_INFO			_IOWR('Q', 2, struct synth_info)
-#define SEQUENCER_CTRLRATE		_IOWR('Q', 3, int)
-#define SEQUENCER_GETOUTCOUNT		_IOR ('Q', 4, int)
-#define SEQUENCER_GETINCOUNT		_IOR ('Q', 5, int)
+#define SEQUENCER_RESET _IO('Q', 0)
+#define SEQUENCER_SYNC _IO('Q', 1)
+#define SEQUENCER_INFO _IOWR('Q', 2, struct synth_info)
+#define SEQUENCER_CTRLRATE _IOWR('Q', 3, int)
+#define SEQUENCER_GETOUTCOUNT _IOR('Q', 4, int)
+#define SEQUENCER_GETINCOUNT _IOR('Q', 5, int)
 /*#define SEQUENCER_PERCMODE		_IOW ('Q', 6, int)*/
 /*#define SEQUENCER_TESTMIDI		_IOW ('Q', 8, int)*/
-#define SEQUENCER_RESETSAMPLES		_IOW ('Q', 9, int)
+#define SEQUENCER_RESETSAMPLES _IOW('Q', 9, int)
 /*
  * The sequencer at present makes no distinction between a 'synth' and a 'midi'.
  * This is actually a cleaner layering than OSS: devices that are onboard
@@ -83,18 +81,19 @@ typedef struct {
  * pertain to synths (and get filled in with fixed, probably wrong values,
  * anyway).
  */
-#define SEQUENCER_NRSYNTHS		_IOR ('Q',10, int)
-#define SEQUENCER_NRMIDIS		_IOR ('Q',11, int)
+#define SEQUENCER_NRSYNTHS _IOR('Q', 10, int)
+#define SEQUENCER_NRMIDIS _IOR('Q', 11, int)
 /*#define SEQUENCER_MIDI_INFO		_IOWR('Q',12, struct midi_info)*/
-#define SEQUENCER_THRESHOLD		_IOW ('Q',13, int)
-#define SEQUENCER_MEMAVL		_IOWR('Q',14, int)
+#define SEQUENCER_THRESHOLD _IOW('Q', 13, int)
+#define SEQUENCER_MEMAVL _IOWR('Q', 14, int)
 /*#define SEQUENCER_FM_4OP_ENABLE		_IOW ('Q',15, int)*/
-#define SEQUENCER_PANIC			_IO  ('Q',17)
-#define SEQUENCER_OUTOFBAND		_IOW ('Q',18, struct seq_event_rec)
-#define SEQUENCER_GETTIME		_IOR ('Q',19, int)
+#define SEQUENCER_PANIC _IO('Q', 17)
+#define SEQUENCER_OUTOFBAND _IOW('Q', 18, struct seq_event_rec)
+#define SEQUENCER_GETTIME _IOR('Q', 19, int)
 /*#define SEQUENCER_ID			_IOWR('Q',20, struct synth_info)*/
 /*#define SEQUENCER_CONTROL		_IOWR('Q',21, struct synth_control)*/
-/*#define SEQUENCER_REMOVESAMPLE		_IOWR('Q',22, struct remove_sample)*/
+/*#define SEQUENCER_REMOVESAMPLE		_IOWR('Q',22, struct
+ * remove_sample)*/
 
 #if 0
 typedef struct synth_control {
@@ -111,224 +110,223 @@ typedef struct remove_sample {
 
 #define CMDSIZE 8
 typedef struct seq_event_rec {
-	u_char	arr[CMDSIZE];
+  u_char arr[CMDSIZE];
 } seq_event_rec;
 
 struct synth_info {
-	char	name[30];
-	int	device;
-	int	synth_type;
-#define SYNTH_TYPE_FM			0
-#define SYNTH_TYPE_SAMPLE		1
-#define SYNTH_TYPE_MIDI			2
+  char name[30];
+  int device;
+  int synth_type;
+#define SYNTH_TYPE_FM 0
+#define SYNTH_TYPE_SAMPLE 1
+#define SYNTH_TYPE_MIDI 2
 
-	int	synth_subtype;
-#define SYNTH_SUB_FM_TYPE_ADLIB		0x00
-#define SYNTH_SUB_FM_TYPE_OPL3		0x01
-#define SYNTH_SUB_MIDI_TYPE_MPU401	0x401
+  int synth_subtype;
+#define SYNTH_SUB_FM_TYPE_ADLIB 0x00
+#define SYNTH_SUB_FM_TYPE_OPL3 0x01
+#define SYNTH_SUB_MIDI_TYPE_MPU401 0x401
 
-#define SYNTH_SUB_SAMPLE_TYPE_BASIC	0x10
-#define SYNTH_SUB_SAMPLE_TYPE_GUS	SAMPLE_TYPE_BASIC
+#define SYNTH_SUB_SAMPLE_TYPE_BASIC 0x10
+#define SYNTH_SUB_SAMPLE_TYPE_GUS SAMPLE_TYPE_BASIC
 
-	int	nr_voices;
-	int	instr_bank_size;
-	u_int	capabilities;
-#define SYNTH_CAP_OPL3			0x00000002
-#define SYNTH_CAP_INPUT			0x00000004
+  int nr_voices;
+  int instr_bank_size;
+  u_int capabilities;
+#define SYNTH_CAP_OPL3 0x00000002
+#define SYNTH_CAP_INPUT 0x00000004
 };
 
 /* Sequencer timer */
-#define SEQUENCER_TMR_TIMEBASE		_IOWR('T', 1, int)
-#define SEQUENCER_TMR_START		_IO  ('T', 2)
-#define SEQUENCER_TMR_STOP		_IO  ('T', 3)
-#define SEQUENCER_TMR_CONTINUE		_IO  ('T', 4)
-#define SEQUENCER_TMR_TEMPO		_IOWR('T', 5, int)
-#define SEQUENCER_TMR_SOURCE		_IOWR('T', 6, int)
-#  define SEQUENCER_TMR_INTERNAL	0x00000001
+#define SEQUENCER_TMR_TIMEBASE _IOWR('T', 1, int)
+#define SEQUENCER_TMR_START _IO('T', 2)
+#define SEQUENCER_TMR_STOP _IO('T', 3)
+#define SEQUENCER_TMR_CONTINUE _IO('T', 4)
+#define SEQUENCER_TMR_TEMPO _IOWR('T', 5, int)
+#define SEQUENCER_TMR_SOURCE _IOWR('T', 6, int)
+#define SEQUENCER_TMR_INTERNAL 0x00000001
 #if 0
-#  define SEQUENCER_TMR_EXTERNAL	0x00000002
-#  define SEQUENCER_TMR_MODE_MIDI	0x00000010
-#  define SEQUENCER_TMR_MODE_FSK	0x00000020
-#  define SEQUENCER_TMR_MODE_CLS	0x00000040
-#  define SEQUENCER_TMR_MODE_SMPTE	0x00000080
+#define SEQUENCER_TMR_EXTERNAL 0x00000002
+#define SEQUENCER_TMR_MODE_MIDI 0x00000010
+#define SEQUENCER_TMR_MODE_FSK 0x00000020
+#define SEQUENCER_TMR_MODE_CLS 0x00000040
+#define SEQUENCER_TMR_MODE_SMPTE 0x00000080
 #endif
-#define SEQUENCER_TMR_METRONOME		_IOW ('T', 7, int)
-#define SEQUENCER_TMR_SELECT		_IOW ('T', 8, int)
+#define SEQUENCER_TMR_METRONOME _IOW('T', 7, int)
+#define SEQUENCER_TMR_SELECT _IOW('T', 8, int)
 
+#define MIDI_CTRL_BANK_SELECT_MSB 0
+#define MIDI_CTRL_MODULATION_MSB 1
+#define MIDI_CTRL_BREATH_MSB 2
+#define MIDI_CTRL_FOOT_MSB 4
+#define MIDI_CTRL_PORTAMENTO_TIME_MSB 5
+#define MIDI_CTRL_DATA_ENTRY_MSB 6
+#define MIDI_CTRL_CHANNEL_VOLUME_MSB 7
+#define MIDI_CTRL_BALANCE_MSB 8
+#define MIDI_CTRL_PAN_MSB 10
+#define MIDI_CTRL_EXPRESSION_MSB 11
+#define MIDI_CTRL_EFFECT_1_MSB 12
+#define MIDI_CTRL_EFFECT_2_MSB 13
+#define MIDI_CTRL_GENERAL_PURPOSE_1_MSB 16
+#define MIDI_CTRL_GENERAL_PURPOSE_2_MSB 17
+#define MIDI_CTRL_GENERAL_PURPOSE_3_MSB 18
+#define MIDI_CTRL_GENERAL_PURPOSE_4_MSB 19
+#define MIDI_CTRL_BANK_SELECT_LSB 32
+#define MIDI_CTRL_MODULATION_LSB 33
+#define MIDI_CTRL_BREATH_LSB 34
+#define MIDI_CTRL_FOOT_LSB 36
+#define MIDI_CTRL_PORTAMENTO_TIME_LSB 37
+#define MIDI_CTRL_DATA_ENTRY_LSB 38
+#define MIDI_CTRL_CHANNEL_VOLUME_LSB 39
+#define MIDI_CTRL_BALANCE_LSB 40
+#define MIDI_CTRL_PAN_LSB 42
+#define MIDI_CTRL_EXPRESSION_LSB 43
+#define MIDI_CTRL_EFFECT_1_LSB 44
+#define MIDI_CTRL_EFFECT_2_LSB 45
+#define MIDI_CTRL_GENERAL_PURPOSE_1_LSB 48
+#define MIDI_CTRL_GENERAL_PURPOSE_2_LSB 49
+#define MIDI_CTRL_GENERAL_PURPOSE_3_LSB 50
+#define MIDI_CTRL_GENERAL_PURPOSE_4_LSB 51
+#define MIDI_CTRL_HOLD_1 64
+#define MIDI_CTRL_PORTAMENTO 65
+#define MIDI_CTRL_SOSTENUTO 66
+#define MIDI_CTRL_SOFT_PEDAL 67
+#define MIDI_CTRL_LEGATO 68
+#define MIDI_CTRL_HOLD_2 69
+#define MIDI_CTRL_SOUND_VARIATION 70
+#define MIDI_CTRL_HARMONIC_INTENSITY 71
+#define MIDI_CTRL_RELEASE_TIME 72
+#define MIDI_CTRL_ATTACK_TIME 73
+#define MIDI_CTRL_BRIGHTNESS 74
+#define MIDI_CTRL_DECAY_TIME 75
+#define MIDI_CTRL_VIBRATO_RATE 76
+#define MIDI_CTRL_VIBRATO_DEPTH 77
+#define MIDI_CTRL_VIBRATO_DELAY 78
+#define MIDI_CTRL_VIBRATO_DECAY MIDI_CTRL_VIBRATO_DELAY /*deprecated*/
+#define MIDI_CTRL_SOUND_10 79
+#define MIDI_CTRL_GENERAL_PURPOSE_5 80
+#define MIDI_CTRL_GENERAL_PURPOSE_6 81
+#define MIDI_CTRL_GENERAL_PURPOSE_7 82
+#define MIDI_CTRL_GENERAL_PURPOSE_8 83
+#define MIDI_CTRL_PORTAMENTO_CONTROL 84
+#define MIDI_CTRL_EFFECT_DEPTH_1 91
+#define MIDI_CTRL_EFFECT_DEPTH_2 92
+#define MIDI_CTRL_EFFECT_DEPTH_3 93
+#define MIDI_CTRL_EFFECT_DEPTH_4 94
+#define MIDI_CTRL_EFFECT_DEPTH_5 95
+#define MIDI_CTRL_RPN_INCREMENT 96
+#define MIDI_CTRL_RPN_DECREMENT 97
+#define MIDI_CTRL_NRPN_LSB 98
+#define MIDI_CTRL_NRPN_MSB 99
+#define MIDI_CTRL_RPN_LSB 100
+#define MIDI_CTRL_RPN_MSB 101
+#define MIDI_CTRL_SOUND_OFF 120
+#define MIDI_CTRL_RESET 121
+#define MIDI_CTRL_LOCAL 122
+#define MIDI_CTRL_NOTES_OFF 123
+#define MIDI_CTRL_ALLOFF MIDI_CTRL_NOTES_OFF /*deprecated*/
+#define MIDI_CTRL_OMNI_OFF 124
+#define MIDI_CTRL_OMNI_ON 125
+#define MIDI_CTRL_POLY_OFF 126
+#define MIDI_CTRL_POLY_ON 127
 
-#define MIDI_CTRL_BANK_SELECT_MSB	0
-#define MIDI_CTRL_MODULATION_MSB	1
-#define MIDI_CTRL_BREATH_MSB		2
-#define MIDI_CTRL_FOOT_MSB		4
-#define MIDI_CTRL_PORTAMENTO_TIME_MSB	5
-#define MIDI_CTRL_DATA_ENTRY_MSB	6
-#define MIDI_CTRL_CHANNEL_VOLUME_MSB	7
-#define MIDI_CTRL_BALANCE_MSB		8
-#define MIDI_CTRL_PAN_MSB		10
-#define MIDI_CTRL_EXPRESSION_MSB	11
-#define MIDI_CTRL_EFFECT_1_MSB		12
-#define MIDI_CTRL_EFFECT_2_MSB		13
-#define MIDI_CTRL_GENERAL_PURPOSE_1_MSB	16
-#define MIDI_CTRL_GENERAL_PURPOSE_2_MSB	17
-#define MIDI_CTRL_GENERAL_PURPOSE_3_MSB	18
-#define MIDI_CTRL_GENERAL_PURPOSE_4_MSB	19
-#define MIDI_CTRL_BANK_SELECT_LSB	32
-#define MIDI_CTRL_MODULATION_LSB	33
-#define MIDI_CTRL_BREATH_LSB		34
-#define MIDI_CTRL_FOOT_LSB		36
-#define MIDI_CTRL_PORTAMENTO_TIME_LSB	37
-#define MIDI_CTRL_DATA_ENTRY_LSB	38
-#define MIDI_CTRL_CHANNEL_VOLUME_LSB	39
-#define MIDI_CTRL_BALANCE_LSB		40
-#define MIDI_CTRL_PAN_LSB		42
-#define MIDI_CTRL_EXPRESSION_LSB	43
-#define MIDI_CTRL_EFFECT_1_LSB		44
-#define MIDI_CTRL_EFFECT_2_LSB		45
-#define MIDI_CTRL_GENERAL_PURPOSE_1_LSB	48
-#define MIDI_CTRL_GENERAL_PURPOSE_2_LSB	49
-#define MIDI_CTRL_GENERAL_PURPOSE_3_LSB	50
-#define MIDI_CTRL_GENERAL_PURPOSE_4_LSB	51
-#define MIDI_CTRL_HOLD_1		64
-#define MIDI_CTRL_PORTAMENTO		65
-#define MIDI_CTRL_SOSTENUTO		66
-#define MIDI_CTRL_SOFT_PEDAL		67
-#define MIDI_CTRL_LEGATO		68
-#define MIDI_CTRL_HOLD_2		69
-#define MIDI_CTRL_SOUND_VARIATION	70
-#define MIDI_CTRL_HARMONIC_INTENSITY	71
-#define MIDI_CTRL_RELEASE_TIME		72
-#define MIDI_CTRL_ATTACK_TIME		73
-#define MIDI_CTRL_BRIGHTNESS		74
-#define MIDI_CTRL_DECAY_TIME		75
-#define MIDI_CTRL_VIBRATO_RATE		76
-#define MIDI_CTRL_VIBRATO_DEPTH		77
-#define MIDI_CTRL_VIBRATO_DELAY		78
-#define MIDI_CTRL_VIBRATO_DECAY		MIDI_CTRL_VIBRATO_DELAY /*deprecated*/
-#define MIDI_CTRL_SOUND_10		79
-#define MIDI_CTRL_GENERAL_PURPOSE_5	80
-#define MIDI_CTRL_GENERAL_PURPOSE_6	81
-#define MIDI_CTRL_GENERAL_PURPOSE_7	82
-#define MIDI_CTRL_GENERAL_PURPOSE_8	83
-#define MIDI_CTRL_PORTAMENTO_CONTROL	84
-#define MIDI_CTRL_EFFECT_DEPTH_1	91
-#define MIDI_CTRL_EFFECT_DEPTH_2	92
-#define MIDI_CTRL_EFFECT_DEPTH_3	93
-#define MIDI_CTRL_EFFECT_DEPTH_4	94
-#define MIDI_CTRL_EFFECT_DEPTH_5	95
-#define MIDI_CTRL_RPN_INCREMENT		96
-#define MIDI_CTRL_RPN_DECREMENT		97
-#define MIDI_CTRL_NRPN_LSB		98
-#define MIDI_CTRL_NRPN_MSB		99
-#define MIDI_CTRL_RPN_LSB		100
-#define MIDI_CTRL_RPN_MSB		101
-#define MIDI_CTRL_SOUND_OFF		120
-#define MIDI_CTRL_RESET			121
-#define MIDI_CTRL_LOCAL			122
-#define MIDI_CTRL_NOTES_OFF		123
-#define MIDI_CTRL_ALLOFF		MIDI_CTRL_NOTES_OFF /*deprecated*/
-#define MIDI_CTRL_OMNI_OFF		124
-#define MIDI_CTRL_OMNI_ON		125
-#define MIDI_CTRL_POLY_OFF		126
-#define MIDI_CTRL_POLY_ON		127
+#define MIDI_BEND_NEUTRAL (1 << 13)
 
-#define MIDI_BEND_NEUTRAL	(1<<13)
+#define MIDI_RPN_PITCH_BEND_SENSITIVITY 0
+#define MIDI_RPN_CHANNEL_FINE_TUNING 1
+#define MIDI_RPN_CHANNEL_COARSE_TUNING 2
+#define MIDI_RPN_TUNING_PROGRAM_CHANGE 3
+#define MIDI_RPN_TUNING_BANK_SELECT 4
+#define MIDI_RPN_MODULATION_DEPTH_RANGE 5
 
-#define MIDI_RPN_PITCH_BEND_SENSITIVITY	0
-#define MIDI_RPN_CHANNEL_FINE_TUNING	1
-#define MIDI_RPN_CHANNEL_COARSE_TUNING	2
-#define MIDI_RPN_TUNING_PROGRAM_CHANGE	3
-#define MIDI_RPN_TUNING_BANK_SELECT	4
-#define MIDI_RPN_MODULATION_DEPTH_RANGE	5
-
-#define MIDI_NOTEOFF		0x80
-#define MIDI_NOTEON		0x90
-#define MIDI_KEY_PRESSURE	0xA0
-#define MIDI_CTL_CHANGE		0xB0
-#define MIDI_PGM_CHANGE		0xC0
-#define MIDI_CHN_PRESSURE	0xD0
-#define MIDI_PITCH_BEND		0xE0
-#define MIDI_SYSTEM_PREFIX	0xF0
+#define MIDI_NOTEOFF 0x80
+#define MIDI_NOTEON 0x90
+#define MIDI_KEY_PRESSURE 0xA0
+#define MIDI_CTL_CHANGE 0xB0
+#define MIDI_PGM_CHANGE 0xC0
+#define MIDI_CHN_PRESSURE 0xD0
+#define MIDI_PITCH_BEND 0xE0
+#define MIDI_SYSTEM_PREFIX 0xF0
 
 #define MIDI_IS_STATUS(d) ((d) >= 0x80)
 #define MIDI_IS_COMMON(d) ((d) >= 0xf0)
 
-#define MIDI_SYSEX_START	0xF0
-#define MIDI_SYSEX_END		0xF7
+#define MIDI_SYSEX_START 0xF0
+#define MIDI_SYSEX_END 0xF7
 
 #define MIDI_GET_STATUS(d) ((d) & 0xf0)
 #define MIDI_GET_CHAN(d) ((d) & 0x0f)
 
 #define MIDI_HALF_VEL 64
 
-#define SEQ_LOCAL		0x80
-#define SEQ_TIMING		0x81
-#define SEQ_CHN_COMMON		0x92
-#define SEQ_CHN_VOICE		0x93
-#define SEQ_SYSEX		0x94
-#define SEQ_FULLSIZE		0xfd
+#define SEQ_LOCAL 0x80
+#define SEQ_TIMING 0x81
+#define SEQ_CHN_COMMON 0x92
+#define SEQ_CHN_VOICE 0x93
+#define SEQ_SYSEX 0x94
+#define SEQ_FULLSIZE 0xfd
 
-#define SEQ_MK_CHN_VOICE(e, unit, cmd, chan, key, vel) (\
-    (e)->arr[0] = SEQ_CHN_VOICE, (e)->arr[1] = (unit), (e)->arr[2] = (cmd),\
-    (e)->arr[3] = (chan), (e)->arr[4] = (key), (e)->arr[5] = (vel),\
-    (e)->arr[6] = 0, (e)->arr[7] = 0)
-#define SEQ_MK_CHN_COMMON(e, unit, cmd, chan, p1, p2, w14) (\
-    (e)->arr[0] = SEQ_CHN_COMMON, (e)->arr[1] = (unit), (e)->arr[2] = (cmd),\
-    (e)->arr[3] = (chan), (e)->arr[4] = (p1), (e)->arr[5] = (p2),\
-    *(short*)&(e)->arr[6] = (w14))
+#define SEQ_MK_CHN_VOICE(e, unit, cmd, chan, key, vel)                         \
+  ((e)->arr[0] = SEQ_CHN_VOICE, (e)->arr[1] = (unit), (e)->arr[2] = (cmd),     \
+   (e)->arr[3] = (chan), (e)->arr[4] = (key), (e)->arr[5] = (vel),             \
+   (e)->arr[6] = 0, (e)->arr[7] = 0)
+#define SEQ_MK_CHN_COMMON(e, unit, cmd, chan, p1, p2, w14)                     \
+  ((e)->arr[0] = SEQ_CHN_COMMON, (e)->arr[1] = (unit), (e)->arr[2] = (cmd),    \
+   (e)->arr[3] = (chan), (e)->arr[4] = (p1), (e)->arr[5] = (p2),               \
+   *(short *)&(e)->arr[6] = (w14))
 
 #if _BYTE_ORDER == _BIG_ENDIAN
 /* big endian */
-#define SEQ_PATCHKEY(id) (0xfd00|id)
+#define SEQ_PATCHKEY(id) (0xfd00 | id)
 #else
 /* little endian */
-#define SEQ_PATCHKEY(id) ((id<<8)|0xfd)
+#define SEQ_PATCHKEY(id) ((id << 8) | 0xfd)
 #endif
 struct sysex_info {
-	uint16_t	key;	/* Use SYSEX_PATCH or MAUI_PATCH here */
-#define SEQ_SYSEX_PATCH	SEQ_PATCHKEY(0x05)
-#define SEQ_MAUI_PATCH	SEQ_PATCHKEY(0x06)
-	int16_t	device_no;	/* Synthesizer number */
-	int32_t	len;		/* Size of the sysex data in bytes */
-	u_char	data[1];	/* Sysex data starts here */
+  uint16_t key; /* Use SYSEX_PATCH or MAUI_PATCH here */
+#define SEQ_SYSEX_PATCH SEQ_PATCHKEY(0x05)
+#define SEQ_MAUI_PATCH SEQ_PATCHKEY(0x06)
+  int16_t device_no; /* Synthesizer number */
+  int32_t len;       /* Size of the sysex data in bytes */
+  u_char data[1];    /* Sysex data starts here */
 };
 #define SEQ_SYSEX_HDRSIZE ((u_long)((struct sysex_info *)0)->data)
 
 typedef unsigned char sbi_instr_data[32];
 struct sbi_instrument {
-	uint16_t key;	/* FM_PATCH or OPL3_PATCH */
-#define SBI_FM_PATCH	SEQ_PATCHKEY(0x01)
-#define SBI_OPL3_PATCH	SEQ_PATCHKEY(0x03)
-	int16_t		device;
-	int32_t		channel;
-	sbi_instr_data	operators;
+  uint16_t key; /* FM_PATCH or OPL3_PATCH */
+#define SBI_FM_PATCH SEQ_PATCHKEY(0x01)
+#define SBI_OPL3_PATCH SEQ_PATCHKEY(0x03)
+  int16_t device;
+  int32_t channel;
+  sbi_instr_data operators;
 };
 
-#define TMR_RESET		0	/* beware: not an OSS event */
-#define TMR_WAIT_REL		1	/* Time relative to the prev time */
-#define TMR_WAIT_ABS		2	/* Absolute time since TMR_START */
-#define TMR_STOP		3
-#define TMR_START		4
-#define TMR_CONTINUE		5
-#define TMR_TEMPO		6
-#define TMR_ECHO		8
-#define TMR_CLOCK		9	/* MIDI clock */
-#define TMR_SPP			10	/* Song position pointer */
-#define TMR_TIMESIG		11	/* Time signature */
+#define TMR_RESET 0    /* beware: not an OSS event */
+#define TMR_WAIT_REL 1 /* Time relative to the prev time */
+#define TMR_WAIT_ABS 2 /* Absolute time since TMR_START */
+#define TMR_STOP 3
+#define TMR_START 4
+#define TMR_CONTINUE 5
+#define TMR_TEMPO 6
+#define TMR_ECHO 8
+#define TMR_CLOCK 9    /* MIDI clock */
+#define TMR_SPP 10     /* Song position pointer */
+#define TMR_TIMESIG 11 /* Time signature */
 
 /* Old sequencer definitions */
 #define SEQOLD_CMDSIZE 4
 
-#define SEQOLD_NOTEOFF		0
-#define SEQOLD_NOTEON		1
-#define SEQOLD_WAIT		TMR_WAIT_ABS
-#define SEQOLD_PGMCHANGE	3
-#define SEQOLD_SYNCTIMER	TMR_START
-#define SEQOLD_MIDIPUTC		5
-#define SEQOLD_ECHO		TMR_ECHO
-#define SEQOLD_AFTERTOUCH	9
-#define SEQOLD_CONTROLLER	10
-#define SEQOLD_PRIVATE		0xfe
-#define SEQOLD_EXTENDED		0xff
+#define SEQOLD_NOTEOFF 0
+#define SEQOLD_NOTEON 1
+#define SEQOLD_WAIT TMR_WAIT_ABS
+#define SEQOLD_PGMCHANGE 3
+#define SEQOLD_SYNCTIMER TMR_START
+#define SEQOLD_MIDIPUTC 5
+#define SEQOLD_ECHO TMR_ECHO
+#define SEQOLD_AFTERTOUCH 9
+#define SEQOLD_CONTROLLER 10
+#define SEQOLD_PRIVATE 0xfe
+#define SEQOLD_EXTENDED 0xff
 
 /*
  * The 'midipitch' data type, used in the kernel between the midisyn layer and
@@ -345,13 +343,15 @@ typedef int32_t midipitch_t;
  * Spec is that you can set things up so the hardware might render key N at
  * actual pitch MIDIPITCH_FROM_KEY(N)+c for some correction c.)
  */
-#define MIDIPITCH_FROM_KEY(k) ((k)<<14)
-#define MIDIPITCH_TO_KEY(mp) (((mp)+(1<<13))>>14)
+#define MIDIPITCH_FROM_KEY(k) ((k) << 14)
+#define MIDIPITCH_TO_KEY(mp) (((mp) + (1 << 13)) >> 14)
 
-#define MIDIPITCH_MAX (MIDIPITCH_FROM_KEY(128)-2) /* ...(128)-1 is reserved */
-#define MIDIPITCH_OCTAVE  196608
+#define MIDIPITCH_MAX                                                          \
+  (MIDIPITCH_FROM_KEY(128) - 2) /* ...(128)-1 is reserved                      \
+                                 */
+#define MIDIPITCH_OCTAVE 196608
 #define MIDIPITCH_SEMITONE 16384
-#define MIDIPITCH_CENT       164 /* this, regrettably, is inexact. */
+#define MIDIPITCH_CENT 164 /* this, regrettably, is inexact. */
 
 /*
  * For rendering, convert a midipitch (after all tuning adjustments) to Hz.
@@ -365,7 +365,9 @@ typedef int32_t midipitch_t;
  */
 typedef uint32_t midihz18_t;
 
-#define MIDIHZ18_TO_HZ(h18) ((h18)>>18) /* truncates! ok for dbg msgs maybe */
+#define MIDIHZ18_TO_HZ(h18)                                                    \
+  ((h18) >> 18) /* truncates! ok for dbg msgs maybe                            \
+                 */
 
 #ifndef _KERNEL
 /*
@@ -374,24 +376,25 @@ typedef uint32_t midihz18_t;
  * additive), and hz18 as fractional Hz (adjustments don't add in this form).
  */
 #include <math.h>
-#define MIDIPITCH_TO_FRKEY(mp) (scalbn((mp),-14))
-#define MIDIPITCH_FROM_FRKEY(frk) ((midipitch_t)round(scalbn((frk),14)))
-#define MIDIHZ18_TO_FRHZ(h18) (scalbn((h18),-18))
-#define MIDIHZ18_FROM_FRHZ(frh) ((midihz18_t)round(scalbn((frh),18)))
+#define MIDIPITCH_TO_FRKEY(mp) (scalbn((mp), -14))
+#define MIDIPITCH_FROM_FRKEY(frk) ((midipitch_t)round(scalbn((frk), 14)))
+#define MIDIHZ18_TO_FRHZ(h18) (scalbn((h18), -18))
+#define MIDIHZ18_FROM_FRHZ(frh) ((midihz18_t)round(scalbn((frh), 18)))
 
-#define MIDIPITCH_TO_FRHZ(mp) (440*pow(2,(MIDIPITCH_TO_FRKEY((mp))-69)/12))
-#define MIDIPITCH_FROM_FRHZ(fhz) \
-                               MIDIPITCH_FROM_FRKEY(69+12*log((fhz)/440)/log(2))
+#define MIDIPITCH_TO_FRHZ(mp)                                                  \
+  (440 * pow(2, (MIDIPITCH_TO_FRKEY((mp)) - 69) / 12))
+#define MIDIPITCH_FROM_FRHZ(fhz)                                               \
+  MIDIPITCH_FROM_FRKEY(69 + 12 * log((fhz) / 440) / log(2))
 #define MIDIPITCH_TO_HZ18(mp) MIDIHZ18_FROM_FRHZ(MIDIPITCH_TO_FRHZ((mp)))
 #define MIDIPITCH_FROM_HZ18(h18) MIDIPITCH_FROM_FRHZ(MIDIHZ18_TO_FRHZ((h18)))
 
-#else /* no fp in kernel; only an accurate to-hz18 conversion is implemented */
+#else /* no fp in kernel; only an accurate to-hz18 conversion is implemented   \
+       */
 
 extern midihz18_t midisyn_mp2hz18(midipitch_t);
 #define MIDIPITCH_TO_HZ18(mp) (midisyn_mp2hz18((mp)))
 
 #endif /* _KERNEL */
-
 
 /*
  * A native API for the /dev/music sequencer device follows. The event
@@ -411,204 +414,214 @@ extern midihz18_t midisyn_mp2hz18(midipitch_t);
  */
 typedef union {
 
-#define _EVT_HDR \
-	uint8_t tag
+#define _EVT_HDR uint8_t tag
 
-	_EVT_HDR;
+  _EVT_HDR;
 
-#define _LOCAL_HDR \
-	_EVT_HDR; \
-	uint8_t op
+#define _LOCAL_HDR                                                             \
+  _EVT_HDR;                                                                    \
+  uint8_t op
 
-	struct { _LOCAL_HDR; } local;
+  struct {
+    _LOCAL_HDR;
+  } local;
 
-	struct {
-		_LOCAL_HDR;
-		uint16_t _zero;
-		uint32_t devmask;
-	} l_startaudio;
+  struct {
+    _LOCAL_HDR;
+    uint16_t _zero;
+    uint32_t devmask;
+  } l_startaudio;
 
-/* define a constructor for local evts - someday when we support any */
+  /* define a constructor for local evts - someday when we support any */
 
-#define _TIMING_HDR \
-	_LOCAL_HDR; \
-	uint16_t _zeroh
-	struct { _TIMING_HDR; } timing;
-	
-	struct {
-		_TIMING_HDR;
-		uint32_t divisions;
-	} t_WAIT_REL, t_WAIT_ABS;
-	
-	struct {
-		_TIMING_HDR;
-		uint32_t _zero;
-	} t_STOP, t_START, t_CONTINUE, t_RESET;
-	
-	struct {
-		_TIMING_HDR;
-		uint32_t bpm; /* unambiguously, (MIDI clocks/minute)/24 */
-	} t_TEMPO;
-	
-	struct {
-		_TIMING_HDR;
-		uint32_t cookie;
-	} t_ECHO;
-	
-	struct {
-		_TIMING_HDR;
-		uint32_t midibeat; /* in low 14 bits; midibeat: 6 MIDI clocks */
-	} t_SPP;
-	
-	struct {
-		_TIMING_HDR;
+#define _TIMING_HDR                                                            \
+  _LOCAL_HDR;                                                                  \
+  uint16_t _zeroh
+  struct {
+    _TIMING_HDR;
+  } timing;
+
+  struct {
+    _TIMING_HDR;
+    uint32_t divisions;
+  } t_WAIT_REL, t_WAIT_ABS;
+
+  struct {
+    _TIMING_HDR;
+    uint32_t _zero;
+  } t_STOP, t_START, t_CONTINUE, t_RESET;
+
+  struct {
+    _TIMING_HDR;
+    uint32_t bpm; /* unambiguously, (MIDI clocks/minute)/24 */
+  } t_TEMPO;
+
+  struct {
+    _TIMING_HDR;
+    uint32_t cookie;
+  } t_ECHO;
+
+  struct {
+    _TIMING_HDR;
+    uint32_t midibeat; /* in low 14 bits; midibeat: 6 MIDI clocks */
+  } t_SPP;
+
+  struct {
+    _TIMING_HDR;
 #if _BYTE_ORDER == _BIG_ENDIAN
-		uint8_t numerator;
-		uint8_t lg2denom;
-		uint8_t clks_per_click;
-		uint8_t dsq_per_24clks;
+    uint8_t numerator;
+    uint8_t lg2denom;
+    uint8_t clks_per_click;
+    uint8_t dsq_per_24clks;
 #elif _BYTE_ORDER == _LITTLE_ENDIAN
-		uint8_t dsq_per_24clks;
-		uint8_t clks_per_click;
-		uint8_t lg2denom;
-		uint8_t numerator;
+    uint8_t dsq_per_24clks;
+    uint8_t clks_per_click;
+    uint8_t lg2denom;
+    uint8_t numerator;
 #else
 #error "unexpected _BYTE_ORDER"
 #endif
-	} t_TIMESIG;
-	
-	struct { /* use this only to implement OSS compatibility macro */
-		_TIMING_HDR;
-		uint32_t signature;
-	} t_osscompat_timesig;
-	
+  } t_TIMESIG;
 
-#define _COMMON_HDR \
-	_EVT_HDR; \
-	uint8_t device; \
-	uint8_t op; \
-	uint8_t channel
+  struct { /* use this only to implement OSS compatibility macro */
+    _TIMING_HDR;
+    uint32_t signature;
+  } t_osscompat_timesig;
 
-	struct { _COMMON_HDR; } common;
+#define _COMMON_HDR                                                            \
+  _EVT_HDR;                                                                    \
+  uint8_t device;                                                              \
+  uint8_t op;                                                                  \
+  uint8_t channel
 
-	struct {
-		_COMMON_HDR;
-		uint8_t controller;
-		uint8_t _zero;
-		uint16_t value;
-	} c_CTL_CHANGE;
-	
-	struct {
-		_COMMON_HDR;
-		uint8_t program;
-		uint8_t _zero0;
-		uint16_t _zero1;
-	} c_PGM_CHANGE;
-	
-	struct {
-		_COMMON_HDR;
-		uint8_t pressure;
-		uint8_t _zero0;
-		uint16_t _zero1;
-	} c_CHN_PRESSURE;
-	
-	struct {
-		_COMMON_HDR;
-		uint8_t _zero0;
-		uint8_t _zero1;
-		uint16_t value;
-	} c_PITCH_BEND;
+  struct {
+    _COMMON_HDR;
+  } common;
 
-#define _VOICE_HDR \
-	_COMMON_HDR; \
-	uint8_t key
+  struct {
+    _COMMON_HDR;
+    uint8_t controller;
+    uint8_t _zero;
+    uint16_t value;
+  } c_CTL_CHANGE;
 
-	struct { _VOICE_HDR; }  voice;
+  struct {
+    _COMMON_HDR;
+    uint8_t program;
+    uint8_t _zero0;
+    uint16_t _zero1;
+  } c_PGM_CHANGE;
 
-	struct {
-		_VOICE_HDR;
-		uint8_t velocity;
-		uint16_t _zero;
-	} c_NOTEOFF, c_NOTEON;
+  struct {
+    _COMMON_HDR;
+    uint8_t pressure;
+    uint8_t _zero0;
+    uint16_t _zero1;
+  } c_CHN_PRESSURE;
 
-	struct {
-		_VOICE_HDR;
-		uint8_t pressure;
-		uint16_t _zero;
-	} c_KEY_PRESSURE;
+  struct {
+    _COMMON_HDR;
+    uint8_t _zero0;
+    uint8_t _zero1;
+    uint16_t value;
+  } c_PITCH_BEND;
 
-	struct {
-		_EVT_HDR;
-		uint8_t device;
-		uint8_t buffer[6];
-	} sysex;
+#define _VOICE_HDR                                                             \
+  _COMMON_HDR;                                                                 \
+  uint8_t key
 
-	struct {
-		_EVT_HDR;
-		uint8_t device;
-		uint8_t status;
-		uint8_t data[2];
-	} system;
-	
-	struct {
-		_EVT_HDR;
-		uint8_t byte;
-		uint8_t device;
-		uint8_t _zero0;
-		uint32_t _zero1;
-	} putc; /* a seqold event that's still needed at times, ugly as 'tis */
+  struct {
+    _VOICE_HDR;
+  } voice;
 
-	struct {
-		_EVT_HDR;
-		uint8_t byte[7];
-	} unknown; /* for debug/display */
+  struct {
+    _VOICE_HDR;
+    uint8_t velocity;
+    uint16_t _zero;
+  } c_NOTEOFF, c_NOTEON;
+
+  struct {
+    _VOICE_HDR;
+    uint8_t pressure;
+    uint16_t _zero;
+  } c_KEY_PRESSURE;
+
+  struct {
+    _EVT_HDR;
+    uint8_t device;
+    uint8_t buffer[6];
+  } sysex;
+
+  struct {
+    _EVT_HDR;
+    uint8_t device;
+    uint8_t status;
+    uint8_t data[2];
+  } system;
+
+  struct {
+    _EVT_HDR;
+    uint8_t byte;
+    uint8_t device;
+    uint8_t _zero0;
+    uint32_t _zero1;
+  } putc; /* a seqold event that's still needed at times, ugly as 'tis */
+
+  struct {
+    _EVT_HDR;
+    uint8_t byte[7];
+  } unknown; /* for debug/display */
 
 #undef _VOICE_HDR
 #undef _COMMON_HDR
 #undef _TIMING_HDR
 #undef _LOCAL_HDR
 #undef _EVT_HDR
-	
+
 } __packed seq_event_t;
 
-#define _SEQ_TAG_NOTEOFF	SEQ_CHN_VOICE
-#define _SEQ_TAG_NOTEON 	SEQ_CHN_VOICE
-#define _SEQ_TAG_KEY_PRESSURE	SEQ_CHN_VOICE
+#define _SEQ_TAG_NOTEOFF SEQ_CHN_VOICE
+#define _SEQ_TAG_NOTEON SEQ_CHN_VOICE
+#define _SEQ_TAG_KEY_PRESSURE SEQ_CHN_VOICE
 
-#define _SEQ_TAG_CTL_CHANGE	SEQ_CHN_COMMON
-#define _SEQ_TAG_PGM_CHANGE	SEQ_CHN_COMMON
-#define _SEQ_TAG_CHN_PRESSURE	SEQ_CHN_COMMON
-#define _SEQ_TAG_PITCH_BEND	SEQ_CHN_COMMON
+#define _SEQ_TAG_CTL_CHANGE SEQ_CHN_COMMON
+#define _SEQ_TAG_PGM_CHANGE SEQ_CHN_COMMON
+#define _SEQ_TAG_CHN_PRESSURE SEQ_CHN_COMMON
+#define _SEQ_TAG_PITCH_BEND SEQ_CHN_COMMON
 
 #if __STDC_VERSION__ >= 199901L
 
-#define SEQ_MK_EVENT(_member,_tag,...)					\
-(seq_event_t){ ._member = { .tag = (_tag), __VA_ARGS__ } }
+#define SEQ_MK_EVENT(_member, _tag, ...)                                       \
+  (seq_event_t) {                                                              \
+    ._member = {.tag = (_tag), __VA_ARGS__ }                                   \
+  }
 
-#define SEQ_MK_TIMING(_op,...)						\
-SEQ_MK_EVENT(t_##_op, SEQ_TIMING, .op = TMR_##_op, __VA_ARGS__)
+#define SEQ_MK_TIMING(_op, ...)                                                \
+  SEQ_MK_EVENT(t_##_op, SEQ_TIMING, .op = TMR_##_op, __VA_ARGS__)
 
-#define SEQ_MK_CHN(_op,...)						\
-SEQ_MK_EVENT(c_##_op, _SEQ_TAG_##_op, .op = MIDI_##_op, __VA_ARGS__)
+#define SEQ_MK_CHN(_op, ...)                                                   \
+  SEQ_MK_EVENT(c_##_op, _SEQ_TAG_##_op, .op = MIDI_##_op, __VA_ARGS__)
 
-#define SEQ_MK_SYSEX(_dev,...)						\
-SEQ_MK_EVENT(sysex, 0x94, .device=(_dev), 				\
-             .buffer={0xff, 0xff, 0xff, 0xff, 0xff, 0xff, __VA_ARGS__})
+#define SEQ_MK_SYSEX(_dev, ...)                                                \
+  SEQ_MK_EVENT(sysex, 0x94, .device = (_dev),                                  \
+               .buffer = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, __VA_ARGS__})
 
 #else /* assume gcc 2.95.3 */
 
-#define SEQ_MK_EVENT(_member,_tag,_args...)				\
-(seq_event_t){ ._member = { .tag = (_tag), _args } }
+#define SEQ_MK_EVENT(_member, _tag, _args...)                                  \
+  (seq_event_t) {                                                              \
+    ._member = {.tag = (_tag), _args }                                         \
+  }
 
-#define SEQ_MK_TIMING(_op,_args...)						\
-SEQ_MK_EVENT(t_##_op, SEQ_TIMING, .op = TMR_##_op, _args)
+#define SEQ_MK_TIMING(_op, _args...)                                           \
+  SEQ_MK_EVENT(t_##_op, SEQ_TIMING, .op = TMR_##_op, _args)
 
-#define SEQ_MK_CHN(_op,_args...)					\
-SEQ_MK_EVENT(c_##_op, _SEQ_TAG_##_op, .op = MIDI_##_op, _args)
+#define SEQ_MK_CHN(_op, _args...)                                              \
+  SEQ_MK_EVENT(c_##_op, _SEQ_TAG_##_op, .op = MIDI_##_op, _args)
 
-#define SEQ_MK_SYSEX(_dev,_args...)						\
-SEQ_MK_EVENT(sysex, 0x94, .device=(_dev), 				\
-             .buffer={0xff, 0xff, 0xff, 0xff, 0xff, 0xff, _args})
+#define SEQ_MK_SYSEX(_dev, _args...)                                           \
+  SEQ_MK_EVENT(sysex, 0x94, .device = (_dev),                                  \
+               .buffer = {0xff, 0xff, 0xff, 0xff, 0xff, 0xff, _args})
 
 #endif /* c99 vs. gcc 2.95.3 */
 

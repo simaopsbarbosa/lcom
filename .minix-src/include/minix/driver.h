@@ -3,33 +3,33 @@
 
 /* Types and constants shared between block and character drivers. */
 
-#define _POSIX_SOURCE	1	/* tell headers to include POSIX stuff */
-#define _NETBSD_SOURCE	1	/* tell headers to include MINIX stuff */
-#define _SYSTEM		1	/* get negative error number in <errno.h> */
+#define _POSIX_SOURCE 1  /* tell headers to include POSIX stuff */
+#define _NETBSD_SOURCE 1 /* tell headers to include MINIX stuff */
+#define _SYSTEM 1        /* get negative error number in <errno.h> */
 
 /* The following are so basic, all the *.c files get them automatically. */
-#include <minix/config.h>	/* MUST be first */
-#include <minix/type.h>
-#include <minix/ipc.h>
-#include <minix/com.h>
+#include <errno.h>
+#include <limits.h>
 #include <minix/callnr.h>
-#include <sys/types.h>
+#include <minix/com.h>
+#include <minix/config.h> /* MUST be first */
 #include <minix/const.h>
+#include <minix/endpoint.h>
+#include <minix/ipc.h>
+#include <minix/partition.h>
 #include <minix/syslib.h>
 #include <minix/sysutil.h>
-#include <minix/endpoint.h>
-#include <string.h>
-#include <limits.h>
-#include <stddef.h>
-#include <errno.h>
-#include <sys/param.h>
+#include <minix/type.h>
 #include <minix/u64.h>
-#include <minix/partition.h>
+#include <stddef.h>
+#include <string.h>
+#include <sys/param.h>
+#include <sys/types.h>
 
 /* Base and size of a partition in bytes. */
 struct device {
-	u64_t dv_base;
-	u64_t dv_size;
+  u64_t dv_base;
+  u64_t dv_size;
 };
 
 /* Generic receive function for all drivers. */

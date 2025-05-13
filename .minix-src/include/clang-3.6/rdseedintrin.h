@@ -30,21 +30,18 @@
 
 #ifdef __RDSEED__
 static __inline__ int __attribute__((__always_inline__, __nodebug__))
-_rdseed16_step(unsigned short *__p)
-{
+_rdseed16_step(unsigned short *__p) {
   return __builtin_ia32_rdseed16_step(__p);
 }
 
 static __inline__ int __attribute__((__always_inline__, __nodebug__))
-_rdseed32_step(unsigned int *__p)
-{
+_rdseed32_step(unsigned int *__p) {
   return __builtin_ia32_rdseed32_step(__p);
 }
 
 #ifdef __x86_64__
 static __inline__ int __attribute__((__always_inline__, __nodebug__))
-_rdseed64_step(unsigned long long *__p)
-{
+_rdseed64_step(unsigned long long *__p) {
   return __builtin_ia32_rdseed64_step(__p);
 }
 #endif

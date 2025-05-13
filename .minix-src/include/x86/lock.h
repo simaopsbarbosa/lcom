@@ -34,83 +34,67 @@
  */
 
 #ifndef _X86_LOCK_H_
-#define	_X86_LOCK_H_
+#define _X86_LOCK_H_
 
 #include <sys/param.h>
 
-static __inline int
-__SIMPLELOCK_LOCKED_P(__cpu_simple_lock_t *__ptr)
-{
-	return *__ptr == __SIMPLELOCK_LOCKED;
+static __inline int __SIMPLELOCK_LOCKED_P(__cpu_simple_lock_t *__ptr) {
+  return *__ptr == __SIMPLELOCK_LOCKED;
 }
 
-static __inline int
-__SIMPLELOCK_UNLOCKED_P(__cpu_simple_lock_t *__ptr)
-{
-	return *__ptr == __SIMPLELOCK_UNLOCKED;
+static __inline int __SIMPLELOCK_UNLOCKED_P(__cpu_simple_lock_t *__ptr) {
+  return *__ptr == __SIMPLELOCK_UNLOCKED;
 }
 
-static __inline void
-__cpu_simple_lock_set(__cpu_simple_lock_t *__ptr)
-{
+static __inline void __cpu_simple_lock_set(__cpu_simple_lock_t *__ptr) {
 
-	*__ptr = __SIMPLELOCK_LOCKED;
+  *__ptr = __SIMPLELOCK_LOCKED;
 }
 
-static __inline void
-__cpu_simple_lock_clear(__cpu_simple_lock_t *__ptr)
-{
+static __inline void __cpu_simple_lock_clear(__cpu_simple_lock_t *__ptr) {
 
-	*__ptr = __SIMPLELOCK_UNLOCKED;
+  *__ptr = __SIMPLELOCK_UNLOCKED;
 }
 
 #ifdef _HARDKERNEL
-# include <machine/cpufunc.h>
-# define SPINLOCK_SPIN_HOOK	/* nothing */
-# ifdef SPINLOCK_BACKOFF_HOOK
-#  undef SPINLOCK_BACKOFF_HOOK
-# endif
-# define SPINLOCK_BACKOFF_HOOK	x86_pause()
-# define SPINLOCK_INLINE
+#include <machine/cpufunc.h>
+#define SPINLOCK_SPIN_HOOK /* nothing */
+#ifdef SPINLOCK_BACKOFF_HOOK
+#undef SPINLOCK_BACKOFF_HOOK
+#endif
+#define SPINLOCK_BACKOFF_HOOK x86_pause()
+#define SPINLOCK_INLINE
 #else /* !_HARDKERNEL */
-# define SPINLOCK_BODY
-# define SPINLOCK_INLINE static __inline __unused
+#define SPINLOCK_BODY
+#define SPINLOCK_INLINE static __inline __unused
 #endif /* _HARDKERNEL */
 
-SPINLOCK_INLINE void	__cpu_simple_lock_init(__cpu_simple_lock_t *);
-SPINLOCK_INLINE void	__cpu_simple_lock(__cpu_simple_lock_t *);
-SPINLOCK_INLINE int	__cpu_simple_lock_try(__cpu_simple_lock_t *);
-SPINLOCK_INLINE void	__cpu_simple_unlock(__cpu_simple_lock_t *);
+SPINLOCK_INLINE void __cpu_simple_lock_init(__cpu_simple_lock_t *);
+SPINLOCK_INLINE void __cpu_simple_lock(__cpu_simple_lock_t *);
+SPINLOCK_INLINE int __cpu_simple_lock_try(__cpu_simple_lock_t *);
+SPINLOCK_INLINE void __cpu_simple_unlock(__cpu_simple_lock_t *);
 
 #ifdef SPINLOCK_BODY
-SPINLOCK_INLINE void
-__cpu_simple_lock_init(__cpu_simple_lock_t *lockp)
-{
+SPINLOCK_INLINE void __cpu_simple_lock_init(__cpu_simple_lock_t *lockp) {
 
-	*lockp = __SIMPLELOCK_UNLOCKED;
-	__insn_barrier();
+  *lockp = __SIMPLELOCK_UNLOCKED;
+  __insn_barrier();
 }
 
-SPINLOCK_INLINE int
-__cpu_simple_lock_try(__cpu_simple_lock_t *lockp)
-{
-	uint8_t val;
+SPINLOCK_INLINE int __cpu_simple_lock_try(__cpu_simple_lock_t *lockp) {
+  uint8_t val;
 
-	val = __SIMPLELOCK_LOCKED;
-	__asm volatile ("xchgb %0,(%2)" : 
-	    "=qQ" (val)
-	    :"0" (val), "r" (lockp));
-	__insn_barrier();
-	return val == __SIMPLELOCK_UNLOCKED;
+  val = __SIMPLELOCK_LOCKED;
+  __asm volatile("xchgb %0,(%2)" : "=qQ"(val) : "0"(val), "r"(lockp));
+  __insn_barrier();
+  return val == __SIMPLELOCK_UNLOCKED;
 }
 
-SPINLOCK_INLINE void
-__cpu_simple_lock(__cpu_simple_lock_t *lockp)
-{
+SPINLOCK_INLINE void __cpu_simple_lock(__cpu_simple_lock_t *lockp) {
 
-	while (!__cpu_simple_lock_try(lockp))
-		/* nothing */;
-	__insn_barrier();
+  while (!__cpu_simple_lock_try(lockp))
+    /* nothing */;
+  __insn_barrier();
 }
 
 /*
@@ -165,14 +149,12 @@ __cpu_simple_lock(__cpu_simple_lock_t *lockp)
  *		reordered, however stores act as load fences, meaning that
  *		loads can not be reordered around stores.
  */
-SPINLOCK_INLINE void
-__cpu_simple_unlock(__cpu_simple_lock_t *lockp)
-{
+SPINLOCK_INLINE void __cpu_simple_unlock(__cpu_simple_lock_t *lockp) {
 
-	__insn_barrier();
-	*lockp = __SIMPLELOCK_UNLOCKED;
+  __insn_barrier();
+  *lockp = __SIMPLELOCK_UNLOCKED;
 }
 
-#endif	/* SPINLOCK_BODY */
+#endif /* SPINLOCK_BODY */
 
 #endif /* _X86_LOCK_H_ */

@@ -30,31 +30,30 @@
 #ifndef _ICONV_H_
 #define _ICONV_H_
 
-#include <sys/cdefs.h>
 #include <machine/ansi.h>
+#include <sys/cdefs.h>
 
-#ifdef	_BSD_SIZE_T_
-typedef	_BSD_SIZE_T_	size_t;
-#undef	_BSD_SIZE_T_
+#ifdef _BSD_SIZE_T_
+typedef _BSD_SIZE_T_ size_t;
+#undef _BSD_SIZE_T_
 #endif
 
 struct __tag_iconv_t;
-typedef	struct __tag_iconv_t	*iconv_t;
+typedef struct __tag_iconv_t *iconv_t;
 
 __BEGIN_DECLS
-iconv_t	iconv_open(const char *, const char *);
-size_t	iconv(iconv_t, const char ** __restrict,
-		     size_t * __restrict, char ** __restrict,
-		     size_t * __restrict);
-int	iconv_close(iconv_t);
+iconv_t iconv_open(const char *, const char *);
+size_t iconv(iconv_t, const char **__restrict, size_t *__restrict,
+             char **__restrict, size_t *__restrict);
+int iconv_close(iconv_t);
 /*
  * non-portable interfaces for iconv
  */
-int	__iconv_get_list(char ***, size_t *);
-void	__iconv_free_list(char **, size_t);
-size_t	__iconv(iconv_t, const char **, size_t *, char **,
-		     size_t *, __uint32_t, size_t *);
-#define __ICONV_F_HIDE_INVALID	0x0001
+int __iconv_get_list(char ***, size_t *);
+void __iconv_free_list(char **, size_t);
+size_t __iconv(iconv_t, const char **, size_t *, char **, size_t *, __uint32_t,
+               size_t *);
+#define __ICONV_F_HIDE_INVALID 0x0001
 __END_DECLS
 
 #endif /* !_ICONV_H_ */

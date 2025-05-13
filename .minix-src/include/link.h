@@ -31,7 +31,7 @@
  */
 
 #ifndef _LINK_H_
-#define	_LINK_H_
+#define _LINK_H_
 
 /*
  * Pull in the correct definitions for our toolchain target.

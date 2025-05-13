@@ -30,11 +30,11 @@
  */
 
 #ifndef _FS_V7FS_V7FS_ARGS_H_
-#define	_FS_V7FS_V7FS_ARGS_H_
+#define _FS_V7FS_V7FS_ARGS_H_
 
 struct v7fs_args {
-	char	*fspec;		/* blocks special holding the fs to mount */
-	int	endian;		/* target filesystem endian */
+  char *fspec; /* blocks special holding the fs to mount */
+  int endian;  /* target filesystem endian */
 };
 
 #endif /* _FS_V7FS_V7FS_ARGS_H_ */

@@ -40,29 +40,29 @@
  */
 
 /* Size of random quota strings */
-#define QUOTA_NAMELEN   32
+#define QUOTA_NAMELEN 32
 
-/*              
+/*
  * Structure for QUOTACTL_STAT.
- */             
+ */
 struct quotastat {
-	char qs_implname[QUOTA_NAMELEN];
-	int qs_numidtypes;
-	int qs_numobjtypes;
-	unsigned qs_restrictions;	/* semantic restriction codes */
+  char qs_implname[QUOTA_NAMELEN];
+  int qs_numidtypes;
+  int qs_numobjtypes;
+  unsigned qs_restrictions; /* semantic restriction codes */
 };
 
 /*
  * Structures for QUOTACTL_IDTYPESTAT and QUOTACTL_OBJTYPESTAT.
  */
 struct quotaidtypestat {
-	char qis_name[QUOTA_NAMELEN];
+  char qis_name[QUOTA_NAMELEN];
 };
 struct quotaobjtypestat {
-	char qos_name[QUOTA_NAMELEN];
-	int qos_isbytes;
+  char qos_name[QUOTA_NAMELEN];
+  int qos_isbytes;
 };
-                        
+
 /*
  * Semi-opaque structure for cursors. This holds the cursor state in
  * userland; the size is exposed only to libquota, not to client code,
@@ -71,86 +71,86 @@ struct quotaobjtypestat {
  * copied in and out for every call using it.
  */
 struct quotakcursor {
-	union {
-		char qkc_space[64];
-		uintmax_t __qkc_forcealign;
-	} u;
+  union {
+    char qkc_space[64];
+    uintmax_t __qkc_forcealign;
+  } u;
 };
 
 /* Command codes. */
-#define QUOTACTL_STAT		0
-#define QUOTACTL_IDTYPESTAT	1
-#define QUOTACTL_OBJTYPESTAT	2
-#define QUOTACTL_GET		3
-#define QUOTACTL_PUT		4
-#define QUOTACTL_DEL		5
-#define QUOTACTL_CURSOROPEN	6
-#define QUOTACTL_CURSORCLOSE	7
+#define QUOTACTL_STAT 0
+#define QUOTACTL_IDTYPESTAT 1
+#define QUOTACTL_OBJTYPESTAT 2
+#define QUOTACTL_GET 3
+#define QUOTACTL_PUT 4
+#define QUOTACTL_DEL 5
+#define QUOTACTL_CURSOROPEN 6
+#define QUOTACTL_CURSORCLOSE 7
 #define QUOTACTL_CURSORSKIPIDTYPE 8
-#define QUOTACTL_CURSORGET	9
-#define QUOTACTL_CURSORATEND	10
-#define QUOTACTL_CURSORREWIND	11
-#define QUOTACTL_QUOTAON	12
-#define QUOTACTL_QUOTAOFF	13
+#define QUOTACTL_CURSORGET 9
+#define QUOTACTL_CURSORATEND 10
+#define QUOTACTL_CURSORREWIND 11
+#define QUOTACTL_QUOTAON 12
+#define QUOTACTL_QUOTAOFF 13
 
 /* Argument encoding. */
 struct quotactl_args {
-	unsigned qc_op;
-	union {
-		struct {
-			struct quotastat *qc_info;
-		} stat;
-		struct {
-			int qc_idtype;
-			struct quotaidtypestat *qc_info;
-		} idtypestat;
-		struct {
-			int qc_objtype;
-			struct quotaobjtypestat *qc_info;
-		} objtypestat;
-		struct {
-			const struct quotakey *qc_key;
-			struct quotaval *qc_val;
-		} get;
-		struct {
-			const struct quotakey *qc_key;
-			const struct quotaval *qc_val;
-		} put;
-		struct {
-			const struct quotakey *qc_key;
-		} del;
-		struct {
-			struct quotakcursor *qc_cursor;
-		} cursoropen;
-		struct {
-			struct quotakcursor *qc_cursor;
-		} cursorclose;
-		struct {
-			struct quotakcursor *qc_cursor;
-			int qc_idtype;
-		} cursorskipidtype;
-		struct {
-			struct quotakcursor *qc_cursor;
-			struct quotakey *qc_keys;
-			struct quotaval *qc_vals;
-			unsigned qc_maxnum;
-			unsigned *qc_ret;
-		} cursorget;
-		struct {
-			struct quotakcursor *qc_cursor;
-			int *qc_ret; /* really boolean */
-		} cursoratend;
-		struct {
-			struct quotakcursor *qc_cursor;
-		} cursorrewind;
-		struct {
-			int qc_idtype;
-			const char *qc_quotafile;
-		} quotaon;
-		struct {
-			int qc_idtype;
-		} quotaoff;
-	} u;
+  unsigned qc_op;
+  union {
+    struct {
+      struct quotastat *qc_info;
+    } stat;
+    struct {
+      int qc_idtype;
+      struct quotaidtypestat *qc_info;
+    } idtypestat;
+    struct {
+      int qc_objtype;
+      struct quotaobjtypestat *qc_info;
+    } objtypestat;
+    struct {
+      const struct quotakey *qc_key;
+      struct quotaval *qc_val;
+    } get;
+    struct {
+      const struct quotakey *qc_key;
+      const struct quotaval *qc_val;
+    } put;
+    struct {
+      const struct quotakey *qc_key;
+    } del;
+    struct {
+      struct quotakcursor *qc_cursor;
+    } cursoropen;
+    struct {
+      struct quotakcursor *qc_cursor;
+    } cursorclose;
+    struct {
+      struct quotakcursor *qc_cursor;
+      int qc_idtype;
+    } cursorskipidtype;
+    struct {
+      struct quotakcursor *qc_cursor;
+      struct quotakey *qc_keys;
+      struct quotaval *qc_vals;
+      unsigned qc_maxnum;
+      unsigned *qc_ret;
+    } cursorget;
+    struct {
+      struct quotakcursor *qc_cursor;
+      int *qc_ret; /* really boolean */
+    } cursoratend;
+    struct {
+      struct quotakcursor *qc_cursor;
+    } cursorrewind;
+    struct {
+      int qc_idtype;
+      const char *qc_quotafile;
+    } quotaon;
+    struct {
+      int qc_idtype;
+    } quotaoff;
+  } u;
 };
 
 #if !defined(_KERNEL) && !defined(_STANDALONE)

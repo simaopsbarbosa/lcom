@@ -1,4 +1,5 @@
-/*	$NetBSD: common_wchar_limits.h,v 1.1 2014/08/18 22:21:39 matt Exp $	*/
+/*	$NetBSD: common_wchar_limits.h,v 1.1 2014/08/18 22:21:39 matt Exp $
+ */
 
 /*-
  * Copyright (c) 2014 The NetBSD Foundation, Inc.
@@ -42,8 +43,8 @@
 #error __WCHAR_MIN__ or __WCHAR_MAX__ not defined
 #endif
 
-#define	WCHAR_MIN	__WCHAR_MIN__			/* wchar_t	  */
-#define	WCHAR_MAX	__WCHAR_MAX__			/* wchar_t	  */
+#define WCHAR_MIN __WCHAR_MIN__ /* wchar_t	  */
+#define WCHAR_MAX __WCHAR_MAX__ /* wchar_t	  */
 
 /* limits of wint_t */
 
@@ -51,7 +52,7 @@
 #error __WINT_MIN__ or __WINT_MAX__ not defined
 #endif
 
-#define	WINT_MIN	__WINT_MIN__			/* wint_t	  */
-#define	WINT_MAX	__WINT_MAX__			/* wint_t	  */
+#define WINT_MIN __WINT_MIN__ /* wint_t	  */
+#define WINT_MAX __WINT_MAX__ /* wint_t	  */
 
 #endif /* !_SYS_COMMON_WCHAR_LIMITS_H_ */

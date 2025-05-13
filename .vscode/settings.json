@@ -2,7 +2,12 @@
   "files.associations": {
     "cstdlib": "c",
     "lcf.h": "c",
-    "timer.h": "c"
+    "timer.h": "c",
+    "video.h": "c",
+    "mouse.h": "c",
+    "math.h": "c",
+    "keyboard.h": "c"
   },
-  "C_Cpp.default.compilerPath": "/opt/homebrew/bin/gcc-14"
+  "C_Cpp.default.compilerPath": "/opt/homebrew/bin/gcc-14",
+  "C_Cpp.errorSquiggles": "disabled"
 }

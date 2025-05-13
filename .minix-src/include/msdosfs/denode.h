@@ -52,8 +52,7 @@
 #ifndef MAKEFS
 #include <miscfs/genfs/genfs_node.h>
 #else
-struct genfs_node {
-};
+struct genfs_node {};
 struct vnode;
 struct msdosfsmount;
 struct buf;
@@ -106,7 +105,7 @@ struct buf;
  * Internal pseudo-offset for (nonexistent) directory entry for the root
  * dir in the root dir
  */
-#define	MSDOSFSROOT_OFS	0x1fffffff
+#define MSDOSFSROOT_OFS 0x1fffffff
 
 /*
  * The FAT cache structure. fc_fsrcn is the filesystem relative cluster
@@ -114,8 +113,8 @@ struct buf;
  * structure (fc_frcn).
  */
 struct fatcache {
-	u_long fc_frcn;		/* file relative cluster number */
-	u_long fc_fsrcn;	/* filesystem relative cluster number */
+  u_long fc_frcn;  /* file relative cluster number */
+  u_long fc_fsrcn; /* filesystem relative cluster number */
 };
 
 /*
@@ -127,176 +126,177 @@ struct fatcache {
  * cache is probably pretty worthless if a file is opened by multiple
  * processes.
  */
-#define	FC_SIZE		3	/* number of entries in the cache */
-#define	FC_LASTMAP	0	/* entry the last call to pcbmap() resolved
-				 * to */
-#define	FC_LASTFC	1	/* entry for the last cluster in the file */
-#define	FC_NEXTTOLASTFC	2	/* entry for a close to the last cluster in the file */
+#define FC_SIZE 3 /* number of entries in the cache */
+#define FC_LASTMAP                                                             \
+  0                 /* entry the last call to pcbmap() resolved                \
+                     * to */
+#define FC_LASTFC 1 /* entry for the last cluster in the file */
+#define FC_NEXTTOLASTFC                                                        \
+  2 /* entry for a close to the last cluster in the file */
 
-#define	FCE_EMPTY	0xffffffff	/* doesn't represent an actual cluster # */
+#define FCE_EMPTY 0xffffffff /* doesn't represent an actual cluster # */
 
 /*
  * Set a slot in the FAT cache.
  */
-#define	fc_setcache(dep, slot, frcn, fsrcn) \
-	(dep)->de_fc[slot].fc_frcn = frcn; \
-	(dep)->de_fc[slot].fc_fsrcn = fsrcn;
+#define fc_setcache(dep, slot, frcn, fsrcn)                                    \
+  (dep)->de_fc[slot].fc_frcn = frcn;                                           \
+  (dep)->de_fc[slot].fc_fsrcn = fsrcn;
 
-#define fc_last_to_nexttolast(dep) \
-	do {  \
-		(dep)->de_fc[FC_NEXTTOLASTFC].fc_frcn = (dep)->de_fc[FC_LASTFC].fc_frcn; \
-		(dep)->de_fc[FC_NEXTTOLASTFC].fc_fsrcn = (dep)->de_fc[FC_LASTFC].fc_fsrcn; \
-	} while (0)
-	 
+#define fc_last_to_nexttolast(dep)                                             \
+  do {                                                                         \
+    (dep)->de_fc[FC_NEXTTOLASTFC].fc_frcn = (dep)->de_fc[FC_LASTFC].fc_frcn;   \
+    (dep)->de_fc[FC_NEXTTOLASTFC].fc_fsrcn = (dep)->de_fc[FC_LASTFC].fc_fsrcn; \
+  } while (0)
 
 /*
  * This is the in memory variant of a dos directory entry.  It is usually
  * contained within a vnode.
  */
 struct denode_key {
-	u_long dk_dirclust;	/* cluster of the directory file containing this entry */
-	u_long dk_diroffset;	/* offset of this entry in the directory cluster */
-	void *dk_dirgen;	/* non zero and unique for unlinked nodes */
+  u_long dk_dirclust;  /* cluster of the directory file containing this entry */
+  u_long dk_diroffset; /* offset of this entry in the directory cluster */
+  void *dk_dirgen;     /* non zero and unique for unlinked nodes */
 };
 struct denode {
-	struct genfs_node de_gnode;
-	struct vnode *de_vnode;	/* addr of vnode we are part of */
-	struct vnode *de_devvp;	/* vnode of blk dev we live on */
-	u_long de_flag;		/* flag bits */
-	dev_t de_dev;		/* device where direntry lives */
-	struct denode_key de_key;
+  struct genfs_node de_gnode;
+  struct vnode *de_vnode; /* addr of vnode we are part of */
+  struct vnode *de_devvp; /* vnode of blk dev we live on */
+  u_long de_flag;         /* flag bits */
+  dev_t de_dev;           /* device where direntry lives */
+  struct denode_key de_key;
 #define de_dirclust de_key.dk_dirclust
 #define de_diroffset de_key.dk_diroffset
 #define de_dirgen de_key.dk_dirgen
-	u_long de_fndoffset;	/* offset of found dir entry */
-	int de_fndcnt;		/* number of slots before de_fndoffset */
-	long de_refcnt;		/* reference count */
-	struct msdosfsmount *de_pmp;	/* addr of our mount struct */
-	struct lockf *de_lockf;	/* byte level lock list */
-	u_char de_Name[12];	/* name, from DOS directory entry */
-	u_char de_Attributes;	/* attributes, from directory entry */
-	u_char de_CHun;		/* Hundredth of second of CTime*/
-	u_short de_CTime;	/* creation time */
-	u_short de_CDate;	/* creation date */
-	u_short de_ADate;	/* access date */
-	u_short de_MTime;	/* modification time */
-	u_short de_MDate;	/* modification date */
-	u_long de_StartCluster; /* starting cluster of file */
-	u_long de_FileSize;	/* size of file in bytes */
-	struct fatcache de_fc[FC_SIZE];	/* FAT cache */
+  u_long de_fndoffset;            /* offset of found dir entry */
+  int de_fndcnt;                  /* number of slots before de_fndoffset */
+  long de_refcnt;                 /* reference count */
+  struct msdosfsmount *de_pmp;    /* addr of our mount struct */
+  struct lockf *de_lockf;         /* byte level lock list */
+  u_char de_Name[12];             /* name, from DOS directory entry */
+  u_char de_Attributes;           /* attributes, from directory entry */
+  u_char de_CHun;                 /* Hundredth of second of CTime*/
+  u_short de_CTime;               /* creation time */
+  u_short de_CDate;               /* creation date */
+  u_short de_ADate;               /* access date */
+  u_short de_MTime;               /* modification time */
+  u_short de_MDate;               /* modification date */
+  u_long de_StartCluster;         /* starting cluster of file */
+  u_long de_FileSize;             /* size of file in bytes */
+  struct fatcache de_fc[FC_SIZE]; /* FAT cache */
 };
 
 /*
  * Values for the de_flag field of the denode.
  */
-#define	DE_UPDATE	0x0001	/* Modification time update request. */
-#define	DE_CREATE	0x0002	/* Creation time update */
-#define	DE_ACCESS	0x0004	/* Access time update */
-#define	DE_MODIFIED	0x0008	/* Denode has been modified. */
-#define	DE_RENAME	0x0010	/* Denode is in the process of being renamed */
+#define DE_UPDATE 0x0001   /* Modification time update request. */
+#define DE_CREATE 0x0002   /* Creation time update */
+#define DE_ACCESS 0x0004   /* Access time update */
+#define DE_MODIFIED 0x0008 /* Denode has been modified. */
+#define DE_RENAME 0x0010   /* Denode is in the process of being renamed */
 
 /*
  * Maximum filename length in Win95
  * Note: Must be < sizeof(dirent.d_name)
  */
-#define	WIN_MAXLEN	255
+#define WIN_MAXLEN 255
 
 /* Maximum size of a file on a FAT filesystem */
-#define MSDOSFS_FILESIZE_MAX	0xFFFFFFFFLL
+#define MSDOSFS_FILESIZE_MAX 0xFFFFFFFFLL
 
 /*
  * Transfer directory entries between internal and external form.
  * dep is a struct denode * (internal form),
  * dp is a struct direntry * (external form).
  */
-#define DE_INTERNALIZE32(dep, dp)			\
-	 ((dep)->de_StartCluster |= getushort((dp)->deHighClust) << 16)
-#define DE_INTERNALIZE(dep, dp)				\
-	(memcpy((dep)->de_Name, (dp)->deName, 11),	\
-	 (dep)->de_Attributes = (dp)->deAttributes,	\
-	 (dep)->de_CHun = (dp)->deCHundredth,		\
-	 (dep)->de_CTime = getushort((dp)->deCTime),	\
-	 (dep)->de_CDate = getushort((dp)->deCDate),	\
-	 (dep)->de_ADate = getushort((dp)->deADate),	\
-	 (dep)->de_MTime = getushort((dp)->deMTime),	\
-	 (dep)->de_MDate = getushort((dp)->deMDate),	\
-	 (dep)->de_StartCluster = getushort((dp)->deStartCluster), \
-	 (dep)->de_FileSize = getulong((dp)->deFileSize), \
-	 (FAT32((dep)->de_pmp) ? DE_INTERNALIZE32((dep), (dp)) : 0))
+#define DE_INTERNALIZE32(dep, dp)                                              \
+  ((dep)->de_StartCluster |= getushort((dp)->deHighClust) << 16)
+#define DE_INTERNALIZE(dep, dp)                                                \
+  (memcpy((dep)->de_Name, (dp)->deName, 11),                                   \
+   (dep)->de_Attributes = (dp)->deAttributes,                                  \
+   (dep)->de_CHun = (dp)->deCHundredth,                                        \
+   (dep)->de_CTime = getushort((dp)->deCTime),                                 \
+   (dep)->de_CDate = getushort((dp)->deCDate),                                 \
+   (dep)->de_ADate = getushort((dp)->deADate),                                 \
+   (dep)->de_MTime = getushort((dp)->deMTime),                                 \
+   (dep)->de_MDate = getushort((dp)->deMDate),                                 \
+   (dep)->de_StartCluster = getushort((dp)->deStartCluster),                   \
+   (dep)->de_FileSize = getulong((dp)->deFileSize),                            \
+   (FAT32((dep)->de_pmp) ? DE_INTERNALIZE32((dep), (dp)) : 0))
 
-#define DE_EXTERNALIZE32(dp, dep)			\
-	 putushort((dp)->deHighClust, (dep)->de_StartCluster >> 16)
-#define DE_EXTERNALIZE16(dp, dep)			\
-	 putushort((dp)->deHighClust, 0)
-#define DE_EXTERNALIZE(dp, dep)				\
-	(memcpy((dp)->deName, (dep)->de_Name, 11),	\
-	 (dp)->deAttributes = (dep)->de_Attributes,	\
-	 (dp)->deCHundredth = (dep)->de_CHun,		\
-	 putushort((dp)->deCTime, (dep)->de_CTime),	\
-	 putushort((dp)->deCDate, (dep)->de_CDate),	\
-	 putushort((dp)->deADate, (dep)->de_ADate),	\
-	 putushort((dp)->deMTime, (dep)->de_MTime),	\
-	 putushort((dp)->deMDate, (dep)->de_MDate),	\
-	 putushort((dp)->deStartCluster, (dep)->de_StartCluster), \
-	 putulong((dp)->deFileSize,			\
-	     ((dep)->de_Attributes & ATTR_DIRECTORY) ? 0 : (dep)->de_FileSize), \
-	 (FAT32((dep)->de_pmp) ? DE_EXTERNALIZE32((dp), (dep)) : DE_EXTERNALIZE16((dp), (dep))))
+#define DE_EXTERNALIZE32(dp, dep)                                              \
+  putushort((dp)->deHighClust, (dep)->de_StartCluster >> 16)
+#define DE_EXTERNALIZE16(dp, dep) putushort((dp)->deHighClust, 0)
+#define DE_EXTERNALIZE(dp, dep)                                                \
+  (memcpy((dp)->deName, (dep)->de_Name, 11),                                   \
+   (dp)->deAttributes = (dep)->de_Attributes,                                  \
+   (dp)->deCHundredth = (dep)->de_CHun,                                        \
+   putushort((dp)->deCTime, (dep)->de_CTime),                                  \
+   putushort((dp)->deCDate, (dep)->de_CDate),                                  \
+   putushort((dp)->deADate, (dep)->de_ADate),                                  \
+   putushort((dp)->deMTime, (dep)->de_MTime),                                  \
+   putushort((dp)->deMDate, (dep)->de_MDate),                                  \
+   putushort((dp)->deStartCluster, (dep)->de_StartCluster),                    \
+   putulong((dp)->deFileSize,                                                  \
+            ((dep)->de_Attributes & ATTR_DIRECTORY) ? 0 : (dep)->de_FileSize), \
+   (FAT32((dep)->de_pmp) ? DE_EXTERNALIZE32((dp), (dep))                       \
+                         : DE_EXTERNALIZE16((dp), (dep))))
 
-#define	de_forw		de_chain[0]
-#define	de_back		de_chain[1]
+#define de_forw de_chain[0]
+#define de_back de_chain[1]
 
 #if defined(_KERNEL) || defined(MAKEFS)
 
-#define	VTODE(vp)	((struct denode *)(vp)->v_data)
-#define	DETOV(de)	((de)->de_vnode)
+#define VTODE(vp) ((struct denode *)(vp)->v_data)
+#define DETOV(de) ((de)->de_vnode)
 
-#define	DETIMES(dep, acc, mod, cre, gmtoff) \
-	while ((dep)->de_flag & (DE_UPDATE | DE_CREATE | DE_ACCESS)) \
-		msdosfs_detimes(dep, acc, mod, cre, gmtoff)
+#define DETIMES(dep, acc, mod, cre, gmtoff)                                    \
+  while ((dep)->de_flag & (DE_UPDATE | DE_CREATE | DE_ACCESS))                 \
+  msdosfs_detimes(dep, acc, mod, cre, gmtoff)
 
 /*
  * This overlays the fid structure (see fstypes.h)
  */
 struct defid {
-	u_int16_t defid_len;	/* length of structure */
-	u_int16_t defid_pad;	/* force 4-byte alignment */
+  u_int16_t defid_len; /* length of structure */
+  u_int16_t defid_pad; /* force 4-byte alignment */
 
-	u_int32_t defid_dirclust; /* cluster this dir entry came from */
-	u_int32_t defid_dirofs;	/* offset of entry within the cluster */
-	u_int32_t defid_gen;	/* generation number */
+  u_int32_t defid_dirclust; /* cluster this dir entry came from */
+  u_int32_t defid_dirofs;   /* offset of entry within the cluster */
+  u_int32_t defid_gen;      /* generation number */
 };
 
 /*
  * Prototypes for MSDOSFS vnode operations
  */
-int	msdosfs_lookup		(void *);
-int	msdosfs_create		(void *);
-int	msdosfs_close		(void *);
-int	msdosfs_access		(void *);
-int	msdosfs_getattr		(void *);
-int	msdosfs_setattr		(void *);
-int	msdosfs_read		(void *);
-int	msdosfs_write		(void *);
-#define	msdosfs_lease_check	genfs_lease_check
-#define	msdosfs_ioctl		genfs_enoioctl
-#define	msdosfs_poll		genfs_poll
-#define	msdosfs_revoke		genfs_revoke
-#define	msdosfs_mmap		genfs_mmap
-int	msdosfs_fsync		(void *);
-#define	msdosfs_seek		genfs_seek
-int	msdosfs_remove		(void *);
-int	msdosfs_rename		(void *);
-int	msdosfs_mkdir		(void *);
-int	msdosfs_rmdir		(void *);
-int	msdosfs_readdir		(void *);
-#define	msdosfs_abortop		genfs_abortop
-int	msdosfs_inactive	(void *);
-int	msdosfs_reclaim		(void *);
-int	msdosfs_bmap		(void *);
-int	msdosfs_strategy	(void *);
-int	msdosfs_print		(void *);
-int	msdosfs_advlock		(void *);
-int	msdosfs_pathconf	(void *);
+int msdosfs_lookup(void *);
+int msdosfs_create(void *);
+int msdosfs_close(void *);
+int msdosfs_access(void *);
+int msdosfs_getattr(void *);
+int msdosfs_setattr(void *);
+int msdosfs_read(void *);
+int msdosfs_write(void *);
+#define msdosfs_lease_check genfs_lease_check
+#define msdosfs_ioctl genfs_enoioctl
+#define msdosfs_poll genfs_poll
+#define msdosfs_revoke genfs_revoke
+#define msdosfs_mmap genfs_mmap
+int msdosfs_fsync(void *);
+#define msdosfs_seek genfs_seek
+int msdosfs_remove(void *);
+int msdosfs_rename(void *);
+int msdosfs_mkdir(void *);
+int msdosfs_rmdir(void *);
+int msdosfs_readdir(void *);
+#define msdosfs_abortop genfs_abortop
+int msdosfs_inactive(void *);
+int msdosfs_reclaim(void *);
+int msdosfs_bmap(void *);
+int msdosfs_strategy(void *);
+int msdosfs_print(void *);
+int msdosfs_advlock(void *);
+int msdosfs_pathconf(void *);
 
 /*
  * Internal service routine prototypes.
@@ -305,9 +305,9 @@ struct componentname;
 struct direntry;
 struct kauth_cred;
 int msdosfs_update(struct vnode *, const struct timespec *,
-	    const struct timespec *, int);
-int createde(struct denode *, struct denode *,
-		struct denode **, struct componentname *);
+                   const struct timespec *, int);
+int createde(struct denode *, struct denode *, struct denode **,
+             struct componentname *);
 int deextend(struct denode *, u_long, struct kauth_cred *);
 #ifdef MAKEFS
 int deget(struct msdosfsmount *, u_long, u_long, struct denode **);
@@ -319,18 +319,18 @@ int deupdat(struct denode *, int);
 int doscheckpath(struct denode *, struct denode *);
 int dosdirempty(struct denode *);
 int readde(struct denode *, struct buf **, struct direntry **);
-int readep(struct msdosfsmount *, u_long, u_long,
-		struct buf **, struct direntry **);
+int readep(struct msdosfsmount *, u_long, u_long, struct buf **,
+           struct direntry **);
 int removede(struct denode *, struct denode *);
 int uniqdosname(struct denode *, struct componentname *, u_char *);
 int findwin95(struct denode *);
 int msdosfs_gop_alloc(struct vnode *, off_t, off_t, int, struct kauth_cred *);
 void msdosfs_gop_markupdate(struct vnode *, int);
 void msdosfs_detimes(struct denode *, const struct timespec *,
-    const struct timespec *, const struct timespec *, int);
+                     const struct timespec *, const struct timespec *, int);
 int msdosfs_fh_enter(struct msdosfsmount *, uint32_t, uint32_t, uint32_t *);
 int msdosfs_fh_remove(struct msdosfsmount *, uint32_t, uint32_t);
 int msdosfs_fh_lookup(struct msdosfsmount *, uint32_t, uint32_t, uint32_t *);
 void msdosfs_fh_destroy(struct msdosfsmount *);
-#endif	/* _KERNEL || MAKEFS */
+#endif /* _KERNEL || MAKEFS */
 #endif /* _MSDOSFS_DENODE_H_ */

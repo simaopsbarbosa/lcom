@@ -4,10 +4,11 @@
 #include <stdio.h>
 
 // Any header files included below this line should have been created by you
-#include "i8254.h"
-#include "i8042.h"
 #include "KBC.h"
+#include "i8042.h"
+#include "i8254.h"
 #include "mouse.h"
+#include "timer.c"
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -33,27 +34,249 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
+extern struct packet pp;
+extern uint8_t current_mouse_byte_index;
+extern uint32_t count_timer;
 
-int (mouse_test_packet)(uint32_t cnt) {
-    /* To be completed */
-    printf("%s(%u): under construction\n", __func__, cnt);
+int(mouse_test_packet)(uint32_t cnt) {
+  uint8_t mask_mouse;
+  int ipc_status;
+  message msg;
+
+  // configure mouse (subscribe interrupts and enable data reporting)
+  if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT) != 0) {
     return 1;
+  }
+  if (mouse_subscribe_int(&mask_mouse) != 0) {
+    return 1;
+  }
+
+  while (cnt) { // recieve cnt packets
+    if (driver_receive(ANY, &msg, &ipc_status) != 0) {
+      printf("[ERROR] can't receive message\n");
+      continue;
+    }
+
+    if (is_ipc_notify(ipc_status)) {
+      switch (_ENDPOINT_P(msg.m_source)) {
+      case HARDWARE:
+        if (msg.m_notify.interrupts & mask_mouse) {
+          mouse_ih();
+          mouse_sync();
+          if (current_mouse_byte_index == 3) { // 3 bytes from same packet
+            // parse the bytes into a packet
+            generate_packet();
+            // print the packet in user friendly way
+            mouse_print_packet(&pp);
+            current_mouse_byte_index = 0;
+            cnt--;
+          }
+        }
+        break;
+      }
+    }
+  }
+
+  // reset mouse (unsubscribe interrupts and disable data reporting)
+  if (mouse_unsubscribe_int() != 0) {
+    return 1;
+  }
+  if (mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) {
+    return 1;
+  }
+
+  return 0;
 }
 
-int (mouse_test_async)(uint8_t idle_time) {
-    /* To be completed */
-    printf("%s(%u): under construction\n", __func__, idle_time);
+int(mouse_test_async)(uint8_t idle_time) {
+  uint8_t mask_mouse = 0;
+  uint8_t mask_timer = 0;
+  int ipc_status;
+  message msg;
+  uint8_t timer_freq = sys_hz();
+  uint8_t seconds = 0;
+
+  if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT) != 0) {
     return 1;
+  }
+  if (mouse_subscribe_int(&mask_mouse) != 0) {
+    return 1;
+  }
+  if (timer_subscribe_int(&mask_timer) != 0) {
+    return 1;
+  }
+
+  while (idle_time > seconds) {
+    if (driver_receive(ANY, &msg, &ipc_status) != 0) {
+      printf("[ERROR] can't receive message\n");
+      continue;
+    }
+
+    if (is_ipc_notify(ipc_status)) {
+      switch (_ENDPOINT_P(msg.m_source)) {
+      case HARDWARE:
+        if (msg.m_notify.interrupts & mask_timer) { // timer
+          timer_int_handler();
+          if (count_timer % timer_freq == 0) {
+            seconds++;
+          }
+        }
+        if (msg.m_notify.interrupts & mask_mouse) { // mouse
+          mouse_ih();
+          mouse_sync();
+          if (current_mouse_byte_index == 3) { // 3 bytes from same packet
+            // parse the bytes into a packet
+            generate_packet();
+            // print the packet in user friendly way
+            mouse_print_packet(&pp);
+            current_mouse_byte_index = 0;
+          }
+          seconds = 0;
+          count_timer = 0;
+        }
+      }
+    }
+  }
+
+  // reset timer and mouse
+  if (mouse_unsubscribe_int() != 0) {
+    return 1;
+  }
+  if (mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) {
+    return 1;
+  }
+  if (timer_unsubscribe_int() != 0) {
+    return 1;
+  }
+
+  return 0;
 }
 
-int (mouse_test_gesture)() {
-    /* To be completed */
-    printf("%s: under construction\n", __func__);
-    return 1;
-}
+// state machine
+// nothing -> drawing up -> nothing (VERTEX) -> drawing down -> nothing (COMPLETED)
+int move_start_X = 0, move_start_Y = 0;
+int move_end_X = 0, move_end_Y = 0;
 
-int (mouse_test_remote)(uint16_t period, uint8_t cnt) {
-    /* This year you need not implement this. */
-    printf("%s(%u, %u): under construction\n", __func__, period, cnt);
+typedef enum { NOTHING, DRAWING_UP, VERTEX, DRAWING_DOWN, COMPLETED } state;
+
+int(mouse_test_gesture)(uint8_t x_len, uint8_t tolerance) {
+  uint8_t mask_mouse;
+  int ipc_status;
+  message msg;
+  state s = NOTHING;
+
+  if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT)) {
     return 1;
+  }
+  if (mouse_subscribe_int(&mask_mouse)) {
+    return 1;
+  }
+
+  while (s != COMPLETED) {
+    if (driver_receive(ANY, &msg, &ipc_status)) {
+      printf("[ERROR] driver_receive failed\n");
+      continue;
+    }
+    if (is_ipc_notify(ipc_status) && _ENDPOINT_P(msg.m_source) == HARDWARE &&
+        (msg.m_notify.interrupts & mask_mouse)) {
+      mouse_ih();
+      mouse_sync();
+
+      if (current_mouse_byte_index < 3) {
+        continue;
+      }
+      current_mouse_byte_index = 0;
+      generate_packet();
+      mouse_print_packet(&pp);
+
+      if (pp.x_ov || pp.y_ov) {
+        s = NOTHING;
+        move_start_X = move_start_Y = 0;
+        move_end_X = move_end_Y = 0;
+        continue;
+      }
+
+      switch (s) {
+      case NOTHING:
+        if (pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
+          move_start_X = move_start_Y = 0;
+          s = DRAWING_UP;
+        }
+        break;
+
+      case DRAWING_UP:
+        if (pp.lb && !pp.rb && !pp.mb) {
+          if (pp.delta_x < -tolerance || pp.delta_y < -tolerance) {
+            s = NOTHING;
+          } else {
+            move_start_X += pp.delta_x;
+            move_start_Y += pp.delta_y;
+          }
+        } else if (!pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
+          if (move_start_X >= x_len && abs(move_start_Y) > abs(move_start_X)) {
+            s = VERTEX;
+          } else {
+            s = NOTHING;
+          }
+        } else {
+          s = NOTHING;
+        }
+        if (s == NOTHING) {
+          move_start_X = move_start_Y = 0;
+        }
+        break;
+
+      case VERTEX:
+        if ((pp.lb || pp.mb) && !pp.rb) {
+          s = NOTHING;
+        } else if (!pp.lb && !pp.mb && !pp.rb) {
+          if (abs(pp.delta_x) > tolerance || abs(pp.delta_y) > tolerance) {
+            s = NOTHING;
+          }
+        } else if (pp.rb && !pp.lb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
+          move_end_X = move_end_Y = 0;
+          s = DRAWING_DOWN;
+        }
+        if (s == NOTHING) {
+          move_start_X = move_start_Y = 0;
+        }
+        break;
+
+      case DRAWING_DOWN:
+        if (pp.rb && !pp.lb && !pp.mb) {
+          if (pp.delta_x < -tolerance || pp.delta_y > tolerance) {
+            s = NOTHING;
+          } else {
+            move_end_X += pp.delta_x;
+            move_end_Y += pp.delta_y;
+          }
+        } else if (!pp.lb && !pp.rb && !pp.mb && pp.delta_x == 0 && pp.delta_y == 0) {
+          if (move_end_X >= x_len && abs(move_end_Y) > abs(move_end_X)) {
+            s = COMPLETED;
+          } else {
+            s = NOTHING;
+          }
+        } else {
+          s = NOTHING;
+        }
+        if (s == NOTHING) {
+          move_start_X = move_start_Y = 0;
+          move_end_X = move_end_Y = 0;
+        }
+        break;
+
+      case COMPLETED:
+        break;
+      }
+    }
+  }
+
+  if (mouse_unsubscribe_int() != 0) {
+    return 1;
+  }
+  if (mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) {
+    return 1;
+  }
+
+  return 0;
 }

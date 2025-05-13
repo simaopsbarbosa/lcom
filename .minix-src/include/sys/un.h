@@ -39,35 +39,35 @@
 #include <sys/types.h>
 
 #ifndef sa_family_t
-typedef __sa_family_t	sa_family_t;
-#define sa_family_t	__sa_family_t
+typedef __sa_family_t sa_family_t;
+#define sa_family_t __sa_family_t
 #endif
 
 /*
  * Definitions for UNIX IPC domain.
  */
-struct	sockaddr_un {
-	uint8_t		sun_len;	/* total sockaddr length */
-	sa_family_t	sun_family;	/* AF_LOCAL */
-	char		sun_path[104];	/* path name (gag) */
+struct sockaddr_un {
+  uint8_t sun_len;        /* total sockaddr length */
+  sa_family_t sun_family; /* AF_LOCAL */
+  char sun_path[104];     /* path name (gag) */
 };
 
 /*
  * Socket options for UNIX IPC domain.
  */
 #if defined(_NETBSD_SOURCE)
-#define	LOCAL_CREDS	0x0001		/* pass credentials to receiver */
-#define	LOCAL_CONNWAIT	0x0002		/* connects block until accepted */
-#define	LOCAL_PEEREID	0x0003		/* get peer identification */
+#define LOCAL_CREDS 0x0001    /* pass credentials to receiver */
+#define LOCAL_CONNWAIT 0x0002 /* connects block until accepted */
+#define LOCAL_PEEREID 0x0003  /* get peer identification */
 #endif
 
 /*
  * Data automatically stored inside connect() for use by LOCAL_PEEREID
  */
 struct unpcbid {
-	pid_t unp_pid;		/* process id */
-	uid_t unp_euid;		/* effective user id */
-	gid_t unp_egid;		/* effective group id */
+  pid_t unp_pid;  /* process id */
+  uid_t unp_euid; /* effective user id */
+  gid_t unp_egid; /* effective group id */
 };
 
 #ifdef _KERNEL
@@ -79,23 +79,23 @@ struct sockaddr;
 
 extern const struct pr_usrreqs unp_usrreqs;
 
-int	uipc_ctloutput(int, struct socket *, struct sockopt *);
-void	uipc_init(void);
+int uipc_ctloutput(int, struct socket *, struct sockopt *);
+void uipc_init(void);
 kmutex_t *uipc_dgramlock(void);
 kmutex_t *uipc_streamlock(void);
 kmutex_t *uipc_rawlock(void);
 
-int	unp_connect(struct socket *, struct sockaddr *, struct lwp *);
-int	unp_connect2(struct socket *, struct socket *);
-void 	unp_dispose(struct mbuf *);
-int 	unp_externalize(struct mbuf *, struct lwp *, int);
+int unp_connect(struct socket *, struct sockaddr *, struct lwp *);
+int unp_connect2(struct socket *, struct socket *);
+void unp_dispose(struct mbuf *);
+int unp_externalize(struct mbuf *, struct lwp *, int);
 
 #else /* !_KERNEL */
 
 /* actual length of an initialized sockaddr_un */
 #if defined(_NETBSD_SOURCE)
-#define SUN_LEN(su) \
-	(sizeof(*(su)) - sizeof((su)->sun_path) + strlen((su)->sun_path))
+#define SUN_LEN(su)                                                            \
+  (sizeof(*(su)) - sizeof((su)->sun_path) + strlen((su)->sun_path))
 #endif /* !_NetBSD_SOURCE */
 #endif /* _KERNEL */
 

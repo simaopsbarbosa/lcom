@@ -36,12 +36,12 @@
  */
 
 #ifndef _SYS_PMC_H_
-#define	_SYS_PMC_H_
+#define _SYS_PMC_H_
 
 struct pmc_counter_cfg {
-	pmc_evid_t	event_id;		/* What event to configure */
-	pmc_ctr_t	reset_value;		/* Value to set counter to */
-	uint32_t	flags;			/* PMC_FLAG_* */
+  pmc_evid_t event_id;   /* What event to configure */
+  pmc_ctr_t reset_value; /* Value to set counter to */
+  uint32_t flags;        /* PMC_FLAG_* */
 };
 
 #if defined(_KERNEL)
@@ -78,23 +78,23 @@ struct pmc_counter_cfg {
  * int	PMC_ENABLED(struct proc *p);
  */
 
-#define PMC_VALUE_FLAGS_CHILDREN	0x00000001
+#define PMC_VALUE_FLAGS_CHILDREN 0x00000001
 
-#endif	/* _KERNEL */
+#endif /* _KERNEL */
 
 #include <machine/pmc.h>
 
-#define PMC_OP_START		1
-#define PMC_OP_STOP		2
-#define PMC_OP_CONFIGURE	3
-#define PMC_OP_PROFSTART	4
-#define PMC_OP_PROFSTOP		5
-int	pmc_control(int ctr, int operation, void *args);
+#define PMC_OP_START 1
+#define PMC_OP_STOP 2
+#define PMC_OP_CONFIGURE 3
+#define PMC_OP_PROFSTART 4
+#define PMC_OP_PROFSTOP 5
+int pmc_control(int ctr, int operation, void *args);
 
-#define PMC_INFO_NCOUNTERS			1
-#define PMC_INFO_CPUCTR_TYPE			2
-#define PMC_INFO_COUNTER_VALUE			3
-#define PMC_INFO_ACCUMULATED_COUNTER_VALUE	4
-int	pmc_get_info(int ctr, int request, void *data);
+#define PMC_INFO_NCOUNTERS 1
+#define PMC_INFO_CPUCTR_TYPE 2
+#define PMC_INFO_COUNTER_VALUE 3
+#define PMC_INFO_ACCUMULATED_COUNTER_VALUE 4
+int pmc_get_info(int ctr, int request, void *data);
 
-#endif	/* !_SYS_PMC_H_ */
+#endif /* !_SYS_PMC_H_ */

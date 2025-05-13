@@ -47,5 +47,5 @@ void ldt_free(int);
 
 #endif /* LOCORE */
 
-#define	MINGDTSIZ	512
-#define	MAXGDTSIZ	8192
+#define MINGDTSIZ 512
+#define MAXGDTSIZ 8192

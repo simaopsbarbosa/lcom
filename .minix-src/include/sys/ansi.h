@@ -29,23 +29,23 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef	_SYS_ANSI_H_
-#define	_SYS_ANSI_H_
+#ifndef _SYS_ANSI_H_
+#define _SYS_ANSI_H_
 
 #include <machine/ansi.h>
 
-typedef char *		__caddr_t;	/* core address */
-typedef __uint32_t	__gid_t;	/* group id */
-typedef __uint32_t	__in_addr_t;	/* IP(v4) address */
-typedef __uint16_t	__in_port_t;	/* "Internet" port number */
-typedef __uint32_t	__mode_t;	/* file permissions */
-typedef __int64_t	__off_t;	/* file offset */
-typedef __int32_t	__pid_t;	/* process id */
-typedef __uint8_t	__sa_family_t;	/* socket address family */
-typedef unsigned int	__socklen_t;	/* socket-related datum length */
-typedef __uint32_t	__uid_t;	/* user id */
-typedef	__uint64_t	__fsblkcnt_t;	/* fs block count (statvfs) */
-typedef	__uint64_t	__fsfilcnt_t;	/* fs file count */
+typedef char *__caddr_t;          /* core address */
+typedef __uint32_t __gid_t;       /* group id */
+typedef __uint32_t __in_addr_t;   /* IP(v4) address */
+typedef __uint16_t __in_port_t;   /* "Internet" port number */
+typedef __uint32_t __mode_t;      /* file permissions */
+typedef __int64_t __off_t;        /* file offset */
+typedef __int32_t __pid_t;        /* process id */
+typedef __uint8_t __sa_family_t;  /* socket address family */
+typedef unsigned int __socklen_t; /* socket-related datum length */
+typedef __uint32_t __uid_t;       /* user id */
+typedef __uint64_t __fsblkcnt_t;  /* fs block count (statvfs) */
+typedef __uint64_t __fsfilcnt_t;  /* fs file count */
 
 struct __tag_wctrans_t;
 typedef struct __tag_wctrans_t *__wctrans_t;
@@ -58,13 +58,13 @@ typedef struct __tag_wctype_t *__wctype_t;
  * stream conversions.  The content must not be referenced by user programs.
  */
 typedef union {
-	__int64_t __mbstateL; /* for alignment */
-	char __mbstate8[128];
+  __int64_t __mbstateL; /* for alignment */
+  char __mbstate8[128];
 } __mbstate_t;
 
-#define _BSD_WCTRANS_T_	__wctrans_t	/* wctrans_t */
-#define _BSD_WCTYPE_T_	__wctype_t	/* wctype_t */
-#define _BSD_MBSTATE_T_	__mbstate_t	/* mbstate_t */
+#define _BSD_WCTRANS_T_ __wctrans_t /* wctrans_t */
+#define _BSD_WCTYPE_T_ __wctype_t   /* wctype_t */
+#define _BSD_MBSTATE_T_ __mbstate_t /* mbstate_t */
 
 #ifdef __lint__
 typedef char *__va_list;
@@ -72,4 +72,4 @@ typedef char *__va_list;
 typedef __builtin_va_list __va_list;
 #endif
 
-#endif	/* !_SYS_ANSI_H_ */
+#endif /* !_SYS_ANSI_H_ */

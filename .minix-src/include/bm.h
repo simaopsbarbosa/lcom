@@ -35,23 +35,23 @@
  */
 
 #ifndef _BM_H_
-#define	_BM_H_
+#define _BM_H_
 
 typedef struct {
-	u_char	*pat;			/* pattern */
-	size_t	 patlen;		/* pattern length */
-	size_t	*delta;			/* skip delta */
-	int	 rarec;			/* rare character */
-	size_t	 rareoff;		/* rare offset */
-	size_t	 md2;			/* mini delta */
+  u_char *pat;    /* pattern */
+  size_t patlen;  /* pattern length */
+  size_t *delta;  /* skip delta */
+  int rarec;      /* rare character */
+  size_t rareoff; /* rare offset */
+  size_t md2;     /* mini delta */
 } bm_pat;
 
 #include <sys/cdefs.h>
 
 __BEGIN_DECLS
-bm_pat	*bm_comp(u_char const *, size_t, u_char const *);
-u_char	*bm_exec(bm_pat *, u_char *, size_t);
-void	 bm_free(bm_pat *);
+bm_pat *bm_comp(u_char const *, size_t, u_char const *);
+u_char *bm_exec(bm_pat *, u_char *, size_t);
+void bm_free(bm_pat *);
 __END_DECLS
 
 #endif /* !_BM_H_ */

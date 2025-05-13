@@ -36,8 +36,8 @@
  *	@(#)ioctl.h	8.6 (Berkeley) 3/28/94
  */
 
-#ifndef	_SYS_IOCTL_H_
-#define	_SYS_IOCTL_H_
+#ifndef _SYS_IOCTL_H_
+#define _SYS_IOCTL_H_
 
 #include <sys/ttycom.h>
 
@@ -47,13 +47,13 @@
  * nonwithstanding).
  */
 struct ttysize {
-	unsigned short	ts_lines;
-	unsigned short	ts_cols;
-	unsigned short	ts_xxx;
-	unsigned short	ts_yyy;
+  unsigned short ts_lines;
+  unsigned short ts_cols;
+  unsigned short ts_xxx;
+  unsigned short ts_yyy;
 };
-#define	TIOCGSIZE	TIOCGWINSZ
-#define	TIOCSSIZE	TIOCSWINSZ
+#define TIOCGSIZE TIOCGWINSZ
+#define TIOCSSIZE TIOCSWINSZ
 
 #include <sys/ioccom.h>
 
@@ -63,18 +63,18 @@ struct ttysize {
 
 #if defined(__minix)
 /* ioctls */
-#include <sys/ioc_net.h>	/* 'n'			*/
-#include <sys/ioc_disk.h>	/* 'd'			*/
-#include <sys/ioc_file.h>	/* 'f'			*/
-#include <sys/ioc_memory.h>	/* 'm'			*/
-#include <sys/ioc_tape.h>	/* 'M'			*/
-#include <sys/ioc_sound.h>	/* 's'			*/
-#include <sys/ioc_block.h>	/* 'b'			*/
-#include <sys/ioc_fbd.h>	/* 'B'			*/
-#include <sys/ioc_fb.h>		/* 'V'			*/
-#include <dev/vndvar.h>		/* 'F'			*/
 #include <dev/i2c/i2c_io.h>
-#endif /* defined(__minix) */
+#include <dev/vndvar.h>     /* 'F'			*/
+#include <sys/ioc_block.h>  /* 'b'			*/
+#include <sys/ioc_disk.h>   /* 'd'			*/
+#include <sys/ioc_fb.h>     /* 'V'			*/
+#include <sys/ioc_fbd.h>    /* 'B'			*/
+#include <sys/ioc_file.h>   /* 'f'			*/
+#include <sys/ioc_memory.h> /* 'm'			*/
+#include <sys/ioc_net.h>    /* 'n'			*/
+#include <sys/ioc_sound.h>  /* 's'			*/
+#include <sys/ioc_tape.h>   /* 'M'			*/
+#endif                      /* defined(__minix) */
 
 /*
  * Passthrough ioctl commands. These are passed through to devices
@@ -85,25 +85,25 @@ struct ttysize {
  */
 
 struct ioctl_pt {
-	unsigned long com;
-	void *data;
+  unsigned long com;
+  void *data;
 };
 
-#define PTIOCNETBSD	_IOW('Z', 0, struct ioctl_pt)
-#define PTIOCSUNOS	_IOW('Z', 1, struct ioctl_pt)
-#define PTIOCSVR4	_IOW('Z', 2, struct ioctl_pt)
-#define PTIOCLINUX	_IOW('Z', 3, struct ioctl_pt)
-#define PTIOCFREEBSD	_IOW('Z', 4, struct ioctl_pt)
-#define PTIOCOSF1	_IOW('Z', 5, struct ioctl_pt)
-#define PTIOCULTRIX	_IOW('Z', 6, struct ioctl_pt)
-#define PTIOCWIN32	_IOW('Z', 7, struct ioctl_pt)
+#define PTIOCNETBSD _IOW('Z', 0, struct ioctl_pt)
+#define PTIOCSUNOS _IOW('Z', 1, struct ioctl_pt)
+#define PTIOCSVR4 _IOW('Z', 2, struct ioctl_pt)
+#define PTIOCLINUX _IOW('Z', 3, struct ioctl_pt)
+#define PTIOCFREEBSD _IOW('Z', 4, struct ioctl_pt)
+#define PTIOCOSF1 _IOW('Z', 5, struct ioctl_pt)
+#define PTIOCULTRIX _IOW('Z', 6, struct ioctl_pt)
+#define PTIOCWIN32 _IOW('Z', 7, struct ioctl_pt)
 
 #ifndef _KERNEL
 
 #include <sys/cdefs.h>
 
 __BEGIN_DECLS
-int	ioctl(int, unsigned long, ...);
+int ioctl(int, unsigned long, ...);
 __END_DECLS
 #endif /* !_KERNEL */
 #endif /* !_SYS_IOCTL_H_ */
@@ -118,16 +118,16 @@ __END_DECLS
  */
 
 #if defined(_KERNEL_OPT)
+#include "opt_compat_43.h"
 #include "opt_compat_freebsd.h"
+#include "opt_compat_ibcs2.h"
+#include "opt_compat_osf1.h"
 #include "opt_compat_sunos.h"
 #include "opt_compat_svr4.h"
-#include "opt_compat_43.h"
-#include "opt_compat_osf1.h"
-#include "opt_compat_ibcs2.h"
 #include "opt_modular.h"
 #endif
 
-#if defined(USE_OLD_TTY) || defined(COMPAT_43) || defined(COMPAT_SUNOS) || \
+#if defined(USE_OLD_TTY) || defined(COMPAT_43) || defined(COMPAT_SUNOS) ||     \
     defined(COMPAT_SVR4) || defined(COMPAT_FREEBSD) || defined(COMPAT_OSF1) || \
     defined(COMPAT_IBCS2) || defined(MODULAR)
 #include <sys/ioctl_compat.h>

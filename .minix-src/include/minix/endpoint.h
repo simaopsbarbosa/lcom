@@ -2,9 +2,9 @@
 #ifndef _MINIX_ENDPOINT_H
 #define _MINIX_ENDPOINT_H 1
 
-#include <minix/sys_config.h>
-#include <minix/com.h>
 #include <limits.h>
+#include <minix/com.h>
+#include <minix/sys_config.h>
 #include <minix/type.h>
 
 /*
@@ -42,19 +42,19 @@
  * endpoint number layout, and thus break binary compatibility with existing
  * processes.
  */
-#define _ENDPOINT_GENERATION_SHIFT	15
+#define _ENDPOINT_GENERATION_SHIFT 15
 
 /* Derived constants. */
-#define _ENDPOINT_GENERATION_SIZE	(1 << _ENDPOINT_GENERATION_SHIFT)
+#define _ENDPOINT_GENERATION_SIZE (1 << _ENDPOINT_GENERATION_SHIFT)
 /* INT_MAX is used here to prevent signedness issues with the macros below. */
-#define _ENDPOINT_MAX_GENERATION	(INT_MAX/_ENDPOINT_GENERATION_SIZE-1)
-#define _ENDPOINT_SLOT_TOP	(_ENDPOINT_GENERATION_SIZE-MAX_NR_TASKS)
+#define _ENDPOINT_MAX_GENERATION (INT_MAX / _ENDPOINT_GENERATION_SIZE - 1)
+#define _ENDPOINT_SLOT_TOP (_ENDPOINT_GENERATION_SIZE - MAX_NR_TASKS)
 
 /* The special endpoint numbers, and the resulting maximum slot number. */
-#define ANY		((endpoint_t) (_ENDPOINT_SLOT_TOP - 1))
-#define NONE		((endpoint_t) (_ENDPOINT_SLOT_TOP - 2))
-#define SELF		((endpoint_t) (_ENDPOINT_SLOT_TOP - 3))
-#define MAX_NR_PROCS		      (_ENDPOINT_SLOT_TOP - 3)	/* (int)SELF */
+#define ANY ((endpoint_t)(_ENDPOINT_SLOT_TOP - 1))
+#define NONE ((endpoint_t)(_ENDPOINT_SLOT_TOP - 2))
+#define SELF ((endpoint_t)(_ENDPOINT_SLOT_TOP - 3))
+#define MAX_NR_PROCS (_ENDPOINT_SLOT_TOP - 3) /* (int)SELF */
 
 /* Sanity check. */
 #if NR_PROCS > MAX_NR_PROCS
@@ -62,10 +62,10 @@
 #endif
 
 /* Generation + Process slot number <-> endpoint. */
-#define _ENDPOINT(g, p) \
-	((endpoint_t)(((g) << _ENDPOINT_GENERATION_SHIFT) + (p)))
-#define _ENDPOINT_G(e) (((e)+MAX_NR_TASKS) >> _ENDPOINT_GENERATION_SHIFT)
-#define _ENDPOINT_P(e) \
-	((((e)+MAX_NR_TASKS) & (_ENDPOINT_GENERATION_SIZE - 1)) - MAX_NR_TASKS)
+#define _ENDPOINT(g, p)                                                        \
+  ((endpoint_t)(((g) << _ENDPOINT_GENERATION_SHIFT) + (p)))
+#define _ENDPOINT_G(e) (((e) + MAX_NR_TASKS) >> _ENDPOINT_GENERATION_SHIFT)
+#define _ENDPOINT_P(e)                                                         \
+  ((((e) + MAX_NR_TASKS) & (_ENDPOINT_GENERATION_SIZE - 1)) - MAX_NR_TASKS)
 
 #endif

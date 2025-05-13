@@ -30,33 +30,33 @@
  */
 
 #ifndef _SYS_CONDVAR_H_
-#define	_SYS_CONDVAR_H_
+#define _SYS_CONDVAR_H_
 
 #include <sys/mutex.h>
 
 typedef struct kcondvar {
-	void		*cv_opaque[3];
+  void *cv_opaque[3];
 } kcondvar_t;
 
 #ifdef _KERNEL
 
-void	cv_init(kcondvar_t *, const char *);
-void	cv_destroy(kcondvar_t *);
+void cv_init(kcondvar_t *, const char *);
+void cv_destroy(kcondvar_t *);
 
-void	cv_wait(kcondvar_t *, kmutex_t *);
-int	cv_wait_sig(kcondvar_t *, kmutex_t *);
-int	cv_timedwait(kcondvar_t *, kmutex_t *, int);
-int	cv_timedwait_sig(kcondvar_t *, kmutex_t *, int);
+void cv_wait(kcondvar_t *, kmutex_t *);
+int cv_wait_sig(kcondvar_t *, kmutex_t *);
+int cv_timedwait(kcondvar_t *, kmutex_t *, int);
+int cv_timedwait_sig(kcondvar_t *, kmutex_t *, int);
 
-void	cv_signal(kcondvar_t *);
-void	cv_broadcast(kcondvar_t *);
+void cv_signal(kcondvar_t *);
+void cv_broadcast(kcondvar_t *);
 
-bool	cv_has_waiters(kcondvar_t *);
-bool	cv_is_valid(kcondvar_t *);
+bool cv_has_waiters(kcondvar_t *);
+bool cv_is_valid(kcondvar_t *);
 
 /* The "lightning bolt", awoken once per second by the clock interrupt. */
 extern kcondvar_t lbolt;
 
-#endif	/* _KERNEL */
+#endif /* _KERNEL */
 
 #endif /* _SYS_CONDVAR_H_ */

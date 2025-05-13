@@ -7,7 +7,7 @@
 
 #include <prop/proplib.h>
 
-#define	PPATH_MAX_COMPONENTS	16
+#define PPATH_MAX_COMPONENTS 16
 
 struct _ppath;
 struct _ppath_component;
@@ -41,7 +41,7 @@ prop_object_t ppath_lookup(prop_object_t, const ppath_t *);
 
 int ppath_copydel_object(prop_object_t, prop_object_t *, const ppath_t *);
 int ppath_copyset_object(prop_object_t, prop_object_t *, const ppath_t *,
-    prop_object_t);
+                         prop_object_t);
 int ppath_create_object(prop_object_t, const ppath_t *, prop_object_t);
 int ppath_set_object(prop_object_t, const ppath_t *, prop_object_t);
 int ppath_get_object(prop_object_t, const ppath_t *, prop_object_t *);
@@ -60,7 +60,7 @@ int ppath_delete_bool(prop_object_t, const ppath_t *);
 
 int ppath_copydel_data(prop_object_t, prop_object_t *, const ppath_t *);
 int ppath_copyset_data(prop_object_t, prop_object_t *, const ppath_t *,
-    const void *, size_t);
+                       const void *, size_t);
 int ppath_set_data(prop_object_t, const ppath_t *, const void *, size_t);
 int ppath_get_data(prop_object_t, const ppath_t *, const void **, size_t *);
 int ppath_dup_data(prop_object_t, const ppath_t *, void **, size_t *);
@@ -68,14 +68,14 @@ int ppath_delete_data(prop_object_t, const ppath_t *);
 
 int ppath_copydel_int64(prop_object_t, prop_object_t *, const ppath_t *);
 int ppath_copyset_int64(prop_object_t, prop_object_t *, const ppath_t *,
-    int64_t);
+                        int64_t);
 int ppath_set_int64(prop_object_t, const ppath_t *, int64_t);
 int ppath_get_int64(prop_object_t, const ppath_t *, int64_t *);
 int ppath_delete_int64(prop_object_t, const ppath_t *);
 
 int ppath_copydel_string(prop_object_t, prop_object_t *, const ppath_t *);
 int ppath_copyset_string(prop_object_t, prop_object_t *, const ppath_t *,
-    const char *);
+                         const char *);
 int ppath_set_string(prop_object_t, const ppath_t *, const char *);
 int ppath_get_string(prop_object_t, const ppath_t *, const char **);
 int ppath_dup_string(prop_object_t, const ppath_t *, char **);
@@ -83,7 +83,7 @@ int ppath_delete_string(prop_object_t, const ppath_t *);
 
 int ppath_copydel_uint64(prop_object_t, prop_object_t *, const ppath_t *);
 int ppath_copyset_uint64(prop_object_t, prop_object_t *, const ppath_t *,
-    uint64_t);
+                         uint64_t);
 int ppath_set_uint64(prop_object_t, const ppath_t *, uint64_t);
 int ppath_get_uint64(prop_object_t, const ppath_t *, uint64_t *);
 int ppath_delete_uint64(prop_object_t, const ppath_t *);

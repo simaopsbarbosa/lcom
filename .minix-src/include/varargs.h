@@ -30,7 +30,7 @@
  */
 
 #ifndef _VARARGS_H_
-#define	_VARARGS_H_
+#define _VARARGS_H_
 
 #include <sys/cdefs.h>
 
@@ -42,4 +42,3 @@
 #endif
 
 #endif /* !_VARARGS_H_ */
-

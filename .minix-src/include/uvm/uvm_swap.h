@@ -31,7 +31,7 @@
 #ifndef _UVM_UVM_SWAP_H_
 #define _UVM_UVM_SWAP_H_
 
-#define	SWSLOT_BAD	(-1)
+#define SWSLOT_BAD (-1)
 
 #if defined(_KERNEL) || defined(_MODULE)
 #if defined(_KERNEL_OPT)
@@ -42,21 +42,24 @@ struct swapent;
 struct lwp;
 
 #if defined(VMSWAP)
-int	uvm_swap_get(struct vm_page *, int, int);
-int	uvm_swap_put(int, struct vm_page **, int, int);
-int	uvm_swap_alloc(int *, bool);
-void	uvm_swap_free(int, int);
-void	uvm_swap_markbad(int, int);
-bool	uvm_swapisfull(void);
-void	swapsys_lock(krw_t);
-void	swapsys_unlock(void);
-void	uvm_swap_stats(int, struct swapent *, int, register_t *);
+int uvm_swap_get(struct vm_page *, int, int);
+int uvm_swap_put(int, struct vm_page **, int, int);
+int uvm_swap_alloc(int *, bool);
+void uvm_swap_free(int, int);
+void uvm_swap_markbad(int, int);
+bool uvm_swapisfull(void);
+void swapsys_lock(krw_t);
+void swapsys_unlock(void);
+void uvm_swap_stats(int, struct swapent *, int, register_t *);
 
 #else /* defined(VMSWAP) */
-#define	uvm_swapisfull()	true
-#define uvm_swap_stats(c, sep, count, retval) { *retval = 0; }
+#define uvm_swapisfull() true
+#define uvm_swap_stats(c, sep, count, retval)                                  \
+  {                                                                            \
+    *retval = 0;                                                               \
+  }
 #endif /* defined(VMSWAP) */
-void	uvm_swap_shutdown(struct lwp *);
+void uvm_swap_shutdown(struct lwp *);
 
 #endif /* _KERNEL || _MODULE */
 

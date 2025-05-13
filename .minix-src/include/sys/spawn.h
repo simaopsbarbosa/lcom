@@ -25,7 +25,8 @@
  * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
  * SUCH DAMAGE.
  *
- * $FreeBSD: src/include/spawn.h,v 1.3.2.1.4.1 2010/06/14 02:09:06 kensmith Exp $
+ * $FreeBSD: src/include/spawn.h,v 1.3.2.1.4.1 2010/06/14 02:09:06 kensmith Exp
+ * $
  */
 
 #ifndef _SYS_SPAWN_H_
@@ -33,56 +34,56 @@
 
 #include <sys/cdefs.h>
 #include <sys/featuretest.h>
-#include <sys/types.h>
-#include <sys/sigtypes.h>
-#include <sys/signal.h>
 #include <sys/sched.h>
+#include <sys/signal.h>
+#include <sys/sigtypes.h>
+#include <sys/types.h>
 
 struct posix_spawnattr {
-	short			sa_flags;
-	pid_t			sa_pgroup;
-	struct sched_param	sa_schedparam;
-	int			sa_schedpolicy;
-	sigset_t		sa_sigdefault;
-	sigset_t		sa_sigmask;
+  short sa_flags;
+  pid_t sa_pgroup;
+  struct sched_param sa_schedparam;
+  int sa_schedpolicy;
+  sigset_t sa_sigdefault;
+  sigset_t sa_sigmask;
 };
 
 enum fae_action { FAE_OPEN, FAE_DUP2, FAE_CLOSE };
 typedef struct posix_spawn_file_actions_entry {
-	enum fae_action fae_action;
+  enum fae_action fae_action;
 
-	int fae_fildes;
-	union {
-		struct {
-			char *path;
-#define fae_path	fae_data.open.path
-			int oflag;
-#define fae_oflag	fae_data.open.oflag
-			mode_t mode;
-#define fae_mode	fae_data.open.mode
-		} open;
-		struct {
-			int newfildes;
-#define fae_newfildes	fae_data.dup2.newfildes
-		} dup2;
-	} fae_data;
+  int fae_fildes;
+  union {
+    struct {
+      char *path;
+#define fae_path fae_data.open.path
+      int oflag;
+#define fae_oflag fae_data.open.oflag
+      mode_t mode;
+#define fae_mode fae_data.open.mode
+    } open;
+    struct {
+      int newfildes;
+#define fae_newfildes fae_data.dup2.newfildes
+    } dup2;
+  } fae_data;
 } posix_spawn_file_actions_entry_t;
 
 struct posix_spawn_file_actions {
-	unsigned int size;	/* size of fae array */
-	unsigned int len;	/* how many slots are used */
-	posix_spawn_file_actions_entry_t *fae;
+  unsigned int size; /* size of fae array */
+  unsigned int len;  /* how many slots are used */
+  posix_spawn_file_actions_entry_t *fae;
 };
 
-typedef struct posix_spawnattr		posix_spawnattr_t;
-typedef struct posix_spawn_file_actions	posix_spawn_file_actions_t;
+typedef struct posix_spawnattr posix_spawnattr_t;
+typedef struct posix_spawn_file_actions posix_spawn_file_actions_t;
 
-#define POSIX_SPAWN_RESETIDS		0x01
-#define POSIX_SPAWN_SETPGROUP		0x02
-#define POSIX_SPAWN_SETSCHEDPARAM	0x04
-#define POSIX_SPAWN_SETSCHEDULER	0x08
-#define POSIX_SPAWN_SETSIGDEF		0x10
-#define POSIX_SPAWN_SETSIGMASK		0x20
+#define POSIX_SPAWN_RESETIDS 0x01
+#define POSIX_SPAWN_SETPGROUP 0x02
+#define POSIX_SPAWN_SETSCHEDPARAM 0x04
+#define POSIX_SPAWN_SETSCHEDULER 0x08
+#define POSIX_SPAWN_SETSIGDEF 0x10
+#define POSIX_SPAWN_SETSIGMASK 0x20
 
 #ifdef _NETBSD_SOURCE
 /*
@@ -99,7 +100,7 @@ typedef struct posix_spawn_file_actions	posix_spawn_file_actions_t;
  * process. Our test cases deal with both behaviours in the general
  * case, but request the POSIX_SPAWN_RETURNERROR for some tests.
  */
-#define POSIX_SPAWN_RETURNERROR		0x40
+#define POSIX_SPAWN_RETURNERROR 0x40
 #endif
 
 #endif /* !_SYS_SPAWN_H_ */

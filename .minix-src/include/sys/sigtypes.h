@@ -36,8 +36,8 @@
  *	@(#)signal.h	8.4 (Berkeley) 5/4/95
  */
 
-#ifndef	_SYS_SIGTYPES_H_
-#define	_SYS_SIGTYPES_H_
+#ifndef _SYS_SIGTYPES_H_
+#define _SYS_SIGTYPES_H_
 
 /*
  * This header file defines various signal-related types.  We also keep
@@ -45,78 +45,75 @@
  * its internals.
  */
 
-#include <sys/featuretest.h>
-#include <machine/int_types.h>
 #include <machine/ansi.h>
+#include <machine/int_types.h>
+#include <sys/featuretest.h>
 
-#ifdef	_BSD_SIZE_T_
-typedef	_BSD_SIZE_T_	size_t;
-#undef	_BSD_SIZE_T_
+#ifdef _BSD_SIZE_T_
+typedef _BSD_SIZE_T_ size_t;
+#undef _BSD_SIZE_T_
 #endif
 
-#if defined(_POSIX_C_SOURCE) || defined(_XOPEN_SOURCE) || \
+#if defined(_POSIX_C_SOURCE) || defined(_XOPEN_SOURCE) ||                      \
     defined(_NETBSD_SOURCE)
 
 typedef struct {
-	__uint32_t	__bits[4];
+  __uint32_t __bits[4];
 } sigset_t;
 
 /*
  * Macro for manipulating signal masks.
  */
-#define __sigmask(n)		(1 << (((unsigned int)(n) - 1) & 31))
-#define	__sigword(n)		(((unsigned int)(n) - 1) >> 5)
-#define	__sigaddset(s, n)	((s)->__bits[__sigword(n)] |= __sigmask(n))
-#define	__sigdelset(s, n)	((s)->__bits[__sigword(n)] &= ~__sigmask(n))
-#define	__sigismember(s, n)	(((s)->__bits[__sigword(n)] & __sigmask(n)) != 0)
-#define	__sigemptyset(s)	((s)->__bits[0] = 0x00000000, \
-				 (s)->__bits[1] = 0x00000000, \
-				 (s)->__bits[2] = 0x00000000, \
-				 (s)->__bits[3] = 0x00000000)
-#define __sigsetequal(s1,s2)	((s1)->__bits[0] == (s2)->__bits[0] && \
-				 (s1)->__bits[1] == (s2)->__bits[1] && \
-				 (s1)->__bits[2] == (s2)->__bits[2] && \
-				 (s1)->__bits[3] == (s2)->__bits[3])
-#define	__sigfillset(s)		((s)->__bits[0] = 0xffffffff, \
-				 (s)->__bits[1] = 0xffffffff, \
-				 (s)->__bits[2] = 0xffffffff, \
-				 (s)->__bits[3] = 0xffffffff)
-#define	__sigplusset(s, t) \
-	do {						\
-		(t)->__bits[0] |= (s)->__bits[0];	\
-		(t)->__bits[1] |= (s)->__bits[1];	\
-		(t)->__bits[2] |= (s)->__bits[2];	\
-		(t)->__bits[3] |= (s)->__bits[3];	\
-	} while (/* CONSTCOND */ 0)
-#define	__sigminusset(s, t) \
-	do {						\
-		(t)->__bits[0] &= ~(s)->__bits[0];	\
-		(t)->__bits[1] &= ~(s)->__bits[1];	\
-		(t)->__bits[2] &= ~(s)->__bits[2];	\
-		(t)->__bits[3] &= ~(s)->__bits[3];	\
-	} while (/* CONSTCOND */ 0)
-#define	__sigandset(s, t) \
-	do {						\
-		(t)->__bits[0] &= (s)->__bits[0];	\
-		(t)->__bits[1] &= (s)->__bits[1];	\
-		(t)->__bits[2] &= (s)->__bits[2];	\
-		(t)->__bits[3] &= (s)->__bits[3];	\
-	} while (/* CONSTCOND */ 0)
+#define __sigmask(n) (1 << (((unsigned int)(n) - 1) & 31))
+#define __sigword(n) (((unsigned int)(n) - 1) >> 5)
+#define __sigaddset(s, n) ((s)->__bits[__sigword(n)] |= __sigmask(n))
+#define __sigdelset(s, n) ((s)->__bits[__sigword(n)] &= ~__sigmask(n))
+#define __sigismember(s, n) (((s)->__bits[__sigword(n)] & __sigmask(n)) != 0)
+#define __sigemptyset(s)                                                       \
+  ((s)->__bits[0] = 0x00000000, (s)->__bits[1] = 0x00000000,                   \
+   (s)->__bits[2] = 0x00000000, (s)->__bits[3] = 0x00000000)
+#define __sigsetequal(s1, s2)                                                  \
+  ((s1)->__bits[0] == (s2)->__bits[0] && (s1)->__bits[1] == (s2)->__bits[1] && \
+   (s1)->__bits[2] == (s2)->__bits[2] && (s1)->__bits[3] == (s2)->__bits[3])
+#define __sigfillset(s)                                                        \
+  ((s)->__bits[0] = 0xffffffff, (s)->__bits[1] = 0xffffffff,                   \
+   (s)->__bits[2] = 0xffffffff, (s)->__bits[3] = 0xffffffff)
+#define __sigplusset(s, t)                                                     \
+  do {                                                                         \
+    (t)->__bits[0] |= (s)->__bits[0];                                          \
+    (t)->__bits[1] |= (s)->__bits[1];                                          \
+    (t)->__bits[2] |= (s)->__bits[2];                                          \
+    (t)->__bits[3] |= (s)->__bits[3];                                          \
+  } while (/* CONSTCOND */ 0)
+#define __sigminusset(s, t)                                                    \
+  do {                                                                         \
+    (t)->__bits[0] &= ~(s)->__bits[0];                                         \
+    (t)->__bits[1] &= ~(s)->__bits[1];                                         \
+    (t)->__bits[2] &= ~(s)->__bits[2];                                         \
+    (t)->__bits[3] &= ~(s)->__bits[3];                                         \
+  } while (/* CONSTCOND */ 0)
+#define __sigandset(s, t)                                                      \
+  do {                                                                         \
+    (t)->__bits[0] &= (s)->__bits[0];                                          \
+    (t)->__bits[1] &= (s)->__bits[1];                                          \
+    (t)->__bits[2] &= (s)->__bits[2];                                          \
+    (t)->__bits[3] &= (s)->__bits[3];                                          \
+  } while (/* CONSTCOND */ 0)
 
-#if (defined(_XOPEN_SOURCE) && defined(_XOPEN_SOURCE_EXTENDED)) || \
+#if (defined(_XOPEN_SOURCE) && defined(_XOPEN_SOURCE_EXTENDED)) ||             \
     (_XOPEN_SOURCE - 0) >= 500 || defined(_NETBSD_SOURCE)
 typedef struct
 #if defined(_NETBSD_SOURCE)
-               sigaltstack
+    sigaltstack
 #endif /* _NETBSD_SOURCE */
-			   {
-	void	*ss_sp;			/* signal stack base */
-	size_t	ss_size;		/* signal stack length */
-	int	ss_flags;		/* SS_DISABLE and/or SS_ONSTACK */
+{
+  void *ss_sp;    /* signal stack base */
+  size_t ss_size; /* signal stack length */
+  int ss_flags;   /* SS_DISABLE and/or SS_ONSTACK */
 } stack_t;
 
 #endif /* _XOPEN_SOURCE_EXTENDED || XOPEN_SOURCE >= 500 || _NETBSD_SOURCE */
 
-#endif	/* _POSIX_C_SOURCE || _XOPEN_SOURCE || ... */
+#endif /* _POSIX_C_SOURCE || _XOPEN_SOURCE || ... */
 
-#endif	/* !_SYS_SIGTYPES_H_ */
+#endif /* !_SYS_SIGTYPES_H_ */

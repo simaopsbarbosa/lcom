@@ -54,15 +54,15 @@
  */
 typedef unsigned int (*bpfjit_func_t)(const bpf_ctx_t *, bpf_args_t *);
 
-bpfjit_func_t bpfjit_generate_code(const bpf_ctx_t *,
-    const struct bpf_insn *, size_t);
+bpfjit_func_t bpfjit_generate_code(const bpf_ctx_t *, const struct bpf_insn *,
+                                   size_t);
 void bpfjit_free_code(bpfjit_func_t);
 
 #ifdef _KERNEL
 struct bpfjit_ops {
-	bpfjit_func_t (*bj_generate_code)(const bpf_ctx_t *,
-	    const struct bpf_insn *, size_t);
-	void (*bj_free_code)(bpfjit_func_t);
+  bpfjit_func_t (*bj_generate_code)(const bpf_ctx_t *, const struct bpf_insn *,
+                                    size_t);
+  void (*bj_free_code)(bpfjit_func_t);
 };
 
 extern struct bpfjit_ops bpfjit_module_ops;

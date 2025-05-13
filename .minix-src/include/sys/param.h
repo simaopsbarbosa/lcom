@@ -37,7 +37,7 @@
  */
 
 #ifndef _SYS_PARAM_H_
-#define	_SYS_PARAM_H_
+#define _SYS_PARAM_H_
 
 #ifdef _KERNEL_OPT
 #include "opt_param.h"
@@ -46,9 +46,9 @@
 /*
  * Historic BSD #defines -- probably will remain untouched for all time.
  */
-#define	BSD	199506		/* System version (year & month). */
-#define	BSD4_3	1
-#define	BSD4_4	1
+#define BSD 199506 /* System version (year & month). */
+#define BSD4_3 1
+#define BSD4_4 1
 
 /*
  *	#define __NetBSD_Version__ MMmmrrpp00
@@ -67,10 +67,10 @@
  *	2.99.9		(299000900)
  */
 
-#define	__NetBSD_Version__	799002100	/* NetBSD 7.99.21 */
+#define __NetBSD_Version__ 799002100 /* NetBSD 7.99.21 */
 
-#define __NetBSD_Prereq__(M,m,p) (((((M) * 100000000) + \
-    (m) * 1000000) + (p) * 100) <= __NetBSD_Version__)
+#define __NetBSD_Prereq__(M, m, p)                                             \
+  (((((M) * 100000000) + (m) * 1000000) + (p) * 100) <= __NetBSD_Version__)
 
 /*
  * Historical NetBSD #define
@@ -84,7 +84,7 @@
  *
  */
 
-#define	NetBSD	199905		/* NetBSD version (year & month). */
+#define NetBSD 199905 /* NetBSD version (year & month). */
 
 /*
  * There macros determine if we are running in protected mode or not.
@@ -114,20 +114,20 @@
  */
 #include <sys/syslimits.h>
 
-#define	MAXCOMLEN	16		/* max command name remembered */
-#define	MAXINTERP	PATH_MAX	/* max interpreter file name length */
+#define MAXCOMLEN 16       /* max command name remembered */
+#define MAXINTERP PATH_MAX /* max interpreter file name length */
 /* DEPRECATED: use LOGIN_NAME_MAX instead. */
-#define	MAXLOGNAME	(LOGIN_NAME_MAX - 1) /* max login name length */
-#define	NCARGS		ARG_MAX		/* max bytes for an exec function */
-#define	NGROUPS		NGROUPS_MAX	/* max number groups */
-#define	NOGROUP		65535		/* marker for empty group set member */
-#define	MAXHOSTNAMELEN	256		/* max hostname size */
+#define MAXLOGNAME (LOGIN_NAME_MAX - 1) /* max login name length */
+#define NCARGS ARG_MAX                  /* max bytes for an exec function */
+#define NGROUPS NGROUPS_MAX             /* max number groups */
+#define NOGROUP 65535                   /* marker for empty group set member */
+#define MAXHOSTNAMELEN 256              /* max hostname size */
 
 #ifndef NOFILE
-#define	NOFILE		OPEN_MAX	/* max open files per process */
+#define NOFILE OPEN_MAX /* max open files per process */
 #endif
-#ifndef MAXUPRC				/* max simultaneous processes */
-#define	MAXUPRC		CHILD_MAX	/* POSIX 1003.1-compliant default */
+#ifndef MAXUPRC           /* max simultaneous processes */
+#define MAXUPRC CHILD_MAX /* POSIX 1003.1-compliant default */
 #else
 #if (MAXUPRC - 0) < CHILD_MAX
 #error MAXUPRC less than CHILD_MAX.  See options(4) for details.
@@ -135,67 +135,67 @@
 #endif /* !defined(MAXUPRC) */
 
 /* Macros for min/max. */
-#define	MIN(a,b)	((/*CONSTCOND*/(a)<(b))?(a):(b))
-#define	MAX(a,b)	((/*CONSTCOND*/(a)>(b))?(a):(b))
+#define MIN(a, b) ((/*CONSTCOND*/ (a) < (b)) ? (a) : (b))
+#define MAX(a, b) ((/*CONSTCOND*/ (a) > (b)) ? (a) : (b))
 
 /* More types and definitions used throughout the kernel. */
 #ifdef _KERNEL
 #include <sys/cdefs.h>
 #include <sys/errno.h>
-#include <sys/time.h>
 #include <sys/resource.h>
+#include <sys/time.h>
 #include <sys/ucred.h>
 #include <sys/uio.h>
 #include <uvm/uvm_param.h>
 #ifndef NPROC
-#define	NPROC	(20 + 16 * MAXUSERS)
+#define NPROC (20 + 16 * MAXUSERS)
 #endif
 #ifndef NTEXT
-#define	NTEXT	(80 + NPROC / 8)		/* actually the object cache */
+#define NTEXT (80 + NPROC / 8) /* actually the object cache */
 #endif
 #ifndef NVNODE
-#define	NVNODE	(NPROC + NTEXT + 100)
-#define	NVNODE_IMPLICIT
+#define NVNODE (NPROC + NTEXT + 100)
+#define NVNODE_IMPLICIT
 #endif
 #ifndef VNODE_KMEM_MAXPCT
-#define	VNODE_KMEM_MAXPCT	60
+#define VNODE_KMEM_MAXPCT 60
 #endif
 #ifndef BUFCACHE_VA_MAXPCT
-#define	BUFCACHE_VA_MAXPCT	20
+#define BUFCACHE_VA_MAXPCT 20
 #endif
-#define	VNODE_COST	2048			/* assumed space in bytes */
-#endif /* _KERNEL */
+#define VNODE_COST 2048 /* assumed space in bytes */
+#endif                  /* _KERNEL */
 
 /* Signals. */
 #include <sys/signal.h>
 
 /* Machine type dependent parameters. */
-#include <machine/param.h>
 #include <machine/limits.h>
+#include <machine/param.h>
 
 /* pages ("clicks") to disk blocks */
-#define	ctod(x)		((x) << (PGSHIFT - DEV_BSHIFT))
-#define	dtoc(x)		((x) >> (PGSHIFT - DEV_BSHIFT))
+#define ctod(x) ((x) << (PGSHIFT - DEV_BSHIFT))
+#define dtoc(x) ((x) >> (PGSHIFT - DEV_BSHIFT))
 
 /* bytes to pages */
-#define	ctob(x)		((x) << PGSHIFT)
-#define	btoc(x)		(((x) + PGOFSET) >> PGSHIFT)
+#define ctob(x) ((x) << PGSHIFT)
+#define btoc(x) (((x) + PGOFSET) >> PGSHIFT)
 
 /* bytes to disk blocks */
-#define	dbtob(x)	((x) << DEV_BSHIFT)
-#define	btodb(x)	((x) >> DEV_BSHIFT)
+#define dbtob(x) ((x) << DEV_BSHIFT)
+#define btodb(x) ((x) >> DEV_BSHIFT)
 
 #ifndef COHERENCY_UNIT
-#define	COHERENCY_UNIT		64
+#define COHERENCY_UNIT 64
 #endif
 #ifndef CACHE_LINE_SIZE
-#define	CACHE_LINE_SIZE		64
+#define CACHE_LINE_SIZE 64
 #endif
 #ifndef MAXCPUS
-#define	MAXCPUS			32
+#define MAXCPUS 32
 #endif
 #ifndef MAX_LWP_PER_PROC
-#define	MAX_LWP_PER_PROC	8000
+#define MAX_LWP_PER_PROC 8000
 #endif
 
 /*
@@ -214,25 +214,24 @@
 #if defined(_KERNEL) || defined(__EXPOSE_STACK)
 
 #ifndef STACK_ALIGNBYTES
-#define STACK_ALIGNBYTES	__ALIGNBYTES
+#define STACK_ALIGNBYTES __ALIGNBYTES
 #endif
 
 #ifdef __MACHINE_STACK_GROWS_UP
-#define	STACK_GROW(sp, _size)		(((char *)(void *)(sp)) + (_size))
-#define	STACK_SHRINK(sp, _size)		(((char *)(void *)(sp)) - (_size))
-#define	STACK_ALIGN(sp, bytes)	\
-	((char *)((((unsigned long)(sp)) + (bytes)) & ~(bytes)))
-#define	STACK_ALLOC(sp, _size)		((char *)(void *)(sp))
-#define	STACK_MAX(p, _size)		(((char *)(void *)(p)) + (_size))
+#define STACK_GROW(sp, _size) (((char *)(void *)(sp)) + (_size))
+#define STACK_SHRINK(sp, _size) (((char *)(void *)(sp)) - (_size))
+#define STACK_ALIGN(sp, bytes)                                                 \
+  ((char *)((((unsigned long)(sp)) + (bytes)) & ~(bytes)))
+#define STACK_ALLOC(sp, _size) ((char *)(void *)(sp))
+#define STACK_MAX(p, _size) (((char *)(void *)(p)) + (_size))
 #else
-#define	STACK_GROW(sp, _size)		(((char *)(void *)(sp)) - (_size))
-#define	STACK_SHRINK(sp, _size)		(((char *)(void *)(sp)) + (_size))
-#define	STACK_ALIGN(sp, bytes)	\
-	((char *)(((unsigned long)(sp)) & ~(bytes)))
-#define	STACK_ALLOC(sp, _size)		(((char *)(void *)(sp)) - (_size))
-#define	STACK_MAX(p, _size)		((char *)(void *)(p))
+#define STACK_GROW(sp, _size) (((char *)(void *)(sp)) - (_size))
+#define STACK_SHRINK(sp, _size) (((char *)(void *)(sp)) + (_size))
+#define STACK_ALIGN(sp, bytes) ((char *)(((unsigned long)(sp)) & ~(bytes)))
+#define STACK_ALLOC(sp, _size) (((char *)(void *)(sp)) - (_size))
+#define STACK_MAX(p, _size) ((char *)(void *)(p))
 #endif
-#define	STACK_LEN_ALIGN(len, bytes)	(((len) + (bytes)) & ~(bytes))
+#define STACK_LEN_ALIGN(len, bytes) (((len) + (bytes)) & ~(bytes))
 
 #endif /* defined(_KERNEL) || defined(__EXPOSE_STACK) */
 
@@ -247,87 +246,87 @@
  * (within reasonable limits).
  *
  */
-#define ALIGNBYTES	__ALIGNBYTES
+#define ALIGNBYTES __ALIGNBYTES
 #ifndef ALIGN
-#define	ALIGN(p)		(((uintptr_t)(p) + ALIGNBYTES) & ~ALIGNBYTES)
+#define ALIGN(p) (((uintptr_t)(p) + ALIGNBYTES) & ~ALIGNBYTES)
 #endif
 #ifndef ALIGNED_POINTER
-#define	ALIGNED_POINTER(p,t)	((((uintptr_t)(p)) & (sizeof(t) - 1)) == 0)
+#define ALIGNED_POINTER(p, t) ((((uintptr_t)(p)) & (sizeof(t) - 1)) == 0)
 #endif
 
 /*
  * Historic priority levels.  These are meaningless and remain only
  * for source compatibility.  Do not use in new code.
  */
-#define	PSWP	0
-#define	PVM	4
-#define	PINOD	8
-#define	PRIBIO	16
-#define	PVFS	20
-#define	PZERO	22
-#define	PSOCK	24
-#define	PWAIT	32
-#define	PLOCK	36
-#define	PPAUSE	40
-#define	PUSER	50
-#define	MAXPRI	127
+#define PSWP 0
+#define PVM 4
+#define PINOD 8
+#define PRIBIO 16
+#define PVFS 20
+#define PZERO 22
+#define PSOCK 24
+#define PWAIT 32
+#define PLOCK 36
+#define PPAUSE 40
+#define PUSER 50
+#define MAXPRI 127
 
-#define	PCATCH		0x100	/* OR'd with pri for tsleep to check signals */
-#define	PNORELOCK	0x200	/* OR'd with pri for tsleep to not relock */
+#define PCATCH 0x100    /* OR'd with pri for tsleep to check signals */
+#define PNORELOCK 0x200 /* OR'd with pri for tsleep to not relock */
 
 /*
  * New priority levels.
  */
-#define	PRI_COUNT		224
-#define	PRI_NONE		(-1)
+#define PRI_COUNT 224
+#define PRI_NONE (-1)
 
-#define	PRI_KERNEL_RT		192
-#define	NPRI_KERNEL_RT		32
-#define	MAXPRI_KERNEL_RT	(PRI_KERNEL_RT + NPRI_KERNEL_RT - 1)
+#define PRI_KERNEL_RT 192
+#define NPRI_KERNEL_RT 32
+#define MAXPRI_KERNEL_RT (PRI_KERNEL_RT + NPRI_KERNEL_RT - 1)
 
-#define	PRI_USER_RT		128
-#define	NPRI_USER_RT		64
-#define	MAXPRI_USER_RT		(PRI_USER_RT + NPRI_USER_RT - 1)
+#define PRI_USER_RT 128
+#define NPRI_USER_RT 64
+#define MAXPRI_USER_RT (PRI_USER_RT + NPRI_USER_RT - 1)
 
-#define	PRI_KTHREAD		96
-#define	NPRI_KTHREAD		32
-#define	MAXPRI_KTHREAD		(PRI_KTHREAD + NPRI_KTHREAD - 1)
+#define PRI_KTHREAD 96
+#define NPRI_KTHREAD 32
+#define MAXPRI_KTHREAD (PRI_KTHREAD + NPRI_KTHREAD - 1)
 
-#define	PRI_KERNEL		64
-#define	NPRI_KERNEL		32
-#define	MAXPRI_KERNEL		(PRI_KERNEL + NPRI_KERNEL - 1)
+#define PRI_KERNEL 64
+#define NPRI_KERNEL 32
+#define MAXPRI_KERNEL (PRI_KERNEL + NPRI_KERNEL - 1)
 
-#define	PRI_USER		0
-#define	NPRI_USER		64
-#define	MAXPRI_USER		(PRI_USER + NPRI_USER - 1)
+#define PRI_USER 0
+#define NPRI_USER 64
+#define MAXPRI_USER (PRI_USER + NPRI_USER - 1)
 
 /* Priority range used by POSIX real-time features */
-#define	SCHED_PRI_MIN		0
-#define	SCHED_PRI_MAX		63
+#define SCHED_PRI_MIN 0
+#define SCHED_PRI_MAX 63
 
 /*
  * Kernel thread priorities.
  */
-#define	PRI_SOFTSERIAL	MAXPRI_KERNEL_RT
-#define	PRI_SOFTNET	(MAXPRI_KERNEL_RT - schedppq * 1)
-#define	PRI_SOFTBIO	(MAXPRI_KERNEL_RT - schedppq * 2)
-#define	PRI_SOFTCLOCK	(MAXPRI_KERNEL_RT - schedppq * 3)
+#define PRI_SOFTSERIAL MAXPRI_KERNEL_RT
+#define PRI_SOFTNET (MAXPRI_KERNEL_RT - schedppq * 1)
+#define PRI_SOFTBIO (MAXPRI_KERNEL_RT - schedppq * 2)
+#define PRI_SOFTCLOCK (MAXPRI_KERNEL_RT - schedppq * 3)
 
-#define	PRI_XCALL	MAXPRI_KTHREAD
-#define	PRI_PGDAEMON	(MAXPRI_KTHREAD - schedppq * 1)
-#define	PRI_VM		(MAXPRI_KTHREAD - schedppq * 2)
-#define	PRI_IOFLUSH	(MAXPRI_KTHREAD - schedppq * 3)
-#define	PRI_BIO		(MAXPRI_KTHREAD - schedppq * 4)
+#define PRI_XCALL MAXPRI_KTHREAD
+#define PRI_PGDAEMON (MAXPRI_KTHREAD - schedppq * 1)
+#define PRI_VM (MAXPRI_KTHREAD - schedppq * 2)
+#define PRI_IOFLUSH (MAXPRI_KTHREAD - schedppq * 3)
+#define PRI_BIO (MAXPRI_KTHREAD - schedppq * 4)
 
-#define	PRI_IDLE	PRI_USER
+#define PRI_IDLE PRI_USER
 
 /*
  * Miscellaneous.
  */
-#define	NBPW	sizeof(int)	/* number of bytes per word (integer) */
+#define NBPW sizeof(int) /* number of bytes per word (integer) */
 
-#define	CMASK	022		/* default file mask: S_IWGRP|S_IWOTH */
-#define	NODEV	(dev_t)(-1)	/* non-existent device */
+#define CMASK 022         /* default file mask: S_IWGRP|S_IWOTH */
+#define NODEV (dev_t)(-1) /* non-existent device */
 
 /*
  * File system parameters and macros.
@@ -338,10 +337,10 @@
  * made larger without any effect on existing file systems; however making
  * it smaller may make some file systems unmountable.
  */
-#ifndef MAXBSIZE				/* XXX */
-#define	MAXBSIZE	MAXPHYS
+#ifndef MAXBSIZE /* XXX */
+#define MAXBSIZE MAXPHYS
 #endif
-#define	MAXFRAG 	8
+#define MAXFRAG 8
 
 /*
  * MAXPATHLEN defines the longest permissible path length after expanding
@@ -354,8 +353,8 @@
  *
  * MAXSYMLINKS should be >= _POSIX_SYMLOOP_MAX (see <limits.h>)
  */
-#define	MAXPATHLEN	PATH_MAX
-#define	MAXSYMLINKS	32
+#define MAXPATHLEN PATH_MAX
+#define MAXSYMLINKS 32
 
 /*
  * This is the maximum individual filename component length enforced by
@@ -364,20 +363,20 @@
  * old binaries during the time where MAXPATHLEN was 511 and NAME_MAX was
  * 255
  */
-#define	KERNEL_NAME_MAX	255
+#define KERNEL_NAME_MAX 255
 
 /* Bit map related macros. */
-#define	setbit(a,i)	((a)[(i)/NBBY] |= 1<<((i)%NBBY))
-#define	clrbit(a,i)	((a)[(i)/NBBY] &= ~(1<<((i)%NBBY)))
-#define	isset(a,i)	((a)[(i)/NBBY] & (1<<((i)%NBBY)))
-#define	isclr(a,i)	(((a)[(i)/NBBY] & (1<<((i)%NBBY))) == 0)
+#define setbit(a, i) ((a)[(i) / NBBY] |= 1 << ((i) % NBBY))
+#define clrbit(a, i) ((a)[(i) / NBBY] &= ~(1 << ((i) % NBBY)))
+#define isset(a, i) ((a)[(i) / NBBY] & (1 << ((i) % NBBY)))
+#define isclr(a, i) (((a)[(i) / NBBY] & (1 << ((i) % NBBY))) == 0)
 
 /* Macros for counting and rounding. */
 #ifndef howmany
-#define	howmany(x, y)	(((x)+((y)-1))/(y))
+#define howmany(x, y) (((x) + ((y) - 1)) / (y))
 #endif
-#define	roundup(x, y)	((((x)+((y)-1))/(y))*(y))
-#define	rounddown(x,y)	(((x)/(y))*(y))
+#define roundup(x, y) ((((x) + ((y) - 1)) / (y)) * (y))
+#define rounddown(x, y) (((x) / (y)) * (y))
 
 /*
  * Rounding to powers of two.  The naive definitions of roundup2 and
@@ -394,10 +393,10 @@
  * pitfalls of C arithmetic depending on the types of x and m, and
  * additionally avoid multiply evaluating their arguments.
  */
-#define	roundup2(x,m)	((((x) - 1) | ((m) - 1)) + 1)
-#define	rounddown2(x,m)	((x) & ~((__typeof__(x))((m) - 1)))
+#define roundup2(x, m) ((((x) - 1) | ((m) - 1)) + 1)
+#define rounddown2(x, m) ((x) & ~((__typeof__(x))((m) - 1)))
 
-#define	powerof2(x)	((((x)-1)&(x))==0)
+#define powerof2(x) ((((x) - 1) & (x)) == 0)
 
 /*
  * Constants for setting the parameters of the kernel memory allocator.
@@ -415,11 +414,11 @@
  * MAXALLOCSAVE must be a power of two.
  */
 #ifdef _LP64
-#define	MINBUCKET	5		/* 5 => min allocation of 32 bytes */
+#define MINBUCKET 5 /* 5 => min allocation of 32 bytes */
 #else
-#define	MINBUCKET	4		/* 4 => min allocation of 16 bytes */
+#define MINBUCKET 4 /* 4 => min allocation of 16 bytes */
 #endif
-#define	MAXALLOCSAVE	(2 * NBPG)
+#define MAXALLOCSAVE (2 * NBPG)
 
 /*
  * Scale factor for scaled integers used to count %cpu time and load avgs.
@@ -432,8 +431,8 @@
  * For the scheduler to maintain a 1:1 mapping of CPU `tick' to `%age',
  * FSHIFT must be at least 11; this gives us a maximum load avg of ~1024.
  */
-#define	FSHIFT	11		/* bits to right of fixed binary point */
-#define	FSCALE	(1<<FSHIFT)
+#define FSHIFT 11 /* bits to right of fixed binary point */
+#define FSCALE (1 << FSHIFT)
 
 /*
  * The time for a process to be blocked before being very swappable.
@@ -444,7 +443,7 @@
  * It is related to human patience and other factors which don't really
  * change over time.
  */
-#define        MAXSLP          20
+#define MAXSLP 20
 
 /*
  * Defaults for Unified Buffer Cache parameters.
@@ -452,10 +451,10 @@
  */
 
 #ifndef UBC_WINSHIFT
-#define	UBC_WINSHIFT	13
+#define UBC_WINSHIFT 13
 #endif
 #ifndef UBC_NWINS
-#define	UBC_NWINS	1024
+#define UBC_NWINS 1024
 #endif
 
 #ifdef _KERNEL
@@ -466,16 +465,14 @@
  * 0x20000 is safe for hz < 20000
  */
 #ifndef mstohz
-#define mstohz(ms) \
-	(__predict_false((ms) >= 0x20000) ? \
-	    ((ms +0u) / 1000u) * hz : \
-	    ((ms +0u) * hz) / 1000u)
+#define mstohz(ms)                                                             \
+  (__predict_false((ms) >= 0x20000) ? ((ms + 0u) / 1000u) * hz                 \
+                                    : ((ms + 0u) * hz) / 1000u)
 #endif
 #ifndef hztoms
-#define hztoms(t) \
-	(__predict_false((t) >= 0x20000) ? \
-	    ((t +0u) / hz) * 1000u : \
-	    ((t +0u) * 1000u) / hz)
+#define hztoms(t)                                                              \
+  (__predict_false((t) >= 0x20000) ? ((t + 0u) / hz) * 1000u                   \
+                                   : ((t + 0u) * 1000u) / hz)
 #endif
 
 extern const int schedppq;
@@ -489,7 +486,7 @@ extern size_t coherency_unit;
  * pointer to an LWP.
  */
 #ifndef MIN_LWP_ALIGNMENT
-#define	MIN_LWP_ALIGNMENT	32
+#define MIN_LWP_ALIGNMENT 32
 #endif
 #endif /* !__ASSEMBLER__ */
 

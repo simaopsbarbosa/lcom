@@ -31,28 +31,24 @@
  * SUCH DAMAGE.
  */
 
-#ifndef	_CDBW_H
-#define	_CDBW_H
+#ifndef _CDBW_H
+#define _CDBW_H
 
-#include <sys/cdefs.h>
 #include <inttypes.h>
 #include <stddef.h>
+#include <sys/cdefs.h>
 
 struct cdbw;
 
 __BEGIN_DECLS
 
-struct cdbw	*cdbw_open(void);
-int		 cdbw_put(struct cdbw *, const void *, size_t,
-    const void *, size_t);
-int		 cdbw_put_data(struct cdbw *, const void *, size_t,
-    uint32_t *);
-int		 cdbw_put_key(struct cdbw *, const void *, size_t,
-    uint32_t);
-uint32_t	 cdbw_stable_seeder(void);
-int		 cdbw_output(struct cdbw *, int, const char[16],
-    uint32_t (*)(void));
-void		 cdbw_close(struct cdbw *);
+struct cdbw *cdbw_open(void);
+int cdbw_put(struct cdbw *, const void *, size_t, const void *, size_t);
+int cdbw_put_data(struct cdbw *, const void *, size_t, uint32_t *);
+int cdbw_put_key(struct cdbw *, const void *, size_t, uint32_t);
+uint32_t cdbw_stable_seeder(void);
+int cdbw_output(struct cdbw *, int, const char[16], uint32_t (*)(void));
+void cdbw_close(struct cdbw *);
 
 __END_DECLS
 

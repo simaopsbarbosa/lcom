@@ -33,8 +33,8 @@
 #if defined(_KERNEL_OPT)
 #include "opt_lockdebug.h"
 #include "opt_multiprocessor.h"
-#include "opt_uvmhist.h"
 #include "opt_uvm_page_trkown.h"
+#include "opt_uvmhist.h"
 #endif
 
 #include <uvm/uvm_extern.h>
@@ -76,15 +76,15 @@ struct workqueue;
  */
 
 struct uvm_cpu {
-	struct pgfreelist page_free[VM_NFREELIST]; /* unallocated pages */
-	int page_free_nextcolor;	/* next color to allocate from */
-	int page_idlezero_next;		/* which color to zero next */
-	bool page_idle_zero;		/* TRUE if we should try to zero
-					   pages in the idle loop */
-	int pages[PGFL_NQUEUES];	/* total of pages in page_free */
-	u_int emap_gen;			/* emap generation number */
+  struct pgfreelist page_free[VM_NFREELIST]; /* unallocated pages */
+  int page_free_nextcolor;                   /* next color to allocate from */
+  int page_idlezero_next;                    /* which color to zero next */
+  bool page_idle_zero;                       /* TRUE if we should try to zero
+                                                pages in the idle loop */
+  int pages[PGFL_NQUEUES];                   /* total of pages in page_free */
+  u_int emap_gen;                            /* emap generation number */
 
-	krndsource_t rs;		/* entropy source */
+  krndsource_t rs; /* entropy source */
 };
 
 /*
@@ -93,24 +93,24 @@ struct uvm_cpu {
  */
 
 struct uvm {
-	/* vm_page related parameters */
+  /* vm_page related parameters */
 
-		/* vm_page queues */
-	struct pgfreelist page_free[VM_NFREELIST]; /* unallocated pages */
-	bool page_init_done;		/* TRUE if uvm_page_init() finished */
+  /* vm_page queues */
+  struct pgfreelist page_free[VM_NFREELIST]; /* unallocated pages */
+  bool page_init_done; /* TRUE if uvm_page_init() finished */
 
-		/* page daemon trigger */
-	int pagedaemon;			/* daemon sleeps on this */
-	struct lwp *pagedaemon_lwp;	/* daemon's lid */
+  /* page daemon trigger */
+  int pagedaemon;             /* daemon sleeps on this */
+  struct lwp *pagedaemon_lwp; /* daemon's lid */
 
-		/* aiodone daemon */
-	struct workqueue *aiodone_queue;
+  /* aiodone daemon */
+  struct workqueue *aiodone_queue;
 
-	/* aio_done is locked by uvm.pagedaemon_lock and splbio! */
-	TAILQ_HEAD(, buf) aio_done;		/* done async i/o reqs */
+  /* aio_done is locked by uvm.pagedaemon_lock and splbio! */
+  TAILQ_HEAD(, buf) aio_done; /* done async i/o reqs */
 
-	/* per-cpu data */
-	struct uvm_cpu *cpus[MAXCPUS];
+  /* per-cpu data */
+  struct uvm_cpu *cpus[MAXCPUS];
 };
 
 /*
@@ -122,8 +122,8 @@ extern struct uvm_object *uvm_kernel_object;
  * locks (made globals for lockstat).
  */
 
-extern kmutex_t uvm_pageqlock;		/* lock for active/inactive page q */
-extern kmutex_t uvm_fpageqlock;		/* lock for free page q */
+extern kmutex_t uvm_pageqlock;  /* lock for active/inactive page q */
+extern kmutex_t uvm_fpageqlock; /* lock for free page q */
 extern kmutex_t uvm_kentry_lock;
 extern kmutex_t uvm_swap_data_lock;
 
@@ -133,15 +133,15 @@ extern kmutex_t uvm_swap_data_lock;
  * vm_map_entry etype bits:
  */
 
-#define UVM_ET_OBJ		0x01	/* it is a uvm_object */
-#define UVM_ET_SUBMAP		0x02	/* it is a vm_map submap */
-#define UVM_ET_COPYONWRITE 	0x04	/* copy_on_write */
-#define UVM_ET_NEEDSCOPY	0x08	/* needs_copy */
+#define UVM_ET_OBJ 0x01         /* it is a uvm_object */
+#define UVM_ET_SUBMAP 0x02      /* it is a vm_map submap */
+#define UVM_ET_COPYONWRITE 0x04 /* copy_on_write */
+#define UVM_ET_NEEDSCOPY 0x08   /* needs_copy */
 
-#define UVM_ET_ISOBJ(E)		(((E)->etype & UVM_ET_OBJ) != 0)
-#define UVM_ET_ISSUBMAP(E)	(((E)->etype & UVM_ET_SUBMAP) != 0)
-#define UVM_ET_ISCOPYONWRITE(E)	(((E)->etype & UVM_ET_COPYONWRITE) != 0)
-#define UVM_ET_ISNEEDSCOPY(E)	(((E)->etype & UVM_ET_NEEDSCOPY) != 0)
+#define UVM_ET_ISOBJ(E) (((E)->etype & UVM_ET_OBJ) != 0)
+#define UVM_ET_ISSUBMAP(E) (((E)->etype & UVM_ET_SUBMAP) != 0)
+#define UVM_ET_ISCOPYONWRITE(E) (((E)->etype & UVM_ET_COPYONWRITE) != 0)
+#define UVM_ET_ISNEEDSCOPY(E) (((E)->etype & UVM_ET_NEEDSCOPY) != 0)
 
 #ifdef _KERNEL
 
@@ -170,11 +170,11 @@ extern struct evcnt uvm_ra_miss;
  * interlocked tsleep() function.
  */
 
-#define	UVM_UNLOCK_AND_WAIT(event, slock, intr, msg, timo)		\
-do {									\
-	(void) mtsleep(event, PVM | PNORELOCK | (intr ? PCATCH : 0),	\
-	    msg, timo, slock);						\
-} while (/*CONSTCOND*/ 0)
+#define UVM_UNLOCK_AND_WAIT(event, slock, intr, msg, timo)                     \
+  do {                                                                         \
+    (void)mtsleep(event, PVM | PNORELOCK | (intr ? PCATCH : 0), msg, timo,     \
+                  slock);                                                      \
+  } while (/*CONSTCOND*/ 0)
 
 void uvm_kick_pdaemon(void);
 
@@ -186,7 +186,7 @@ void uvm_kick_pdaemon(void);
 #define UVM_PAGE_OWN(PG, TAG) uvm_page_own(PG, TAG)
 #else
 #define UVM_PAGE_OWN(PG, TAG) /* nothing */
-#endif /* UVM_PAGE_TRKOWN */
+#endif                        /* UVM_PAGE_TRKOWN */
 
 #include <uvm/uvm_fault_i.h>
 

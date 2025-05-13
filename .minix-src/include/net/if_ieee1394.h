@@ -34,85 +34,85 @@
 
 /* hardware address information for arp / nd */
 struct ieee1394_hwaddr {
-	uint8_t	iha_uid[8];		/* node unique ID */
-	uint8_t	iha_maxrec;		/* max_rec in the config ROM */
-	uint8_t	iha_speed;		/* min of link/PHY speed */
-	uint8_t	iha_offset[6];		/* unicast FIFO address */
+  uint8_t iha_uid[8];    /* node unique ID */
+  uint8_t iha_maxrec;    /* max_rec in the config ROM */
+  uint8_t iha_speed;     /* min of link/PHY speed */
+  uint8_t iha_offset[6]; /* unicast FIFO address */
 };
 
 /*
  * BPF wants to see one of these.
  */
 struct ieee1394_bpfhdr {
-	uint8_t		ibh_dhost[8];
-	uint8_t		ibh_shost[8];
-	uint16_t	ibh_type;
+  uint8_t ibh_dhost[8];
+  uint8_t ibh_shost[8];
+  uint16_t ibh_type;
 };
 
 #ifdef _KERNEL
 
 /* pseudo header */
 struct ieee1394_header {
-	uint8_t	ih_uid[8];		/* dst/src uid */
-	uint8_t	ih_maxrec;		/* dst maxrec for tx */
-	uint8_t	ih_speed;		/* speed */
-	uint8_t	ih_offset[6];		/* dst offset */
+  uint8_t ih_uid[8];    /* dst/src uid */
+  uint8_t ih_maxrec;    /* dst maxrec for tx */
+  uint8_t ih_speed;     /* speed */
+  uint8_t ih_offset[6]; /* dst offset */
 };
 
 /* unfragment encapsulation header */
 struct ieee1394_unfraghdr {
-	uint16_t	iuh_ft;			/* fragment type == 0 */
-	uint16_t	iuh_etype;		/* ether_type */
+  uint16_t iuh_ft;    /* fragment type == 0 */
+  uint16_t iuh_etype; /* ether_type */
 };
 
 /* fragmented encapsulation header */
 struct ieee1394_fraghdr {
-	uint16_t	ifh_ft_size;		/* fragment type, data size-1 */
-	uint16_t	ifh_etype_off;		/* etype for first fragment */
-						/* offset for subseq frag */
-	uint16_t	ifh_dgl;		/* datagram label */
-	uint16_t	ifh_reserved;
+  uint16_t ifh_ft_size;   /* fragment type, data size-1 */
+  uint16_t ifh_etype_off; /* etype for first fragment */
+                          /* offset for subseq frag */
+  uint16_t ifh_dgl;       /* datagram label */
+  uint16_t ifh_reserved;
 };
 
-#define	IEEE1394_FT_SUBSEQ	0x8000
-#define	IEEE1394_FT_MORE	0x4000
+#define IEEE1394_FT_SUBSEQ 0x8000
+#define IEEE1394_FT_MORE 0x4000
 
-#define	IEEE1394MTU		1500
+#define IEEE1394MTU 1500
 
-#define	IEEE1394_GASP_LEN	8		/* GASP header for Stream */
-#define	IEEE1394_ADDR_LEN	8
-#define	IEEE1394_CRC_LEN	4
+#define IEEE1394_GASP_LEN 8 /* GASP header for Stream */
+#define IEEE1394_ADDR_LEN 8
+#define IEEE1394_CRC_LEN 4
 
 struct ieee1394_reass_pkt {
-	LIST_ENTRY(ieee1394_reass_pkt) rp_next;
-	struct mbuf	*rp_m;
-	uint16_t	rp_size;
-	uint16_t	rp_etype;
-	uint16_t	rp_off;
-	uint16_t	rp_dgl;
-	uint16_t	rp_len;
-	uint16_t	rp_ttl;
+  LIST_ENTRY(ieee1394_reass_pkt) rp_next;
+  struct mbuf *rp_m;
+  uint16_t rp_size;
+  uint16_t rp_etype;
+  uint16_t rp_off;
+  uint16_t rp_dgl;
+  uint16_t rp_len;
+  uint16_t rp_ttl;
 };
 
 struct ieee1394_reassq {
-	LIST_ENTRY(ieee1394_reassq) rq_node;
-	LIST_HEAD(, ieee1394_reass_pkt) rq_pkt;
-	uint32_t	fr_id;
+  LIST_ENTRY(ieee1394_reassq) rq_node;
+  LIST_HEAD(, ieee1394_reass_pkt) rq_pkt;
+  uint32_t fr_id;
 };
 
 struct ieee1394com {
-	struct ifnet	fc_if;
-	struct ieee1394_hwaddr ic_hwaddr;
-	uint16_t	ic_dgl;
-	LIST_HEAD(, ieee1394_reassq) ic_reassq;
+  struct ifnet fc_if;
+  struct ieee1394_hwaddr ic_hwaddr;
+  uint16_t ic_dgl;
+  LIST_HEAD(, ieee1394_reassq) ic_reassq;
 };
 
 const char *ieee1394_sprintf(const uint8_t *);
 void ieee1394_input(struct ifnet *, struct mbuf *, uint16_t);
 void ieee1394_ifattach(struct ifnet *, const struct ieee1394_hwaddr *);
 void ieee1394_ifdetach(struct ifnet *);
-int  ieee1394_ioctl(struct ifnet *, u_long, void *);
-struct mbuf * ieee1394_fragment(struct ifnet *, struct mbuf *, int, uint16_t);
+int ieee1394_ioctl(struct ifnet *, u_long, void *);
+struct mbuf *ieee1394_fragment(struct ifnet *, struct mbuf *, int, uint16_t);
 void ieee1394_drain(struct ifnet *);
 void ieee1394_watchdog(struct ifnet *);
 #endif /* _KERNEL */

@@ -81,7 +81,7 @@ kmutex_t *uvmpd_trylockowner(struct vm_page *);
 #ifdef VMSWAP
 bool uvmpd_trydropswap(struct vm_page *);
 #else
-#define uvmpd_trydropswap(_a_) (/*CONSTCOND*/false)
+#define uvmpd_trydropswap(_a_) (/*CONSTCOND*/ false)
 #endif
 
 #endif /* _KERNEL */

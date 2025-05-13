@@ -36,21 +36,21 @@
  *	@(#)times.h	8.4 (Berkeley) 1/21/94
  */
 
-#ifndef	_SYS_TIMES_H_
-#define	_SYS_TIMES_H_
+#ifndef _SYS_TIMES_H_
+#define _SYS_TIMES_H_
 
 #include <machine/ansi.h>
 
-#ifdef	_BSD_CLOCK_T_
-typedef	_BSD_CLOCK_T_	clock_t;
-#undef	_BSD_CLOCK_T_
+#ifdef _BSD_CLOCK_T_
+typedef _BSD_CLOCK_T_ clock_t;
+#undef _BSD_CLOCK_T_
 #endif
 
 struct tms {
-	clock_t tms_utime;	/* User CPU time */
-	clock_t tms_stime;	/* System CPU time */
-	clock_t tms_cutime;	/* User CPU time of terminated child procs */
-	clock_t tms_cstime;	/* System CPU time of terminated child procs */
+  clock_t tms_utime;  /* User CPU time */
+  clock_t tms_stime;  /* System CPU time */
+  clock_t tms_cutime; /* User CPU time of terminated child procs */
+  clock_t tms_cstime; /* System CPU time of terminated child procs */
 };
 
 #ifndef _KERNEL

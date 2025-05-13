@@ -50,21 +50,21 @@
 
 /* When referenced during a trap/exception, registers are at these offsets */
 
-#define	tES	(offsetof(struct trapframe, tf_es) / sizeof (int))
-#define	tDS	(offsetof(struct trapframe, tf_ds) / sizeof (int))
-#define	tEDI	(offsetof(struct trapframe, tf_edi) / sizeof (int))
-#define	tESI	(offsetof(struct trapframe, tf_esi) / sizeof (int))
-#define	tEBP	(offsetof(struct trapframe, tf_ebp) / sizeof (int))
-#define	tEBX	(offsetof(struct trapframe, tf_ebx) / sizeof (int))
-#define	tEDX	(offsetof(struct trapframe, tf_edx) / sizeof (int))
-#define	tECX	(offsetof(struct trapframe, tf_ecx) / sizeof (int))
-#define	tEAX	(offsetof(struct trapframe, tf_eax) / sizeof (int))
+#define tES (offsetof(struct trapframe, tf_es) / sizeof(int))
+#define tDS (offsetof(struct trapframe, tf_ds) / sizeof(int))
+#define tEDI (offsetof(struct trapframe, tf_edi) / sizeof(int))
+#define tESI (offsetof(struct trapframe, tf_esi) / sizeof(int))
+#define tEBP (offsetof(struct trapframe, tf_ebp) / sizeof(int))
+#define tEBX (offsetof(struct trapframe, tf_ebx) / sizeof(int))
+#define tEDX (offsetof(struct trapframe, tf_edx) / sizeof(int))
+#define tECX (offsetof(struct trapframe, tf_ecx) / sizeof(int))
+#define tEAX (offsetof(struct trapframe, tf_eax) / sizeof(int))
 
-#define	tEIP	(offsetof(struct trapframe, tf_eip) / sizeof (int))
-#define	tCS	(offsetof(struct trapframe, tf_cs) / sizeof (int))
-#define	tEFLAGS	(offsetof(struct trapframe, tf_eflags) / sizeof (int))
-#define	tESP	(offsetof(struct trapframe, tf_esp) / sizeof (int))
-#define	tSS	(offsetof(struct trapframe, tf_ss) / sizeof (int))
+#define tEIP (offsetof(struct trapframe, tf_eip) / sizeof(int))
+#define tCS (offsetof(struct trapframe, tf_cs) / sizeof(int))
+#define tEFLAGS (offsetof(struct trapframe, tf_eflags) / sizeof(int))
+#define tESP (offsetof(struct trapframe, tf_esp) / sizeof(int))
+#define tSS (offsetof(struct trapframe, tf_ss) / sizeof(int))
 
 /*
  * Registers accessible to ptrace(2) syscall for debugger
@@ -73,38 +73,38 @@
  * is all invisible to the user.
  */
 struct reg {
-	int	r_eax;
-	int	r_ecx;
-	int	r_edx;
-	int	r_ebx;
-	int	r_esp;
-	int	r_ebp;
-	int	r_esi;
-	int	r_edi;
-	int	r_eip;
-	int	r_eflags;
-	int	r_cs;
-	int	r_ss;
-	int	r_ds;
-	int	r_es;
-	int	r_fs;
-	int	r_gs;
+  int r_eax;
+  int r_ecx;
+  int r_edx;
+  int r_ebx;
+  int r_esp;
+  int r_ebp;
+  int r_esi;
+  int r_edi;
+  int r_eip;
+  int r_eflags;
+  int r_cs;
+  int r_ss;
+  int r_ds;
+  int r_es;
+  int r_fs;
+  int r_gs;
 };
 
 struct fpreg {
-	/*
-	 * XXX
-	 * Fill this in with real info.
-	 */
-	char	__data[108];
+  /*
+   * XXX
+   * Fill this in with real info.
+   */
+  char __data[108];
 };
 
 struct xmmregs {
-	/*
-	 * XXX
-	 * Fill this in with real info.
-	 */
-	char	__data[512];
+  /*
+   * XXX
+   * Fill this in with real info.
+   */
+  char __data[512];
 };
 
 #endif /* !_I386_REG_H_ */

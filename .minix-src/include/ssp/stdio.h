@@ -37,38 +37,32 @@ __BEGIN_DECLS
 int __sprintf_chk(char *__restrict, int, size_t, const char *__restrict, ...)
     __printflike(4, 5);
 int __vsprintf_chk(char *__restrict, int, size_t, const char *__restrict,
-    __va_list)
-    __printflike(4, 0);
+                   __va_list) __printflike(4, 0);
 int __snprintf_chk(char *__restrict, size_t, int, size_t,
-    const char *__restrict, ...)
-    __printflike(5, 6);
+                   const char *__restrict, ...) __printflike(5, 6);
 int __vsnprintf_chk(char *__restrict, size_t, int, size_t,
-     const char *__restrict, __va_list)
-    __printflike(5, 0);
+                    const char *__restrict, __va_list) __printflike(5, 0);
 char *__gets_chk(char *, size_t);
 char *__fgets_chk(char *, int, size_t, FILE *);
 __END_DECLS
 
 #if __SSP_FORTIFY_LEVEL > 0
 
+#define sprintf(str, ...)                                                      \
+  __builtin___sprintf_chk(str, 0, __ssp_bos(str), __VA_ARGS__)
 
-#define sprintf(str, ...) \
-    __builtin___sprintf_chk(str, 0, __ssp_bos(str), __VA_ARGS__)
+#define vsprintf(str, fmt, ap)                                                 \
+  __builtin___vsprintf_chk(str, 0, __ssp_bos(str), fmt, ap)
 
-#define vsprintf(str, fmt, ap) \
-    __builtin___vsprintf_chk(str, 0, __ssp_bos(str), fmt, ap)
+#define snprintf(str, len, ...)                                                \
+  __builtin___snprintf_chk(str, len, 0, __ssp_bos(str), __VA_ARGS__)
 
-#define snprintf(str, len, ...) \
-    __builtin___snprintf_chk(str, len, 0, __ssp_bos(str), __VA_ARGS__)
+#define vsnprintf(str, len, fmt, ap)                                           \
+  __builtin___vsnprintf_chk(str, len, 0, __ssp_bos(str), fmt, ap)
 
-#define vsnprintf(str, len, fmt, ap) \
-    __builtin___vsnprintf_chk(str, len, 0, __ssp_bos(str), fmt, ap)
+#define gets(str) __gets_chk(str, __ssp_bos(str))
 
-#define gets(str) \
-    __gets_chk(str, __ssp_bos(str))
-
-#define fgets(str, len, fp) \
-    __fgets_chk(str, len, __ssp_bos(str), fp)
+#define fgets(str, len, fp) __fgets_chk(str, len, __ssp_bos(str), fp)
 #endif /* __SSP_FORTIFY_LEVEL > 0 */
 
 #endif /* _SSP_STDIO_H_ */

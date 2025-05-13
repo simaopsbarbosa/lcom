@@ -32,7 +32,7 @@
  */
 
 #ifndef _SYS_MALLOCVAR_H_
-#define	_SYS_MALLOCVAR_H_
+#define _SYS_MALLOCVAR_H_
 
 #include <sys/types.h>
 
@@ -43,13 +43,12 @@
 struct malloc_type;
 
 #ifdef _KERNEL
-#define	MALLOC_JUSTDEFINE(type, shortdesc, longdesc)
-#define	MALLOC_DEFINE(type, shortdesc, longdesc)
-#define	MALLOC_DECLARE(type)						\
-	static struct malloc_type *const __unused type = 0
+#define MALLOC_JUSTDEFINE(type, shortdesc, longdesc)
+#define MALLOC_DEFINE(type, shortdesc, longdesc)
+#define MALLOC_DECLARE(type) static struct malloc_type *const __unused type = 0
 
-#define	malloc_type_attach(malloc_type)
-#define	malloc_type_detach(malloc_type)
+#define malloc_type_attach(malloc_type)
+#define malloc_type_detach(malloc_type)
 #endif /* _KERNEL */
 
 #endif /* _SYS_MALLOCVAR_H_ */

@@ -53,54 +53,53 @@
  * Structure of a dos directory entry.
  */
 struct direntry {
-	u_int8_t	deName[8];	/* filename, blank filled */
-#define	SLOT_EMPTY	0x00		/* slot has never been used */
-#define	SLOT_E5		0x05		/* the real value is 0xe5 */
-#define	SLOT_DELETED	0xe5		/* file in this slot deleted */
-	u_int8_t	deExtension[3];	/* extension, blank filled */
-	u_int8_t	deAttributes;	/* file attributes */
-#define	ATTR_NORMAL	0x00		/* normal file */
-#define	ATTR_READONLY	0x01		/* file is readonly */
-#define	ATTR_HIDDEN	0x02		/* file is hidden */
-#define	ATTR_SYSTEM	0x04		/* file is a system file */
-#define	ATTR_VOLUME	0x08		/* entry is a volume label */
-#define	ATTR_DIRECTORY	0x10		/* entry is a directory name */
-#define	ATTR_ARCHIVE	0x20		/* file is new or modified */
-	u_int8_t	deReserved;	/* reserved */
-	u_int8_t	deCHundredth;	/* hundredth of seconds in CTime */
-	u_int8_t	deCTime[2];	/* create time */
-	u_int8_t	deCDate[2];	/* create date */
-	u_int8_t	deADate[2];	/* access date */
-	u_int8_t	deHighClust[2];	/* high bytes of cluster number */
-	u_int8_t	deMTime[2];	/* last update time */
-	u_int8_t	deMDate[2];	/* last update date */
-	u_int8_t	deStartCluster[2]; /* starting cluster of file */
-	u_int8_t	deFileSize[4];	/* size of file in bytes */
+  u_int8_t deName[8];         /* filename, blank filled */
+#define SLOT_EMPTY 0x00       /* slot has never been used */
+#define SLOT_E5 0x05          /* the real value is 0xe5 */
+#define SLOT_DELETED 0xe5     /* file in this slot deleted */
+  u_int8_t deExtension[3];    /* extension, blank filled */
+  u_int8_t deAttributes;      /* file attributes */
+#define ATTR_NORMAL 0x00      /* normal file */
+#define ATTR_READONLY 0x01    /* file is readonly */
+#define ATTR_HIDDEN 0x02      /* file is hidden */
+#define ATTR_SYSTEM 0x04      /* file is a system file */
+#define ATTR_VOLUME 0x08      /* entry is a volume label */
+#define ATTR_DIRECTORY 0x10   /* entry is a directory name */
+#define ATTR_ARCHIVE 0x20     /* file is new or modified */
+  u_int8_t deReserved;        /* reserved */
+  u_int8_t deCHundredth;      /* hundredth of seconds in CTime */
+  u_int8_t deCTime[2];        /* create time */
+  u_int8_t deCDate[2];        /* create date */
+  u_int8_t deADate[2];        /* access date */
+  u_int8_t deHighClust[2];    /* high bytes of cluster number */
+  u_int8_t deMTime[2];        /* last update time */
+  u_int8_t deMDate[2];        /* last update date */
+  u_int8_t deStartCluster[2]; /* starting cluster of file */
+  u_int8_t deFileSize[4];     /* size of file in bytes */
 };
 
-static __inline uint8_t
-msdos_dirchar(const struct direntry *de, size_t i) {
-	return i < sizeof(de->deName) ? de->deName[i] :
-	    de->deExtension[i - sizeof(de->deName)];
+static __inline uint8_t msdos_dirchar(const struct direntry *de, size_t i) {
+  return i < sizeof(de->deName) ? de->deName[i]
+                                : de->deExtension[i - sizeof(de->deName)];
 }
 
 /*
  * Structure of a Win95 long name directory entry
  */
 struct winentry {
-	u_int8_t	weCnt;
-#define	WIN_LAST	0x40
-#define	WIN_CNT		0x3f
-	u_int8_t	wePart1[10];
-	u_int8_t	weAttributes;
-#define	ATTR_WIN95	0x0f
-	u_int8_t	weReserved1;
-	u_int8_t	weChksum;
-	u_int8_t	wePart2[12];
-	u_int16_t	weReserved2;
-	u_int8_t	wePart3[4];
+  u_int8_t weCnt;
+#define WIN_LAST 0x40
+#define WIN_CNT 0x3f
+  u_int8_t wePart1[10];
+  u_int8_t weAttributes;
+#define ATTR_WIN95 0x0f
+  u_int8_t weReserved1;
+  u_int8_t weChksum;
+  u_int8_t wePart2[12];
+  u_int16_t weReserved2;
+  u_int8_t wePart3[4];
 };
-#define	WIN_CHARS	13	/* Number of chars per winentry */
+#define WIN_CHARS 13 /* Number of chars per winentry */
 
 /*
  * This is the format of the contents of the deTime field in the direntry
@@ -108,39 +107,37 @@ struct winentry {
  * We don't use bitfields because we don't know how compilers for
  * arbitrary machines will lay them out.
  */
-#define DT_2SECONDS_MASK	0x1F	/* seconds divided by 2 */
-#define DT_2SECONDS_SHIFT	0
-#define DT_MINUTES_MASK		0x7E0	/* minutes */
-#define DT_MINUTES_SHIFT	5
-#define DT_HOURS_MASK		0xF800	/* hours */
-#define DT_HOURS_SHIFT		11
+#define DT_2SECONDS_MASK 0x1F /* seconds divided by 2 */
+#define DT_2SECONDS_SHIFT 0
+#define DT_MINUTES_MASK 0x7E0 /* minutes */
+#define DT_MINUTES_SHIFT 5
+#define DT_HOURS_MASK 0xF800 /* hours */
+#define DT_HOURS_SHIFT 11
 
 /*
  * This is the format of the contents of the deDate field in the direntry
  * structure.
  */
-#define DD_DAY_MASK		0x1F	/* day of month */
-#define DD_DAY_SHIFT		0
-#define DD_MONTH_MASK		0x1E0	/* month */
-#define DD_MONTH_SHIFT		5
-#define DD_YEAR_MASK		0xFE00	/* year - 1980 */
-#define DD_YEAR_SHIFT		9
+#define DD_DAY_MASK 0x1F /* day of month */
+#define DD_DAY_SHIFT 0
+#define DD_MONTH_MASK 0x1E0 /* month */
+#define DD_MONTH_SHIFT 5
+#define DD_YEAR_MASK 0xFE00 /* year - 1980 */
+#define DD_YEAR_SHIFT 9
 
 #if defined(_KERNEL) || defined(MAKEFS)
 struct dirent;
-void	unix2dostime(const struct timespec *tsp, int gmtoff, u_int16_t *ddp,
-	    u_int16_t *dtp, u_int8_t *dhp);
-void	dos2unixtime(u_int dd, u_int dt, u_int dh, int gmtoff,
-	    struct timespec *tsp);
-int	dos2unixfn(u_char dn[11], u_char *un, int lower);
-int	unix2dosfn(const u_char *un, u_char dn[12], int unlen,
-	    u_int gen);
-int	unix2winfn(const u_char *un, int unlen, struct winentry *wep,
-	    int cnt, int chksum);
-int	winChkName(const u_char *un, int unlen, struct winentry *wep,
-	    int chksum);
-int	win2unixfn(struct winentry *wep, struct dirent *dp, int chksum);
+void unix2dostime(const struct timespec *tsp, int gmtoff, u_int16_t *ddp,
+                  u_int16_t *dtp, u_int8_t *dhp);
+void dos2unixtime(u_int dd, u_int dt, u_int dh, int gmtoff,
+                  struct timespec *tsp);
+int dos2unixfn(u_char dn[11], u_char *un, int lower);
+int unix2dosfn(const u_char *un, u_char dn[12], int unlen, u_int gen);
+int unix2winfn(const u_char *un, int unlen, struct winentry *wep, int cnt,
+               int chksum);
+int winChkName(const u_char *un, int unlen, struct winentry *wep, int chksum);
+int win2unixfn(struct winentry *wep, struct dirent *dp, int chksum);
 u_int8_t winChksum(u_int8_t *name);
-int	winSlotCnt(const u_char *un, int unlen);
+int winSlotCnt(const u_char *un, int unlen);
 #endif /* _KERNEL || MAKEFS */
 #endif /* _MSDOSFS_DIRENTRY_H_ */

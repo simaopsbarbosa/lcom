@@ -31,19 +31,19 @@
  *	@(#)utime.h	8.1 (Berkeley) 6/2/93
  */
 
-#ifndef	_UTIME_H_
-#define	_UTIME_H_
+#ifndef _UTIME_H_
+#define _UTIME_H_
 
 #include <machine/ansi.h>
 
-#ifdef	_BSD_TIME_T_
-typedef	_BSD_TIME_T_	time_t;
-#undef	_BSD_TIME_T_
+#ifdef _BSD_TIME_T_
+typedef _BSD_TIME_T_ time_t;
+#undef _BSD_TIME_T_
 #endif
 
 struct utimbuf {
-	time_t actime;		/* Access time */
-	time_t modtime;		/* Modification time */
+  time_t actime;  /* Access time */
+  time_t modtime; /* Modification time */
 };
 
 #include <sys/cdefs.h>

@@ -44,11 +44,11 @@
 #include <tmmintrin.h>
 #endif
 
-#if defined (__SSE4_2__) || defined (__SSE4_1__)
+#if defined(__SSE4_2__) || defined(__SSE4_1__)
 #include <smmintrin.h>
 #endif
 
-#if defined (__AES__) || defined (__PCLMUL__)
+#if defined(__AES__) || defined(__PCLMUL__)
 #include <wmmintrin.h>
 #endif
 
@@ -88,7 +88,7 @@
 #include <avx512bwintrin.h>
 #endif
 
-#if defined (__AVX512VL__) && defined (__AVX512BW__)
+#if defined(__AVX512VL__) && defined(__AVX512BW__)
 #include <avx512vlbwintrin.h>
 #endif
 
@@ -98,21 +98,18 @@
 
 #ifdef __RDRND__
 static __inline__ int __attribute__((__always_inline__, __nodebug__))
-_rdrand16_step(unsigned short *__p)
-{
+_rdrand16_step(unsigned short *__p) {
   return __builtin_ia32_rdrand16_step(__p);
 }
 
 static __inline__ int __attribute__((__always_inline__, __nodebug__))
-_rdrand32_step(unsigned int *__p)
-{
+_rdrand32_step(unsigned int *__p) {
   return __builtin_ia32_rdrand32_step(__p);
 }
 
 #ifdef __x86_64__
 static __inline__ int __attribute__((__always_inline__, __nodebug__))
-_rdrand64_step(unsigned long long *__p)
-{
+_rdrand64_step(unsigned long long *__p) {
   return __builtin_ia32_rdrand64_step(__p);
 }
 #endif
@@ -121,50 +118,44 @@ _rdrand64_step(unsigned long long *__p)
 #ifdef __FSGSBASE__
 #ifdef __x86_64__
 static __inline__ unsigned int __attribute__((__always_inline__, __nodebug__))
-_readfsbase_u32(void)
-{
+_readfsbase_u32(void) {
   return __builtin_ia32_rdfsbase32();
 }
 
-static __inline__ unsigned long long __attribute__((__always_inline__, __nodebug__))
-_readfsbase_u64(void)
-{
+static __inline__ unsigned long long
+    __attribute__((__always_inline__, __nodebug__))
+    _readfsbase_u64(void) {
   return __builtin_ia32_rdfsbase64();
 }
 
 static __inline__ unsigned int __attribute__((__always_inline__, __nodebug__))
-_readgsbase_u32(void)
-{
+_readgsbase_u32(void) {
   return __builtin_ia32_rdgsbase32();
 }
 
-static __inline__ unsigned long long __attribute__((__always_inline__, __nodebug__))
-_readgsbase_u64(void)
-{
+static __inline__ unsigned long long
+    __attribute__((__always_inline__, __nodebug__))
+    _readgsbase_u64(void) {
   return __builtin_ia32_rdgsbase64();
 }
 
 static __inline__ void __attribute__((__always_inline__, __nodebug__))
-_writefsbase_u32(unsigned int __V)
-{
+_writefsbase_u32(unsigned int __V) {
   return __builtin_ia32_wrfsbase32(__V);
 }
 
 static __inline__ void __attribute__((__always_inline__, __nodebug__))
-_writefsbase_u64(unsigned long long __V)
-{
+_writefsbase_u64(unsigned long long __V) {
   return __builtin_ia32_wrfsbase64(__V);
 }
 
 static __inline__ void __attribute__((__always_inline__, __nodebug__))
-_writegsbase_u32(unsigned int __V)
-{
+_writegsbase_u32(unsigned int __V) {
   return __builtin_ia32_wrgsbase32(__V);
 }
 
 static __inline__ void __attribute__((__always_inline__, __nodebug__))
-_writegsbase_u64(unsigned long long __V)
-{
+_writegsbase_u64(unsigned long long __V) {
   return __builtin_ia32_wrgsbase64(__V);
 }
 #endif
@@ -175,10 +166,9 @@ _writegsbase_u64(unsigned long long __V)
 #endif
 
 /* FIXME: check __HLE__ as well when HLE is supported. */
-#if defined (__RTM__)
+#if defined(__RTM__)
 static __inline__ int __attribute__((__always_inline__, __nodebug__))
-_xtest(void)
-{
+_xtest(void) {
   return __builtin_ia32_xtest();
 }
 #endif

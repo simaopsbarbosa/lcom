@@ -66,28 +66,28 @@
  *	@(#)kern_clock.c	8.5 (Berkeley) 1/21/94
  */
 
-#ifndef	_SYS_SCHED_H_
-#define	_SYS_SCHED_H_
+#ifndef _SYS_SCHED_H_
+#define _SYS_SCHED_H_
 
 #include <sys/featuretest.h>
 #include <sys/types.h>
 
 #if defined(_KERNEL_OPT)
-#include "opt_multiprocessor.h"
 #include "opt_lockdebug.h"
+#include "opt_multiprocessor.h"
 #endif
 
 struct sched_param {
-	int	sched_priority;
+  int sched_priority;
 };
 
 /*
  * Scheduling policies required by IEEE Std 1003.1-2001
  */
-#define	SCHED_NONE	-1
-#define	SCHED_OTHER	0
-#define	SCHED_FIFO	1
-#define	SCHED_RR	2
+#define SCHED_NONE -1
+#define SCHED_OTHER 0
+#define SCHED_FIFO 1
+#define SCHED_RR 2
 
 #if defined(_NETBSD_SOURCE)
 __BEGIN_DECLS
@@ -99,31 +99,31 @@ typedef struct _cpuset cpuset_t;
 
 #ifndef _KERNEL
 
-#define	cpuset_create()		_cpuset_create()
-#define	cpuset_destroy(c)	_cpuset_destroy(c)
-#define	cpuset_size(c)		_cpuset_size(c)
-#define	cpuset_zero(c)		_cpuset_zero(c)
-#define	cpuset_isset(i, c)	_cpuset_isset(i, c)
-#define	cpuset_set(i, c)	_cpuset_set(i, c)
-#define	cpuset_clr(i, c)	_cpuset_clr(i, c)
+#define cpuset_create() _cpuset_create()
+#define cpuset_destroy(c) _cpuset_destroy(c)
+#define cpuset_size(c) _cpuset_size(c)
+#define cpuset_zero(c) _cpuset_zero(c)
+#define cpuset_isset(i, c) _cpuset_isset(i, c)
+#define cpuset_set(i, c) _cpuset_set(i, c)
+#define cpuset_clr(i, c) _cpuset_clr(i, c)
 
 cpuset_t *_cpuset_create(void);
-void	_cpuset_destroy(cpuset_t *);
-void	_cpuset_zero(cpuset_t *);
-int	_cpuset_set(cpuid_t, cpuset_t *);
-int	_cpuset_clr(cpuid_t, cpuset_t *);
-int	_cpuset_isset(cpuid_t, const cpuset_t *);
-size_t	_cpuset_size(const cpuset_t *);
+void _cpuset_destroy(cpuset_t *);
+void _cpuset_zero(cpuset_t *);
+int _cpuset_set(cpuid_t, cpuset_t *);
+int _cpuset_clr(cpuid_t, cpuset_t *);
+int _cpuset_isset(cpuid_t, const cpuset_t *);
+size_t _cpuset_size(const cpuset_t *);
 
 #endif
 
 /*
  * Internal affinity and scheduling calls.
  */
-int	_sched_getaffinity(pid_t, lwpid_t, size_t, cpuset_t *);
-int	_sched_setaffinity(pid_t, lwpid_t, size_t, const cpuset_t *);
-int	_sched_getparam(pid_t, lwpid_t, int *, struct sched_param *);
-int	_sched_setparam(pid_t, lwpid_t, int, const struct sched_param *);
+int _sched_getaffinity(pid_t, lwpid_t, size_t, cpuset_t *);
+int _sched_setaffinity(pid_t, lwpid_t, size_t, const cpuset_t *);
+int _sched_getparam(pid_t, lwpid_t, int *, struct sched_param *);
+int _sched_setparam(pid_t, lwpid_t, int, const struct sched_param *);
 __END_DECLS
 
 /*
@@ -131,12 +131,12 @@ __END_DECLS
  * XXX Not really scheduler state, but no other good place to put
  * it right now, and it really is per-CPU.
  */
-#define	CP_USER		0
-#define	CP_NICE		1
-#define	CP_SYS		2
-#define	CP_INTR		3
-#define	CP_IDLE		4
-#define	CPUSTATES	5
+#define CP_USER 0
+#define CP_NICE 1
+#define CP_SYS 2
+#define CP_INTR 3
+#define CP_IDLE 4
+#define CPUSTATES 5
 
 #if defined(_KERNEL) || defined(_KMEMUSER)
 
@@ -144,7 +144,7 @@ __END_DECLS
 #include <sys/time.h>
 
 /*
- * Per-CPU scheduler state.  Field markings and the corresponding locks: 
+ * Per-CPU scheduler state.  Field markings and the corresponding locks:
  *
  * s:	splsched, may only be safely accessed by the CPU itself
  * m:	spc_mutex
@@ -152,55 +152,57 @@ __END_DECLS
  * c:	cpu_lock
  */
 struct schedstate_percpu {
-	/* First set of data is likely to be accessed by other CPUs. */
-	kmutex_t	*spc_mutex;	/* (: lock on below, runnable LWPs */
-	kmutex_t	*spc_lwplock;	/* (: general purpose lock for LWPs */
-	struct lwp	*spc_migrating;	/* (: migrating LWP */
-	pri_t		spc_curpriority;/* m: usrpri of curlwp */
-	pri_t		spc_maxpriority;/* m: highest priority queued */
-	psetid_t	spc_psid;	/* c: processor-set ID */
-	time_t		spc_lastmod;	/* c: time of last cpu state change */
+  /* First set of data is likely to be accessed by other CPUs. */
+  kmutex_t *spc_mutex;       /* (: lock on below, runnable LWPs */
+  kmutex_t *spc_lwplock;     /* (: general purpose lock for LWPs */
+  struct lwp *spc_migrating; /* (: migrating LWP */
+  pri_t spc_curpriority;     /* m: usrpri of curlwp */
+  pri_t spc_maxpriority;     /* m: highest priority queued */
+  psetid_t spc_psid;         /* c: processor-set ID */
+  time_t spc_lastmod;        /* c: time of last cpu state change */
 
-	/* For the most part, this set of data is CPU-private. */
-	void		*spc_sched_info;/* (: scheduler-specific structure */
-	volatile int	spc_flags;	/* s: flags; see below */
-	u_int		spc_schedticks;	/* s: ticks for schedclock() */
-	uint64_t	spc_cp_time[CPUSTATES];/* s: CPU state statistics */
-	int		spc_ticks;	/* s: ticks until sched_tick() */
-	int		spc_pscnt;	/* s: prof/stat counter */
-	int		spc_psdiv;	/* s: prof/stat divisor */
+  /* For the most part, this set of data is CPU-private. */
+  void *spc_sched_info;            /* (: scheduler-specific structure */
+  volatile int spc_flags;          /* s: flags; see below */
+  u_int spc_schedticks;            /* s: ticks for schedclock() */
+  uint64_t spc_cp_time[CPUSTATES]; /* s: CPU state statistics */
+  int spc_ticks;                   /* s: ticks until sched_tick() */
+  int spc_pscnt;                   /* s: prof/stat counter */
+  int spc_psdiv;                   /* s: prof/stat divisor */
 };
 
 /* spc_flags */
-#define	SPCF_SEENRR		0x0001	/* process has seen roundrobin() */
-#define	SPCF_SHOULDYIELD	0x0002	/* process should yield the CPU */
-#define	SPCF_OFFLINE		0x0004	/* CPU marked offline */
-#define	SPCF_RUNNING		0x0008	/* CPU is running */
-#define	SPCF_NOINTR		0x0010	/* shielded from interrupts */
+#define SPCF_SEENRR 0x0001      /* process has seen roundrobin() */
+#define SPCF_SHOULDYIELD 0x0002 /* process should yield the CPU */
+#define SPCF_OFFLINE 0x0004     /* CPU marked offline */
+#define SPCF_RUNNING 0x0008     /* CPU is running */
+#define SPCF_NOINTR 0x0010      /* shielded from interrupts */
 
-#define	SPCF_SWITCHCLEAR	(SPCF_SEENRR|SPCF_SHOULDYIELD)
+#define SPCF_SWITCHCLEAR (SPCF_SEENRR | SPCF_SHOULDYIELD)
 
 #endif /* defined(_KERNEL) || defined(_KMEMUSER) */
 
 /*
  * Flags passed to the Linux-compatible __clone(2) system call.
  */
-#define	CLONE_CSIGNAL		0x000000ff	/* signal to be sent at exit */
-#define	CLONE_VM		0x00000100	/* share address space */
-#define	CLONE_FS		0x00000200	/* share "file system" info */
-#define	CLONE_FILES		0x00000400	/* share file descriptors */
-#define	CLONE_SIGHAND		0x00000800	/* share signal actions */
-#define	CLONE_PID		0x00001000	/* share process ID */
-#define	CLONE_PTRACE		0x00002000	/* ptrace(2) continues on
-						   child */
-#define	CLONE_VFORK		0x00004000	/* parent blocks until child
-						   exits */
+#define CLONE_CSIGNAL 0x000000ff /* signal to be sent at exit */
+#define CLONE_VM 0x00000100      /* share address space */
+#define CLONE_FS 0x00000200      /* share "file system" info */
+#define CLONE_FILES 0x00000400   /* share file descriptors */
+#define CLONE_SIGHAND 0x00000800 /* share signal actions */
+#define CLONE_PID 0x00001000     /* share process ID */
+#define CLONE_PTRACE                                                           \
+  0x00002000 /* ptrace(2) continues on                                         \
+                child */
+#define CLONE_VFORK                                                            \
+  0x00004000 /* parent blocks until child                                      \
+                exits */
 
 #endif /* _NETBSD_SOURCE */
 
 #ifdef _KERNEL
 
-extern int schedhz;			/* ideally: 16 */
+extern int schedhz; /* ideally: 16 */
 
 struct proc;
 struct cpu_info;
@@ -210,58 +212,57 @@ struct cpu_info;
  */
 
 /* Scheduler initialization */
-void		runq_init(void);
-void		synch_init(void);
-void		sched_init(void);
-void		sched_rqinit(void);
-void		sched_cpuattach(struct cpu_info *);
+void runq_init(void);
+void synch_init(void);
+void sched_init(void);
+void sched_rqinit(void);
+void sched_cpuattach(struct cpu_info *);
 
 /* Time-driven events */
-void		sched_tick(struct cpu_info *);
-void		schedclock(struct lwp *);
-void		sched_schedclock(struct lwp *);
-void		sched_pstats(void);
-void		sched_lwp_stats(struct lwp *);
-void		sched_pstats_hook(struct lwp *, int);
+void sched_tick(struct cpu_info *);
+void schedclock(struct lwp *);
+void sched_schedclock(struct lwp *);
+void sched_pstats(void);
+void sched_lwp_stats(struct lwp *);
+void sched_pstats_hook(struct lwp *, int);
 
 /* Runqueue-related functions */
-bool		sched_curcpu_runnable_p(void);
-void		sched_dequeue(struct lwp *);
-void		sched_enqueue(struct lwp *, bool);
-struct lwp *	sched_nextlwp(void);
-void		sched_oncpu(struct lwp *);
-void		sched_newts(struct lwp *);
+bool sched_curcpu_runnable_p(void);
+void sched_dequeue(struct lwp *);
+void sched_enqueue(struct lwp *, bool);
+struct lwp *sched_nextlwp(void);
+void sched_oncpu(struct lwp *);
+void sched_newts(struct lwp *);
 
 /* Priority adjustment */
-void		sched_nice(struct proc *, int);
+void sched_nice(struct proc *, int);
 
 /* Handlers of fork and exit */
-void		sched_proc_fork(struct proc *, struct proc *);
-void		sched_proc_exit(struct proc *, struct proc *);
-void		sched_lwp_fork(struct lwp *, struct lwp *);
-void		sched_lwp_collect(struct lwp *);
+void sched_proc_fork(struct proc *, struct proc *);
+void sched_proc_exit(struct proc *, struct proc *);
+void sched_lwp_fork(struct lwp *, struct lwp *);
+void sched_lwp_collect(struct lwp *);
 
-void		sched_slept(struct lwp *);
-void		sched_wakeup(struct lwp *);
+void sched_slept(struct lwp *);
+void sched_wakeup(struct lwp *);
 
-void		setrunnable(struct lwp *);
-void		sched_setrunnable(struct lwp *);
+void setrunnable(struct lwp *);
+void sched_setrunnable(struct lwp *);
 
 struct cpu_info *sched_takecpu(struct lwp *);
-void		sched_print_runqueue(void (*pr)(const char *, ...)
-    __printflike(1, 2));
+void sched_print_runqueue(void (*pr)(const char *, ...) __printflike(1, 2));
 
 /* Dispatching */
-bool		kpreempt(uintptr_t);
-void		preempt(void);
-void		yield(void);
-int		mi_switch(struct lwp *);
-void		updatertime(lwp_t *, const struct bintime *);
-void		sched_idle(void);
-void		suspendsched(void);
+bool kpreempt(uintptr_t);
+void preempt(void);
+void yield(void);
+int mi_switch(struct lwp *);
+void updatertime(lwp_t *, const struct bintime *);
+void sched_idle(void);
+void suspendsched(void);
 
-int		do_sched_setparam(pid_t, lwpid_t, int, const struct sched_param *);
-int		do_sched_getparam(pid_t, lwpid_t, int *, struct sched_param *);
+int do_sched_setparam(pid_t, lwpid_t, int, const struct sched_param *);
+int do_sched_getparam(pid_t, lwpid_t, int *, struct sched_param *);
 
-#endif	/* _KERNEL */
-#endif	/* _SYS_SCHED_H_ */
+#endif /* _KERNEL */
+#endif /* _SYS_SCHED_H_ */

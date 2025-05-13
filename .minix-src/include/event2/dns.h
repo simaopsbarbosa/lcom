@@ -34,9 +34,10 @@
  * aware that the code as part of Libevent is governed by the 3-clause
  * BSD license above.
  *
- * This software is Public Domain. To view a copy of the public domain dedication,
- * visit http://creativecommons.org/licenses/publicdomain/ or send a letter to
- * Creative Commons, 559 Nathan Abbott Way, Stanford, California 94305, USA.
+ * This software is Public Domain. To view a copy of the public domain
+ * dedication, visit http://creativecommons.org/licenses/publicdomain/ or send a
+ * letter to Creative Commons, 559 Nathan Abbott Way, Stanford, California
+ * 94305, USA.
  *
  * I ask and expect, but do not require, that all derivative works contain an
  * attribution similar to:
@@ -45,8 +46,8 @@
  * You may wish to replace the word "Parts" with something else depending on
  * the amount of original code.
  *
- * (Derivative works does not include programs which link against, run or include
- * the source verbatim in their source distributions)
+ * (Derivative works does not include programs which link against, run or
+ * include the source verbatim in their source distributions)
  */
 
 /** @file event2/dns.h
@@ -198,7 +199,8 @@ extern "C" {
  *   4-byte sequences for ipv4, or an array of 16-byte sequences for ipv6,
  *   or a nul-terminated string for PTR.
  */
-typedef void (*evdns_callback_type) (int result, char type, int count, int ttl, void *addresses, void *arg);
+typedef void (*evdns_callback_type)(int result, char type, int count, int ttl,
+                                    void *addresses, void *arg);
 
 struct evdns_base;
 struct event_base;
@@ -215,8 +217,8 @@ struct event_base;
   @return evdns_base object if successful, or NULL if an error occurred.
   @see evdns_base_free()
  */
-struct evdns_base * evdns_base_new(struct event_base *event_base, int initialize_nameservers);
-
+struct evdns_base *evdns_base_new(struct event_base *event_base,
+                                  int initialize_nameservers);
 
 /**
   Shut down the asynchronous DNS resolver and terminate all active requests.
@@ -227,7 +229,7 @@ struct evdns_base * evdns_base_new(struct event_base *event_base, int initialize
 
   @param evdns_base the evdns base to free
   @param fail_requests if zero, active requests will be aborted; if non-zero,
-		active requests will return DNS_ERR_SHUTDOWN.
+                active requests will return DNS_ERR_SHUTDOWN.
   @see evdns_base_new()
  */
 void evdns_base_free(struct evdns_base *base, int fail_requests);
@@ -239,7 +241,6 @@ void evdns_base_free(struct evdns_base *base, int fail_requests);
   @return a string containing an explanation of the error code
 */
 const char *evdns_err_to_string(int err);
-
 
 /**
   Add a nameserver.
@@ -253,7 +254,7 @@ const char *evdns_err_to_string(int err);
   @see evdns_base_nameserver_ip_add()
  */
 int evdns_base_nameserver_add(struct evdns_base *base,
-    unsigned long int address);
+                              unsigned long int address);
 
 /**
   Get the number of configured nameservers.
@@ -272,14 +273,14 @@ int evdns_base_count_nameservers(struct evdns_base *base);
 /**
   Remove all configured nameservers, and suspend all pending resolves.
 
-  Resolves will not necessarily be re-attempted until evdns_base_resume() is called.
+  Resolves will not necessarily be re-attempted until evdns_base_resume() is
+  called.
 
   @param base the evdns_base to which to apply this operation
   @return 0 if successful, or -1 if an error occurred
   @see evdns_base_resume()
  */
 int evdns_base_clear_nameservers_and_suspend(struct evdns_base *base);
-
 
 /**
   Resume normal operation and continue any suspended resolve requests.
@@ -311,14 +312,14 @@ int evdns_base_resume(struct evdns_base *base);
   @see evdns_base_nameserver_add()
  */
 int evdns_base_nameserver_ip_add(struct evdns_base *base,
-    const char *ip_as_string);
+                                 const char *ip_as_string);
 
 /**
    Add a nameserver by sockaddr.
  **/
-int
-evdns_base_nameserver_sockaddr_add(struct evdns_base *base,
-    const struct sockaddr *sa, ev_socklen_t len, unsigned flags);
+int evdns_base_nameserver_sockaddr_add(struct evdns_base *base,
+                                       const struct sockaddr *sa,
+                                       ev_socklen_t len, unsigned flags);
 
 struct evdns_request;
 
@@ -327,26 +328,36 @@ struct evdns_request;
 
   @param base the evdns_base to which to apply this operation
   @param name a DNS hostname
-  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query.
+  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this
+  query.
   @param callback a callback function to invoke when the request is completed
   @param ptr an argument to pass to the callback function
   @return an evdns_request object if successful, or NULL if an error occurred.
-  @see evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
+  @see evdns_resolve_ipv6(), evdns_resolve_reverse(),
+  evdns_resolve_reverse_ipv6(), evdns_cancel_request()
  */
-struct evdns_request *evdns_base_resolve_ipv4(struct evdns_base *base, const char *name, int flags, evdns_callback_type callback, void *ptr);
+struct evdns_request *evdns_base_resolve_ipv4(struct evdns_base *base,
+                                              const char *name, int flags,
+                                              evdns_callback_type callback,
+                                              void *ptr);
 
 /**
   Lookup an AAAA record for a given name.
 
   @param base the evdns_base to which to apply this operation
   @param name a DNS hostname
-  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query.
+  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this
+  query.
   @param callback a callback function to invoke when the request is completed
   @param ptr an argument to pass to the callback function
   @return an evdns_request object if successful, or NULL if an error occurred.
-  @see evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
+  @see evdns_resolve_ipv4(), evdns_resolve_reverse(),
+  evdns_resolve_reverse_ipv6(), evdns_cancel_request()
  */
-struct evdns_request *evdns_base_resolve_ipv6(struct evdns_base *base, const char *name, int flags, evdns_callback_type callback, void *ptr);
+struct evdns_request *evdns_base_resolve_ipv6(struct evdns_base *base,
+                                              const char *name, int flags,
+                                              evdns_callback_type callback,
+                                              void *ptr);
 
 struct in_addr;
 struct in6_addr;
@@ -356,34 +367,41 @@ struct in6_addr;
 
   @param base the evdns_base to which to apply this operation
   @param in an IPv4 address
-  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query.
+  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this
+  query.
   @param callback a callback function to invoke when the request is completed
   @param ptr an argument to pass to the callback function
   @return an evdns_request object if successful, or NULL if an error occurred.
   @see evdns_resolve_reverse_ipv6(), evdns_cancel_request()
  */
-struct evdns_request *evdns_base_resolve_reverse(struct evdns_base *base, const struct in_addr *in, int flags, evdns_callback_type callback, void *ptr);
-
+struct evdns_request *
+evdns_base_resolve_reverse(struct evdns_base *base, const struct in_addr *in,
+                           int flags, evdns_callback_type callback, void *ptr);
 
 /**
   Lookup a PTR record for a given IPv6 address.
 
   @param base the evdns_base to which to apply this operation
   @param in an IPv6 address
-  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query.
+  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this
+  query.
   @param callback a callback function to invoke when the request is completed
   @param ptr an argument to pass to the callback function
   @return an evdns_request object if successful, or NULL if an error occurred.
   @see evdns_resolve_reverse_ipv6(), evdns_cancel_request()
  */
-struct evdns_request *evdns_base_resolve_reverse_ipv6(struct evdns_base *base, const struct in6_addr *in, int flags, evdns_callback_type callback, void *ptr);
+struct evdns_request *
+evdns_base_resolve_reverse_ipv6(struct evdns_base *base,
+                                const struct in6_addr *in, int flags,
+                                evdns_callback_type callback, void *ptr);
 
 /**
   Cancels a pending DNS resolution request.
 
   @param base the evdns_base that was used to make the request
   @param req the evdns_request that was returned by calling a resolve function
-  @see evdns_base_resolve_ipv4(), evdns_base_resolve_ipv6, evdns_base_resolve_reverse
+  @see evdns_base_resolve_ipv4(), evdns_base_resolve_ipv6,
+  evdns_base_resolve_reverse
 */
 void evdns_cancel_request(struct evdns_base *base, struct evdns_request *req);
 
@@ -403,8 +421,8 @@ void evdns_cancel_request(struct evdns_base *base, struct evdns_request *req);
   @param val the value to be set
   @return 0 if successful, or -1 if an error occurred
  */
-int evdns_base_set_option(struct evdns_base *base, const char *option, const char *val);
-
+int evdns_base_set_option(struct evdns_base *base, const char *option,
+                          const char *val);
 
 /**
   Parse a resolv.conf file.
@@ -428,7 +446,8 @@ int evdns_base_set_option(struct evdns_base *base, const char *option, const cha
     occurred (see above)
   @see resolv.conf(3), evdns_config_windows_nameservers()
  */
-int evdns_base_resolv_conf_parse(struct evdns_base *base, int flags, const char *const filename);
+int evdns_base_resolv_conf_parse(struct evdns_base *base, int flags,
+                                 const char *const filename);
 
 /**
    Load an /etc/hosts-style file from 'hosts_fname' into 'base'.
@@ -457,12 +476,10 @@ int evdns_base_config_windows_nameservers(struct evdns_base *);
 #define EVDNS_BASE_CONFIG_WINDOWS_NAMESERVERS_IMPLEMENTED
 #endif
 
-
 /**
   Clear the list of search domains.
  */
 void evdns_base_search_clear(struct evdns_base *base);
-
 
 /**
   Add a domain to the list of search domains
@@ -470,7 +487,6 @@ void evdns_base_search_clear(struct evdns_base *base);
   @param domain the domain to be added to the search list
  */
 void evdns_base_search_add(struct evdns_base *base, const char *domain);
-
 
 /**
   Set the 'ndots' parameter for searches.
@@ -489,7 +505,6 @@ void evdns_base_search_ndots_set(struct evdns_base *base, const int ndots);
   @param msg the content of the log message
  */
 typedef void (*evdns_debug_log_fn_type)(int is_warning, const char *msg);
-
 
 /**
   Set the callback function to handle DNS log messages.  If this
@@ -541,28 +556,29 @@ struct evdns_server_question;
    @param user_data A pointer that was passed to
       evdns_add_server_port_with_base().
  */
-typedef void (*evdns_request_callback_fn_type)(struct evdns_server_request *, void *);
+typedef void (*evdns_request_callback_fn_type)(struct evdns_server_request *,
+                                               void *);
 #define EVDNS_ANSWER_SECTION 0
 #define EVDNS_AUTHORITY_SECTION 1
 #define EVDNS_ADDITIONAL_SECTION 2
 
-#define EVDNS_TYPE_A	   1
-#define EVDNS_TYPE_NS	   2
-#define EVDNS_TYPE_CNAME   5
-#define EVDNS_TYPE_SOA	   6
-#define EVDNS_TYPE_PTR	  12
-#define EVDNS_TYPE_MX	  15
-#define EVDNS_TYPE_TXT	  16
-#define EVDNS_TYPE_AAAA	  28
+#define EVDNS_TYPE_A 1
+#define EVDNS_TYPE_NS 2
+#define EVDNS_TYPE_CNAME 5
+#define EVDNS_TYPE_SOA 6
+#define EVDNS_TYPE_PTR 12
+#define EVDNS_TYPE_MX 15
+#define EVDNS_TYPE_TXT 16
+#define EVDNS_TYPE_AAAA 28
 
 #define EVDNS_QTYPE_AXFR 252
-#define EVDNS_QTYPE_ALL	 255
+#define EVDNS_QTYPE_ALL 255
 
-#define EVDNS_CLASS_INET   1
+#define EVDNS_CLASS_INET 1
 
 /* flags that can be set in answers; as part of the err parameter */
-#define EVDNS_FLAGS_AA	0x400
-#define EVDNS_FLAGS_RD	0x080
+#define EVDNS_FLAGS_AA 0x400
+#define EVDNS_FLAGS_RD 0x080
 
 /** Create a new DNS server port.
 
@@ -574,22 +590,37 @@ typedef void (*evdns_request_callback_fn_type)(struct evdns_server_request *, vo
     @param user_data Data to pass to the callback.
     @return an evdns_server_port structure for this server port.
  */
-struct evdns_server_port *evdns_add_server_port_with_base(struct event_base *base, evutil_socket_t socket, int flags, evdns_request_callback_fn_type callback, void *user_data);
+struct evdns_server_port *evdns_add_server_port_with_base(
+    struct event_base *base, evutil_socket_t socket, int flags,
+    evdns_request_callback_fn_type callback, void *user_data);
 /** Close down a DNS server port, and free associated structures. */
 void evdns_close_server_port(struct evdns_server_port *port);
 
 /** Sets some flags in a reply we're building.
     Allows setting of the AA or RD flags
  */
-void evdns_server_request_set_flags(struct evdns_server_request *req, int flags);
+void evdns_server_request_set_flags(struct evdns_server_request *req,
+                                    int flags);
 
 /* Functions to add an answer to an in-progress DNS reply.
  */
-int evdns_server_request_add_reply(struct evdns_server_request *req, int section, const char *name, int type, int dns_class, int ttl, int datalen, int is_name, const char *data);
-int evdns_server_request_add_a_reply(struct evdns_server_request *req, const char *name, int n, const void *addrs, int ttl);
-int evdns_server_request_add_aaaa_reply(struct evdns_server_request *req, const char *name, int n, const void *addrs, int ttl);
-int evdns_server_request_add_ptr_reply(struct evdns_server_request *req, struct in_addr *in, const char *inaddr_name, const char *hostname, int ttl);
-int evdns_server_request_add_cname_reply(struct evdns_server_request *req, const char *name, const char *cname, int ttl);
+int evdns_server_request_add_reply(struct evdns_server_request *req,
+                                   int section, const char *name, int type,
+                                   int dns_class, int ttl, int datalen,
+                                   int is_name, const char *data);
+int evdns_server_request_add_a_reply(struct evdns_server_request *req,
+                                     const char *name, int n, const void *addrs,
+                                     int ttl);
+int evdns_server_request_add_aaaa_reply(struct evdns_server_request *req,
+                                        const char *name, int n,
+                                        const void *addrs, int ttl);
+int evdns_server_request_add_ptr_reply(struct evdns_server_request *req,
+                                       struct in_addr *in,
+                                       const char *inaddr_name,
+                                       const char *hostname, int ttl);
+int evdns_server_request_add_cname_reply(struct evdns_server_request *req,
+                                         const char *name, const char *cname,
+                                         int ttl);
 
 /**
    Send back a response to a DNS request, and free the request structure.
@@ -603,10 +634,12 @@ struct sockaddr;
 /**
     Get the address that made a DNS request.
  */
-int evdns_server_request_get_requesting_addr(struct evdns_server_request *_req, struct sockaddr *sa, int addr_len);
+int evdns_server_request_get_requesting_addr(struct evdns_server_request *_req,
+                                             struct sockaddr *sa, int addr_len);
 
 /** Callback for evdns_getaddrinfo. */
-typedef void (*evdns_getaddrinfo_cb)(int result, struct evutil_addrinfo *res, void *arg);
+typedef void (*evdns_getaddrinfo_cb)(int result, struct evutil_addrinfo *res,
+                                     void *arg);
 
 struct evdns_base;
 struct evdns_getaddrinfo_request;
@@ -627,11 +660,10 @@ struct evdns_getaddrinfo_request;
  * - For ai_socktype, we only handle SOCKTYPE_STREAM, SOCKTYPE_UDP, and 0.
  * - For ai_protocol, we only handle IPPROTO_TCP, IPPROTO_UDP, and 0.
  */
-struct evdns_getaddrinfo_request *evdns_getaddrinfo(
-    struct evdns_base *dns_base,
-    const char *nodename, const char *servname,
-    const struct evutil_addrinfo *hints_in,
-    evdns_getaddrinfo_cb cb, void *arg);
+struct evdns_getaddrinfo_request *
+evdns_getaddrinfo(struct evdns_base *dns_base, const char *nodename,
+                  const char *servname, const struct evutil_addrinfo *hints_in,
+                  evdns_getaddrinfo_cb cb, void *arg);
 
 /* Cancel an in-progress evdns_getaddrinfo.  This MUST NOT be called after the
  * getaddrinfo's callback has been invoked.  The resolves will be canceled,
@@ -642,4 +674,4 @@ void evdns_getaddrinfo_cancel(struct evdns_getaddrinfo_request *req);
 }
 #endif
 
-#endif  /* !_EVENT2_DNS_H_ */
+#endif /* !_EVENT2_DNS_H_ */

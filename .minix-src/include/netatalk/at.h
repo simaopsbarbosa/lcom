@@ -32,17 +32,17 @@
 #include <sys/ansi.h>
 
 #ifndef sa_family_t
-typedef __sa_family_t	sa_family_t;
-#define sa_family_t	__sa_family_t
+typedef __sa_family_t sa_family_t;
+#define sa_family_t __sa_family_t
 #endif
 
 /*
  * Supported protocols
  */
-#define ATPROTO_DDP	0
-#define ATPROTO_AARP	254
+#define ATPROTO_DDP 0
+#define ATPROTO_AARP 254
 
-#define DDP_MAXSZ	587
+#define DDP_MAXSZ 587
 
 /*
  * If ATPORT_FIRST <= Port < ATPORT_RESERVED,
@@ -51,27 +51,27 @@ typedef __sa_family_t	sa_family_t;
  * Port was not necessarily created by a
  * privileged process.
  */
-#define ATPORT_FIRST	1
-#define ATPORT_RESERVED	128
-#define ATPORT_LAST	255
+#define ATPORT_FIRST 1
+#define ATPORT_RESERVED 128
+#define ATPORT_LAST 255
 
 /*
  * AppleTalk address.
  */
 struct at_addr {
-	uint16_t         s_net;
-	uint8_t          s_node;
+  uint16_t s_net;
+  uint8_t s_node;
 };
 
-#define ATADDR_ANYNET	(uint16_t)0x0000
-#define ATADDR_ANYNODE	(uint8_t)0x00
-#define ATADDR_ANYPORT	(uint8_t)0x00
-#define ATADDR_BCAST	(uint8_t)0xff	/* There is no BCAST for NET */
+#define ATADDR_ANYNET (uint16_t)0x0000
+#define ATADDR_ANYNODE (uint8_t)0x00
+#define ATADDR_ANYPORT (uint8_t)0x00
+#define ATADDR_BCAST (uint8_t)0xff /* There is no BCAST for NET */
 
 struct netrange {
-	uint8_t		nr_phase;
-	uint16_t	nr_firstnet;
-	uint16_t	nr_lastnet;
+  uint8_t nr_phase;
+  uint16_t nr_firstnet;
+  uint16_t nr_lastnet;
 };
 
 /*
@@ -82,15 +82,15 @@ struct netrange {
  * by the kernel.
  */
 struct sockaddr_at {
-	uint8_t		sat_len;
-	sa_family_t	sat_family;
-	uint8_t		sat_port;
-	struct at_addr  sat_addr;
-	union {
-		struct netrange r_netrange;
-		char            r_zero[8];	/* Hide a struct netrange in
-						 * here */
-	} sat_range;
+  uint8_t sat_len;
+  sa_family_t sat_family;
+  uint8_t sat_port;
+  struct at_addr sat_addr;
+  union {
+    struct netrange r_netrange;
+    char r_zero[8]; /* Hide a struct netrange in
+                     * here */
+  } sat_range;
 };
 
 #define sat_zero sat_range.r_zero
@@ -110,4 +110,4 @@ int at_print(char *, size_t, const struct at_addr *);
 int sat_print(char *, size_t, const void *);
 #endif
 
-#endif	/* !_NETATALK_AT_H_ */
+#endif /* !_NETATALK_AT_H_ */

@@ -7,7 +7,7 @@
 #ifndef _I386_SPKR_H_
 #define _I386_SPKR_H_
 
-#include <sys/ioctl.h>
 #include <dev/isa/spkrio.h>
+#include <sys/ioctl.h>
 
 #endif /* _I386_SPKR_H_ */

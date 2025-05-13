@@ -32,19 +32,20 @@
 #ifndef _I386_IBCS2_MACHDEP_H_
 #define _I386_IBCS2_MACHDEP_H_
 
-#define COFF_MAGIC_I386	0x14c
-#define	COFF_BADMAG(ex)	(ex->f_magic != COFF_MAGIC_I386)
-#define	COFF_LDPGSZ	4096
+#define COFF_MAGIC_I386 0x14c
+#define COFF_BADMAG(ex) (ex->f_magic != COFF_MAGIC_I386)
+#define COFF_LDPGSZ 4096
 
 #ifdef _KERNEL
 struct exec_package;
 struct exec_vmcmd;
 
-void	ibcs2_setregs(struct lwp *, struct exec_package *, vaddr_t);
-struct	ibcs2_sys_sysmachine_args;
-int	ibcs2_sys_sysmachine(struct lwp *, const struct ibcs2_sys_sysmachine_args *, register_t *retval);
+void ibcs2_setregs(struct lwp *, struct exec_package *, vaddr_t);
+struct ibcs2_sys_sysmachine_args;
+int ibcs2_sys_sysmachine(struct lwp *, const struct ibcs2_sys_sysmachine_args *,
+                         register_t *retval);
 
-void	ibcs2_syscall_intern(struct proc *);
+void ibcs2_syscall_intern(struct proc *);
 #endif /* _KERNEL */
 
 #endif /* !_I386_IBCS2_MACHDEP_H_ */

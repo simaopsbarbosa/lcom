@@ -37,47 +37,44 @@
  */
 
 #ifndef _GRP_H_
-#define	_GRP_H_
+#define _GRP_H_
 
 #include <sys/cdefs.h>
 #include <sys/featuretest.h>
 #include <sys/types.h>
 
 #if defined(_NETBSD_SOURCE)
-#define	_PATH_GROUP		"/etc/group"
+#define _PATH_GROUP "/etc/group"
 #endif
 
 struct group {
-	__aconst char *gr_name;			/* group name */
-	__aconst char *gr_passwd;		/* group password */
-	gid_t	gr_gid;				/* group id */
-	__aconst char *__aconst *gr_mem;	/* group members */
+  __aconst char *gr_name;          /* group name */
+  __aconst char *gr_passwd;        /* group password */
+  gid_t gr_gid;                    /* group id */
+  __aconst char *__aconst *gr_mem; /* group members */
 };
 
 __BEGIN_DECLS
-struct group	*getgrgid(gid_t);
-struct group	*getgrnam(const char *);
-#if (_POSIX_C_SOURCE - 0) >= 199506L || (_XOPEN_SOURCE - 0) >= 500 || \
+struct group *getgrgid(gid_t);
+struct group *getgrnam(const char *);
+#if (_POSIX_C_SOURCE - 0) >= 199506L || (_XOPEN_SOURCE - 0) >= 500 ||          \
     defined(_REENTRANT) || defined(_NETBSD_SOURCE)
-int		 getgrgid_r(gid_t, struct group *, char *, size_t,
-				struct group **);
-int		 getgrnam_r(const char *, struct group *, char *, size_t,
-				struct group **);
+int getgrgid_r(gid_t, struct group *, char *, size_t, struct group **);
+int getgrnam_r(const char *, struct group *, char *, size_t, struct group **);
 #endif
 #if defined(_XOPEN_SOURCE) || defined(_NETBSD_SOURCE)
-struct group	*getgrent(void);
-void		 setgrent(void);
-void		 endgrent(void);
+struct group *getgrent(void);
+void setgrent(void);
+void endgrent(void);
 #endif
 #if defined(_NETBSD_SOURCE)
-void		 setgrfile(const char *);
-int		 setgroupent(int);
-int		 getgrent_r(struct group *, char *, size_t, struct group **);
-const char	*group_from_gid(gid_t, int);
-int		 gid_from_group(const char *, gid_t *);
-int		 pwcache_groupdb(int (*)(int), void (*)(void),
-				    struct group * (*)(const char *),
-				    struct group * (*)(gid_t));
+void setgrfile(const char *);
+int setgroupent(int);
+int getgrent_r(struct group *, char *, size_t, struct group **);
+const char *group_from_gid(gid_t, int);
+int gid_from_group(const char *, gid_t *);
+int pwcache_groupdb(int (*)(int), void (*)(void),
+                    struct group *(*)(const char *), struct group *(*)(gid_t));
 #endif
 __END_DECLS
 

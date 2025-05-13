@@ -32,15 +32,15 @@
 #ifndef _DLFCN_H_
 #define _DLFCN_H_
 
-#include <sys/featuretest.h>
 #include <sys/cdefs.h>
+#include <sys/featuretest.h>
 
 #if defined(_NETBSD_SOURCE)
 typedef struct _dl_info {
-	const char	*dli_fname;	/* File defining the symbol */
-	void		*dli_fbase;	/* Base address */
-	const char	*dli_sname;	/* Symbol name */
-	const void	*dli_saddr;	/* Symbol address */
+  const char *dli_fname; /* File defining the symbol */
+  void *dli_fbase;       /* Base address */
+  const char *dli_sname; /* Symbol name */
+  const void *dli_saddr; /* Symbol address */
 } Dl_info;
 #endif /* defined(_NETBSD_SOURCE) */
 
@@ -50,48 +50,47 @@ typedef struct _dl_info {
 __BEGIN_DECLS
 void *_dlauxinfo(void) __pure;
 
-void	*dlopen(const char *, int);
-int	dlclose(void *);
-void	*dlsym(void * __restrict, const char * __restrict);
+void *dlopen(const char *, int);
+int dlclose(void *);
+void *dlsym(void *__restrict, const char *__restrict);
 #if defined(_NETBSD_SOURCE)
-int	dladdr(const void * __restrict, Dl_info * __restrict);
-int	dlctl(void *, int, void *);
-int	dlinfo(void *, int, void *);
-void	*dlvsym(void * __restrict, const char * __restrict,
-	    const char * __restrict);
+int dladdr(const void *__restrict, Dl_info *__restrict);
+int dlctl(void *, int, void *);
+int dlinfo(void *, int, void *);
+void *dlvsym(void *__restrict, const char *__restrict, const char *__restrict);
 #endif
 __aconst char *dlerror(void);
 __END_DECLS
 
 /* Values for dlopen `mode'. */
-#define RTLD_LAZY	1
-#define RTLD_NOW	2
-#define RTLD_GLOBAL	0x100		/* Allow global searches in object */
-#define RTLD_LOCAL	0x200
-#define RTLD_NODELETE	0x01000		/* Do not remove members. */
-#define RTLD_NOLOAD	0x02000		/* Do not load if not already loaded. */
+#define RTLD_LAZY 1
+#define RTLD_NOW 2
+#define RTLD_GLOBAL 0x100 /* Allow global searches in object */
+#define RTLD_LOCAL 0x200
+#define RTLD_NODELETE 0x01000 /* Do not remove members. */
+#define RTLD_NOLOAD 0x02000   /* Do not load if not already loaded. */
 #if defined(_NETBSD_SOURCE)
-#define DL_LAZY		RTLD_LAZY	/* Compat */
+#define DL_LAZY RTLD_LAZY /* Compat */
 #endif
 
-/* 
+/*
  * Special handle arguments for dlsym().
- */   
-#define	RTLD_NEXT	((void *) -1)	/* Search subsequent objects. */
-#define	RTLD_DEFAULT	((void *) -2)	/* Use default search algorithm. */
-#define	RTLD_SELF	((void *) -3)	/* Search the caller itself. */
+ */
+#define RTLD_NEXT ((void *)-1)    /* Search subsequent objects. */
+#define RTLD_DEFAULT ((void *)-2) /* Use default search algorithm. */
+#define RTLD_SELF ((void *)-3)    /* Search the caller itself. */
 
 /*
  * dlctl() commands
  */
 #if defined(_NETBSD_SOURCE)
-#define DL_GETERRNO	1
-#define DL_GETSYMBOL	2
+#define DL_GETERRNO 1
+#define DL_GETSYMBOL 2
 #if 0
-#define DL_SETSRCHPATH	x
-#define DL_GETLIST	x
-#define DL_GETREFCNT	x
-#define DL_GETLOADADDR	x
+#define DL_SETSRCHPATH x
+#define DL_GETLIST x
+#define DL_GETREFCNT x
+#define DL_GETLOADADDR x
 #endif /* 0 */
 #endif /* defined(_NETBSD_SOURCE) */
 
@@ -101,16 +100,16 @@ __END_DECLS
  * From Solaris: http://docs.sun.com/app/docs/doc/816-5168/dlinfo-3c?a=view
  */
 #if defined(_NETBSD_SOURCE)
-#define RTLD_DI_LINKMAP		3
+#define RTLD_DI_LINKMAP 3
 #if 0
-#define RTLD_DI_ARGSINFO	1
-#define RTLD_DI_CONFIGADDR	2
-#define RTLD_DI_LMID		4
-#define RTLD_DI_SERINFO		5
-#define RTLD_DI_SERINFOSIZE	6
-#define RTLD_DI_ORIGIN		7
-#define RTLD_DI_GETSIGNAL	8
-#define RTLD_DI_SETSIGNAL	9
+#define RTLD_DI_ARGSINFO 1
+#define RTLD_DI_CONFIGADDR 2
+#define RTLD_DI_LMID 4
+#define RTLD_DI_SERINFO 5
+#define RTLD_DI_SERINFOSIZE 6
+#define RTLD_DI_ORIGIN 7
+#define RTLD_DI_GETSIGNAL 8
+#define RTLD_DI_SETSIGNAL 9
 #endif
 #endif /* _NETBSD_SOURCE */
 

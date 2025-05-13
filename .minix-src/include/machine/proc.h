@@ -44,23 +44,23 @@ struct pmap;
 struct vm_page;
 
 struct mdlwp {
-	struct	trapframe *md_regs;	/* registers on current frame */
-	int	md_flags;		/* machine-dependent flags */
-	volatile int md_astpending;	/* AST pending for this process */
-	struct pmap *md_gc_pmap;	/* pmap being garbage collected */
-	struct vm_page *md_gc_ptp;	/* pages from pmap g/c */
+  struct trapframe *md_regs;  /* registers on current frame */
+  int md_flags;               /* machine-dependent flags */
+  volatile int md_astpending; /* AST pending for this process */
+  struct pmap *md_gc_pmap;    /* pmap being garbage collected */
+  struct vm_page *md_gc_ptp;  /* pages from pmap g/c */
 };
 
 /* md_flags */
-#define	MDL_IOPL	0x0002	/* XEN: i/o privilege */
+#define MDL_IOPL 0x0002 /* XEN: i/o privilege */
 
 struct mdproc {
-	int	md_flags;
-	void	(*md_syscall)(struct trapframe *);
-					/* Syscall handling function */
+  int md_flags;
+  void (*md_syscall)(struct trapframe *);
+  /* Syscall handling function */
 };
 
 /* md_flags */
-#define MDP_USEDMTRR	0x0002	/* has set volatile MTRRs */
+#define MDP_USEDMTRR 0x0002 /* has set volatile MTRRs */
 
 #endif /* _I386_PROC_H_ */

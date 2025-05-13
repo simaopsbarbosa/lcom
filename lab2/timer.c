@@ -5,8 +5,8 @@
 
 #include "i8254.h"
 
-int hook_id = 0;
-uint32_t count_timer = 0;
+int timer_hook_id = 0;
+uint32_t counter = 0;
 
 int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
 
@@ -19,26 +19,26 @@ int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
   uint32_t newFreq = TIMER_FREQ / freq;
   uint8_t lsb, msb;
 
-  util_get_LSB (newFreq, &lsb);
-  util_get_MSB (newFreq, &msb);
+  util_get_LSB(newFreq, &lsb);
+  util_get_MSB(newFreq, &msb);
 
   uint8_t selected_timer;
   switch (timer) {
-    case 0:
-      st |= TIMER_SEL0;
-      selected_timer = TIMER_0;
-      break;
-    case 1:
-      st |= TIMER_SEL1;
-      selected_timer = TIMER_1;
-      break;
-    case 2:
-      st |= TIMER_SEL2;
-      selected_timer = TIMER_2;
-      break;
-    default:
-      return 1;
-      break;
+  case 0:
+    st |= TIMER_SEL0;
+    selected_timer = TIMER_0;
+    break;
+  case 1:
+    st |= TIMER_SEL1;
+    selected_timer = TIMER_1;
+    break;
+  case 2:
+    st |= TIMER_SEL2;
+    selected_timer = TIMER_2;
+    break;
+  default:
+    return 1;
+    break;
   }
 
   // send control word to timer control register
@@ -52,19 +52,22 @@ int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
 }
 
 int(timer_subscribe_int)(uint8_t *bit_no) {
-  *bit_no = BIT(hook_id); // "timer_subscribe_int() must return, via its input argument, the value that it has passed to the kernel in the third argument of sys_irqsetpolicy()."
-  // The policy you should specify in sys_irqsetpolicy() is IRQ_REENABLE, so that the generic interrupt handler will acknowledge the interrupt
-  sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &hook_id);
+  *bit_no = BIT(timer_hook_id); // "timer_subscribe_int() must return, via its input argument, the
+                                // value that it has passed to the kernel in the third argument of
+                                // sys_irqsetpolicy()."
+  // The policy you should specify in sys_irqsetpolicy() is IRQ_REENABLE, so that the generic
+  // interrupt handler will acknowledge the interrupt
+  sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &timer_hook_id);
   return 0;
 }
 
 int(timer_unsubscribe_int)() {
-  sys_irqrmpolicy(&hook_id);
+  sys_irqrmpolicy(&timer_hook_id);
   return 0;
 }
 
 void(timer_int_handler)() {
-  count_timer++;
+  counter++;
 }
 
 int(timer_get_conf)(uint8_t timer, uint8_t *st) {
@@ -87,58 +90,55 @@ int(timer_get_conf)(uint8_t timer, uint8_t *st) {
 
 int(timer_display_conf)(uint8_t timer, uint8_t st, enum timer_status_field field) {
 
-  union timer_status_field_val configuration;
+  union timer_status_field_val conf;
 
   if (field == tsf_all) {
-    configuration.byte = st;
-  }
-  else if (field == tsf_initial) {
+    conf.byte = st;
+  } else if (field == tsf_initial) {
 
     // extract the initial count mode
     // see more here (https://pages.up.pt/~up722898/aulas/lcom2425/lab2/lab2_03.html#sect3.2)
-    st = (st >> 4) & 0x03; 
+    st = (st >> 4) & 0x03;
 
     switch (st) {
-      case 1:
-        // 01 is LSB
-        configuration.in_mode = LSB_only;
-        break;
-      case 2:
-        // 10 is MSB
-        configuration.in_mode = MSB_only;
-        break;
-      case 3:
-        // 11 is LSB followed by MSB
-        configuration.in_mode = MSB_after_LSB;
-        break;
-      default:
-        configuration.in_mode = INVAL_val;
-        break;
+    case 1:
+      // 01 is LSB
+      conf.in_mode = LSB_only;
+      break;
+    case 2:
+      // 10 is MSB
+      conf.in_mode = MSB_only;
+      break;
+    case 3:
+      // 11 is LSB followed by MSB
+      conf.in_mode = MSB_after_LSB;
+      break;
+    default:
+      conf.in_mode = INVAL_val;
+      break;
     }
-  }
-  else if (field == tsf_mode) {
+  } else if (field == tsf_mode) {
 
     // extract the operating mode
     // see more here (https://pages.up.pt/~up722898/aulas/lcom2425/lab2/lab2_03.html#sect3.2)
     st = (st >> 1) & 0x07; // 0x07 is 00000111 00000
 
     switch (st) {
-      case 6: // special "compatibility" values
-        configuration.count_mode = 2;
-        break;
-      case 7: // special "compatibility" values
-        configuration.count_mode = 3;
-        break;
-      default:
-        configuration.count_mode = st;
-        break;
+    case 6: // special "compatibility" values
+      conf.count_mode = 2;
+      break;
+    case 7: // special "compatibility" values
+      conf.count_mode = 3;
+      break;
+    default:
+      conf.count_mode = st;
+      break;
     }
-  }
-  else if (field == tsf_base) {
-    configuration.bcd = st & 0x01; // gets LSB from control word (counting base)
+  } else if (field == tsf_base) {
+    conf.bcd = st & 0x01; // gets LSB from control word (counting base)
   }
 
-  timer_print_configig(timer, field, configuration);
+  timer_print_config(timer, field, conf);
 
   return 0;
 }

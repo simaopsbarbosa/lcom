@@ -32,24 +32,24 @@
  */
 
 #ifndef _KVM_H_
-#define	_KVM_H_
+#define _KVM_H_
 
 /* Default version symbol. */
-#define	VRS_SYM		"_version"
-#define	VRS_KEY		"VERSION"
+#define VRS_SYM "_version"
+#define VRS_KEY "VERSION"
 
 /*
  * Flag for kvm_open*() to disable opening of kernel files - used
  * by programs that use only sysctl() function to access kernel
  * information.
  */
-#define KVM_NO_FILES	((int)0x80000000)
+#define KVM_NO_FILES ((int)0x80000000)
 
 #include <nlist.h>
-#include <sys/cdefs.h>
-#include <sys/types.h>
 #include <stdbool.h>
 #include <stdio.h>
+#include <sys/cdefs.h>
+#include <sys/types.h>
 
 __BEGIN_DECLS
 
@@ -57,31 +57,27 @@ typedef struct __kvm kvm_t;
 
 struct kinfo_proc;
 struct kinfo_proc2;
-int	  kvm_close(kvm_t *);
-int	  kvm_dump_inval(kvm_t *);
-int	  kvm_dump_mkheader(kvm_t *, off_t);
-int	  kvm_dump_header(kvm_t *, bool (*)(void *, const void *, size_t),
-			  void *, int);
-int	  kvm_dump_wrtheader(kvm_t *, FILE *, int);
-char	**kvm_getargv(kvm_t *, const struct kinfo_proc *, int);
-char	**kvm_getargv2(kvm_t *, const struct kinfo_proc2 *, int);
-char	**kvm_getenvv(kvm_t *, const struct kinfo_proc *, int);
-char	**kvm_getenvv2(kvm_t *, const struct kinfo_proc2 *, int);
-char	 *kvm_geterr(kvm_t *);
-int	  kvm_getloadavg(kvm_t *, double [], int);
-char	 *kvm_getfiles(kvm_t *, int, int, int *);
-struct kinfo_lwp *
-	  kvm_getlwps(kvm_t *, int, u_long, size_t, int *);
-struct kinfo_proc2 *
-	  kvm_getproc2(kvm_t *, int, int, size_t, int *);
-struct kinfo_proc *
-	  kvm_getprocs(kvm_t *, int, int, int *);
-int	  kvm_nlist(kvm_t *, struct nlist *);
-kvm_t	 *kvm_open
-	    (const char *, const char *, const char *, int, const char *);
-kvm_t	 *kvm_openfiles(const char *, const char *, const char *, int, char *);
-ssize_t	  kvm_read(kvm_t *, u_long, void *, size_t);
-ssize_t	  kvm_write(kvm_t *, u_long, const void *, size_t);
+int kvm_close(kvm_t *);
+int kvm_dump_inval(kvm_t *);
+int kvm_dump_mkheader(kvm_t *, off_t);
+int kvm_dump_header(kvm_t *, bool (*)(void *, const void *, size_t), void *,
+                    int);
+int kvm_dump_wrtheader(kvm_t *, FILE *, int);
+char **kvm_getargv(kvm_t *, const struct kinfo_proc *, int);
+char **kvm_getargv2(kvm_t *, const struct kinfo_proc2 *, int);
+char **kvm_getenvv(kvm_t *, const struct kinfo_proc *, int);
+char **kvm_getenvv2(kvm_t *, const struct kinfo_proc2 *, int);
+char *kvm_geterr(kvm_t *);
+int kvm_getloadavg(kvm_t *, double[], int);
+char *kvm_getfiles(kvm_t *, int, int, int *);
+struct kinfo_lwp *kvm_getlwps(kvm_t *, int, u_long, size_t, int *);
+struct kinfo_proc2 *kvm_getproc2(kvm_t *, int, int, size_t, int *);
+struct kinfo_proc *kvm_getprocs(kvm_t *, int, int, int *);
+int kvm_nlist(kvm_t *, struct nlist *);
+kvm_t *kvm_open(const char *, const char *, const char *, int, const char *);
+kvm_t *kvm_openfiles(const char *, const char *, const char *, int, char *);
+ssize_t kvm_read(kvm_t *, u_long, void *, size_t);
+ssize_t kvm_write(kvm_t *, u_long, const void *, size_t);
 const char *kvm_getkernelname(kvm_t *);
 
 __END_DECLS

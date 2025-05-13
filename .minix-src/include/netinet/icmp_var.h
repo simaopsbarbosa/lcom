@@ -43,52 +43,53 @@
  * ICMP stastistics.
  * Each counter is an unsigned 64-bit value.
  */
-#define	ICMP_STAT_ERROR		0	/* # of calls to icmp_error */
-#define	ICMP_STAT_OLDSHORT	1	/* no error (old ip too short) */
-#define	ICMP_STAT_OLDICMP	2	/* no error (old was icmp) */
-#define	ICMP_STAT_BADCODE	3	/* icmp_code out of range */
-#define	ICMP_STAT_TOOSHORT	4	/* packet < ICMP_MINLEN */
-#define	ICMP_STAT_CHECKSUM	5	/* bad checksum */
-#define	ICMP_STAT_BADLEN	6	/* calculated bound mismatch */
-#define	ICMP_STAT_REFLECT	7	/* number of responses */
-#define	ICMP_STAT_PMTUCHG	8	/* path MTU changes */
-#define	ICMP_STAT_BMCASTECHO	9	/* b/mcast echo requests dropped */
-#define	ICMP_STAT_BMCASTTSTAMP	10	/* b/mcast tstamp requests dropped */
-#define	ICMP_STAT_LAST		16	/* Allow for 5 spare ones */
-#define	ICMP_STAT_OUTHIST	ICMP_STAT_LAST
-#define	ICMP_STAT_INHIST	(ICMP_STAT_LAST + ICMP_NTYPES)
-#define	ICMP_NSTATS		(ICMP_STAT_LAST + 2 * ICMP_NTYPES)
+#define ICMP_STAT_ERROR 0         /* # of calls to icmp_error */
+#define ICMP_STAT_OLDSHORT 1      /* no error (old ip too short) */
+#define ICMP_STAT_OLDICMP 2       /* no error (old was icmp) */
+#define ICMP_STAT_BADCODE 3       /* icmp_code out of range */
+#define ICMP_STAT_TOOSHORT 4      /* packet < ICMP_MINLEN */
+#define ICMP_STAT_CHECKSUM 5      /* bad checksum */
+#define ICMP_STAT_BADLEN 6        /* calculated bound mismatch */
+#define ICMP_STAT_REFLECT 7       /* number of responses */
+#define ICMP_STAT_PMTUCHG 8       /* path MTU changes */
+#define ICMP_STAT_BMCASTECHO 9    /* b/mcast echo requests dropped */
+#define ICMP_STAT_BMCASTTSTAMP 10 /* b/mcast tstamp requests dropped */
+#define ICMP_STAT_LAST 16         /* Allow for 5 spare ones */
+#define ICMP_STAT_OUTHIST ICMP_STAT_LAST
+#define ICMP_STAT_INHIST (ICMP_STAT_LAST + ICMP_NTYPES)
+#define ICMP_NSTATS (ICMP_STAT_LAST + 2 * ICMP_NTYPES)
 
 /*
  * Names for ICMP sysctl objects
  */
-#define	ICMPCTL_MASKREPL	1	/* allow replies to netmask requests */
-#if 0	/*obsoleted*/
-#define ICMPCTL_ERRRATELIMIT	2	/* error rate limit */
+#define ICMPCTL_MASKREPL 1     /* allow replies to netmask requests */
+#if 0                          /*obsoleted*/
+#define ICMPCTL_ERRRATELIMIT 2 /* error rate limit */
 #endif
-#define ICMPCTL_RETURNDATABYTES	3	/* # of bytes to include in errors */
-#define ICMPCTL_ERRPPSLIMIT	4	/* ICMP error pps limitation */
-#define ICMPCTL_REDIRACCEPT	5	/* Accept redirects from routers */
-#define ICMPCTL_REDIRTIMEOUT	6	/* Remove routes added via redirects */
-#define	ICMPCTL_STATS		7	/* ICMP statistics */
-#define ICMPCTL_BMCASTECHO	8	/* allow broad/mult-cast echo */
-#define ICMPCTL_MAXID		9
+#define ICMPCTL_RETURNDATABYTES 3 /* # of bytes to include in errors */
+#define ICMPCTL_ERRPPSLIMIT 4     /* ICMP error pps limitation */
+#define ICMPCTL_REDIRACCEPT 5     /* Accept redirects from routers */
+#define ICMPCTL_REDIRTIMEOUT 6    /* Remove routes added via redirects */
+#define ICMPCTL_STATS 7           /* ICMP statistics */
+#define ICMPCTL_BMCASTECHO 8      /* allow broad/mult-cast echo */
+#define ICMPCTL_MAXID 9
 
-#define ICMPCTL_NAMES { \
-	{ 0, 0 }, \
-	{ "maskrepl", CTLTYPE_INT }, \
-	{ 0, 0 }, \
-	{ "returndatabytes", CTLTYPE_INT }, \
-	{ "errppslimit", CTLTYPE_INT }, \
-	{ "rediraccept", CTLTYPE_INT }, \
-	{ "redirtimeout", CTLTYPE_INT }, \
-	{ "stats", CTLTYPE_STRUCT }, \
-	{ "bmcastecho", CTLTYPE_INT }, \
-}
+#define ICMPCTL_NAMES                                                          \
+  {                                                                            \
+      {0, 0},                                                                  \
+      {"maskrepl", CTLTYPE_INT},                                               \
+      {0, 0},                                                                  \
+      {"returndatabytes", CTLTYPE_INT},                                        \
+      {"errppslimit", CTLTYPE_INT},                                            \
+      {"rediraccept", CTLTYPE_INT},                                            \
+      {"redirtimeout", CTLTYPE_INT},                                           \
+      {"stats", CTLTYPE_STRUCT},                                               \
+      {"bmcastecho", CTLTYPE_INT},                                             \
+  }
 
 #ifdef _KERNEL
 
-void	icmp_statinc(u_int stat);
+void icmp_statinc(u_int stat);
 
 #endif /* _KERNEL_ */
 

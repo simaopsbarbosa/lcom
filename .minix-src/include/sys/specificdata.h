@@ -30,7 +30,7 @@
  */
 
 #ifndef _SYS_SPECIFICDATA_H_
-#define	_SYS_SPECIFICDATA_H_
+#define _SYS_SPECIFICDATA_H_
 
 #include <sys/mutex.h>
 
@@ -40,30 +40,29 @@ typedef struct specificdata_domain *specificdata_domain_t;
 typedef struct specificdata_container *specificdata_container_t;
 
 typedef struct {
-	specificdata_container_t specdataref_container;
-	kmutex_t specdataref_lock;
+  specificdata_container_t specdataref_container;
+  kmutex_t specdataref_lock;
 } specificdata_reference;
 
-specificdata_domain_t	specificdata_domain_create(void);
-void			specificdata_domain_delete(specificdata_domain_t);
+specificdata_domain_t specificdata_domain_create(void);
+void specificdata_domain_delete(specificdata_domain_t);
 
-int	specificdata_key_create(specificdata_domain_t,
-				specificdata_key_t *, specificdata_dtor_t);
-void	specificdata_key_delete(specificdata_domain_t, specificdata_key_t);
+int specificdata_key_create(specificdata_domain_t, specificdata_key_t *,
+                            specificdata_dtor_t);
+void specificdata_key_delete(specificdata_domain_t, specificdata_key_t);
 
-int	specificdata_init(specificdata_domain_t, specificdata_reference *);
-void	specificdata_fini(specificdata_domain_t, specificdata_reference *);
+int specificdata_init(specificdata_domain_t, specificdata_reference *);
+void specificdata_fini(specificdata_domain_t, specificdata_reference *);
 
-void *	specificdata_getspecific(specificdata_domain_t,
-				 specificdata_reference *, specificdata_key_t);
-void *	specificdata_getspecific_unlocked(specificdata_domain_t,
-					  specificdata_reference *,
-					  specificdata_key_t);
-void	specificdata_setspecific(specificdata_domain_t,
-				 specificdata_reference *, specificdata_key_t,
-				 void *);
-int	specificdata_setspecific_nowait(specificdata_domain_t,
-					specificdata_reference *,
-					specificdata_key_t, void *);
+void *specificdata_getspecific(specificdata_domain_t, specificdata_reference *,
+                               specificdata_key_t);
+void *specificdata_getspecific_unlocked(specificdata_domain_t,
+                                        specificdata_reference *,
+                                        specificdata_key_t);
+void specificdata_setspecific(specificdata_domain_t, specificdata_reference *,
+                              specificdata_key_t, void *);
+int specificdata_setspecific_nowait(specificdata_domain_t,
+                                    specificdata_reference *,
+                                    specificdata_key_t, void *);
 
 #endif /* _SYS_SPECIFICDATA_H_ */

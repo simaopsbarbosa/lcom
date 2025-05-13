@@ -14,8 +14,8 @@
 #ifndef _UNWIND_H
 #define _UNWIND_H
 
-#include <stdint.h>
 #include <stddef.h>
+#include <stdint.h>
 
 typedef enum {
   _URC_NO_REASON = 0,

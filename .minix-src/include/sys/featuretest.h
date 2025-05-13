@@ -1,4 +1,5 @@
-/*	$NetBSD: featuretest.h,v 1.10 2013/04/26 18:29:06 christos Exp $	*/
+/*	$NetBSD: featuretest.h,v 1.10 2013/04/26 18:29:06 christos Exp $
+ */
 
 /*
  * Written by Klaus Klein <kleink@NetBSD.org>, February 2, 1998.
@@ -62,10 +63,10 @@
  */
 
 #if defined(_POSIX_SOURCE) && !defined(_POSIX_C_SOURCE)
-#define _POSIX_C_SOURCE	1L
+#define _POSIX_C_SOURCE 1L
 #endif
 
-#if !defined(_ANSI_SOURCE) && !defined(_POSIX_C_SOURCE) && \
+#if !defined(_ANSI_SOURCE) && !defined(_POSIX_C_SOURCE) &&                     \
     !defined(_XOPEN_SOURCE) && !defined(_NETBSD_SOURCE)
 #define _NETBSD_SOURCE 1
 #endif
@@ -78,7 +79,7 @@
 
 /* Never define _REENTRANT on Minix */
 #if !defined(__minix)
-#if ((_POSIX_C_SOURCE - 0) >= 199506L || (_XOPEN_SOURCE - 0) >= 500) && \
+#if ((_POSIX_C_SOURCE - 0) >= 199506L || (_XOPEN_SOURCE - 0) >= 500) &&        \
     !defined(_REENTRANT)
 #define _REENTRANT
 #endif /* !defined(__minix) */

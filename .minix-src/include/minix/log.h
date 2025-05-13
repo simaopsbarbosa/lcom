@@ -20,13 +20,7 @@
 #define LEVEL_DEBUG 3
 #define LEVEL_TRACE 4
 
-static const char *level_string[5] = {
-	"none",
-	"warn",
-	"info",
-	"debug",
-	"trace"
-};
+static const char *level_string[5] = {"none", "warn", "info", "debug", "trace"};
 
 /*
  * struct to be initialized by the user of the logging system.
@@ -43,75 +37,60 @@ static const char *level_string[5] = {
  * requested log level is debug or trace the method , file and line number will
  * be printed to the steam.
  */
-struct log
-{
-	const char *name;
-	int log_level;
+struct log {
+  const char *name;
+  int log_level;
 
-	/* the logging function itself */
-	void (*log_func) (struct log * driver,
-	    int level,
-	    const char *file,
-	    const char *function, int line, const char *fmt, ...);
-
+  /* the logging function itself */
+  void (*log_func)(struct log *driver, int level, const char *file,
+                   const char *function, int line, const char *fmt, ...);
 };
 
-#define __log(driver,log_level, fmt, args...) \
-		((driver)->log_func(driver,log_level, \
-				__FILE__, __FUNCTION__, __LINE__,\
-				fmt, ## args))
+#define __log(driver, log_level, fmt, args...)                                 \
+  ((driver)->log_func(driver, log_level, __FILE__, __FUNCTION__, __LINE__,     \
+                      fmt, ##args))
 
 /* Log a warning */
-#define log_warn(driver, fmt, args...) \
-		__log(driver, LEVEL_WARN, fmt, ## args)
+#define log_warn(driver, fmt, args...) __log(driver, LEVEL_WARN, fmt, ##args)
 
 /* Log an information message  */
-#define log_info(driver, fmt, args...) \
-		__log(driver, LEVEL_INFO, fmt, ## args)
+#define log_info(driver, fmt, args...) __log(driver, LEVEL_INFO, fmt, ##args)
 
 /* log debugging output  */
-#define log_debug(driver, fmt, args...) \
-		__log(driver, LEVEL_DEBUG, fmt, ## args)
+#define log_debug(driver, fmt, args...) __log(driver, LEVEL_DEBUG, fmt, ##args)
 
 /* log trace output  */
-#define log_trace(driver, fmt, args...) \
-		__log(driver, LEVEL_TRACE, fmt, ## args)
+#define log_trace(driver, fmt, args...) __log(driver, LEVEL_TRACE, fmt, ##args)
 
 #endif /* __LOG_H__ */
 
-static void
-default_log(struct log *driver,
-    int level,
-    const char *file, const char *function, int line, const char *fmt, ...)
-{
-	va_list args;
+static void default_log(struct log *driver, int level, const char *file,
+                        const char *function, int line, const char *fmt, ...) {
+  va_list args;
 
-	if (level > driver->log_level) {
-		return;
-	}
-	/* If the wanted level is debug also display line/method information */
-	if (driver->log_level >= LEVEL_DEBUG) {
-		printf("%s(%s):%s+%d(%s):", driver->name,
-		    level_string[level], file, line, function);
-	} else {
-		printf("%s(%s)", driver->name, level_string[level]);
-	}
+  if (level > driver->log_level) {
+    return;
+  }
+  /* If the wanted level is debug also display line/method information */
+  if (driver->log_level >= LEVEL_DEBUG) {
+    printf("%s(%s):%s+%d(%s):", driver->name, level_string[level], file, line,
+           function);
+  } else {
+    printf("%s(%s)", driver->name, level_string[level]);
+  }
 
-	va_start(args, fmt);
-	vprintf(fmt, args);
-	va_end(args);
+  va_start(args, fmt);
+  vprintf(fmt, args);
+  va_end(args);
 }
 
 #ifdef hacks
-static void
-hexdump(unsigned char *d, unsigned int size)
-{
-	int s;
-	for (s = 0; s < size; s += 4) {
-		fprintf(stdout, "0x%04x 0x%02X%02X%02X%02X %c%c%c%c\n", s,
-		    (unsigned int) d[s], (unsigned int) d[s + 1],
-		    (unsigned int) d[s + 2], (unsigned int) d[s + 3], d[s],
-		    d[s + 1], d[s + 2], d[s + 3]);
-	}
+static void hexdump(unsigned char *d, unsigned int size) {
+  int s;
+  for (s = 0; s < size; s += 4) {
+    fprintf(stdout, "0x%04x 0x%02X%02X%02X%02X %c%c%c%c\n", s,
+            (unsigned int)d[s], (unsigned int)d[s + 1], (unsigned int)d[s + 2],
+            (unsigned int)d[s + 3], d[s], d[s + 1], d[s + 2], d[s + 3]);
+  }
 }
 #endif

@@ -38,38 +38,37 @@
 #include "opt_inet.h"
 #endif
 
-struct	tcp_debug {
-	n_time	td_time;
-	short	td_act;
-	short	td_ostate;
-	void *	td_tcb;
-	int	td_family;
-	struct	tcpiphdr td_ti;
-	struct {
+struct tcp_debug {
+  n_time td_time;
+  short td_act;
+  short td_ostate;
+  void *td_tcb;
+  int td_family;
+  struct tcpiphdr td_ti;
+  struct {
 #ifdef INET6
-		struct ip6_hdr ip6;
+    struct ip6_hdr ip6;
 #else
-		u_char ip6_dummy[40];	/* just to keep struct align/size */
+    u_char ip6_dummy[40]; /* just to keep struct align/size */
 #endif
-		struct tcphdr th;
-	} td_ti6;
-	short	td_req;
-	struct	tcpcb td_cb;
+    struct tcphdr th;
+  } td_ti6;
+  short td_req;
+  struct tcpcb td_cb;
 };
 
-#define	TA_INPUT 	0
-#define	TA_OUTPUT	1
-#define	TA_USER		2
-#define	TA_RESPOND	3
-#define	TA_DROP		4
+#define TA_INPUT 0
+#define TA_OUTPUT 1
+#define TA_USER 2
+#define TA_RESPOND 3
+#define TA_DROP 4
 
 #ifdef TANAMES
-const char	*tanames[] =
-    { "input", "output", "user", "respond", "drop" };
+const char *tanames[] = {"input", "output", "user", "respond", "drop"};
 #endif
 
 #ifndef TCP_NDEBUG
-#define	TCP_NDEBUG 100
+#define TCP_NDEBUG 100
 #endif
 
 #endif /* !_NETINET_TCP_DEBUG_H_ */

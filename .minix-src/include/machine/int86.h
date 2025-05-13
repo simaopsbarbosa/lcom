@@ -3,7 +3,7 @@
 
 #if defined(__i386__)
 
-#  include <sys/types.h>
+#include <sys/types.h>
 
 /* registers used in an PC real mode call for BIOS services */
 typedef struct reg86 {

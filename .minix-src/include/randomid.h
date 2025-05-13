@@ -77,7 +77,7 @@ extern uint32_t randomid(randomid_t);
 extern randomid_t randomid_new(int, long);
 extern void randomid_delete(randomid_t);
 
-#define RANDOMID_TIMEO_MIN	((long)60)
-#define RANDOMID_TIMEO_DEFAULT	((long)180)
+#define RANDOMID_TIMEO_MIN ((long)60)
+#define RANDOMID_TIMEO_DEFAULT ((long)180)
 
 #endif /*_RANDOMID_H_*/

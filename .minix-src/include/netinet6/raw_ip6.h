@@ -36,26 +36,27 @@
 /*
  * ICMPv6 stat is counted separately.  see netinet/icmp6.h
  */
-#define	RIP6_STAT_IPACKETS	0	/* total input packets */
-#define	RIP6_STAT_ISUM		1	/* input checksum computations */
-#define	RIP6_STAT_BADSUM	2	/* of above, checksum error */
-#define	RIP6_STAT_NOSOCK	3	/* no matching socket */
-#define	RIP6_STAT_NOSOCKMCAST	4	/* of above, arrived as multicast */
-#define	RIP6_STAT_FULLSOCK	5	/* not delivered, input socket full */
-#define	RIP6_STAT_OPACKETS	6	/* total output packets */
+#define RIP6_STAT_IPACKETS 0    /* total input packets */
+#define RIP6_STAT_ISUM 1        /* input checksum computations */
+#define RIP6_STAT_BADSUM 2      /* of above, checksum error */
+#define RIP6_STAT_NOSOCK 3      /* no matching socket */
+#define RIP6_STAT_NOSOCKMCAST 4 /* of above, arrived as multicast */
+#define RIP6_STAT_FULLSOCK 5    /* not delivered, input socket full */
+#define RIP6_STAT_OPACKETS 6    /* total output packets */
 
-#define	RIP6_NSTATS		7
+#define RIP6_NSTATS 7
 
 /*
  * Names for Raw IPv6 sysctl objects
  */
-#define RAW6CTL_STATS	1
-#define RAW6CTL_MAXID	2
+#define RAW6CTL_STATS 1
+#define RAW6CTL_MAXID 2
 
-#define RAW6CTL_NAMES { \
-	{ 0, 0 }, \
-	{ "stats", CTLTYPE_STRUCT }, \
-}
+#define RAW6CTL_NAMES                                                          \
+  {                                                                            \
+      {0, 0},                                                                  \
+      {"stats", CTLTYPE_STRUCT},                                               \
+  }
 
 #ifdef _KERNEL
 extern struct rip6stat rip6stat;

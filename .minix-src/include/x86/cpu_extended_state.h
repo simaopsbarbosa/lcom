@@ -1,4 +1,5 @@
-/*	$NetBSD: cpu_extended_state.h,v 1.9 2014/02/25 22:16:52 dsl Exp $	*/
+/*	$NetBSD: cpu_extended_state.h,v 1.9 2014/02/25 22:16:52 dsl Exp $
+ */
 
 #ifndef _X86_CPU_EXTENDED_STATE_H_
 #define _X86_CPU_EXTENDED_STATE_H_
@@ -17,8 +18,8 @@
  * do not need extra alignment.
  *
  * The slightly different layout saved by the i387 fsave in also defined.
- * This is only normally written by pre Pentium II type cpus that don't 
- * support the fxsave instruction.  
+ * This is only normally written by pre Pentium II type cpus that don't
+ * support the fxsave instruction.
  *
  * Associated save instructions:
  * FNSAVE:  Saves x87 state in 108 bytes (original i387 layout).
@@ -49,33 +50,33 @@
  * worth avoiding the 'packed' attribute.
  */
 union fp_addr {
-	uint64_t fa_64;	/* Linear address for 64bit systems */
-	struct {
-		uint32_t fa_off;	/* linear address for 32 bit */
-		uint16_t fa_seg;	/* code/data (etc) segment */
-		uint16_t fa_opcode;	/* last opcode (sometimes) */
-	} fa_32;
+  uint64_t fa_64; /* Linear address for 64bit systems */
+  struct {
+    uint32_t fa_off;    /* linear address for 32 bit */
+    uint16_t fa_seg;    /* code/data (etc) segment */
+    uint16_t fa_opcode; /* last opcode (sometimes) */
+  } fa_32;
 } __packed __aligned(4);
 
 /* The x87 registers are 80 bits */
 struct fpacc87 {
-	uint64_t	f87_mantissa;	/* mantissa */
-	uint16_t	f87_exp_sign;	/* exponent and sign */
+  uint64_t f87_mantissa; /* mantissa */
+  uint16_t f87_exp_sign; /* exponent and sign */
 } __packed __aligned(2);
 
 /* The x87 registers padded out to 16 bytes for fxsave */
 struct fpaccfx {
-	struct fpacc87 r __aligned(16);
+  struct fpacc87 r __aligned(16);
 };
 
 /* The SSE/SSE2 registers are 128 bits */
 struct xmmreg {
-	uint8_t xmm_bytes[16];
+  uint8_t xmm_bytes[16];
 };
 
 /* The AVX registers are 256 bits, but the low bits are the xmmregs */
 struct ymmreg {
-	uint8_t ymm_bytes[16];
+  uint8_t ymm_bytes[16];
 };
 
 /*
@@ -88,38 +89,38 @@ struct ymmreg {
  * The fxsave 'Abridged tag word' in inverted.
  */
 struct save87 {
-	uint16_t	s87_cw __aligned(4);	/* control word (16bits) */
-	uint16_t	s87_sw __aligned(4);	/* status word (16bits) */
-	uint16_t	s87_tw __aligned(4);	/* tag word (16bits) */
-	union fp_addr	s87_ip;		/* floating point instruction pointer */
-#define s87_opcode s87_ip.fa_32.fa_opcode	/* opcode last executed (11bits) */
-	union fp_addr	s87_dp;		/* floating operand offset */
-	struct fpacc87	s87_ac[8];	/* accumulator contents, 0-7 */
+  uint16_t s87_cw __aligned(4); /* control word (16bits) */
+  uint16_t s87_sw __aligned(4); /* status word (16bits) */
+  uint16_t s87_tw __aligned(4); /* tag word (16bits) */
+  union fp_addr s87_ip;         /* floating point instruction pointer */
+#define s87_opcode s87_ip.fa_32.fa_opcode /* opcode last executed (11bits) */
+  union fp_addr s87_dp;                   /* floating operand offset */
+  struct fpacc87 s87_ac[8];               /* accumulator contents, 0-7 */
 };
-__CTASSERT_NOLINT(sizeof (struct save87) == 108);
+__CTASSERT_NOLINT(sizeof(struct save87) == 108);
 
 /* FPU/MMX/SSE/SSE2 context */
 struct fxsave {
-/*0*/	uint16_t	fx_cw;		/* FPU Control Word */
-	uint16_t	fx_sw;		/* FPU Status Word */
-	uint8_t		fx_tw;		/* FPU Tag Word (abridged) */
-	uint16_t	fx_opcode;	/* FPU Opcode */
-	union fp_addr	fx_ip;		/* FPU Instruction Pointer */
-/*16*/	union fp_addr	fx_dp;		/* FPU Data pointer */
-	uint32_t	fx_mxcsr;	/* MXCSR Register State */
-	uint32_t	fx_mxcsr_mask;
-	struct fpaccfx	fx_87_ac[8];	/* 8 x87 registers */
-	struct xmmreg	fx_xmm[16];	/* XMM regs (8 in 32bit modes) */
-	uint8_t		fx_rsvd[48];
-	uint8_t		fx_kernel[48];	/* Not written by the hardware */
+  /*0*/ uint16_t fx_cw;       /* FPU Control Word */
+  uint16_t fx_sw;             /* FPU Status Word */
+  uint8_t fx_tw;              /* FPU Tag Word (abridged) */
+  uint16_t fx_opcode;         /* FPU Opcode */
+  union fp_addr fx_ip;        /* FPU Instruction Pointer */
+  /*16*/ union fp_addr fx_dp; /* FPU Data pointer */
+  uint32_t fx_mxcsr;          /* MXCSR Register State */
+  uint32_t fx_mxcsr_mask;
+  struct fpaccfx fx_87_ac[8]; /* 8 x87 registers */
+  struct xmmreg fx_xmm[16];   /* XMM regs (8 in 32bit modes) */
+  uint8_t fx_rsvd[48];
+  uint8_t fx_kernel[48]; /* Not written by the hardware */
 } __aligned(16);
-__CTASSERT_NOLINT(sizeof (struct fxsave) == 512);
+__CTASSERT_NOLINT(sizeof(struct fxsave) == 512);
 
 /* The end of the fsave buffer can be used by the operating system */
 struct fxsave_os {
-	uint8_t		fxo_fxsave[512 - 48];
-	/* 48 bytes available, NB copied to/from userspace */
-	uint16_t	fxo_dflt_cw;	/* Control word for signal handlers */
+  uint8_t fxo_fxsave[512 - 48];
+  /* 48 bytes available, NB copied to/from userspace */
+  uint16_t fxo_dflt_cw; /* Control word for signal handlers */
 };
 
 /*
@@ -137,20 +138,20 @@ struct fxsave_os {
  */
 
 struct xsave_header {
-	uint64_t	xsh_fxsave[64];	/* to align in the union */
-	uint64_t	xsh_xstate_bv;	/* bitmap of saved sub structures */
-	uint64_t	xsh_rsrvd[2];	/* must be zero */
-	uint64_t	xsh_reserved[5];/* best if zero */
+  uint64_t xsh_fxsave[64];  /* to align in the union */
+  uint64_t xsh_xstate_bv;   /* bitmap of saved sub structures */
+  uint64_t xsh_rsrvd[2];    /* must be zero */
+  uint64_t xsh_reserved[5]; /* best if zero */
 };
-__CTASSERT(sizeof (struct xsave_header) == 512 + 64);
+__CTASSERT(sizeof(struct xsave_header) == 512 + 64);
 
 /*
  * The ymm save area actually follows the xsave_header.
  */
 struct xsave_ymm {
-	struct ymmreg	xs_ymm[16];	/* High bits of YMM registers */
+  struct ymmreg xs_ymm[16]; /* High bits of YMM registers */
 };
-__CTASSERT(sizeof (struct xsave_ymm) == 256);
+__CTASSERT(sizeof(struct xsave_ymm) == 256);
 
 /*
  * The following union is placed at the end of the pcb.
@@ -159,11 +160,11 @@ __CTASSERT(sizeof (struct xsave_ymm) == 256);
  * NB: Some userspace stuff (eg firefox) uses it to parse ucontext.
  */
 union savefpu {
-	struct save87		sv_87;
-	struct fxsave		sv_xmm;
+  struct save87 sv_87;
+  struct fxsave sv_xmm;
 #ifdef _KERNEL
-	struct fxsave_os	sv_os;
-	struct xsave_header	sv_xsave_hdr;
+  struct fxsave_os sv_os;
+  struct xsave_header sv_xsave_hdr;
 #endif
 };
 
@@ -178,26 +179,26 @@ union savefpu {
  * (other INVOP do not clear STACK_FAULT).
  */
 /* Interrupt masks (set masks interrupt) and status bits */
-#define EN_SW_INVOP		0x0001  /* Invalid operation */
-#define EN_SW_DENORM		0x0002  /* Denormalized operand */
-#define EN_SW_ZERODIV		0x0004  /* Divide by zero */
-#define EN_SW_OVERFLOW		0x0008  /* Overflow */
-#define EN_SW_UNDERFLOW		0x0010  /* Underflow */
-#define EN_SW_PRECLOSS		0x0020  /* Loss of precision */
+#define EN_SW_INVOP 0x0001     /* Invalid operation */
+#define EN_SW_DENORM 0x0002    /* Denormalized operand */
+#define EN_SW_ZERODIV 0x0004   /* Divide by zero */
+#define EN_SW_OVERFLOW 0x0008  /* Overflow */
+#define EN_SW_UNDERFLOW 0x0010 /* Underflow */
+#define EN_SW_PRECLOSS 0x0020  /* Loss of precision */
 /* Status word bits (reserved in control word) */
-#define EN_SW_STACK_FAULT	0x0040	/* Stack under/overflow */
-#define EN_SW_ERROR_SUMMARY	0x0080	/* Unmasked error has ocurred */
+#define EN_SW_STACK_FAULT 0x0040   /* Stack under/overflow */
+#define EN_SW_ERROR_SUMMARY 0x0080 /* Unmasked error has ocurred */
 /* Control bits (badly named) */
-#define EN_SW_CTL_PREC		0x0300	/* Precision control */
-#define EN_SW_PREC_24		0x0000	/* Single precision */
-#define EN_SW_PREC_53		0x0200	/* Double precision */
-#define EN_SW_PREC_64		0x0300	/* Extended precision */
-#define EN_SW_CTL_ROUND		0x0c00	/* Rounding control */
-#define EN_SW_ROUND_EVEN	0x0000	/* Round to nearest even */
-#define EN_SW_ROUND_DOWN	0x0400	/* Round towards minus infinity */
-#define EN_SW_ROUND_UP		0x0800	/* Round towards plus infinity */
-#define EN_SW_ROUND_ZERO	0x0c00	/* Round towards zero (truncates) */
-#define EN_SW_CTL_INF		0x1000	/* Infinity control, not used  */
+#define EN_SW_CTL_PREC 0x0300   /* Precision control */
+#define EN_SW_PREC_24 0x0000    /* Single precision */
+#define EN_SW_PREC_53 0x0200    /* Double precision */
+#define EN_SW_PREC_64 0x0300    /* Extended precision */
+#define EN_SW_CTL_ROUND 0x0c00  /* Rounding control */
+#define EN_SW_ROUND_EVEN 0x0000 /* Round to nearest even */
+#define EN_SW_ROUND_DOWN 0x0400 /* Round towards minus infinity */
+#define EN_SW_ROUND_UP 0x0800   /* Round towards plus infinity */
+#define EN_SW_ROUND_ZERO 0x0c00 /* Round towards zero (truncates) */
+#define EN_SW_CTL_INF 0x1000    /* Infinity control, not used  */
 
 /*
  * The standard 0x87 control word from finit is 0x37F, giving:
@@ -224,19 +225,19 @@ union savefpu {
  * underflows).  It doesn't make a lot of sense to trap underflow without
  * trapping denormals.
  */
-#define	__INITIAL_NPXCW__	0x037f
+#define __INITIAL_NPXCW__ 0x037f
 /* Modern NetBSD uses the default control word.. */
-#define	__NetBSD_NPXCW__	__INITIAL_NPXCW__
+#define __NetBSD_NPXCW__ __INITIAL_NPXCW__
 /* NetBSD before 6.99.26 forced IEEE double precision. */
-#define	__NetBSD_COMPAT_NPXCW__	0x127f
+#define __NetBSD_COMPAT_NPXCW__ 0x127f
 /* FreeBSD leaves some exceptions unmasked as well. */
-#define	__FreeBSD_NPXCW__	0x1272
+#define __FreeBSD_NPXCW__ 0x1272
 /* iBCS2 goes a bit further and leaves the underflow exception unmasked. */
-#define	__iBCS2_NPXCW__		0x0262
+#define __iBCS2_NPXCW__ 0x0262
 /* Linux just uses the default control word. */
-#define	__Linux_NPXCW__		__INITIAL_NPXCW__
+#define __Linux_NPXCW__ __INITIAL_NPXCW__
 /* SVR4 uses the same control word as iBCS2. */
-#define	__SVR4_NPXCW__		0x0262
+#define __SVR4_NPXCW__ 0x0262
 
 /*
  * The default MXCSR value at reset is 0x1f80, IA-32 Instruction
@@ -249,7 +250,7 @@ union savefpu {
  * Bit 15 is 'flush to zero' - affects underflow.
  * Bits 16-31 must be zero.
  */
-#define	__INITIAL_MXCSR__	0x1f80
-#define	__INITIAL_MXCSR_MASK__	0xffbf
+#define __INITIAL_MXCSR__ 0x1f80
+#define __INITIAL_MXCSR_MASK__ 0xffbf
 
 #endif /* _X86_CPU_EXTENDED_STATE_H_ */

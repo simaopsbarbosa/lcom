@@ -48,13 +48,13 @@ typedef void (*atf_tc_cleanup_t)(const struct atf_tc *);
 
 /* For static initialization only. */
 struct atf_tc_pack {
-    const char *m_ident;
+  const char *m_ident;
 
-    const char *const *m_config;
+  const char *const *m_config;
 
-    atf_tc_head_t m_head;
-    atf_tc_body_t m_body;
-    atf_tc_cleanup_t m_cleanup;
+  atf_tc_head_t m_head;
+  atf_tc_body_t m_body;
+  atf_tc_cleanup_t m_cleanup;
 };
 typedef const struct atf_tc_pack atf_tc_pack_t;
 
@@ -64,16 +64,14 @@ typedef const struct atf_tc_pack atf_tc_pack_t;
 
 struct atf_tc_impl;
 struct atf_tc {
-    struct atf_tc_impl *pimpl;
+  struct atf_tc_impl *pimpl;
 };
 typedef struct atf_tc atf_tc_t;
 
 /* Constructors/destructors. */
-atf_error_t atf_tc_init(atf_tc_t *, const char *, atf_tc_head_t,
-                        atf_tc_body_t, atf_tc_cleanup_t,
-                        const char *const *);
-atf_error_t atf_tc_init_pack(atf_tc_t *, atf_tc_pack_t *,
-                             const char *const *);
+atf_error_t atf_tc_init(atf_tc_t *, const char *, atf_tc_head_t, atf_tc_body_t,
+                        atf_tc_cleanup_t, const char *const *);
+atf_error_t atf_tc_init_pack(atf_tc_t *, atf_tc_pack_t *, const char *const *);
 void atf_tc_fini(atf_tc_t *);
 
 /* Getters. */
@@ -105,16 +103,13 @@ atf_error_t atf_tc_cleanup(const atf_tc_t *);
 
 /* To be run from test case bodies only. */
 void atf_tc_fail(const char *, ...)
-    ATF_DEFS_ATTRIBUTE_FORMAT_PRINTF(1, 2)
-    ATF_DEFS_ATTRIBUTE_NORETURN;
+    ATF_DEFS_ATTRIBUTE_FORMAT_PRINTF(1, 2) ATF_DEFS_ATTRIBUTE_NORETURN;
 void atf_tc_fail_nonfatal(const char *, ...)
     ATF_DEFS_ATTRIBUTE_FORMAT_PRINTF(1, 2);
-void atf_tc_pass(void)
-    ATF_DEFS_ATTRIBUTE_NORETURN;
+void atf_tc_pass(void) ATF_DEFS_ATTRIBUTE_NORETURN;
 void atf_tc_require_prog(const char *);
 void atf_tc_skip(const char *, ...)
-    ATF_DEFS_ATTRIBUTE_FORMAT_PRINTF(1, 2)
-    ATF_DEFS_ATTRIBUTE_NORETURN;
+    ATF_DEFS_ATTRIBUTE_FORMAT_PRINTF(1, 2) ATF_DEFS_ATTRIBUTE_NORETURN;
 void atf_tc_expect_pass(void);
 void atf_tc_expect_fail(const char *, ...)
     ATF_DEFS_ATTRIBUTE_FORMAT_PRINTF(1, 2);
@@ -131,11 +126,10 @@ void atf_tc_expect_timeout(const char *, ...)
 void atf_tc_fail_check(const char *, const size_t, const char *, ...)
     ATF_DEFS_ATTRIBUTE_FORMAT_PRINTF(3, 4);
 void atf_tc_fail_requirement(const char *, const size_t, const char *, ...)
-    ATF_DEFS_ATTRIBUTE_FORMAT_PRINTF(3, 4)
-    ATF_DEFS_ATTRIBUTE_NORETURN;
-void atf_tc_check_errno(const char *, const size_t, const int,
-                        const char *, const bool);
-void atf_tc_require_errno(const char *, const size_t, const int,
-                          const char *, const bool);
+    ATF_DEFS_ATTRIBUTE_FORMAT_PRINTF(3, 4) ATF_DEFS_ATTRIBUTE_NORETURN;
+void atf_tc_check_errno(const char *, const size_t, const int, const char *,
+                        const bool);
+void atf_tc_require_errno(const char *, const size_t, const int, const char *,
+                          const bool);
 
 #endif /* ATF_C_TC_H */

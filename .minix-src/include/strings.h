@@ -35,9 +35,9 @@
 #include <machine/ansi.h>
 #include <sys/featuretest.h>
 
-#ifdef	_BSD_SIZE_T_
-typedef	_BSD_SIZE_T_	size_t;
-#undef	_BSD_SIZE_T_
+#ifdef _BSD_SIZE_T_
+typedef _BSD_SIZE_T_ size_t;
+#undef _BSD_SIZE_T_
 #endif
 
 #if defined(_NETBSD_SOURCE)
@@ -49,19 +49,19 @@ typedef	_BSD_SIZE_T_	size_t;
 #include <machine/int_types.h>
 
 __BEGIN_DECLS
-int	 bcmp(const void *, const void *, size_t);
-void	 bcopy(const void *, void *, size_t);
-void	 bzero(void *, size_t);
-int	 ffs(int);
-char	*index(const char *, int);
-unsigned int	popcount(unsigned int) __constfunc;
-unsigned int	popcountl(unsigned long) __constfunc;
-unsigned int	popcountll(unsigned long long) __constfunc;
-unsigned int	popcount32(__uint32_t) __constfunc;
-unsigned int	popcount64(__uint64_t) __constfunc;
-char	*rindex(const char *, int);
-int	 strcasecmp(const char *, const char *);
-int	 strncasecmp(const char *, const char *, size_t);
+int bcmp(const void *, const void *, size_t);
+void bcopy(const void *, void *, size_t);
+void bzero(void *, size_t);
+int ffs(int);
+char *index(const char *, int);
+unsigned int popcount(unsigned int) __constfunc;
+unsigned int popcountl(unsigned long) __constfunc;
+unsigned int popcountll(unsigned long long) __constfunc;
+unsigned int popcount32(__uint32_t) __constfunc;
+unsigned int popcount64(__uint64_t) __constfunc;
+char *rindex(const char *, int);
+int strcasecmp(const char *, const char *);
+int strncasecmp(const char *, const char *, size_t);
 __END_DECLS
 
 #if defined(_NETBSD_SOURCE)

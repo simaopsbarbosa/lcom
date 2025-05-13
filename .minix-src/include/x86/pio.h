@@ -36,18 +36,18 @@
  * Functions to provide access to x86 programmed I/O instructions.
  */
 
-uint8_t		inb(unsigned);
-void		insb(unsigned, void *, int);
-uint16_t	inw(unsigned);
-void		insw(unsigned, void *, int);
-uint32_t	inl(unsigned);
-void		insl(unsigned, void *, int);
+uint8_t inb(unsigned);
+void insb(unsigned, void *, int);
+uint16_t inw(unsigned);
+void insw(unsigned, void *, int);
+uint32_t inl(unsigned);
+void insl(unsigned, void *, int);
 
-void		outb(unsigned, uint8_t);
-void		outsb(unsigned, void *, int);
-void		outw(unsigned, uint16_t);
-void		outsw(unsigned, void *, int);
-void		outl(unsigned, uint32_t);
-void		outsl(unsigned, void *, int);
-	
+void outb(unsigned, uint8_t);
+void outsb(unsigned, void *, int);
+void outw(unsigned, uint16_t);
+void outsw(unsigned, void *, int);
+void outl(unsigned, uint32_t);
+void outsl(unsigned, void *, int);
+
 #endif /* _X86_PIO_H_ */

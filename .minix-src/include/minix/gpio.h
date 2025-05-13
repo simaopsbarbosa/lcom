@@ -1,10 +1,9 @@
 #ifndef __INCLUDE_GPIO_H__
 #define __INCLUDE_GPIO_H__
 
-struct gpio
-{
-	int nr;			/* GPIO number */
-	int mode;		/* GPIO mode (input=0/output=1) */
+struct gpio {
+  int nr;   /* GPIO number */
+  int mode; /* GPIO mode (input=0/output=1) */
 };
 
 #define GPIO_MODE_INPUT 0
@@ -28,7 +27,7 @@ int gpio_read(struct gpio *gpio, int *value);
 int gpio_intr_read(struct gpio *gpio, int *value);
 
 /* Interrupt hook */
-int gpio_intr_message(message * m);
+int gpio_intr_message(message *m);
 
 int gpio_release(void);
 #endif /* __INCLUDE_GPIO_H__ */

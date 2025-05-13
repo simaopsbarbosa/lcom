@@ -1,8 +1,8 @@
 /*	$NetBSD: eti.h,v 1.8 2001/06/13 10:45:59 wiz Exp $	*/
 
 /*-
- * Copyright (c) 1998-1999 Brett Lymn (blymn@baea.com.au, brett_lymn@yahoo.com.au)
- * All rights reserved.
+ * Copyright (c) 1998-1999 Brett Lymn (blymn@baea.com.au,
+ * brett_lymn@yahoo.com.au) All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -26,25 +26,25 @@
  *
  */
 
-#ifndef	_ETI_H_
-#define	_ETI_H_
+#ifndef _ETI_H_
+#define _ETI_H_
 
 /* common return codes for libmenu and libpanel functions */
 
-#define E_OK              (0)
-#define E_SYSTEM_ERROR    (-1)
-#define E_BAD_ARGUMENT    (-2)
-#define E_POSTED          (-3)
-#define E_CONNECTED       (-4)
-#define E_BAD_STATE       (-5)
-#define E_NO_ROOM         (-6)
-#define E_NOT_POSTED      (-7)
+#define E_OK (0)
+#define E_SYSTEM_ERROR (-1)
+#define E_BAD_ARGUMENT (-2)
+#define E_POSTED (-3)
+#define E_CONNECTED (-4)
+#define E_BAD_STATE (-5)
+#define E_NO_ROOM (-6)
+#define E_NOT_POSTED (-7)
 #define E_UNKNOWN_COMMAND (-8)
-#define E_NO_MATCH        (-9)
-#define E_NOT_SELECTABLE  (-10)
-#define E_NOT_CONNECTED   (-11)
-#define E_REQUEST_DENIED  (-12)
-#define E_INVALID_FIELD   (-13)
-#define E_CURRENT         (-14)
+#define E_NO_MATCH (-9)
+#define E_NOT_SELECTABLE (-10)
+#define E_NOT_CONNECTED (-11)
+#define E_REQUEST_DENIED (-12)
+#define E_INVALID_FIELD (-13)
+#define E_CURRENT (-14)
 
 #endif /* !_ETI_H_ */

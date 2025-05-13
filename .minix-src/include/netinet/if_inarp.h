@@ -34,40 +34,40 @@
 #ifndef _NETINET_IF_INARP_H_
 #define _NETINET_IF_INARP_H_
 
-#include <sys/queue.h>		/* for LIST_ENTRY */
-#include <netinet/in.h>		/* for struct in_addr */
+#include <netinet/in.h> /* for struct in_addr */
+#include <sys/queue.h>  /* for LIST_ENTRY */
 
 struct llinfo_arp {
-	LIST_ENTRY(llinfo_arp) la_list;
-	struct	rtentry *la_rt;
-	struct	mbuf *la_hold;		/* last packet until resolved/timeout */
-	long	la_asked;		/* last time we QUERIED for this addr */
+  LIST_ENTRY(llinfo_arp) la_list;
+  struct rtentry *la_rt;
+  struct mbuf *la_hold; /* last packet until resolved/timeout */
+  long la_asked;        /* last time we QUERIED for this addr */
 };
 
 struct sockaddr_inarp {
-	u_int8_t  sin_len;
-	u_int8_t  sin_family;
-	u_int16_t sin_port;
-	struct	  in_addr sin_addr;
-	struct	  in_addr sin_srcaddr;
-	u_int16_t sin_tos;
-	u_int16_t sin_other;
+  u_int8_t sin_len;
+  u_int8_t sin_family;
+  u_int16_t sin_port;
+  struct in_addr sin_addr;
+  struct in_addr sin_srcaddr;
+  u_int16_t sin_tos;
+  u_int16_t sin_other;
 #define SIN_PROXY 1
 };
 
 #ifdef _KERNEL
 
 /* ARP timings from RFC5227 */
-#define PROBE_WAIT               1
-#define PROBE_NUM                3
-#define PROBE_MIN                1
-#define PROBE_MAX                2
-#define ANNOUNCE_WAIT            2
-#define ANNOUNCE_NUM             2
-#define ANNOUNCE_INTERVAL        2
-#define MAX_CONFLICTS           10
-#define RATE_LIMIT_INTERVAL     60
-#define DEFEND_INTERVAL         10
+#define PROBE_WAIT 1
+#define PROBE_NUM 3
+#define PROBE_MIN 1
+#define PROBE_MAX 2
+#define ANNOUNCE_WAIT 2
+#define ANNOUNCE_NUM 2
+#define ANNOUNCE_INTERVAL 2
+#define MAX_CONFLICTS 10
+#define RATE_LIMIT_INTERVAL 60
+#define DEFEND_INTERVAL 10
 
 #include <sys/malloc.h>
 MALLOC_DECLARE(M_IPARP);
@@ -76,10 +76,10 @@ extern struct ifqueue arpintrq;
 void arp_ifinit(struct ifnet *, struct ifaddr *);
 void arp_rtrequest(int, struct rtentry *, const struct rt_addrinfo *);
 int arpresolve(struct ifnet *, struct rtentry *, struct mbuf *,
-		    const struct sockaddr *, u_char *);
+               const struct sockaddr *, u_char *);
 void arpintr(void);
 void arprequest(struct ifnet *, const struct in_addr *, const struct in_addr *,
-    const u_int8_t *);
+                const u_int8_t *);
 void arp_drain(void);
 int arpioctl(u_long, void *);
 void arpwhohas(struct ifnet *, struct in_addr *);

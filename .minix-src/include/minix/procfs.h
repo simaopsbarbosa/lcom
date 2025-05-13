@@ -10,17 +10,17 @@
  * increased PSINFO_VERSION at the beginning. That way, older ps/top copies
  * will not misinterpret the new fields, but rather fail cleanly.
  */
-#define PSINFO_VERSION	1
+#define PSINFO_VERSION 1
 
 /* Process types. */
-#define TYPE_TASK	'T'
-#define TYPE_SYSTEM	'S'
-#define TYPE_USER	'U'
+#define TYPE_TASK 'T'
+#define TYPE_SYSTEM 'S'
+#define TYPE_USER 'U'
 
 /* General process states. */
-#define STATE_SLEEP	'S'
-#define STATE_ZOMBIE	'Z'
-#define STATE_RUN	'R'
-#define STATE_STOP	'T'
+#define STATE_SLEEP 'S'
+#define STATE_ZOMBIE 'Z'
+#define STATE_RUN 'R'
+#define STATE_STOP 'T'
 
 #endif /* _MINIX_PROCFS_H */

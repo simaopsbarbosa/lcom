@@ -30,11 +30,11 @@
  */
 
 #if !defined(_SYS_CPUIO_H_)
-#define	_SYS_CPUIO_H_
+#define _SYS_CPUIO_H_
 
-#include <sys/types.h>
-#include <sys/time.h>
 #include <sys/ioccom.h>
+#include <sys/time.h>
+#include <sys/types.h>
 
 #ifndef _KERNEL
 #include <limits.h>
@@ -46,50 +46,50 @@
  * are better returned via autoconf.
  */
 typedef struct cpustate {
-	u_int		cs_id;		/* matching ci_cpuid */
-	bool		cs_online;	/* running unbound LWPs */
-	bool		cs_intr;	/* fielding interrupts */
-	bool		cs_unused[2];	/* reserved */
-	int32_t		cs_lastmod;	/* time of last state change */
-	char		cs_name[16];	/* reserved */
-	int32_t		cs_lastmodhi;	/* time of last state change */
-	uint32_t	cs_intrcnt;	/* count of interrupt handlers + 1 */
-	uint32_t	cs_hwid;	/* hardware id */
-	uint32_t	cs_reserved;	/* reserved */
+  u_int cs_id;          /* matching ci_cpuid */
+  bool cs_online;       /* running unbound LWPs */
+  bool cs_intr;         /* fielding interrupts */
+  bool cs_unused[2];    /* reserved */
+  int32_t cs_lastmod;   /* time of last state change */
+  char cs_name[16];     /* reserved */
+  int32_t cs_lastmodhi; /* time of last state change */
+  uint32_t cs_intrcnt;  /* count of interrupt handlers + 1 */
+  uint32_t cs_hwid;     /* hardware id */
+  uint32_t cs_reserved; /* reserved */
 } cpustate_t;
 
-#define	IOC_CPU_SETSTATE	_IOW('c', 0, cpustate_t)
-#define	IOC_CPU_GETSTATE	_IOWR('c', 1, cpustate_t)
-#define	IOC_CPU_GETCOUNT	_IOR('c', 2, int)
-#define	IOC_CPU_MAPID		_IOWR('c', 3, int)
+#define IOC_CPU_SETSTATE _IOW('c', 0, cpustate_t)
+#define IOC_CPU_GETSTATE _IOWR('c', 1, cpustate_t)
+#define IOC_CPU_GETCOUNT _IOR('c', 2, int)
+#define IOC_CPU_MAPID _IOWR('c', 3, int)
 /* 4 and 5 reserved for compat nb6 x86 amd ucode loader */
 
 struct cpu_ucode_version {
-	int loader_version;	/* IN: md version number */
-	void *data;		/* OUT: CPU ID data */
+  int loader_version; /* IN: md version number */
+  void *data;         /* OUT: CPU ID data */
 };
 
-#define IOC_CPU_UCODE_GET_VERSION	_IOWR('c', 6, struct cpu_ucode_version)
+#define IOC_CPU_UCODE_GET_VERSION _IOWR('c', 6, struct cpu_ucode_version)
 
 #ifdef __i386__
 /* In order to read the info from an amd64 kernel we need ... */
 struct cpu_ucode_version_64 {
-	int loader_version;	/* IN: md version number */
-	int pad1;
-	void *data;		/* OUT: CPU ID data */
-	int must_be_zero;
+  int loader_version; /* IN: md version number */
+  int pad1;
+  void *data; /* OUT: CPU ID data */
+  int must_be_zero;
 };
-#define IOC_CPU_UCODE_GET_VERSION_64	_IOWR('c', 6, struct cpu_ucode_version_64)
+#define IOC_CPU_UCODE_GET_VERSION_64 _IOWR('c', 6, struct cpu_ucode_version_64)
 #endif
 
 struct cpu_ucode {
-	int loader_version;	/* md version number */
-	int cpu_nr;		/* CPU index or special value below */
+  int loader_version; /* md version number */
+  int cpu_nr;         /* CPU index or special value below */
 #define CPU_UCODE_ALL_CPUS (-1)
 #define CPU_UCODE_CURRENT_CPU (-2)
-	char fwname[PATH_MAX];
+  char fwname[PATH_MAX];
 };
 
-#define IOC_CPU_UCODE_APPLY		_IOW('c', 7, struct cpu_ucode)
+#define IOC_CPU_UCODE_APPLY _IOW('c', 7, struct cpu_ucode)
 
 #endif /* !_SYS_CPUIO_H_ */

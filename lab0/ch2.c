@@ -9,19 +9,15 @@ int main(int argc, char *argv[]) {
 
   if (strcmp(argv[1], "and") == 0) {
     printf("%d\n", num1 & num2);
-  }
-  else if (strcmp(argv[1], "or") == 0) {
+  } else if (strcmp(argv[1], "or") == 0) {
     printf("%d\n", num1 | num2);
-  }
-  else if (strcmp(argv[1], "set") == 0) {
+  } else if (strcmp(argv[1], "set") == 0) {
     num1 |= (1 << num2);
     printf("%d\n", num1);
-  }
-  else if (strcmp(argv[1], "unset") == 0) {
+  } else if (strcmp(argv[1], "unset") == 0) {
     num1 &= ~(1 << num2);
     printf("%d\n", num1);
-  }
-  else if (strcmp(argv[1], "byte") == 0) {
+  } else if (strcmp(argv[1], "byte") == 0) {
     printf("bit %d of %d is %d\n", num2, num1, (num1 >> (num2 * 8)) & 0xFF);
   }
   return 0;

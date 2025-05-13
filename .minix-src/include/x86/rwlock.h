@@ -30,33 +30,33 @@
  */
 
 #ifndef _X86_RWLOCK_H_
-#define	_X86_RWLOCK_H_
+#define _X86_RWLOCK_H_
 
 struct krwlock {
-	volatile uintptr_t	rw_owner;
+  volatile uintptr_t rw_owner;
 };
 
 #ifdef __RWLOCK_PRIVATE
 
-#define	__HAVE_SIMPLE_RW_LOCKS		1
-#define	__HAVE_RW_STUBS			1
+#define __HAVE_SIMPLE_RW_LOCKS 1
+#define __HAVE_RW_STUBS 1
 
 /*
- * RW_RECEIVE: no memory barrier required, as 'ret' implies a load fence. 
+ * RW_RECEIVE: no memory barrier required, as 'ret' implies a load fence.
  */
-#define	RW_RECEIVE(rw)			/* nothing */
+#define RW_RECEIVE(rw) /* nothing */
 
 /*
  * RW_GIVE: no memory barrier required, as _lock_cas() will take care of it.
  */
-#define	RW_GIVE(rw)			/* nothing */
+#define RW_GIVE(rw) /* nothing */
 
-#define	RW_CAS(p, o, n)			\
-    (_atomic_cas_ulong((volatile unsigned long *)(p), (o), (n)) == (o))
+#define RW_CAS(p, o, n)                                                        \
+  (_atomic_cas_ulong((volatile unsigned long *)(p), (o), (n)) == (o))
 
-unsigned long	_atomic_cas_ulong(volatile unsigned long *,
-    unsigned long, unsigned long);
+unsigned long _atomic_cas_ulong(volatile unsigned long *, unsigned long,
+                                unsigned long);
 
-#endif	/* __RWLOCK_PRIVATE */
+#endif /* __RWLOCK_PRIVATE */
 
 #endif /* _X86_RWLOCK_H_ */
