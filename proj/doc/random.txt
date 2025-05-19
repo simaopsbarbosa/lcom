@@ -1,0 +1,22 @@
+main.c 
+	-> game loop (state machine (Modes))
+	-> interrupts 
+	-> 
+
+controllers
+	-> labs + utils 
+	-> real time clock for randomize timer (?time quanta menu)
+
+modes
+	-> Main Menu (1 player | 2 player)
+	-> ? ( Guessing mode (guess when X seconds have passed) | Reaction mode (React when green light) )
+    -> ih (mode specific)
+
+resources
+    -> all xpms
+    ->?leaderboard.txt 
+
+
+## imagens em resources nao em .h (xpms guradadas em RAM)
+## modo eficiente (indexado penalizado na nota) 0x115 (800x600) probably best
+## page flipping ou double buffering obrigatório (page flipping é o mais valorizado)

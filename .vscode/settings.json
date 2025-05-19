@@ -9,7 +9,8 @@
     "lab4.h": "c",
     "lab5.h": "c",
     "stdint.h": "c",
-    "vbe.h": "c"
+    "vbe.h": "c",
+    "random": "c"
   },
   "ros.distro": "jazzy"
 }
