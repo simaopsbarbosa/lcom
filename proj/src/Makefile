@@ -5,6 +5,7 @@ PROG=proj
 .PATH: ${.CURDIR}/controllers/KBC
 .PATH: ${.CURDIR}/controllers/mouse
 .PATH: ${.CURDIR}/controllers/video
+.PATH: ${.CURDIR}/controllers/timer
 .PATH: ${.CURDIR}/model/
 .PATH: ${.CURDIR}/view/
 
