@@ -2,7 +2,7 @@
 #include "controllers/KBC/keyboard.h"
 #include "controllers/KBC/mouse.h"
 #include "controllers/timer/timer.h"
-#include "controllers/display/display.h"
+#include "controllers/video/video.h"
 #include "utils/modes.h"
 
 bool running = true;
@@ -10,6 +10,14 @@ extern uint8_t scancode;
 extern uint32_t counter;
 extern uint8_t frame_counter;
 int mode = PLAYER_MENU;
+
+void mode0_draw() {}
+void mode1_draw() {}
+void mode2_draw() {}
+void mode3_draw() {}
+void mode4_draw() {}
+
+extern void (*draw_ih_array[5])();
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -49,7 +57,7 @@ int (proj_main_loop)() {
     if (timer_set_frequency(0, 60) != 0) {return 1;}
 
     if (get_frame_buffer(0x115) != 0) {return 1;}
-    if (enable_graphic_mode() != 0) {return 1;}
+    if (enable_graphic_mode(0x115) != 0) {return 1;}
 
     while (running) {
         if (driver_receive(ANY, &msg, &ipc_status) != 0) {
