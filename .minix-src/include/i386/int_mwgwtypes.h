@@ -42,50 +42,50 @@
 
 /* 7.18.1.2 Minimum-width integer types */
 
-typedef	signed char		  int_least8_t;
-typedef	unsigned char		 uint_least8_t;
-typedef	short int		 int_least16_t;
-typedef	unsigned short int	uint_least16_t;
-typedef	int			 int_least32_t;
-typedef	unsigned int		uint_least32_t;
+typedef signed char int_least8_t;
+typedef unsigned char uint_least8_t;
+typedef short int int_least16_t;
+typedef unsigned short int uint_least16_t;
+typedef int int_least32_t;
+typedef unsigned int uint_least32_t;
 #ifdef __COMPILER_INT64__
-typedef	__COMPILER_INT64__	 int_least64_t;
-typedef	__COMPILER_UINT64__	uint_least64_t;
+typedef __COMPILER_INT64__ int_least64_t;
+typedef __COMPILER_UINT64__ uint_least64_t;
 #else
 /* LONGLONG */
-typedef	long long int		 int_least64_t;
+typedef long long int int_least64_t;
 /* LONGLONG */
-typedef	unsigned long long int	uint_least64_t;
+typedef unsigned long long int uint_least64_t;
 #endif
 
 /* 7.18.1.3 Fastest minimum-width integer types */
 
-typedef	int			   int_fast8_t;
-typedef	unsigned int		  uint_fast8_t;
-typedef	int			  int_fast16_t;
-typedef	unsigned int		 uint_fast16_t;
-typedef	int			  int_fast32_t;
-typedef	unsigned int		 uint_fast32_t;
+typedef int int_fast8_t;
+typedef unsigned int uint_fast8_t;
+typedef int int_fast16_t;
+typedef unsigned int uint_fast16_t;
+typedef int int_fast32_t;
+typedef unsigned int uint_fast32_t;
 #ifdef __COMPILER_INT64__
-typedef	__COMPILER_INT64__	  int_fast64_t;
-typedef	__COMPILER_UINT64__	 uint_fast64_t;
+typedef __COMPILER_INT64__ int_fast64_t;
+typedef __COMPILER_UINT64__ uint_fast64_t;
 #else
 /* LONGLONG */
-typedef	long long int		  int_fast64_t;
+typedef long long int int_fast64_t;
 /* LONGLONG */
-typedef	unsigned long long int	 uint_fast64_t;
+typedef unsigned long long int uint_fast64_t;
 #endif
 
 /* 7.18.1.5 Greatest-width integer types */
 
 #ifdef __COMPILER_INT64__
-typedef	__COMPILER_INT64__	      intmax_t;
-typedef	unsigned __COMPILER_INT64__  uintmax_t;
+typedef __COMPILER_INT64__ intmax_t;
+typedef unsigned __COMPILER_INT64__ uintmax_t;
 #else
 /* LONGLONG */
-typedef	long long int		      intmax_t;
+typedef long long int intmax_t;
 /* LONGLONG */
-typedef	unsigned long long int	     uintmax_t;
+typedef unsigned long long int uintmax_t;
 #endif
 
 #endif

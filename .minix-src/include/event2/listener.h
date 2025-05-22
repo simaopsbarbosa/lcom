@@ -47,7 +47,8 @@ struct evconnlistener;
    @param socklen The length of addr
    @param user_arg the pointer passed to evconnlistener_new()
  */
-typedef void (*evconnlistener_cb)(struct evconnlistener *, evutil_socket_t, struct sockaddr *, int socklen, void *);
+typedef void (*evconnlistener_cb)(struct evconnlistener *, evutil_socket_t,
+                                  struct sockaddr *, int socklen, void *);
 
 /**
    A callback that we invoke when a listener encounters a non-retriable error.
@@ -59,18 +60,18 @@ typedef void (*evconnlistener_errorcb)(struct evconnlistener *, void *);
 
 /** Flag: Indicates that we should not make incoming sockets nonblocking
  * before passing them to the callback. */
-#define LEV_OPT_LEAVE_SOCKETS_BLOCKING	(1u<<0)
+#define LEV_OPT_LEAVE_SOCKETS_BLOCKING (1u << 0)
 /** Flag: Indicates that freeing the listener should close the underlying
  * socket. */
-#define LEV_OPT_CLOSE_ON_FREE		(1u<<1)
+#define LEV_OPT_CLOSE_ON_FREE (1u << 1)
 /** Flag: Indicates that we should set the close-on-exec flag, if possible */
-#define LEV_OPT_CLOSE_ON_EXEC		(1u<<2)
+#define LEV_OPT_CLOSE_ON_EXEC (1u << 2)
 /** Flag: Indicates that we should disable the timeout (if any) between when
  * this socket is closed and when we can listen again on the same port. */
-#define LEV_OPT_REUSEABLE		(1u<<3)
+#define LEV_OPT_REUSEABLE (1u << 3)
 /** Flag: Indicates that the listener should be locked so it's safe to use
  * from multiple threadcs at once. */
-#define LEV_OPT_THREADSAFE		(1u<<4)
+#define LEV_OPT_THREADSAFE (1u << 4)
 
 /**
    Allocate a new evconnlistener object to listen for incoming TCP connections
@@ -90,8 +91,9 @@ typedef void (*evconnlistener_errorcb)(struct evconnlistener *, void *);
       port and address.
 */
 struct evconnlistener *evconnlistener_new(struct event_base *base,
-    evconnlistener_cb cb, void *ptr, unsigned flags, int backlog,
-    evutil_socket_t fd);
+                                          evconnlistener_cb cb, void *ptr,
+                                          unsigned flags, int backlog,
+                                          evutil_socket_t fd);
 /**
    Allocate a new evconnlistener object to listen for incoming TCP connections
    on a given address.
@@ -108,8 +110,10 @@ struct evconnlistener *evconnlistener_new(struct event_base *base,
    @param socklen The length of the address.
  */
 struct evconnlistener *evconnlistener_new_bind(struct event_base *base,
-    evconnlistener_cb cb, void *ptr, unsigned flags, int backlog,
-    const struct sockaddr *sa, int socklen);
+                                               evconnlistener_cb cb, void *ptr,
+                                               unsigned flags, int backlog,
+                                               const struct sockaddr *sa,
+                                               int socklen);
 /**
    Disable and deallocate an evconnlistener.
  */
@@ -131,12 +135,12 @@ evutil_socket_t evconnlistener_get_fd(struct evconnlistener *lev);
 
 /** Change the callback on the listener to cb and its user_data to arg.
  */
-void evconnlistener_set_cb(struct evconnlistener *lev,
-    evconnlistener_cb cb, void *arg);
+void evconnlistener_set_cb(struct evconnlistener *lev, evconnlistener_cb cb,
+                           void *arg);
 
 /** Set an evconnlistener's error callback. */
 void evconnlistener_set_error_cb(struct evconnlistener *lev,
-    evconnlistener_errorcb errorcb);
+                                 evconnlistener_errorcb errorcb);
 
 #ifdef __cplusplus
 }

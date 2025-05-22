@@ -71,8 +71,8 @@
  *	@(#)regexp.h	8.1 (Berkeley) 6/2/93
  */
 
-#ifndef	_REGEXP_H_
-#define	_REGEXP_H_
+#ifndef _REGEXP_H_
+#define _REGEXP_H_
 
 /*
  * Definitions etc. for regexp(3) routines.
@@ -80,15 +80,15 @@
  * Caveat:  this is V8 regexp(3) [actually, a reimplementation thereof],
  * not the System V one.
  */
-#define NSUBEXP  10
+#define NSUBEXP 10
 typedef struct regexp {
-	char *startp[NSUBEXP];
-	char *endp[NSUBEXP];
-	char regstart;		/* Internal use only. */
-	char reganch;		/* Internal use only. */
-	char *regmust;		/* Internal use only. */
-	int regmlen;		/* Internal use only. */
-	char program[1];	/* Unwarranted chumminess with compiler. */
+  char *startp[NSUBEXP];
+  char *endp[NSUBEXP];
+  char regstart;   /* Internal use only. */
+  char reganch;    /* Internal use only. */
+  char *regmust;   /* Internal use only. */
+  int regmlen;     /* Internal use only. */
+  char program[1]; /* Unwarranted chumminess with compiler. */
 } regexp;
 
 #include <sys/cdefs.h>
@@ -96,13 +96,13 @@ typedef struct regexp {
 __BEGIN_DECLS
 #ifdef __LIBCOMPAT_SOURCE__
 regexp *__compat_regcomp(const char *);
-int __compat_regexec(const  regexp *, const char *);
-void __compat_regsub(const  regexp *, const char *, char *);
+int __compat_regexec(const regexp *, const char *);
+void __compat_regsub(const regexp *, const char *, char *);
 void __compat_regerror(const char *);
 #endif
 regexp *regcomp(const char *) __RENAME(__compat_regcomp);
-int regexec(const  regexp *, const char *) __RENAME(__compat_regexec);
-void regsub(const  regexp *, const char *, char *) __RENAME(__compat_regsub);
+int regexec(const regexp *, const char *) __RENAME(__compat_regexec);
+void regsub(const regexp *, const char *, char *) __RENAME(__compat_regsub);
 void regerror(const char *) __RENAME(__compat_regerror);
 __END_DECLS
 

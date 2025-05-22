@@ -34,7 +34,7 @@
  */
 
 #ifndef _SYS_WDOG_H_
-#define	_SYS_WDOG_H_
+#define _SYS_WDOG_H_
 
 #include <sys/ioccom.h>
 
@@ -43,12 +43,12 @@
  */
 
 /* This must match struct device's "dv_xname" size. */
-#define	WDOG_NAMESIZE	16
+#define WDOG_NAMESIZE 16
 
 struct wdog_mode {
-	char wm_name[WDOG_NAMESIZE];
-	int wm_mode;		/* timer mode */
-	u_int wm_period;	/* timer period (seconds) */
+  char wm_name[WDOG_NAMESIZE];
+  int wm_mode;     /* timer mode */
+  u_int wm_period; /* timer period (seconds) */
 };
 
 /*
@@ -58,25 +58,25 @@ struct wdog_mode {
  *          wm_mode is not DISARMED, the watchdog is armed,
  *          if another watchdog is not already running.
  */
-#define	WDOGIOC_GMODE		_IOWR('w', 0, struct wdog_mode)
-#define	WDOGIOC_SMODE		 _IOW('w', 1, struct wdog_mode)
+#define WDOGIOC_GMODE _IOWR('w', 0, struct wdog_mode)
+#define WDOGIOC_SMODE _IOW('w', 1, struct wdog_mode)
 
 /*
  * WHICH -- returns the mode information of the currently armed
  *          watchdog timer.
  */
-#define	WDOGIOC_WHICH		 _IOR('w', 2, struct wdog_mode)
+#define WDOGIOC_WHICH _IOR('w', 2, struct wdog_mode)
 
 /*
  * TICKLE -- tickle the currently armed watchdog timer if the
  *           mode of that timer is UTICKLE.
  */
-#define	WDOGIOC_TICKLE		  _IO('w', 3)
+#define WDOGIOC_TICKLE _IO('w', 3)
 
 /*
  * GTICKLER -- get the PID of the last process to tickle the timer.
  */
-#define	WDOGIOC_GTICKLER	 _IOR('w', 4, pid_t)
+#define WDOGIOC_GTICKLER _IOR('w', 4, pid_t)
 
 /*
  * GWDOGS -- fill in the character array with the names of all of
@@ -85,25 +85,25 @@ struct wdog_mode {
  *           should be (count * WDOG_NAMESIZE) bytes long.
  */
 struct wdog_conf {
-	char *wc_names;
-	int wc_count;
+  char *wc_names;
+  int wc_count;
 };
-#define	WDOGIOC_GWDOGS		_IOWR('w', 5, struct wdog_conf)
+#define WDOGIOC_GWDOGS _IOWR('w', 5, struct wdog_conf)
 
-#define	WDOG_MODE_DISARMED	0	/* watchdog is disarmed */
-#define	WDOG_MODE_KTICKLE	1	/* kernel tickles watchdog */
-#define	WDOG_MODE_UTICKLE	2	/* user tickles watchdog */
-#define	WDOG_MODE_ETICKLE	3	/* external program tickles watchdog */
+#define WDOG_MODE_DISARMED 0 /* watchdog is disarmed */
+#define WDOG_MODE_KTICKLE 1  /* kernel tickles watchdog */
+#define WDOG_MODE_UTICKLE 2  /* user tickles watchdog */
+#define WDOG_MODE_ETICKLE 3  /* external program tickles watchdog */
 
-#define	WDOG_MODE_MASK		0x03
+#define WDOG_MODE_MASK 0x03
 
-#define	WDOG_FEATURE_ALARM	0x10	/* enable audible alarm on expire */
+#define WDOG_FEATURE_ALARM 0x10 /* enable audible alarm on expire */
 
-#define	WDOG_FEATURE_MASK	0x10
+#define WDOG_FEATURE_MASK 0x10
 
-#define	WDOG_PERIOD_DEFAULT	((u_int)-1)
+#define WDOG_PERIOD_DEFAULT ((u_int) - 1)
 
 /* Period is expressed in seconds. */
-#define	WDOG_PERIOD_TO_TICKS(period)	((period) * hz)
+#define WDOG_PERIOD_TO_TICKS(period) ((period) * hz)
 
 #endif /* _SYS_WDOG_H_ */

@@ -25,39 +25,38 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
-#if !defined(__aarch64__) && !defined(__arm__) && !defined(__i386__) \
-    && !defined(__hppa__) \
-    && !defined(__or1k__) && !defined(__riscv__) && !defined(__sparc__) \
-    && !defined(__x86_64__)
-#error	"fenv.h is currently not supported for this architecture"
+#if !defined(__aarch64__) && !defined(__arm__) && !defined(__i386__) &&        \
+    !defined(__hppa__) && !defined(__or1k__) && !defined(__riscv__) &&         \
+    !defined(__sparc__) && !defined(__x86_64__)
+#error "fenv.h is currently not supported for this architecture"
 #endif
 
 #ifndef _FENV_H_
 #define _FENV_H_
 
-#include <sys/featuretest.h>
 #include <machine/fenv.h>
+#include <sys/featuretest.h>
 
 __BEGIN_DECLS
 
 /* Function prototypes */
-int	feclearexcept(int);
-int	fegetexceptflag(fexcept_t *, int);
-int	feraiseexcept(int);
-int	fesetexceptflag(const fexcept_t *, int);
-int	fetestexcept(int);
-int	fegetround(void);
-int	fesetround(int);
-int	fegetenv(fenv_t *);
-int	feholdexcept(fenv_t *);
-int	fesetenv(const fenv_t *);
-int	feupdateenv(const fenv_t *);
+int feclearexcept(int);
+int fegetexceptflag(fexcept_t *, int);
+int feraiseexcept(int);
+int fesetexceptflag(const fexcept_t *, int);
+int fetestexcept(int);
+int fegetround(void);
+int fesetround(int);
+int fegetenv(fenv_t *);
+int feholdexcept(fenv_t *);
+int fesetenv(const fenv_t *);
+int feupdateenv(const fenv_t *);
 
 #if defined(_NETBSD_SOURCE) || defined(_GNU_SOURCE)
 
-int	feenableexcept(int mask);
-int	fedisableexcept(int mask);
-int	fegetexcept(void);
+int feenableexcept(int mask);
+int fedisableexcept(int mask);
+int fegetexcept(void);
 
 #endif /* _NETBSD_SOURCE || _GNU_SOURCE */
 

@@ -34,25 +34,25 @@
 
 #include <sys/queue.h>
 
-#define	TAPENAMELEN	16
+#define TAPENAMELEN 16
 
 /* The following structure is 64-bit alignment safe */
 struct tape_sysctl {
-	char		name[TAPENAMELEN];
-	int32_t		busy;
-	int32_t		pad;
-	uint64_t	xfer;
-	uint64_t	bytes;
-	uint32_t	attachtime_sec;
-	uint32_t	attachtime_usec;
-	uint32_t	timestamp_sec;
-	uint32_t	timestamp_usec;
-	uint32_t	time_sec;
-	uint32_t	time_usec;
-	uint64_t	rxfer;
-	uint64_t	rbytes;
-	uint64_t	wxfer;
-	uint64_t	wbytes;
+  char name[TAPENAMELEN];
+  int32_t busy;
+  int32_t pad;
+  uint64_t xfer;
+  uint64_t bytes;
+  uint32_t attachtime_sec;
+  uint32_t attachtime_usec;
+  uint32_t timestamp_sec;
+  uint32_t timestamp_usec;
+  uint32_t time_sec;
+  uint32_t time_usec;
+  uint64_t rxfer;
+  uint64_t rbytes;
+  uint64_t wxfer;
+  uint64_t wbytes;
 };
 
 /*
@@ -61,21 +61,20 @@ struct tape_sysctl {
  */
 
 struct tape {
-	char		*name; 		/* name of drive */
-	int		busy;		/* drive is busy */
-	uint64_t       rxfer;		/* total number of read transfers */
-	uint64_t       wxfer;		/* total number of write transfers */
-	uint64_t       rbytes;		/* total bytes read */
-	uint64_t       wbytes;		/* total bytes written */
-	struct timeval  attachtime;	/* time tape was attached */
-	struct timeval  timestamp;	/* timestamp of last unbusy */
-	struct timeval  time;		/* total time spent busy */
+  char *name;                /* name of drive */
+  int busy;                  /* drive is busy */
+  uint64_t rxfer;            /* total number of read transfers */
+  uint64_t wxfer;            /* total number of write transfers */
+  uint64_t rbytes;           /* total bytes read */
+  uint64_t wbytes;           /* total bytes written */
+  struct timeval attachtime; /* time tape was attached */
+  struct timeval timestamp;  /* timestamp of last unbusy */
+  struct timeval time;       /* total time spent busy */
 
-	TAILQ_ENTRY(tape) link;
+  TAILQ_ENTRY(tape) link;
 };
 
 /* Head of the tape stats list, define here so userland can get at it */
-TAILQ_HEAD(tapelist_head, tape);	/* the tapelist is a TAILQ */
+TAILQ_HEAD(tapelist_head, tape); /* the tapelist is a TAILQ */
 
 #endif
-

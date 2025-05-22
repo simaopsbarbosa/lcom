@@ -34,9 +34,9 @@
 #ifndef _UFS_MFS_MFS_EXTERN_H_
 #define _UFS_MFS_MFS_EXTERN_H_
 
-#include <sys/param.h>
-#include <sys/mount.h>
 #include <sys/mallocvar.h>
+#include <sys/mount.h>
+#include <sys/param.h>
 
 struct buf;
 struct mount;
@@ -46,29 +46,29 @@ struct statvfs;
 struct vnode;
 
 __BEGIN_DECLS
-#define	mfs_ioctl	genfs_enoioctl
+#define mfs_ioctl genfs_enoioctl
 
 /* mfs_vfsops.c */
 VFS_PROTOS(mfs);
 
-int	mfs_initminiroot(void *);
+int mfs_initminiroot(void *);
 
 /* mfs_vnops.c */
-int	mfs_open(void *);
-int	mfs_strategy(void *);
-void	mfs_doio(struct buf *, void *);
-int	mfs_bmap(void *);
-int	mfs_close(void *);
-int	mfs_inactive(void *);
-int	mfs_reclaim(void *);
-int	mfs_print(void *);
-int	mfs_fsync(void *);
+int mfs_open(void *);
+int mfs_strategy(void *);
+void mfs_doio(struct buf *, void *);
+int mfs_bmap(void *);
+int mfs_close(void *);
+int mfs_inactive(void *);
+int mfs_reclaim(void *);
+int mfs_print(void *);
+int mfs_fsync(void *);
 
 #ifdef _KERNEL
 
 #include <sys/mutex.h>
 
-extern kmutex_t	mfs_lock;
+extern kmutex_t mfs_lock;
 extern void *mfs_rootbase;
 extern u_long mfs_rootsize;
 

@@ -38,42 +38,42 @@
  */
 
 #ifndef _SYS_XATTR_H_
-#define	_SYS_XATTR_H_
+#define _SYS_XATTR_H_
 
-#include <sys/types.h>
 #include <sys/param.h>
+#include <sys/types.h>
 
 /*
  * This is compatible with EXTATTR_MAXNAMELEN, and also happens to be
  * the same as Linux (255).
  */
-#define	XATTR_NAME_MAX		KERNEL_NAME_MAX
+#define XATTR_NAME_MAX KERNEL_NAME_MAX
 
-#define	XATTR_SIZE_MAX		65536	/* NetBSD does not enforce this */
+#define XATTR_SIZE_MAX 65536 /* NetBSD does not enforce this */
 
-#define	XATTR_CREATE		0x01	/* create, don't replace xattr */
-#define	XATTR_REPLACE		0x02	/* replace, don't create xattr */
+#define XATTR_CREATE 0x01  /* create, don't replace xattr */
+#define XATTR_REPLACE 0x02 /* replace, don't create xattr */
 
 #ifndef _KERNEL
 
 #include <sys/cdefs.h>
 
 __BEGIN_DECLS
-int	setxattr(const char *, const char *, const void *, size_t, int);
-int	lsetxattr(const char *, const char *, const void *, size_t, int);
-int	fsetxattr(int, const char *, const void *, size_t, int);
+int setxattr(const char *, const char *, const void *, size_t, int);
+int lsetxattr(const char *, const char *, const void *, size_t, int);
+int fsetxattr(int, const char *, const void *, size_t, int);
 
-ssize_t	getxattr(const char *, const char *, void *, size_t);
-ssize_t	lgetxattr(const char *, const char *, void *, size_t);
-ssize_t	fgetxattr(int, const char *, void *, size_t);
+ssize_t getxattr(const char *, const char *, void *, size_t);
+ssize_t lgetxattr(const char *, const char *, void *, size_t);
+ssize_t fgetxattr(int, const char *, void *, size_t);
 
-ssize_t	listxattr(const char *, char *, size_t);
-ssize_t	llistxattr(const char *, char *, size_t);
-ssize_t	flistxattr(int, char *, size_t);
+ssize_t listxattr(const char *, char *, size_t);
+ssize_t llistxattr(const char *, char *, size_t);
+ssize_t flistxattr(int, char *, size_t);
 
-int	removexattr(const char *, const char *);
-int	lremovexattr(const char *, const char *);
-int	fremovexattr(int, const char *);
+int removexattr(const char *, const char *);
+int lremovexattr(const char *, const char *);
+int fremovexattr(int, const char *);
 __END_DECLS
 
 #endif /* ! _KERNEL */

@@ -1,21 +1,21 @@
 #ifndef _MTHREAD_H
 #define _MTHREAD_H
 
-#include <minix/config.h>	/* MUST be first */
-#include <minix/const.h>
-#include <sys/types.h>
-#include <stdio.h>
-#include <ucontext.h>
 #include <errno.h>
-#include <stdlib.h>
 #include <limits.h>
+#include <minix/config.h> /* MUST be first */
+#include <minix/const.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <sys/signal.h>
+#include <sys/types.h>
+#include <ucontext.h>
 
 typedef int mthread_thread_t;
 typedef int mthread_once_t;
 typedef int mthread_key_t;
-typedef void * mthread_condattr_t;
-typedef void * mthread_mutexattr_t;
+typedef void *mthread_condattr_t;
+typedef void *mthread_mutexattr_t;
 
 struct __mthread_tcb;
 typedef struct {
@@ -24,8 +24,8 @@ typedef struct {
 } mthread_queue_t;
 
 struct __mthread_mutex {
-  mthread_queue_t mm_queue;	/* Queue of threads blocked on this mutex */
-  mthread_thread_t mm_owner;	/* Thread ID that currently owns mutex */
+  mthread_queue_t mm_queue;  /* Queue of threads blocked on this mutex */
+  mthread_thread_t mm_owner; /* Thread ID that currently owns mutex */
 #ifdef MTHREAD_STRICT
   struct __mthread_mutex *mm_prev;
   struct __mthread_mutex *mm_next;
@@ -35,7 +35,7 @@ struct __mthread_mutex {
 typedef struct __mthread_mutex *mthread_mutex_t;
 
 struct __mthread_cond {
-  struct __mthread_mutex *mc_mutex;	/* Associate mutex with condition */
+  struct __mthread_mutex *mc_mutex; /* Associate mutex with condition */
 #ifdef MTHREAD_STRICT
   struct __mthread_cond *mc_prev;
   struct __mthread_cond *mc_next;
@@ -50,7 +50,7 @@ struct __mthread_attr {
   int ma_detachstate;
   struct __mthread_attr *ma_prev;
   struct __mthread_attr *ma_next;
-}; 
+};
 typedef struct __mthread_attr *mthread_attr_t;
 
 typedef struct {
@@ -63,7 +63,7 @@ typedef struct {
   mthread_thread_t writer;
   mthread_mutex_t queue;
   mthread_event_t drain;
-} mthread_rwlock_t; 
+} mthread_rwlock_t;
 
 #define MTHREAD_CREATE_JOINABLE 001
 #define MTHREAD_CREATE_DETACHED 002
@@ -73,8 +73,8 @@ typedef struct {
 
 __BEGIN_DECLS
 /* allocate.c */
-int mthread_create(mthread_thread_t *thread, mthread_attr_t *tattr, void
-	*(*proc)(void *), void *arg);
+int mthread_create(mthread_thread_t *thread, mthread_attr_t *tattr,
+                   void *(*proc)(void *), void *arg);
 int mthread_detach(mthread_thread_t thread);
 int mthread_equal(mthread_thread_t l, mthread_thread_t r);
 void mthread_exit(void *value);
@@ -84,17 +84,15 @@ mthread_thread_t mthread_self(void);
 
 /* attribute.c */
 int mthread_attr_destroy(mthread_attr_t *tattr);
-int mthread_attr_getdetachstate(mthread_attr_t *tattr, int
-	*detachstate);
+int mthread_attr_getdetachstate(mthread_attr_t *tattr, int *detachstate);
 int mthread_attr_getstack(mthread_attr_t *tattr, void **stackaddr,
-	size_t *stacksize);
+                          size_t *stacksize);
 int mthread_attr_getstacksize(mthread_attr_t *tattr, size_t *stacksize);
 int mthread_attr_init(mthread_attr_t *tattr);
 int mthread_attr_setdetachstate(mthread_attr_t *tattr, int detachstate);
-int mthread_attr_setstack(mthread_attr_t *tattr, void *stackaddr, size_t
-	stacksize);
+int mthread_attr_setstack(mthread_attr_t *tattr, void *stackaddr,
+                          size_t stacksize);
 int mthread_attr_setstacksize(mthread_attr_t *tattr, size_t stacksize);
-
 
 /* condition.c */
 int mthread_cond_broadcast(mthread_cond_t *cond);
@@ -118,8 +116,7 @@ void mthread_stacktraces(void);
 
 /* mutex.c */
 int mthread_mutex_destroy(mthread_mutex_t *mutex);
-int mthread_mutex_init(mthread_mutex_t *mutex, mthread_mutexattr_t
-	*mattr);
+int mthread_mutex_init(mthread_mutex_t *mutex, mthread_mutexattr_t *mattr);
 int mthread_mutex_lock(mthread_mutex_t *mutex);
 int mthread_mutex_trylock(mthread_mutex_t *mutex);
 int mthread_mutex_unlock(mthread_mutex_t *mutex);
@@ -159,13 +156,13 @@ typedef mthread_rwlock_t pthread_rwlock_t;
 typedef void *pthread_rwlockattr_t;
 
 #define PTHREAD_ONCE_INIT 0
-#define PTHREAD_MUTEX_INITIALIZER ((pthread_mutex_t) -1)
-#define PTHREAD_COND_INITIALIZER ((pthread_cond_t) -1)
+#define PTHREAD_MUTEX_INITIALIZER ((pthread_mutex_t) - 1)
+#define PTHREAD_COND_INITIALIZER ((pthread_cond_t) - 1)
 
 __BEGIN_DECLS
 /* allocate.c */
-int pthread_create(pthread_t *thread, pthread_attr_t *tattr, void
-	*(*proc)(void *), void *arg);
+int pthread_create(pthread_t *thread, pthread_attr_t *tattr,
+                   void *(*proc)(void *), void *arg);
 int pthread_detach(pthread_t thread);
 int pthread_equal(pthread_t l, pthread_t r);
 void pthread_exit(void *value);
@@ -175,15 +172,14 @@ pthread_t pthread_self(void);
 
 /* attribute.c */
 int pthread_attr_destroy(pthread_attr_t *tattr);
-int pthread_attr_getdetachstate(pthread_attr_t *tattr, int
-	*detachstate);
+int pthread_attr_getdetachstate(pthread_attr_t *tattr, int *detachstate);
 int pthread_attr_getstack(pthread_attr_t *tattr, void **stackaddr,
-	size_t *stacksize);
+                          size_t *stacksize);
 int pthread_attr_getstacksize(pthread_attr_t *tattr, size_t *stacksize);
 int pthread_attr_init(pthread_attr_t *tattr);
 int pthread_attr_setdetachstate(pthread_attr_t *tattr, int detachstate);
-int pthread_attr_setstack(pthread_attr_t *tattr, void *stackaddr, size_t
-	stacksize);
+int pthread_attr_setstack(pthread_attr_t *tattr, void *stackaddr,
+                          size_t stacksize);
 int pthread_attr_setstacksize(pthread_attr_t *tattr, size_t stacksize);
 
 /* condition.c */
@@ -201,8 +197,7 @@ int pthread_setspecific(pthread_key_t key, void *value);
 
 /* mutex.c */
 int pthread_mutex_destroy(pthread_mutex_t *mutex);
-int pthread_mutex_init(pthread_mutex_t *mutex, pthread_mutexattr_t
-	*mattr);
+int pthread_mutex_init(pthread_mutex_t *mutex, pthread_mutexattr_t *mattr);
 int pthread_mutex_lock(pthread_mutex_t *mutex);
 int pthread_mutex_trylock(pthread_mutex_t *mutex);
 int pthread_mutex_unlock(pthread_mutex_t *mutex);
@@ -217,7 +212,7 @@ int pthread_event_fire_all(pthread_event_t *event);
 /* rwlock.c */
 int pthread_rwlock_destroy(pthread_rwlock_t *rwlock);
 int pthread_rwlock_init(pthread_rwlock_t *rwlock,
-	pthread_rwlockattr_t *UNUSED(attr));
+                        pthread_rwlockattr_t *UNUSED(attr));
 int pthread_rwlock_rdlock(pthread_rwlock_t *rwlock);
 int pthread_rwlock_wrlock(pthread_rwlock_t *rwlock);
 int pthread_rwlock_unlock(pthread_rwlock_t *rwlock);

@@ -1,5 +1,7 @@
-/*	$NetBSD: keyvalq_struct.h,v 1.1.1.2 2015/01/29 06:38:27 spz Exp $	*/
-/*	$NetBSD: keyvalq_struct.h,v 1.1.1.2 2015/01/29 06:38:27 spz Exp $	*/
+/*	$NetBSD: keyvalq_struct.h,v 1.1.1.2 2015/01/29 06:38:27 spz Exp $
+ */
+/*	$NetBSD: keyvalq_struct.h,v 1.1.1.2 2015/01/29 06:38:27 spz Exp $
+ */
 /*
  * Copyright (c) 2000-2007 Niels Provos <provos@citi.umich.edu>
  * Copyright (c) 2007-2012 Niels Provos and Nick Mathewson
@@ -37,20 +39,20 @@ extern "C" {
 /* XXXX This code is duplicated with event_struct.h */
 #ifndef TAILQ_ENTRY
 #define _EVENT_DEFINED_TQENTRY
-#define TAILQ_ENTRY(type)						\
-struct {								\
-	struct type *tqe_next;	/* next element */			\
-	struct type **tqe_prev;	/* address of previous next element */	\
-}
+#define TAILQ_ENTRY(type)                                                      \
+  struct {                                                                     \
+    struct type *tqe_next;  /* next element */                                 \
+    struct type **tqe_prev; /* address of previous next element */             \
+  }
 #endif /* !TAILQ_ENTRY */
 
 #ifndef TAILQ_HEAD
 #define _EVENT_DEFINED_TQHEAD
-#define TAILQ_HEAD(name, type)			\
-struct name {					\
-	struct type *tqh_first;			\
-	struct type **tqh_last;			\
-}
+#define TAILQ_HEAD(name, type)                                                 \
+  struct name {                                                                \
+    struct type *tqh_first;                                                    \
+    struct type **tqh_last;                                                    \
+  }
 #endif
 
 /*
@@ -58,13 +60,13 @@ struct name {					\
  * query argument parsing.
  */
 struct evkeyval {
-	TAILQ_ENTRY(evkeyval) next;
+  TAILQ_ENTRY(evkeyval) next;
 
-	char *key;
-	char *value;
+  char *key;
+  char *value;
 };
 
-TAILQ_HEAD (evkeyvalq, evkeyval);
+TAILQ_HEAD(evkeyvalq, evkeyval);
 
 /* XXXX This code is duplicated with event_struct.h */
 #ifdef _EVENT_DEFINED_TQENTRY

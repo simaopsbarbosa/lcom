@@ -32,8 +32,9 @@
 #include <ddekit/thread.h>
 
 /** Attach to an interrupt */
-ddekit_thread_t *ddekit_interrupt_attach( int irq, int shared,
-	void(*thread_init)(void *), void(*handler)(void *), void *priv);
+ddekit_thread_t *ddekit_interrupt_attach(int irq, int shared,
+                                         void (*thread_init)(void *),
+                                         void (*handler)(void *), void *priv);
 
 /* Detach from a previously attached interrupt. */
 void ddekit_interrupt_detach(int irq);

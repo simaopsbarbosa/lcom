@@ -54,13 +54,13 @@
  */
 
 struct uvm_object {
-	kmutex_t *		vmobjlock;	/* lock on memq */
-	const struct uvm_pagerops *pgops;	/* pager ops */
-	struct pglist		memq;		/* pages in this object */
-	int			uo_npages;	/* # of pages in memq */
-	unsigned		uo_refs;	/* reference count */
-	struct rb_tree		rb_tree;	/* tree of pages */
-	LIST_HEAD(,ubc_map)	uo_ubc;		/* ubc mappings */
+  kmutex_t *vmobjlock;              /* lock on memq */
+  const struct uvm_pagerops *pgops; /* pager ops */
+  struct pglist memq;               /* pages in this object */
+  int uo_npages;                    /* # of pages in memq */
+  unsigned uo_refs;                 /* reference count */
+  struct rb_tree rb_tree;           /* tree of pages */
+  LIST_HEAD(, ubc_map) uo_ubc;      /* ubc mappings */
 };
 
 /*
@@ -75,10 +75,9 @@ struct uvm_object {
  * to free the resources associated with the mapping.   UVM_OBJ_KERN
  * allows us to decide which type of unmapping we want to do.
  */
-#define UVM_OBJ_KERN		(-2)
+#define UVM_OBJ_KERN (-2)
 
-#define	UVM_OBJ_IS_KERN_OBJECT(uobj)					\
-	((uobj)->uo_refs == UVM_OBJ_KERN)
+#define UVM_OBJ_IS_KERN_OBJECT(uobj) ((uobj)->uo_refs == UVM_OBJ_KERN)
 
 #ifdef _KERNEL
 
@@ -87,17 +86,13 @@ extern const struct uvm_pagerops uvm_deviceops;
 extern const struct uvm_pagerops ubc_pager;
 extern const struct uvm_pagerops aobj_pager;
 
-#define	UVM_OBJ_IS_VNODE(uobj)						\
-	((uobj)->pgops == &uvm_vnodeops)
+#define UVM_OBJ_IS_VNODE(uobj) ((uobj)->pgops == &uvm_vnodeops)
 
-#define	UVM_OBJ_IS_DEVICE(uobj)						\
-	((uobj)->pgops == &uvm_deviceops)
+#define UVM_OBJ_IS_DEVICE(uobj) ((uobj)->pgops == &uvm_deviceops)
 
-#define	UVM_OBJ_IS_VTEXT(uobj)						\
-	(UVM_OBJ_IS_VNODE(uobj) && uvn_text_p(uobj))
+#define UVM_OBJ_IS_VTEXT(uobj) (UVM_OBJ_IS_VNODE(uobj) && uvn_text_p(uobj))
 
-#define	UVM_OBJ_IS_CLEAN(uobj)						\
-	(UVM_OBJ_IS_VNODE(uobj) && uvn_clean_p(uobj))
+#define UVM_OBJ_IS_CLEAN(uobj) (UVM_OBJ_IS_VNODE(uobj) && uvn_clean_p(uobj))
 
 /*
  * UVM_OBJ_NEEDS_WRITEFAULT: true if the uobj needs to detect modification.
@@ -106,11 +101,10 @@ extern const struct uvm_pagerops aobj_pager;
  * XXX bad name
  */
 
-#define	UVM_OBJ_NEEDS_WRITEFAULT(uobj)					\
-	(UVM_OBJ_IS_VNODE(uobj) && uvn_needs_writefault_p(uobj))
+#define UVM_OBJ_NEEDS_WRITEFAULT(uobj)                                         \
+  (UVM_OBJ_IS_VNODE(uobj) && uvn_needs_writefault_p(uobj))
 
-#define	UVM_OBJ_IS_AOBJ(uobj)						\
-	((uobj)->pgops == &aobj_pager)
+#define UVM_OBJ_IS_AOBJ(uobj) ((uobj)->pgops == &aobj_pager)
 
 extern const rb_tree_ops_t uvm_page_tree_ops;
 

@@ -52,19 +52,19 @@
 /*
  * Some useful cluster numbers.
  */
-#define	MSDOSFSROOT	0		/* cluster 0 means the root dir */
-#define	CLUST_FREE	0		/* cluster 0 also means a free cluster */
-#define	MSDOSFSFREE	CLUST_FREE
-#define	CLUST_FIRST	2		/* first legal cluster number */
-#define	CLUST_RSRVD	0xfffffff6	/* reserved cluster range */
-#define	CLUST_BAD	0xfffffff7	/* a cluster with a defect */
-#define	CLUST_EOFS	0xfffffff8	/* start of eof cluster range */
-#define	CLUST_EOFE	0xffffffff	/* end of eof cluster range */
-#define	CLUST_END	CLUST_EOFE	/* bigger than any valid cluster */
+#define MSDOSFSROOT 0 /* cluster 0 means the root dir */
+#define CLUST_FREE 0  /* cluster 0 also means a free cluster */
+#define MSDOSFSFREE CLUST_FREE
+#define CLUST_FIRST 2          /* first legal cluster number */
+#define CLUST_RSRVD 0xfffffff6 /* reserved cluster range */
+#define CLUST_BAD 0xfffffff7   /* a cluster with a defect */
+#define CLUST_EOFS 0xfffffff8  /* start of eof cluster range */
+#define CLUST_EOFE 0xffffffff  /* end of eof cluster range */
+#define CLUST_END CLUST_EOFE   /* bigger than any valid cluster */
 
-#define	FAT12_MASK	0x00000fff	/* mask for 12 bit cluster numbers */
-#define	FAT16_MASK	0x0000ffff	/* mask for 16 bit cluster numbers */
-#define	FAT32_MASK	0x0fffffff	/* mask for FAT32 cluster numbers */
+#define FAT12_MASK 0x00000fff /* mask for 12 bit cluster numbers */
+#define FAT16_MASK 0x0000ffff /* mask for 16 bit cluster numbers */
+#define FAT32_MASK 0x0fffffff /* mask for FAT32 cluster numbers */
 
 /*
  * MSDOSFS:
@@ -79,9 +79,9 @@
  * and store the result in the pm_fatentrysize. Note that this kind of
  * detection gets flakey when mounting a vnd-device.
  */
-#define	FAT12(pmp)	(pmp->pm_fatmask == FAT12_MASK)
-#define	FAT16(pmp)	(pmp->pm_fatmask == FAT16_MASK)
-#define	FAT32(pmp)	(pmp->pm_fatmask == FAT32_MASK)
+#define FAT12(pmp) (pmp->pm_fatmask == FAT12_MASK)
+#define FAT16(pmp) (pmp->pm_fatmask == FAT16_MASK)
+#define FAT32(pmp) (pmp->pm_fatmask == FAT32_MASK)
 
 /*
  * M$ in its unlimited wisdom decided that EOF mark is anything
@@ -89,26 +89,26 @@
  * of course).
  * Note that cn is supposed to be already adjusted accordingly to FAT type.
  */
-#define	MSDOSFSEOF(cn, fatmask)	\
-	(((cn) & CLUST_EOFS) == (CLUST_EOFS & (fatmask)))
+#define MSDOSFSEOF(cn, fatmask)                                                \
+  (((cn) & CLUST_EOFS) == (CLUST_EOFS & (fatmask)))
 
 #if defined(_KERNEL) || defined(MAKEFS)
 /*
  * These are the values for the function argument to the function
  * fatentry().
  */
-#define	FAT_GET		0x0001	/* get a FAT entry */
-#define	FAT_SET		0x0002	/* set a FAT entry */
-#define	FAT_GET_AND_SET	(FAT_GET | FAT_SET)
+#define FAT_GET 0x0001 /* get a FAT entry */
+#define FAT_SET 0x0002 /* set a FAT entry */
+#define FAT_GET_AND_SET (FAT_GET | FAT_SET)
 
 /*
  * Flags to extendfile:
  */
-#define	DE_CLEAR	1	/* Zero out the blocks allocated */
+#define DE_CLEAR 1 /* Zero out the blocks allocated */
 
 int pcbmap(struct denode *, u_long, daddr_t *, u_long *, int *);
 int clusterfree(struct msdosfsmount *, u_long, u_long *);
-int clusteralloc(struct msdosfsmount *, u_long, u_long,u_long *,u_long *);
+int clusteralloc(struct msdosfsmount *, u_long, u_long, u_long *, u_long *);
 int extendfile(struct denode *, u_long, struct buf **, u_long *, int);
 int fatentry(int, struct msdosfsmount *, u_long, u_long *, u_long);
 void fc_purge(struct denode *, u_int);

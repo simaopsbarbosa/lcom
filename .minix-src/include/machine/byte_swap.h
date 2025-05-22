@@ -30,39 +30,33 @@
  */
 
 #ifndef _I386_BYTE_SWAP_H_
-#define	_I386_BYTE_SWAP_H_
+#define _I386_BYTE_SWAP_H_
 
 #include <sys/types.h>
 
-#ifdef  __GNUC__
+#ifdef __GNUC__
 __BEGIN_DECLS
 
-#define	__BYTE_SWAP_U32_VARIABLE __byte_swap_u32_variable
+#define __BYTE_SWAP_U32_VARIABLE __byte_swap_u32_variable
 static __inline uint32_t __byte_swap_u32_variable(uint32_t);
-static __inline uint32_t
-__byte_swap_u32_variable(uint32_t x)
-{
-	__asm volatile (
-	    "bswap %1"
-	    : "=r" (x) : "0" (x));
-	return (x);
+static __inline uint32_t __byte_swap_u32_variable(uint32_t x) {
+  __asm volatile("bswap %1" : "=r"(x) : "0"(x));
+  return (x);
 }
 
-#define	__BYTE_SWAP_U16_VARIABLE __byte_swap_u16_variable
+#define __BYTE_SWAP_U16_VARIABLE __byte_swap_u16_variable
 static __inline uint16_t __byte_swap_u16_variable(uint16_t);
-static __inline uint16_t
-__byte_swap_u16_variable(uint16_t x)
-{
-	__asm volatile ("rorw $8, %w1" : "=r" (x) : "0" (x)); 
-	return (x);
+static __inline uint16_t __byte_swap_u16_variable(uint16_t x) {
+  __asm volatile("rorw $8, %w1" : "=r"(x) : "0"(x));
+  return (x);
 }
 
 __END_DECLS
 #elif defined(_KERNEL) || defined(_LKM)
-#define	__BYTE_SWAP_U32_VARIABLE __byte_swap_u32_variable
-#define	__BYTE_SWAP_U16_VARIABLE __byte_swap_u16_variable
-uint32_t	__byte_swap_u32_variable(uint32_t);
-uint16_t	__byte_swap_u16_variable(uint16_t);
+#define __BYTE_SWAP_U32_VARIABLE __byte_swap_u32_variable
+#define __BYTE_SWAP_U16_VARIABLE __byte_swap_u16_variable
+uint32_t __byte_swap_u32_variable(uint32_t);
+uint16_t __byte_swap_u16_variable(uint16_t);
 #endif
 
 #endif /* !_I386_BYTE_SWAP_H_ */

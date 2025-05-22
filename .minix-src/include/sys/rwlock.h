@@ -30,7 +30,7 @@
  */
 
 #ifndef _SYS_RWLOCK_H_
-#define	_SYS_RWLOCK_H_
+#define _SYS_RWLOCK_H_
 
 /*
  * The rwlock provides exclusive access when held as a "writer",
@@ -50,14 +50,11 @@
 #endif
 
 #if !defined(_KERNEL)
-#include <sys/types.h>
 #include <sys/inttypes.h>
+#include <sys/types.h>
 #endif
 
-typedef enum krw_t {
-	RW_READER = 0,
-	RW_WRITER = 1
-} krw_t;
+typedef enum krw_t { RW_READER = 0, RW_WRITER = 1 } krw_t;
 
 typedef struct krwlock krwlock_t;
 
@@ -72,50 +69,50 @@ typedef struct krwlock krwlock_t;
  *	| owner or read count | nodbug | wrlock | wrwant |  wait  |
  *	+---------------------------------------------------------+
  */
-#define	RW_HAS_WAITERS		0x01UL	/* lock has waiters */
-#define	RW_WRITE_WANTED		0x02UL	/* >= 1 waiter is a writer */
-#define	RW_WRITE_LOCKED		0x04UL	/* lock is currently write locked */
+#define RW_HAS_WAITERS 0x01UL  /* lock has waiters */
+#define RW_WRITE_WANTED 0x02UL /* >= 1 waiter is a writer */
+#define RW_WRITE_LOCKED 0x04UL /* lock is currently write locked */
 #if defined(LOCKDEBUG)
-#define	RW_NODEBUG		0x08UL	/* LOCKDEBUG disabled */
+#define RW_NODEBUG 0x08UL /* LOCKDEBUG disabled */
 #else
-#define	RW_NODEBUG		0x00UL	/* do nothing */
-#endif	/* LOCKDEBUG */
+#define RW_NODEBUG 0x00UL /* do nothing */
+#endif                    /* LOCKDEBUG */
 
-#define	RW_READ_COUNT_SHIFT	4
-#define	RW_READ_INCR		(1UL << RW_READ_COUNT_SHIFT)
-#define	RW_THREAD		((uintptr_t)-RW_READ_INCR)
-#define	RW_OWNER(rw)		((rw)->rw_owner & RW_THREAD)
-#define	RW_COUNT(rw)		((rw)->rw_owner & RW_THREAD)
-#define	RW_FLAGS(rw)		((rw)->rw_owner & ~RW_THREAD)
+#define RW_READ_COUNT_SHIFT 4
+#define RW_READ_INCR (1UL << RW_READ_COUNT_SHIFT)
+#define RW_THREAD ((uintptr_t)-RW_READ_INCR)
+#define RW_OWNER(rw) ((rw)->rw_owner & RW_THREAD)
+#define RW_COUNT(rw) ((rw)->rw_owner & RW_THREAD)
+#define RW_FLAGS(rw) ((rw)->rw_owner & ~RW_THREAD)
 
-void	rw_vector_enter(krwlock_t *, const krw_t);
-void	rw_vector_exit(krwlock_t *);
-int	rw_vector_tryenter(krwlock_t *, const krw_t);
-#endif	/* __RWLOCK_PRIVATE */
+void rw_vector_enter(krwlock_t *, const krw_t);
+void rw_vector_exit(krwlock_t *);
+int rw_vector_tryenter(krwlock_t *, const krw_t);
+#endif /* __RWLOCK_PRIVATE */
 
 #include <machine/rwlock.h>
 
 #ifdef _KERNEL
 
-void	rw_init(krwlock_t *);
-void	rw_destroy(krwlock_t *);
+void rw_init(krwlock_t *);
+void rw_destroy(krwlock_t *);
 
-int	rw_tryenter(krwlock_t *, const krw_t);
-int	rw_tryupgrade(krwlock_t *);
-void	rw_downgrade(krwlock_t *);
+int rw_tryenter(krwlock_t *, const krw_t);
+int rw_tryupgrade(krwlock_t *);
+void rw_downgrade(krwlock_t *);
 
-int	rw_read_held(krwlock_t *);
-int	rw_write_held(krwlock_t *);
-int	rw_lock_held(krwlock_t *);
+int rw_read_held(krwlock_t *);
+int rw_write_held(krwlock_t *);
+int rw_lock_held(krwlock_t *);
 
-void	rw_enter(krwlock_t *, const krw_t);
-void	rw_exit(krwlock_t *);
+void rw_enter(krwlock_t *, const krw_t);
+void rw_exit(krwlock_t *);
 
-void	rw_obj_init(void);
+void rw_obj_init(void);
 krwlock_t *rw_obj_alloc(void);
-void	rw_obj_hold(krwlock_t *);
-bool	rw_obj_free(krwlock_t *);
+void rw_obj_hold(krwlock_t *);
+bool rw_obj_free(krwlock_t *);
 
-#endif	/* _KERNEL */
+#endif /* _KERNEL */
 
 #endif /* _SYS_RWLOCK_H_ */

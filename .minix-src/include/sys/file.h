@@ -61,15 +61,15 @@
  */
 
 #ifndef _SYS_FILE_H_
-#define	_SYS_FILE_H_
+#define _SYS_FILE_H_
 
 #include <sys/fcntl.h>
 #include <sys/unistd.h>
 
 #ifdef _KERNEL
-#include <sys/queue.h>
-#include <sys/mutex.h>
 #include <sys/condvar.h>
+#include <sys/mutex.h>
+#include <sys/queue.h>
 
 struct proc;
 struct lwp;
@@ -80,35 +80,33 @@ struct knote;
 struct uvm_object;
 
 struct fileops {
-	int	(*fo_read)	(struct file *, off_t *, struct uio *,
-				    kauth_cred_t, int);
-	int	(*fo_write)	(struct file *, off_t *, struct uio *,
-				    kauth_cred_t, int);
-	int	(*fo_ioctl)	(struct file *, u_long, void *);
-	int	(*fo_fcntl)	(struct file *, u_int, void *);
-	int	(*fo_poll)	(struct file *, int);
-	int	(*fo_stat)	(struct file *, struct stat *);
-	int	(*fo_close)	(struct file *);
-	int	(*fo_kqfilter)	(struct file *, struct knote *);
-	void	(*fo_restart)	(struct file *);
-	int	(*fo_mmap)	(struct file *, off_t *, size_t, int, int *,
-				 int *, struct uvm_object **, int *);
-	void	(*fo_spare2)	(void);
+  int (*fo_read)(struct file *, off_t *, struct uio *, kauth_cred_t, int);
+  int (*fo_write)(struct file *, off_t *, struct uio *, kauth_cred_t, int);
+  int (*fo_ioctl)(struct file *, u_long, void *);
+  int (*fo_fcntl)(struct file *, u_int, void *);
+  int (*fo_poll)(struct file *, int);
+  int (*fo_stat)(struct file *, struct stat *);
+  int (*fo_close)(struct file *);
+  int (*fo_kqfilter)(struct file *, struct knote *);
+  void (*fo_restart)(struct file *);
+  int (*fo_mmap)(struct file *, off_t *, size_t, int, int *, int *,
+                 struct uvm_object **, int *);
+  void (*fo_spare2)(void);
 };
 
 union file_data {
-	struct vnode *fd_vp;		// DTYPE_VNODE
-	struct socket *fd_so;		// DTYPE_SOCKET
-	struct pipe *fd_pipe;		// DTYPE_PIPE
-	struct kqueue *fd_kq;		// DTYPE_KQUEUE
-	void *fd_data;			// DTYPE_MISC
-	struct rnd_ctx *fd_rndctx;	// DTYPE_MISC (rnd)
-	int fd_devunit;			// DTYPE_MISC (tap)
-	struct bpf_d *fd_bpf;		// DTYPE_MISC (bpf)
-	struct fcrypt *fd_fcrypt;	// DTYPE_CRYPTO is not used
-	struct mqueue *fd_mq;		// DTYPE_MQUEUE
-	struct ksem *fd_ks;		// DTYPE_SEM
-	struct iscsifd *fd_iscsi;	// DTYPE_MISC (iscsi)
+  struct vnode *fd_vp;       // DTYPE_VNODE
+  struct socket *fd_so;      // DTYPE_SOCKET
+  struct pipe *fd_pipe;      // DTYPE_PIPE
+  struct kqueue *fd_kq;      // DTYPE_KQUEUE
+  void *fd_data;             // DTYPE_MISC
+  struct rnd_ctx *fd_rndctx; // DTYPE_MISC (rnd)
+  int fd_devunit;            // DTYPE_MISC (tap)
+  struct bpf_d *fd_bpf;      // DTYPE_MISC (bpf)
+  struct fcrypt *fd_fcrypt;  // DTYPE_CRYPTO is not used
+  struct mqueue *fd_mq;      // DTYPE_MQUEUE
+  struct ksem *fd_ks;        // DTYPE_SEM
+  struct iscsifd *fd_iscsi;  // DTYPE_MISC (iscsi)
 };
 
 /*
@@ -119,92 +117,89 @@ union file_data {
  * calls.  Only add members to the end, do not delete them.
  */
 struct file {
-	off_t		f_offset;	/* first, is 64-bit */
-	kauth_cred_t 	f_cred;		/* creds associated with descriptor */
-	const struct fileops *f_ops;
-	union file_data	f_undata;	/* descriptor data, e.g. vnode/socket */
-	LIST_ENTRY(file) f_list;	/* list of active files */
-	kmutex_t	f_lock;		/* lock on structure */
-	int		f_flag;		/* see fcntl.h */
-	u_int		f_marker;	/* traversal marker (sysctl) */
-	u_int		f_type;		/* descriptor type */
-	u_int		f_advice;	/* access pattern hint; UVM_ADV_* */
-	u_int		f_count;	/* reference count */
-	u_int		f_msgcount;	/* references from message queue */
-	u_int		f_unpcount;	/* deferred close: see uipc_usrreq.c */
-	SLIST_ENTRY(file) f_unplist;	/* deferred close: see uipc_usrreq.c */
+  off_t f_offset;      /* first, is 64-bit */
+  kauth_cred_t f_cred; /* creds associated with descriptor */
+  const struct fileops *f_ops;
+  union file_data f_undata;    /* descriptor data, e.g. vnode/socket */
+  LIST_ENTRY(file) f_list;     /* list of active files */
+  kmutex_t f_lock;             /* lock on structure */
+  int f_flag;                  /* see fcntl.h */
+  u_int f_marker;              /* traversal marker (sysctl) */
+  u_int f_type;                /* descriptor type */
+  u_int f_advice;              /* access pattern hint; UVM_ADV_* */
+  u_int f_count;               /* reference count */
+  u_int f_msgcount;            /* references from message queue */
+  u_int f_unpcount;            /* deferred close: see uipc_usrreq.c */
+  SLIST_ENTRY(file) f_unplist; /* deferred close: see uipc_usrreq.c */
 };
 
-#define f_vnode		f_undata.fd_vp
-#define f_socket	f_undata.fd_so
-#define f_pipe		f_undata.fd_pipe
-#define f_kqueue	f_undata.fd_kq
-#define f_data		f_undata.fd_data
-#define f_mqueue	f_undata.fd_mq
-#define f_ksem		f_undata.fd_ks
+#define f_vnode f_undata.fd_vp
+#define f_socket f_undata.fd_so
+#define f_pipe f_undata.fd_pipe
+#define f_kqueue f_undata.fd_kq
+#define f_data f_undata.fd_data
+#define f_mqueue f_undata.fd_mq
+#define f_ksem f_undata.fd_ks
 
-#define f_rndctx	f_undata.fd_rndctx
-#define f_devunit	f_undata.fd_devunit
-#define f_bpf		f_undata.fd_bpf
-#define f_fcrypt	f_undata.fd_fcrypt
-#define f_iscsi		f_undata.fd_iscsi
+#define f_rndctx f_undata.fd_rndctx
+#define f_devunit f_undata.fd_devunit
+#define f_bpf f_undata.fd_bpf
+#define f_fcrypt f_undata.fd_fcrypt
+#define f_iscsi f_undata.fd_iscsi
 #endif
 
 /*
  * Descriptor types.
  */
 
-#define	DTYPE_VNODE	1		/* file */
-#define	DTYPE_SOCKET	2		/* communications endpoint */
-#define	DTYPE_PIPE	3		/* pipe */
-#define	DTYPE_KQUEUE	4		/* event queue */
-#define	DTYPE_MISC	5		/* misc file descriptor type */
-#define	DTYPE_CRYPTO	6		/* crypto */
-#define	DTYPE_MQUEUE	7		/* message queue */
-#define	DTYPE_SEM	8		/* semaphore */
+#define DTYPE_VNODE 1  /* file */
+#define DTYPE_SOCKET 2 /* communications endpoint */
+#define DTYPE_PIPE 3   /* pipe */
+#define DTYPE_KQUEUE 4 /* event queue */
+#define DTYPE_MISC 5   /* misc file descriptor type */
+#define DTYPE_CRYPTO 6 /* crypto */
+#define DTYPE_MQUEUE 7 /* message queue */
+#define DTYPE_SEM 8    /* semaphore */
 
-#define DTYPE_NAMES	\
-    "0", "file", "socket", "pipe", "kqueue", "misc", "crypto", "mqueue", \
-    "semaphore"
+#define DTYPE_NAMES                                                            \
+  "0", "file", "socket", "pipe", "kqueue", "misc", "crypto", "mqueue",         \
+      "semaphore"
 
 #ifdef _KERNEL
 
 /*
  * Flags for fo_read and fo_write and do_fileread/write/v
  */
-#define	FOF_UPDATE_OFFSET	0x0001	/* update the file offset */
-#define	FOF_IOV_SYSSPACE	0x0100	/* iov structure in kernel memory */
+#define FOF_UPDATE_OFFSET 0x0001 /* update the file offset */
+#define FOF_IOV_SYSSPACE 0x0100  /* iov structure in kernel memory */
 
 LIST_HEAD(filelist, file);
-extern struct filelist	filehead;	/* head of list of open files */
-extern u_int		maxfiles;	/* kernel limit on # of open files */
+extern struct filelist filehead; /* head of list of open files */
+extern u_int maxfiles;           /* kernel limit on # of open files */
 
-extern const struct fileops vnops;	/* vnode operations for files */
+extern const struct fileops vnops; /* vnode operations for files */
 
-int	dofileread(int, struct file *, void *, size_t,
-	    off_t *, int, register_t *);
-int	dofilewrite(int, struct file *, const void *,
-	    size_t, off_t *, int, register_t *);
+int dofileread(int, struct file *, void *, size_t, off_t *, int, register_t *);
+int dofilewrite(int, struct file *, const void *, size_t, off_t *, int,
+                register_t *);
 
-int	do_filereadv(int, const struct iovec *, int, off_t *,
-	    int, register_t *);
-int	do_filewritev(int, const struct iovec *, int, off_t *,
-	    int, register_t *);
+int do_filereadv(int, const struct iovec *, int, off_t *, int, register_t *);
+int do_filewritev(int, const struct iovec *, int, off_t *, int, register_t *);
 
-int	fsetown(pid_t *, u_long, const void *);
-int	fgetown(pid_t, u_long, void *);
-void	fownsignal(pid_t, int, int, int, void *);
+int fsetown(pid_t *, u_long, const void *);
+int fgetown(pid_t, u_long, void *);
+void fownsignal(pid_t, int, int, int, void *);
 
 /* Commonly used fileops */
-int	fnullop_fcntl(struct file *, u_int, void *);
-int	fnullop_poll(struct file *, int);
-int	fnullop_kqfilter(struct file *, struct knote *);
-int	fbadop_read(struct file *, off_t *, struct uio *, kauth_cred_t, int);
-int	fbadop_write(struct file *, off_t *, struct uio *, kauth_cred_t, int);
-int	fbadop_ioctl(struct file *, u_long, void *);
-int	fbadop_close(struct file *);
-int	fbadop_stat(struct file *, struct stat *);
-void	fnullop_restart(struct file *);
+int fnullop_fcntl(struct file *, u_int, void *);
+int fnullop_poll(struct file *, int);
+int fnullop_kqfilter(struct file *, struct knote *);
+int fbadop_read(struct file *, off_t *, struct uio *, kauth_cred_t, int);
+int fbadop_write(struct file *, off_t *, struct uio *, kauth_cred_t, int);
+int fbadop_ioctl(struct file *, u_long, void *);
+int fbadop_close(struct file *);
+int fbadop_stat(struct file *, struct stat *);
+void fnullop_restart(struct file *);
 
 #endif /* _KERNEL */
 

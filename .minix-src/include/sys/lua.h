@@ -32,64 +32,64 @@
 #ifndef _SYS_LUA_H_
 #define _SYS_LUA_H_
 
-#include <sys/param.h>
 #include <sys/ioccom.h>
+#include <sys/param.h>
 
-#include <lua.h>		/* for lua_State */
+#include <lua.h> /* for lua_State */
 
 #ifdef _KERNEL
 #include <sys/condvar.h>
 #endif
 
-#define MAX_LUA_NAME		16
-#define MAX_LUA_DESC		64
-#define LUA_MAX_MODNAME		32
+#define MAX_LUA_NAME 16
+#define MAX_LUA_DESC 64
+#define LUA_MAX_MODNAME 32
 
 struct lua_state_info {
-	char	name[MAX_LUA_NAME];
-	char	desc[MAX_LUA_DESC];
-	bool	user;
+  char name[MAX_LUA_NAME];
+  char desc[MAX_LUA_DESC];
+  bool user;
 };
 
 struct lua_info {
-	int num_states;		/* total number of created Lua states */
-	struct lua_state_info *states;
+  int num_states; /* total number of created Lua states */
+  struct lua_state_info *states;
 };
 
 struct lua_create {
-	char	name[MAX_LUA_NAME];
-	char	desc[MAX_LUA_DESC];
+  char name[MAX_LUA_NAME];
+  char desc[MAX_LUA_DESC];
 };
 
 struct lua_require {
-	char	state[MAX_LUA_NAME];
-	char	module[LUA_MAX_MODNAME];
+  char state[MAX_LUA_NAME];
+  char module[LUA_MAX_MODNAME];
 };
 
 struct lua_load {
-	char	state[MAX_LUA_NAME];
-	char	path[MAXPATHLEN];
+  char state[MAX_LUA_NAME];
+  char path[MAXPATHLEN];
 };
 
-#define LUAINFO		_IOWR('l', 0, struct lua_info)
+#define LUAINFO _IOWR('l', 0, struct lua_info)
 
-#define LUACREATE	_IOWR('l', 1, struct lua_create)
-#define LUADESTROY	_IOWR('l', 2, struct lua_create)
+#define LUACREATE _IOWR('l', 1, struct lua_create)
+#define LUADESTROY _IOWR('l', 2, struct lua_create)
 
 /* 'require' a module in a state */
-#define LUAREQUIRE	_IOWR('l', 3, struct lua_require)
+#define LUAREQUIRE _IOWR('l', 3, struct lua_require)
 
 /* loading Lua code into a Lua state */
-#define LUALOAD		_IOWR('l', 4, struct lua_load)
+#define LUALOAD _IOWR('l', 4, struct lua_load)
 
 #ifdef _KERNEL
 extern int klua_mod_register(const char *, lua_CFunction);
 extern int klua_mod_unregister(const char *);
 
 typedef struct _klua_State {
-	lua_State	*L;
-	kmutex_t	 ks_lock;
-	bool		 ks_user;	/* state created by user (ioctl) */
+  lua_State *L;
+  kmutex_t ks_lock;
+  bool ks_user; /* state created by user (ioctl) */
 } klua_State;
 
 extern void klua_lock(klua_State *);
@@ -97,7 +97,7 @@ extern void klua_unlock(klua_State *);
 
 extern void klua_close(klua_State *);
 extern klua_State *klua_newstate(lua_Alloc, void *, const char *, const char *,
-		int);
+                                 int);
 extern klua_State *kluaL_newstate(const char *, const char *, int);
 #endif
 

@@ -33,31 +33,38 @@
 #define _SYS_CLOCK_H_
 
 /* Some handy constants. */
-#define SECS_PER_MINUTE		60
-#define SECS_PER_HOUR		3600
-#define SECS_PER_DAY		86400
-#define DAYS_PER_COMMON_YEAR    365
-#define DAYS_PER_LEAP_YEAR      366
-#define SECS_PER_COMMON_YEAR	(SECS_PER_DAY * DAYS_PER_COMMON_YEAR)
-#define SECS_PER_LEAP_YEAR	(SECS_PER_DAY * DAYS_PER_LEAP_YEAR)
+#define SECS_PER_MINUTE 60
+#define SECS_PER_HOUR 3600
+#define SECS_PER_DAY 86400
+#define DAYS_PER_COMMON_YEAR 365
+#define DAYS_PER_LEAP_YEAR 366
+#define SECS_PER_COMMON_YEAR (SECS_PER_DAY * DAYS_PER_COMMON_YEAR)
+#define SECS_PER_LEAP_YEAR (SECS_PER_DAY * DAYS_PER_LEAP_YEAR)
 
 /* Traditional POSIX base year */
-#define	POSIX_BASE_YEAR	1970
+#define POSIX_BASE_YEAR 1970
 
 /* Some handy functions */
-static inline int
-days_in_month(int m)
-{
-	switch (m) {
-	case 2:
-		return 28;
-	case 4: case 6: case 9: case 11:
-		return 30;
-	case 1: case 3: case 5: case 7: case 8: case 10: case 12:
-		return 31;
-	default:
-		return -1;
-	}
+static inline int days_in_month(int m) {
+  switch (m) {
+  case 2:
+    return 28;
+  case 4:
+  case 6:
+  case 9:
+  case 11:
+    return 30;
+  case 1:
+  case 3:
+  case 5:
+  case 7:
+  case 8:
+  case 10:
+  case 12:
+    return 31;
+  default:
+    return -1;
+  }
 }
 
 /*
@@ -68,22 +75,18 @@ days_in_month(int m)
  *     ((year % 400) == 0) )
  * It is otherwise equivalent.
  */
-static inline int
-is_leap_year(uint64_t year)
-{
-	if ((year & 3) != 0)
-		return 0;
+static inline int is_leap_year(uint64_t year) {
+  if ((year & 3) != 0)
+    return 0;
 
-	if (__predict_false((year % 100) != 0))
-		return 1;
+  if (__predict_false((year % 100) != 0))
+    return 1;
 
-	return __predict_false((year % 400) == 0);
+  return __predict_false((year % 400) == 0);
 }
 
-static inline int
-days_per_year(uint64_t year)
-{
-	return is_leap_year(year) ? DAYS_PER_LEAP_YEAR : DAYS_PER_COMMON_YEAR;
+static inline int days_per_year(uint64_t year) {
+  return is_leap_year(year) ? DAYS_PER_LEAP_YEAR : DAYS_PER_COMMON_YEAR;
 }
 
 #endif /* _SYS_CLOCK_H_ */

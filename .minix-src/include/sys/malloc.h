@@ -32,18 +32,19 @@
  */
 
 #ifndef _SYS_MALLOC_H_
-#define	_SYS_MALLOC_H_
+#define _SYS_MALLOC_H_
 
 #ifdef _KERNEL
 
 /*
  * flags to malloc
  */
-#define	M_WAITOK	0x0000	/* can wait for resources */
-#define	M_NOWAIT	0x0001	/* do not wait for resources */
-#define	M_ZERO		0x0002	/* zero the allocation */
-#define	M_CANFAIL	0x0004	/* can fail if requested memory can't ever
-				 * be allocated */
+#define M_WAITOK 0x0000 /* can wait for resources */
+#define M_NOWAIT 0x0001 /* do not wait for resources */
+#define M_ZERO 0x0002   /* zero the allocation */
+#define M_CANFAIL                                                              \
+  0x0004 /* can fail if requested memory can't ever                            \
+          * be allocated */
 #include <sys/mallocvar.h>
 #if 0
 /*
@@ -64,13 +65,13 @@ MALLOC_DECLARE(M_NETADDR);
 MALLOC_DECLARE(M_MRTABLE);
 #endif
 
-void	*kern_malloc(unsigned long, int);
-void	*kern_realloc(void *, unsigned long, int);
-void	kern_free(void *);
+void *kern_malloc(unsigned long, int);
+void *kern_realloc(void *, unsigned long, int);
+void kern_free(void *);
 
-#define	malloc(size, type, flags)	kern_malloc(size, flags)
-#define	free(addr, type)		kern_free(addr)
-#define	realloc(ptr, size, type, flags)	kern_realloc(ptr, size, flags)
+#define malloc(size, type, flags) kern_malloc(size, flags)
+#define free(addr, type) kern_free(addr)
+#define realloc(ptr, size, type, flags) kern_realloc(ptr, size, flags)
 
 #endif /* _KERNEL */
 

@@ -66,42 +66,41 @@
  */
 
 #ifndef _PCI_MLYIO_H_
-#define	_PCI_MLYIO_H_
+#define _PCI_MLYIO_H_
 
 #include <sys/ioccom.h>
 
-
 struct mly_user_command {
-	unsigned char	ControllerNumber;
-	union mly_cmd_packet	CommandMailbox;
-	int		DataTransferLength;
-	int		RequestSenseLength;
-	void		*DataTransferBuffer;
-	void		*RequestSenseBuffer;
-	int		CommandStatus;	/* not in the Linux structure */
+  unsigned char ControllerNumber;
+  union mly_cmd_packet CommandMailbox;
+  int DataTransferLength;
+  int RequestSenseLength;
+  void *DataTransferBuffer;
+  void *RequestSenseBuffer;
+  int CommandStatus; /* not in the Linux structure */
 };
 
-#define	MLYIO_COMMAND	_IOWR('M', 200, struct mly_user_command)
+#define MLYIO_COMMAND _IOWR('M', 200, struct mly_user_command)
 
 struct mly_user_health {
-	unsigned char	ControllerNumber;
-	void		*HealthStatusBuffer;
+  unsigned char ControllerNumber;
+  void *HealthStatusBuffer;
 };
 
-#define	MLYIO_HEALTH	_IOW('M', 201, struct mly_user_health)
+#define MLYIO_HEALTH _IOW('M', 201, struct mly_user_health)
 
 /*
  * Command queue statistics
  */
 
-#define	MLYQ_FREE	0
-#define	MLYQ_BUSY	1
-#define	MLYQ_COMPLETE	2
-#define	MLYQ_COUNT	3
+#define MLYQ_FREE 0
+#define MLYQ_BUSY 1
+#define MLYQ_COMPLETE 2
+#define MLYQ_COUNT 3
 
 struct mly_qstat {
-	u_int32_t	q_length;
-	u_int32_t	q_max;
+  u_int32_t q_length;
+  u_int32_t q_max;
 };
 
-#endif	/* !defined _PCI_MLYIO_ */
+#endif /* !defined _PCI_MLYIO_ */

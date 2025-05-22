@@ -29,8 +29,8 @@
  * POSSIBILITY OF SUCH DAMAGE.
  */
 
-#ifndef	_SYS_HASH_H_
-#define	_SYS_HASH_H_
+#ifndef _SYS_HASH_H_
+#define _SYS_HASH_H_
 
 #include <sys/types.h>
 
@@ -38,9 +38,9 @@
 #include <machine/hash.h>
 #endif
 
-#ifndef __HAVE_HASH32_BUF			/* not overridden by MD hash */
+#ifndef __HAVE_HASH32_BUF /* not overridden by MD hash */
 
-#define	HASH32_BUF_INIT	5381
+#define HASH32_BUF_INIT 5381
 
 /*
  * uint32_t
@@ -48,36 +48,31 @@
  *	return a 32 bit hash of the binary buffer buf (size len),
  *	seeded with an initial hash value of hash (usually HASH32_BUF_INIT).
  */
-static __inline uint32_t
-hash32_buf(const void *bf, size_t len, uint32_t hash)
-{
-	const uint8_t *s = (const uint8_t *)bf;
+static __inline uint32_t hash32_buf(const void *bf, size_t len, uint32_t hash) {
+  const uint8_t *s = (const uint8_t *)bf;
 
-	while (len-- != 0)			/* "nemesi": k=257, r=r*257 */
-		hash = hash * 257 + *s++;
-	return (hash * 257);
+  while (len-- != 0) /* "nemesi": k=257, r=r*257 */
+    hash = hash * 257 + *s++;
+  return (hash * 257);
 }
-#endif	/* __HAVE_HASH32_BUF */
+#endif /* __HAVE_HASH32_BUF */
 
+#ifndef __HAVE_HASH32_STR /* not overridden by MD hash */
 
-#ifndef __HAVE_HASH32_STR			/* not overridden by MD hash */
-
-#define	HASH32_STR_INIT	5381
+#define HASH32_STR_INIT 5381
 /*
  * uint32_t
  * hash32_str(const void *bf, uint32_t hash)
  *	return a 32 bit hash of NUL terminated ASCII string buf,
  *	seeded with an initial hash value of hash (usually HASH32_STR_INIT).
  */
-static __inline uint32_t
-hash32_str(const void *bf, uint32_t hash)
-{
-	const uint8_t *s = (const uint8_t *)bf;
-	uint8_t	c;
+static __inline uint32_t hash32_str(const void *bf, uint32_t hash) {
+  const uint8_t *s = (const uint8_t *)bf;
+  uint8_t c;
 
-	while ((c = *s++) != 0)
-		hash = hash * 33 + c;		/* "perl": k=33, r=r+r/32 */
-	return (hash + (hash >> 5));
+  while ((c = *s++) != 0)
+    hash = hash * 33 + c; /* "perl": k=33, r=r+r/32 */
+  return (hash + (hash >> 5));
 }
 
 /*
@@ -87,20 +82,19 @@ hash32_str(const void *bf, uint32_t hash)
  *	a maximum of len bytes,
  *	seeded with an initial hash value of hash (usually HASH32_STR_INIT).
  */
-static __inline uint32_t
-hash32_strn(const void *bf, size_t len, uint32_t hash)
-{
-	const uint8_t *s = (const uint8_t *)bf;
-	uint8_t	c;
+static __inline uint32_t hash32_strn(const void *bf, size_t len,
+                                     uint32_t hash) {
+  const uint8_t *s = (const uint8_t *)bf;
+  uint8_t c;
 
-	while ((c = *s++) != 0 && len-- != 0)
-		hash = hash * 33 + c;		/* "perl": k=33, r=r+r/32 */
-	return (hash + (hash >> 5));
+  while ((c = *s++) != 0 && len-- != 0)
+    hash = hash * 33 + c; /* "perl": k=33, r=r+r/32 */
+  return (hash + (hash >> 5));
 }
-#endif	/* __HAVE_HASH32_STR */
+#endif /* __HAVE_HASH32_STR */
 
 __BEGIN_DECLS
-uint32_t	murmurhash2(const void *, size_t, uint32_t);
+uint32_t murmurhash2(const void *, size_t, uint32_t);
 __END_DECLS
 
-#endif	/* !_SYS_HASH_H_ */
+#endif /* !_SYS_HASH_H_ */

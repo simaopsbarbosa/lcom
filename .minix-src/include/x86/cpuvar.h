@@ -48,7 +48,7 @@
  *      Foundation, Inc. and its contributors.
  * 4. Neither the name of The NetBSD Foundation nor the names of its
  *    contributors may be used to endorse or promote products derived
- *    from this software without specific prior written permission.  
+ *    from this software without specific prior written permission.
  *
  * THIS SOFTWARE IS PROVIDED BY AUTHOR AND CONTRIBUTORS ``AS IS'' AND ANY
  * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
@@ -64,34 +64,34 @@
  */
 
 #ifndef _X86_CPUVAR_H_
-#define	_X86_CPUVAR_H_
+#define _X86_CPUVAR_H_
 
 struct cpu_functions {
 #ifndef XEN
-	int (*start)(struct cpu_info *, paddr_t);
-#else /* XEN */
-   	int (*start)(struct cpu_info *, vaddr_t);
+  int (*start)(struct cpu_info *, paddr_t);
+#else  /* XEN */
+  int (*start)(struct cpu_info *, vaddr_t);
 #endif /* XEN */
-	int (*stop)(struct cpu_info *);
-	void (*cleanup)(struct cpu_info *);
+  int (*stop)(struct cpu_info *);
+  void (*cleanup)(struct cpu_info *);
 };
 
 extern const struct cpu_functions mp_cpu_funcs;
 
-#define CPU_ROLE_SP	0
-#define CPU_ROLE_BP	1
-#define CPU_ROLE_AP	2
+#define CPU_ROLE_SP 0
+#define CPU_ROLE_BP 1
+#define CPU_ROLE_AP 2
 
 struct cpu_attach_args {
-	int cpu_id;
-	int cpu_number;
-	int cpu_role;
-	const struct cpu_functions *cpu_func;
+  int cpu_id;
+  int cpu_number;
+  int cpu_role;
+  const struct cpu_functions *cpu_func;
 };
 
 struct cpufeature_attach_args {
-	struct cpu_info *ci;
-	const char *name;
+  struct cpu_info *ci;
+  const char *name;
 };
 
 #ifdef _KERNEL
@@ -119,8 +119,8 @@ void x86_cpu_idle_mwait(void);
 void x86_cpu_idle_xen(void);
 #endif
 
-void	cpu_get_tsc_freq(struct cpu_info *);
-void	pat_init(struct cpu_info *);
+void cpu_get_tsc_freq(struct cpu_info *);
+void pat_init(struct cpu_info *);
 
 extern int cpu_vendor;
 extern bool x86_mp_online;

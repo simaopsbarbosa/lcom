@@ -31,8 +31,8 @@
 
 /* This interface is experimental and may change. */
 
-#ifndef _SYS_DRVCTLIO_H_ 
-#define _SYS_DRVCTLIO_H_ 
+#ifndef _SYS_DRVCTLIO_H_
+#define _SYS_DRVCTLIO_H_
 
 #include <prop/proplib.h>
 #include <sys/ioccom.h>
@@ -40,34 +40,32 @@
 #define DRVCTLDEV "/dev/drvctl"
 
 struct devdetachargs {
-	char devname[16];
+  char devname[16];
 };
 
 struct devlistargs {
-	char l_devname[16];
-	char (*l_childname)[16];
-	size_t l_children;
+  char l_devname[16];
+  char (*l_childname)[16];
+  size_t l_children;
 };
 
-enum devpmflags {
-	DEVPM_F_SUBTREE = 0x1
-};
+enum devpmflags { DEVPM_F_SUBTREE = 0x1 };
 
 struct devpmargs {
-	char devname[16];
-	uint32_t flags;
+  char devname[16];
+  uint32_t flags;
 };
 
 struct devrescanargs {
-	char busname[16];
-	char ifattr[16];
-	unsigned int numlocators;
-	int *locators;
+  char busname[16];
+  char ifattr[16];
+  unsigned int numlocators;
+  int *locators;
 };
 
 #define DRVDETACHDEV _IOW('D', 123, struct devdetachargs)
 #define DRVRESCANBUS _IOW('D', 124, struct devrescanargs)
-#define	DRVCTLCOMMAND _IOWR('D', 125, struct plistref)
+#define DRVCTLCOMMAND _IOWR('D', 125, struct plistref)
 #define DRVRESUMEDEV _IOW('D', 126, struct devpmargs)
 #define DRVLISTDEV _IOWR('D', 127, struct devlistargs)
 #define DRVGETEVENT _IOR('D', 128, struct plistref)

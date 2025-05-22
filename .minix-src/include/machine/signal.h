@@ -36,7 +36,7 @@
 
 #include <sys/featuretest.h>
 
-#if defined(__minix) && (defined(_LIBMINC) || ! defined(_STANDALONE))
+#if defined(__minix) && (defined(_LIBMINC) || !defined(_STANDALONE))
 #include <machine/fpu.h>
 #endif /* defined(__minix) ... */
 
@@ -57,72 +57,72 @@ typedef int sig_atomic_t;
  * a non-standard exit is performed.
  */
 struct sigcontext13 {
-	int	sc_gs;
-	int	sc_fs;
-	int	sc_es;
-	int	sc_ds;
-	int	sc_edi;
-	int	sc_esi;
-	int	sc_ebp;
-	int	sc_ebx;
-	int	sc_edx;
-	int	sc_ecx;
-	int	sc_eax;
-	/* XXX */
-	int	sc_eip;
-	int	sc_cs;
-	int	sc_eflags;
-	int	sc_esp;
-	int	sc_ss;
+  int sc_gs;
+  int sc_fs;
+  int sc_es;
+  int sc_ds;
+  int sc_edi;
+  int sc_esi;
+  int sc_ebp;
+  int sc_ebx;
+  int sc_edx;
+  int sc_ecx;
+  int sc_eax;
+  /* XXX */
+  int sc_eip;
+  int sc_cs;
+  int sc_eflags;
+  int sc_esp;
+  int sc_ss;
 
-	int	sc_onstack;		/* sigstack state to restore */
-	int	sc_mask;		/* signal mask to restore (old style) */
+  int sc_onstack; /* sigstack state to restore */
+  int sc_mask;    /* signal mask to restore (old style) */
 
-	int	sc_trapno;		/* XXX should be above */
-	int	sc_err;
+  int sc_trapno; /* XXX should be above */
+  int sc_err;
 };
 
 struct sigcontext {
-	int	sc_gs;
-	int	sc_fs;
-	int	sc_es;
-	int	sc_ds;
-	int	sc_edi;
-	int	sc_esi;
-	int	sc_ebp;
-	int	sc_ebx;
-	int	sc_edx;
-	int	sc_ecx;
-	int	sc_eax;
-	/* XXX */
-	int	sc_eip;
-	int	sc_cs;
-	int	sc_eflags;
-	int	sc_esp;
-	int	sc_ss;
+  int sc_gs;
+  int sc_fs;
+  int sc_es;
+  int sc_ds;
+  int sc_edi;
+  int sc_esi;
+  int sc_ebp;
+  int sc_ebx;
+  int sc_edx;
+  int sc_ecx;
+  int sc_eax;
+  /* XXX */
+  int sc_eip;
+  int sc_cs;
+  int sc_eflags;
+  int sc_esp;
+  int sc_ss;
 
-	int	sc_onstack;		/* sigstack state to restore */
-	int	__sc_mask13;		/* signal mask to restore (old style) */
+  int sc_onstack;  /* sigstack state to restore */
+  int __sc_mask13; /* signal mask to restore (old style) */
 
-	int	sc_trapno;		/* XXX should be above */
-	int	sc_err;
+  int sc_trapno; /* XXX should be above */
+  int sc_err;
 
-	sigset_t sc_mask;		/* signal mask to restore (new style) */
-#if defined(__minix) && (defined(_LIBMINC) || ! defined(_STANDALONE))
-	union fpu_state_u sc_fpu_state;
-	int trap_style;		/* KTS_* method of entering kernel */
-	int sc_flags;			/* MF_FPU_INITIALIZED if fpu state valid */
+  sigset_t sc_mask; /* signal mask to restore (new style) */
+#if defined(__minix) && (defined(_LIBMINC) || !defined(_STANDALONE))
+  union fpu_state_u sc_fpu_state;
+  int trap_style; /* KTS_* method of entering kernel */
+  int sc_flags;   /* MF_FPU_INITIALIZED if fpu state valid */
 #define SC_MAGIC 0xc0ffee1
-	int sc_magic;
+  int sc_magic;
 #endif /* defined(__minix) ... */
 };
 #endif /* _KERNEL */
 
-#if defined(__minix) && (defined(_LIBMINC) || ! defined(_STANDALONE))
+#if defined(__minix) && (defined(_LIBMINC) || !defined(_STANDALONE))
 __BEGIN_DECLS
 int sigreturn(struct sigcontext *_scp);
 __END_DECLS
 #endif /* defined(__minix) */
 
-#endif	/* _NETBSD_SOURCE */
-#endif	/* !_I386_SIGNAL_H_ */
+#endif /* _NETBSD_SOURCE */
+#endif /* !_I386_SIGNAL_H_ */

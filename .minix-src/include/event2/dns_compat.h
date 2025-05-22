@@ -92,7 +92,7 @@ struct evdns_base *evdns_get_global_base(void);
     function is evdns_base_shutdown().
 
   @param fail_requests if zero, active requests will be aborted; if non-zero,
-		active requests will return DNS_ERR_SHUTDOWN.
+                active requests will return DNS_ERR_SHUTDOWN.
   @see evdns_init()
  */
 void evdns_shutdown(int fail_requests);
@@ -182,25 +182,31 @@ int evdns_nameserver_ip_add(const char *ip_as_string);
     function is evdns_base_resolve_ipv4().
 
   @param name a DNS hostname
-  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query.
+  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this
+  query.
   @param callback a callback function to invoke when the request is completed
   @param ptr an argument to pass to the callback function
   @return 0 if successful, or -1 if an error occurred
-  @see evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
+  @see evdns_resolve_ipv6(), evdns_resolve_reverse(),
+  evdns_resolve_reverse_ipv6()
  */
-int evdns_resolve_ipv4(const char *name, int flags, evdns_callback_type callback, void *ptr);
+int evdns_resolve_ipv4(const char *name, int flags,
+                       evdns_callback_type callback, void *ptr);
 
 /**
   Lookup an AAAA record for a given name.
 
   @param name a DNS hostname
-  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query.
+  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this
+  query.
   @param callback a callback function to invoke when the request is completed
   @param ptr an argument to pass to the callback function
   @return 0 if successful, or -1 if an error occurred
-  @see evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
+  @see evdns_resolve_ipv4(), evdns_resolve_reverse(),
+  evdns_resolve_reverse_ipv6()
  */
-int evdns_resolve_ipv6(const char *name, int flags, evdns_callback_type callback, void *ptr);
+int evdns_resolve_ipv6(const char *name, int flags,
+                       evdns_callback_type callback, void *ptr);
 
 struct in_addr;
 struct in6_addr;
@@ -213,13 +219,15 @@ struct in6_addr;
     function is evdns_base_resolve_reverse().
 
   @param in an IPv4 address
-  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query.
+  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this
+  query.
   @param callback a callback function to invoke when the request is completed
   @param ptr an argument to pass to the callback function
   @return 0 if successful, or -1 if an error occurred
   @see evdns_resolve_reverse_ipv6()
  */
-int evdns_resolve_reverse(const struct in_addr *in, int flags, evdns_callback_type callback, void *ptr);
+int evdns_resolve_reverse(const struct in_addr *in, int flags,
+                          evdns_callback_type callback, void *ptr);
 
 /**
   Lookup a PTR record for a given IPv6 address.
@@ -229,13 +237,15 @@ int evdns_resolve_reverse(const struct in_addr *in, int flags, evdns_callback_ty
     function is evdns_base_resolve_reverse_ipv6().
 
   @param in an IPv6 address
-  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this query.
+  @param flags either 0, or DNS_QUERY_NO_SEARCH to disable searching for this
+  query.
   @param callback a callback function to invoke when the request is completed
   @param ptr an argument to pass to the callback function
   @return 0 if successful, or -1 if an error occurred
   @see evdns_resolve_reverse_ipv6()
  */
-int evdns_resolve_reverse_ipv6(const struct in6_addr *in, int flags, evdns_callback_type callback, void *ptr);
+int evdns_resolve_reverse_ipv6(const struct in6_addr *in, int flags,
+                               evdns_callback_type callback, void *ptr);
 
 /**
   Set the value of a configuration option.
@@ -324,7 +334,9 @@ void evdns_search_ndots_set(const int ndots);
     function is evdns_add_server_port_with_base().
 
 */
-struct evdns_server_port *evdns_add_server_port(evutil_socket_t socket, int flags, evdns_request_callback_fn_type callback, void *user_data);
+struct evdns_server_port *
+evdns_add_server_port(evutil_socket_t socket, int flags,
+                      evdns_request_callback_fn_type callback, void *user_data);
 
 #ifdef WIN32
 int evdns_config_windows_nameservers(void);

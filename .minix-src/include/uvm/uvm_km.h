@@ -47,8 +47,8 @@ void uvm_km_pgremove_intrsafe(struct vm_map *, vaddr_t, vaddr_t);
 #if defined(DEBUG)
 void uvm_km_check_empty(struct vm_map *, vaddr_t, vaddr_t);
 #else
-#define	uvm_km_check_empty(a, b, c)	/* nothing */
-#endif /* defined(DEBUG) */
+#define uvm_km_check_empty(a, b, c) /* nothing */
+#endif                              /* defined(DEBUG) */
 
 #endif /* _KERNEL */
 

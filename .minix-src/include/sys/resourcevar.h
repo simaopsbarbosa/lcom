@@ -31,8 +31,8 @@
  *	@(#)resourcevar.h	8.4 (Berkeley) 1/9/95
  */
 
-#ifndef	_SYS_RESOURCEVAR_H_
-#define	_SYS_RESOURCEVAR_H_
+#ifndef _SYS_RESOURCEVAR_H_
+#define _SYS_RESOURCEVAR_H_
 
 #if !defined(_KERNEL) && !defined(_KMEMUSER)
 #error "not supposed to be exposed to userland"
@@ -43,26 +43,26 @@
 /*
  * Kernel per-process accounting / statistics
  */
-struct uprof {				/* profile arguments */
-	char *	pr_base;		/* buffer base */
-	size_t  pr_size;		/* buffer size */
-	u_long	pr_off;			/* pc offset */
-	u_int   pr_scale;		/* pc scaling */
-	u_long	pr_addr;		/* temp storage for addr until AST */
-	u_long	pr_ticks;		/* temp storage for ticks until AST */
+struct uprof {     /* profile arguments */
+  char *pr_base;   /* buffer base */
+  size_t pr_size;  /* buffer size */
+  u_long pr_off;   /* pc offset */
+  u_int pr_scale;  /* pc scaling */
+  u_long pr_addr;  /* temp storage for addr until AST */
+  u_long pr_ticks; /* temp storage for ticks until AST */
 };
 
 struct pstats {
-#define	pstat_startzero	p_ru
-	struct	rusage p_ru;		/* stats for this proc */
-	struct	rusage p_cru;		/* sum of stats for reaped children */
-#define	pstat_endzero	pstat_startcopy
+#define pstat_startzero p_ru
+  struct rusage p_ru;  /* stats for this proc */
+  struct rusage p_cru; /* sum of stats for reaped children */
+#define pstat_endzero pstat_startcopy
 
-#define	pstat_startcopy	p_timer
-	struct	itimerspec p_timer[3];	/* virtual-time timers */
-	struct	uprof p_prof;			/* profile arguments */
-#define	pstat_endcopy	p_start
-	struct	timeval p_start;	/* starting time */
+#define pstat_startcopy p_timer
+  struct itimerspec p_timer[3]; /* virtual-time timers */
+  struct uprof p_prof;          /* profile arguments */
+#define pstat_endcopy p_start
+  struct timeval p_start; /* starting time */
 };
 
 #ifdef _KERNEL
@@ -75,24 +75,23 @@ struct pstats {
  * and 'pl_sv_limit' is pointed to the old proc_t::p_limit structure.
  */
 struct plimit {
-	struct rlimit	pl_rlimit[RLIM_NLIMITS];
-	char *		pl_corename;
-	size_t		pl_cnlen;
-	u_int		pl_refcnt;
-	bool		pl_writeable;
-	kmutex_t	pl_lock;
-	struct plimit *	pl_sv_limit;
+  struct rlimit pl_rlimit[RLIM_NLIMITS];
+  char *pl_corename;
+  size_t pl_cnlen;
+  u_int pl_refcnt;
+  bool pl_writeable;
+  kmutex_t pl_lock;
+  struct plimit *pl_sv_limit;
 };
 
 /* add user profiling from AST XXXSMP */
-#define	ADDUPROF(l)							\
-	do {								\
-		struct proc *_p = (l)->l_proc;				\
-		addupc_task((l),					\
-		    _p->p_stats->p_prof.pr_addr,			\
-		    _p->p_stats->p_prof.pr_ticks);			\
-		_p->p_stats->p_prof.pr_ticks = 0;			\
-	} while (/* CONSTCOND */ 0)
+#define ADDUPROF(l)                                                            \
+  do {                                                                         \
+    struct proc *_p = (l)->l_proc;                                             \
+    addupc_task((l), _p->p_stats->p_prof.pr_addr,                              \
+                _p->p_stats->p_prof.pr_ticks);                                 \
+    _p->p_stats->p_prof.pr_ticks = 0;                                          \
+  } while (/* CONSTCOND */ 0)
 
 extern char defcorename[];
 
@@ -102,27 +101,27 @@ extern uid_t security_setidcore_owner;
 extern gid_t security_setidcore_group;
 extern mode_t security_setidcore_mode;
 
-void	addupc_intr(struct lwp *, u_long);
-void	addupc_task(struct lwp *, u_long, u_int);
-void	calcru(struct proc *, struct timeval *, struct timeval *,
-	    struct timeval *, struct timeval *);
+void addupc_intr(struct lwp *, u_long);
+void addupc_task(struct lwp *, u_long, u_int);
+void calcru(struct proc *, struct timeval *, struct timeval *, struct timeval *,
+            struct timeval *);
 
 struct plimit *lim_copy(struct plimit *);
-void	lim_addref(struct plimit *);
-void	lim_privatise(struct proc *);
-void	lim_setcorename(struct proc *, char *, size_t);
-void	lim_free(struct plimit *);
+void lim_addref(struct plimit *);
+void lim_privatise(struct proc *);
+void lim_setcorename(struct proc *, char *, size_t);
+void lim_free(struct plimit *);
 
-void	resource_init(void);
-void	ruadd(struct rusage *, struct rusage *);
-void	rulwps(proc_t *, struct rusage *);
-struct	pstats *pstatscopy(struct pstats *);
-void	pstatsfree(struct pstats *);
+void resource_init(void);
+void ruadd(struct rusage *, struct rusage *);
+void rulwps(proc_t *, struct rusage *);
+struct pstats *pstatscopy(struct pstats *);
+void pstatsfree(struct pstats *);
 extern rlim_t maxdmap;
 extern rlim_t maxsmap;
 
-int	getrusage1(struct proc *, int, struct rusage *);
+int getrusage1(struct proc *, int, struct rusage *);
 
 #endif
 
-#endif	/* !_SYS_RESOURCEVAR_H_ */
+#endif /* !_SYS_RESOURCEVAR_H_ */

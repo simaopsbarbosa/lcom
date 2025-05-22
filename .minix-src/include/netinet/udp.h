@@ -40,23 +40,23 @@
  * Per RFC 768, September, 1981.
  */
 struct udphdr {
-	uint16_t uh_sport;		/* source port */
-	uint16_t uh_dport;		/* destination port */
-	uint16_t uh_ulen;		/* udp length */
-	uint16_t uh_sum;		/* udp checksum */
+  uint16_t uh_sport; /* source port */
+  uint16_t uh_dport; /* destination port */
+  uint16_t uh_ulen;  /* udp length */
+  uint16_t uh_sum;   /* udp checksum */
 } __packed;
 
 /* socket options for UDP */
-#define	UDP_ENCAP	100
+#define UDP_ENCAP 100
 
 /* Encapsulation types */
-#define UDP_ENCAP_ESPINUDP_NON_IKE 	1 /* draft-ietf-ipsec-nat-t-ike-00/01 */
-#define UDP_ENCAP_ESPINUDP		2 /* draft-ietf-ipsec-udp-encaps-06 */
+#define UDP_ENCAP_ESPINUDP_NON_IKE 1 /* draft-ietf-ipsec-nat-t-ike-00/01 */
+#define UDP_ENCAP_ESPINUDP 2         /* draft-ietf-ipsec-udp-encaps-06 */
 
 /* Default encapsulation port */
-#define UDP_ENCAP_ESPINUDP_PORT		500
+#define UDP_ENCAP_ESPINUDP_PORT 500
 
 /* Maximum UDP fragment size for ESP over UDP */
-#define UDP_ENCAP_ESPINUDP_MAXFRAGLEN	552
+#define UDP_ENCAP_ESPINUDP_MAXFRAGLEN 552
 
 #endif /* !_NETINET_UDP_H_ */

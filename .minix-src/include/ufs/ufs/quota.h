@@ -34,8 +34,8 @@
  *	@(#)quota.h	8.3 (Berkeley) 8/19/94
  */
 
-#ifndef	_UFS_UFS_QUOTA_H_
-#define	_UFS_UFS_QUOTA_H_
+#ifndef _UFS_UFS_QUOTA_H_
+#define _UFS_UFS_QUOTA_H_
 
 /*
  * These definitions are common to the original disk quota implementation
@@ -49,45 +49,42 @@
  * the remainder of the quota code treats them generically and need not be
  * inspected when changing the size of the array.
  */
-#define	MAXQUOTAS	2
-#define	USRQUOTA	0	/* element used for user quotas */
-#define	GRPQUOTA	1	/* element used for group quotas */
+#define MAXQUOTAS 2
+#define USRQUOTA 0 /* element used for user quotas */
+#define GRPQUOTA 1 /* element used for group quotas */
 
 /*
  * Initializer for the strings corresponding to the quota ID types.
  * (in quota1 these are also the default names of the quota files)
  */
-#define INITQFNAMES { \
-	"user",		/* USRQUOTA */ \
-	"group",	/* GRPQUOTA */ \
-}
+#define INITQFNAMES                                                            \
+  {                                                                            \
+      "user",  /* USRQUOTA */                                                  \
+      "group", /* GRPQUOTA */                                                  \
+  }
 
 #if !defined(HAVE_NBTOOL_CONFIG_H)
 #include <sys/quota.h>
-__inline static int __unused
-quota_idtype_to_ufs(int idtype)
-{
-	switch (idtype) {
-	case QUOTA_IDTYPE_USER:
-		return USRQUOTA;
-	case QUOTA_IDTYPE_GROUP:
-		return GRPQUOTA;
-	default:
-		return -1;
-	}
+__inline static int __unused quota_idtype_to_ufs(int idtype) {
+  switch (idtype) {
+  case QUOTA_IDTYPE_USER:
+    return USRQUOTA;
+  case QUOTA_IDTYPE_GROUP:
+    return GRPQUOTA;
+  default:
+    return -1;
+  }
 }
 
-static __inline int __unused
-quota_idtype_from_ufs(int ufstype)
-{
-	switch (ufstype) {
-	case USRQUOTA:
-		return QUOTA_IDTYPE_USER;
-	case GRPQUOTA:
-		return QUOTA_IDTYPE_GROUP;
-	default:
-		return -1;
-	}
+static __inline int __unused quota_idtype_from_ufs(int ufstype) {
+  switch (ufstype) {
+  case USRQUOTA:
+    return QUOTA_IDTYPE_USER;
+  case GRPQUOTA:
+    return QUOTA_IDTYPE_GROUP;
+  default:
+    return -1;
+  }
 }
 #endif /* !defined(HAVE_NBTOOL_CONFIG_H) */
 
@@ -96,9 +93,9 @@ quota_idtype_from_ufs(int ufstype)
 #include <sys/cdefs.h>
 
 __BEGIN_DECLS
-void	dqinit(void);
-void	dqreinit(void);
-void	dqdone(void);
+void dqinit(void);
+void dqreinit(void);
+void dqdone(void);
 __END_DECLS
 #endif /* _KERNEL */
 

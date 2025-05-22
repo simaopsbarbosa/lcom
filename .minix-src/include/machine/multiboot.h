@@ -1,4 +1,5 @@
-#ifndef _MACHINE_MULTIBOOT_H /* LSC: FIXME: In MINIX this header is included everywhere... */
+#ifndef _MACHINE_MULTIBOOT_H /* LSC: FIXME: In MINIX this header is included   \
+                                everywhere... */
 #define _MACHINE_MULTIBOOT_H 1
 
 /*	$NetBSD: multiboot.h,v 1.8 2009/02/22 18:05:42 ahoka Exp $	*/
@@ -37,35 +38,36 @@
 /*
  * Multiboot header structure.
  */
-#define MULTIBOOT_HEADER_MAGIC		0x1BADB002
-#define MULTIBOOT_HEADER_MODS_ALIGNED	0x00000001
-#define MULTIBOOT_HEADER_WANT_MEMORY	0x00000002
-#define MULTIBOOT_HEADER_HAS_VBE	0x00000004
-#define MULTIBOOT_HEADER_HAS_ADDR	0x00010000
+#define MULTIBOOT_HEADER_MAGIC 0x1BADB002
+#define MULTIBOOT_HEADER_MODS_ALIGNED 0x00000001
+#define MULTIBOOT_HEADER_WANT_MEMORY 0x00000002
+#define MULTIBOOT_HEADER_HAS_VBE 0x00000004
+#define MULTIBOOT_HEADER_HAS_ADDR 0x00010000
 
-#if defined(__minix) && !defined(__ASSEMBLY__) && (defined(_MINIX_SYSTEM) || defined(_STANDALONE))
+#if defined(__minix) && !defined(__ASSEMBLY__) &&                              \
+    (defined(_MINIX_SYSTEM) || defined(_STANDALONE))
 
 #if !defined(_LOCORE)
 
 #include <machine/types.h>
 
 struct multiboot_header {
-	uint32_t	mh_magic;
-	uint32_t	mh_flags;
-	uint32_t	mh_checksum;
+  uint32_t mh_magic;
+  uint32_t mh_flags;
+  uint32_t mh_checksum;
 
-	/* Valid if mh_flags sets MULTIBOOT_HEADER_HAS_ADDR. */
-	paddr_t		mh_header_addr;
-	paddr_t		mh_load_addr;
-	paddr_t		mh_load_end_addr;
-	paddr_t		mh_bss_end_addr;
-	paddr_t		mh_entry_addr;
+  /* Valid if mh_flags sets MULTIBOOT_HEADER_HAS_ADDR. */
+  paddr_t mh_header_addr;
+  paddr_t mh_load_addr;
+  paddr_t mh_load_end_addr;
+  paddr_t mh_bss_end_addr;
+  paddr_t mh_entry_addr;
 
-	/* Valid if mh_flags sets MULTIBOOT_HEADER_HAS_VBE. */
-	uint32_t	mh_mode_type;
-	uint32_t	mh_width;
-	uint32_t	mh_height;
-	uint32_t	mh_depth;
+  /* Valid if mh_flags sets MULTIBOOT_HEADER_HAS_VBE. */
+  uint32_t mh_mode_type;
+  uint32_t mh_width;
+  uint32_t mh_height;
+  uint32_t mh_depth;
 };
 #endif /* !defined(_LOCORE) */
 
@@ -76,109 +78,108 @@ struct multiboot_header {
 extern struct multiboot_header *Multiboot_Header;
 #endif /* !defined(_LOCORE) && defined(_KERNEL) */
 
-#endif /* defined(__minix) && !defined(__ASSEMBLY__) && (defined(_MINIX_SYSTEM) || defined(_STANDALONE))*/
+#endif /* defined(__minix) && !defined(__ASSEMBLY__) &&                        \
+          (defined(_MINIX_SYSTEM) || defined(_STANDALONE))*/
 
 /* --------------------------------------------------------------------- */
 
 /*
  * Multiboot information structure.
  */
-#define MULTIBOOT_INFO_MAGIC			0x2BADB002
-#define MULTIBOOT_INFO_HAS_MEMORY		0x00000001
-#define MULTIBOOT_INFO_HAS_BOOT_DEVICE	0x00000002
-#define MULTIBOOT_INFO_HAS_CMDLINE		0x00000004
-#define MULTIBOOT_INFO_HAS_MODS		0x00000008
-#define MULTIBOOT_INFO_HAS_AOUT_SYMS	0x00000010
-#define MULTIBOOT_INFO_HAS_ELF_SYMS		0x00000020
-#define MULTIBOOT_INFO_HAS_MMAP		0x00000040
-#define MULTIBOOT_INFO_HAS_DRIVES		0x00000080
-#define MULTIBOOT_INFO_HAS_CONFIG_TABLE	0x00000100
-#define MULTIBOOT_INFO_HAS_LOADER_NAME	0x00000200
-#define MULTIBOOT_INFO_HAS_APM_TABLE	0x00000400
-#define MULTIBOOT_INFO_HAS_VBE			0x00000800
-#define MULTIBOOT_INFO_HAS_FRAMEBUFFER	0x00001000
+#define MULTIBOOT_INFO_MAGIC 0x2BADB002
+#define MULTIBOOT_INFO_HAS_MEMORY 0x00000001
+#define MULTIBOOT_INFO_HAS_BOOT_DEVICE 0x00000002
+#define MULTIBOOT_INFO_HAS_CMDLINE 0x00000004
+#define MULTIBOOT_INFO_HAS_MODS 0x00000008
+#define MULTIBOOT_INFO_HAS_AOUT_SYMS 0x00000010
+#define MULTIBOOT_INFO_HAS_ELF_SYMS 0x00000020
+#define MULTIBOOT_INFO_HAS_MMAP 0x00000040
+#define MULTIBOOT_INFO_HAS_DRIVES 0x00000080
+#define MULTIBOOT_INFO_HAS_CONFIG_TABLE 0x00000100
+#define MULTIBOOT_INFO_HAS_LOADER_NAME 0x00000200
+#define MULTIBOOT_INFO_HAS_APM_TABLE 0x00000400
+#define MULTIBOOT_INFO_HAS_VBE 0x00000800
+#define MULTIBOOT_INFO_HAS_FRAMEBUFFER 0x00001000
 
-#if defined(__minix) && !defined(__ASSEMBLY__) && (defined(_MINIX_SYSTEM) || defined(_STANDALONE))
+#if defined(__minix) && !defined(__ASSEMBLY__) &&                              \
+    (defined(_MINIX_SYSTEM) || defined(_STANDALONE))
 
 #if !defined(_LOCORE)
 struct multiboot_info {
-	uint32_t	mi_flags;
+  uint32_t mi_flags;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_MEMORY. */
-	uint32_t	mi_mem_lower;
-	uint32_t	mi_mem_upper;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_MEMORY. */
+  uint32_t mi_mem_lower;
+  uint32_t mi_mem_upper;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_BOOT_DEVICE. */
-	uint8_t		mi_boot_device_part3;
-	uint8_t		mi_boot_device_part2;
-	uint8_t		mi_boot_device_part1;
-	uint8_t		mi_boot_device_drive;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_BOOT_DEVICE. */
+  uint8_t mi_boot_device_part3;
+  uint8_t mi_boot_device_part2;
+  uint8_t mi_boot_device_part1;
+  uint8_t mi_boot_device_drive;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_CMDLINE. */
-	char *		mi_cmdline;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_CMDLINE. */
+  char *mi_cmdline;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_MODS. */
-	uint32_t	mi_mods_count;
-	vaddr_t		mi_mods_addr;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_MODS. */
+  uint32_t mi_mods_count;
+  vaddr_t mi_mods_addr;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_{AOUT,ELF}_SYMS. */
-	uint32_t	mi_elfshdr_num;
-	uint32_t	mi_elfshdr_size;
-	vaddr_t		mi_elfshdr_addr;
-	uint32_t	mi_elfshdr_shndx;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_{AOUT,ELF}_SYMS. */
+  uint32_t mi_elfshdr_num;
+  uint32_t mi_elfshdr_size;
+  vaddr_t mi_elfshdr_addr;
+  uint32_t mi_elfshdr_shndx;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_MMAP. */
-	uint32_t	mi_mmap_length;
-	vaddr_t		mi_mmap_addr;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_MMAP. */
+  uint32_t mi_mmap_length;
+  vaddr_t mi_mmap_addr;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_DRIVES. */
-	uint32_t	mi_drives_length;
-	vaddr_t		mi_drives_addr;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_DRIVES. */
+  uint32_t mi_drives_length;
+  vaddr_t mi_drives_addr;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_CONFIG_TABLE. */
-	void *		unused_mi_config_table;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_CONFIG_TABLE. */
+  void *unused_mi_config_table;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_LOADER_NAME. */
-	char *		mi_loader_name;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_LOADER_NAME. */
+  char *mi_loader_name;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_APM. */
-	void *		unused_mi_apm_table;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_APM. */
+  void *unused_mi_apm_table;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_VBE. */
-	uint32_t vbe_control_info;
-	uint32_t vbe_mode_info;
-	uint16_t vbe_mode;
-	uint16_t vbe_interface_seg;
-	uint16_t vbe_interface_off;
-	uint16_t vbe_interface_len;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_VBE. */
+  uint32_t vbe_control_info;
+  uint32_t vbe_mode_info;
+  uint16_t vbe_mode;
+  uint16_t vbe_interface_seg;
+  uint16_t vbe_interface_off;
+  uint16_t vbe_interface_len;
 
-	/* Valid if mi_flags sets MULTIBOOT_INFO_HAS_FRAMEBUFFER. */
-	uint64_t framebuffer_addr;
-	uint32_t framebuffer_pitch;
-	uint32_t framebuffer_width;
-	uint32_t framebuffer_height;
-	uint8_t framebuffer_bpp;
+  /* Valid if mi_flags sets MULTIBOOT_INFO_HAS_FRAMEBUFFER. */
+  uint64_t framebuffer_addr;
+  uint32_t framebuffer_pitch;
+  uint32_t framebuffer_width;
+  uint32_t framebuffer_height;
+  uint8_t framebuffer_bpp;
 #define MULTIBOOT_FRAMEBUFFER_TYPE_INDEXED 0
-#define MULTIBOOT_FRAMEBUFFER_TYPE_RGB     1
-#define MULTIBOOT_FRAMEBUFFER_TYPE_EGA_TEXT	2
-	uint8_t framebuffer_type;
-	union
-	{
-		struct
-		{
-			uint32_t framebuffer_palette_addr;
-			uint16_t framebuffer_palette_num_colors;
-		};
-		struct
-		{
-			uint8_t framebuffer_red_field_position;
-			uint8_t framebuffer_red_mask_size;
-			uint8_t framebuffer_green_field_position;
-			uint8_t framebuffer_green_mask_size;
-			uint8_t framebuffer_blue_field_position;
-			uint8_t framebuffer_blue_mask_size;
-	    };
-	};
+#define MULTIBOOT_FRAMEBUFFER_TYPE_RGB 1
+#define MULTIBOOT_FRAMEBUFFER_TYPE_EGA_TEXT 2
+  uint8_t framebuffer_type;
+  union {
+    struct {
+      uint32_t framebuffer_palette_addr;
+      uint16_t framebuffer_palette_num_colors;
+    };
+    struct {
+      uint8_t framebuffer_red_field_position;
+      uint8_t framebuffer_red_mask_size;
+      uint8_t framebuffer_green_field_position;
+      uint8_t framebuffer_green_mask_size;
+      uint8_t framebuffer_blue_field_position;
+      uint8_t framebuffer_blue_mask_size;
+    };
+  };
 };
 
 /* --------------------------------------------------------------------- */
@@ -188,15 +189,15 @@ struct multiboot_info {
  * pointed to by mi_drives_addr.
  */
 struct multiboot_drive {
-	uint32_t	md_length;
-	uint8_t		md_number;
-	uint8_t		md_mode;
-	uint16_t	md_cylinders;
-	uint8_t		md_heads;
-	uint8_t		md_sectors;
+  uint32_t md_length;
+  uint8_t md_number;
+  uint8_t md_mode;
+  uint16_t md_cylinders;
+  uint8_t md_heads;
+  uint8_t md_sectors;
 
-	/* The variable-sized 'ports' field comes here, so this structure
-	 * can be longer. */
+  /* The variable-sized 'ports' field comes here, so this structure
+   * can be longer. */
 };
 
 /* --------------------------------------------------------------------- */
@@ -210,10 +211,10 @@ struct multiboot_drive {
  * have to count mm_size + 4 bytes.
  */
 struct multiboot_mmap {
-	uint32_t	mm_size;
-	uint64_t	mm_base_addr;
-	uint64_t	mm_length;
-	uint32_t	mm_type;
+  uint32_t mm_size;
+  uint64_t mm_base_addr;
+  uint64_t mm_length;
+  uint32_t mm_type;
 };
 
 /*
@@ -222,15 +223,16 @@ struct multiboot_mmap {
  */
 
 struct multiboot_module {
-	uint32_t	mmo_start;
-	uint32_t	mmo_end;
-	char *		mmo_string;
-	uint32_t	mmo_reserved;
+  uint32_t mmo_start;
+  uint32_t mmo_end;
+  char *mmo_string;
+  uint32_t mmo_reserved;
 };
 
 #endif /* !defined(_LOCORE) */
 
-#endif /* defined(__minix) && !defined(__ASSEMBLY__) && (defined(_MINIX_SYSTEM) || defined(_STANDALONE))*/
+#endif /* defined(__minix) && !defined(__ASSEMBLY__) &&                        \
+          (defined(_MINIX_SYSTEM) || defined(_STANDALONE))*/
 
 #if defined(__minix)
 
@@ -240,8 +242,8 @@ typedef struct multiboot_module multiboot_module_t;
 typedef struct multiboot_mmap multiboot_memory_map_t;
 #endif
 
-#define MULTIBOOT_MEMORY_AVAILABLE              1
-#define MULTIBOOT_MAX_MODS     20
+#define MULTIBOOT_MEMORY_AVAILABLE 1
+#define MULTIBOOT_MAX_MODS 20
 
 #define mod_start mmo_start
 #define mod_end mmo_end
@@ -265,10 +267,10 @@ typedef struct multiboot_mmap multiboot_memory_map_t;
  * Prototypes for public functions defined in multiboot.c.
  */
 #if !defined(_LOCORE) && defined(_KERNEL)
-void		multiboot_pre_reloc(struct multiboot_info *);
-void		multiboot_post_reloc(void);
-void		multiboot_print_info(void);
-bool		multiboot_ksyms_addsyms_elf(void);
+void multiboot_pre_reloc(struct multiboot_info *);
+void multiboot_post_reloc(void);
+void multiboot_print_info(void);
+bool multiboot_ksyms_addsyms_elf(void);
 #endif /* !defined(_LOCORE) */
 
 /* --------------------------------------------------------------------- */

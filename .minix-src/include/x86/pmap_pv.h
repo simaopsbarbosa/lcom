@@ -27,7 +27,7 @@
  */
 
 #ifndef _X86_PMAP_PV_H_
-#define	_X86_PMAP_PV_H_
+#define _X86_PMAP_PV_H_
 
 #include <sys/mutex.h>
 #include <sys/queue.h>
@@ -45,8 +45,8 @@ struct vm_page;
  */
 
 struct pv_pte {
-	struct vm_page *pte_ptp;	/* PTP; NULL for pmap_kernel() */
-	vaddr_t pte_va;			/* VA */
+  struct vm_page *pte_ptp; /* PTP; NULL for pmap_kernel() */
+  vaddr_t pte_va;          /* VA */
 };
 
 /*
@@ -54,39 +54,39 @@ struct pv_pte {
  */
 
 struct pv_entry {
-	struct pv_pte pve_pte;		/* should be the first member */
-	LIST_ENTRY(pv_entry) pve_list;	/* on pv_head::pvh_list */
-	SLIST_ENTRY(pv_entry) pve_hash;
+  struct pv_pte pve_pte;         /* should be the first member */
+  LIST_ENTRY(pv_entry) pve_list; /* on pv_head::pvh_list */
+  SLIST_ENTRY(pv_entry) pve_hash;
 };
-#define	pve_next	pve_list.le_next
+#define pve_next pve_list.le_next
 
 /*
  * pmap_page: a structure which is embedded in each vm_page.
  */
 
 struct pmap_page {
-	union {
-		/* PP_EMBEDDED */
-		struct pv_pte u_pte;
+  union {
+    /* PP_EMBEDDED */
+    struct pv_pte u_pte;
 
-		/* !PP_EMBEDDED */
-		struct pv_head {
-			LIST_HEAD(, pv_entry) pvh_list;
-		} u_head;
+    /* !PP_EMBEDDED */
+    struct pv_head {
+      LIST_HEAD(, pv_entry) pvh_list;
+    } u_head;
 
-		/* PTPs */
-		struct vm_page *u_link;
-	} pp_u;
-#define	pp_pte	pp_u.u_pte
-#define	pp_head	pp_u.u_head
-#define	pp_link	pp_u.u_link
-	uint8_t pp_flags;
-	uint8_t pp_attrs;	/* saved PG_M and PG_U */
+    /* PTPs */
+    struct vm_page *u_link;
+  } pp_u;
+#define pp_pte pp_u.u_pte
+#define pp_head pp_u.u_head
+#define pp_link pp_u.u_link
+  uint8_t pp_flags;
+  uint8_t pp_attrs; /* saved PG_M and PG_U */
 };
 
 /* pp_flags */
-#define	PP_EMBEDDED	1
+#define PP_EMBEDDED 1
 
-#define	PMAP_PAGE_INIT(pp)	/* none */
+#define PMAP_PAGE_INIT(pp) /* none */
 
 #endif /* !_X86_PMAP_PV_H_ */

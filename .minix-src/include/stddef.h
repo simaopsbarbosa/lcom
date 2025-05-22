@@ -34,37 +34,39 @@
 #ifndef _STDDEF_H_
 #define _STDDEF_H_
 
+#include <machine/ansi.h>
 #include <sys/cdefs.h>
 #include <sys/featuretest.h>
-#include <machine/ansi.h>
 
-#ifdef	_BSD_PTRDIFF_T_
-typedef	_BSD_PTRDIFF_T_	ptrdiff_t;
-#undef	_BSD_PTRDIFF_T_
+#ifdef _BSD_PTRDIFF_T_
+typedef _BSD_PTRDIFF_T_ ptrdiff_t;
+#undef _BSD_PTRDIFF_T_
 #endif
 
-#ifdef	_BSD_SIZE_T_
-typedef	_BSD_SIZE_T_	size_t;
-#undef	_BSD_SIZE_T_
+#ifdef _BSD_SIZE_T_
+typedef _BSD_SIZE_T_ size_t;
+#undef _BSD_SIZE_T_
 #endif
 
 #if defined(_BSD_WCHAR_T_) && !defined(__cplusplus)
-typedef	_BSD_WCHAR_T_	wchar_t;
-#undef	_BSD_WCHAR_T_
+typedef _BSD_WCHAR_T_ wchar_t;
+#undef _BSD_WCHAR_T_
 #endif
 
 #include <sys/null.h>
 
 #if __GNUC_PREREQ__(4, 0)
-#define	offsetof(type, member)	__builtin_offsetof(type, member)
+#define offsetof(type, member) __builtin_offsetof(type, member)
 #elif !defined(__cplusplus)
-#define	offsetof(type, member)	((size_t)(unsigned long)(&((type *)0)->member))
+#define offsetof(type, member) ((size_t)(unsigned long)(&((type *)0)->member))
 #else
 #if !__GNUC_PREREQ__(3, 4)
 #define __offsetof__(a) a
 #endif
-#define	offsetof(type, member) __offsetof__((reinterpret_cast<size_t> \
-    (&reinterpret_cast<const volatile char &>(static_cast<type *>(0)->member))))
-#endif  
- 
+#define offsetof(type, member)                                                 \
+  __offsetof__(                                                                \
+      (reinterpret_cast<size_t>(&reinterpret_cast<const volatile char &>(      \
+          static_cast<type *>(0)->member))))
+#endif
+
 #endif /* _STDDEF_H_ */

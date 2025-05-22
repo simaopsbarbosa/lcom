@@ -44,16 +44,16 @@ LIST_HEAD(pgflist, vm_page);
  * A page free list consists of free pages of unknown contents and free
  * pages of all zeros.
  */
-#define	PGFL_UNKNOWN	0
-#define	PGFL_ZEROS	1
-#define	PGFL_NQUEUES	2
+#define PGFL_UNKNOWN 0
+#define PGFL_ZEROS 1
+#define PGFL_NQUEUES 2
 
 struct pgflbucket {
-	struct pgflist pgfl_queues[PGFL_NQUEUES];
+  struct pgflist pgfl_queues[PGFL_NQUEUES];
 };
 
 struct pgfreelist {
-	struct pgflbucket *pgfl_buckets;
+  struct pgflbucket *pgfl_buckets;
 };
 
 #endif /* _UVM_UVM_PGLIST_H_ */

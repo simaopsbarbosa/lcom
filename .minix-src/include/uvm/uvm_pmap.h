@@ -65,10 +65,10 @@
  *	section.  [For machine-dependent section, see "machine/pmap.h".]
  */
 
-#ifndef	_PMAP_VM_
-#define	_PMAP_VM_
+#ifndef _PMAP_VM_
+#define _PMAP_VM_
 
-struct lwp;		/* for pmap_activate()/pmap_deactivate() proto */
+struct lwp; /* for pmap_activate()/pmap_deactivate() proto */
 
 struct pmap;
 typedef struct pmap *pmap_t;
@@ -80,36 +80,36 @@ typedef struct pmap *pmap_t;
  * in the following structure.
  */
 struct pmap_statistics {
-	long		resident_count;	/* # of pages mapped (total)*/
-	long		wired_count;	/* # of pages wired */
+  long resident_count; /* # of pages mapped (total)*/
+  long wired_count;    /* # of pages wired */
 };
-typedef struct pmap_statistics	*pmap_statistics_t;
+typedef struct pmap_statistics *pmap_statistics_t;
 
 #ifdef _KERNEL
 
-extern struct pmap	*const kernel_pmap_ptr;
-#define pmap_kernel()	kernel_pmap_ptr
+extern struct pmap *const kernel_pmap_ptr;
+#define pmap_kernel() kernel_pmap_ptr
 
 #endif
 
 /*
  * Cache Type Encodings
  */
-#define PMAP_CACHE_MASK		0x00000f00
+#define PMAP_CACHE_MASK 0x00000f00
 
 /* All accesses are uncacheable. No speculative accesses. */
-#define PMAP_NOCACHE		0x00000100	/* [BOTH] */
+#define PMAP_NOCACHE 0x00000100 /* [BOTH] */
 
 /* All accesses are uncacheable. No speculative accesses.
  * Writes are combined. */
-#define PMAP_WRITE_COMBINE	0x00000200	/* [BOTH] */
+#define PMAP_WRITE_COMBINE 0x00000200 /* [BOTH] */
 
 /* On reads, cachelines become shared or exclusive if allocated on cache miss.
  * On writes, cachelines become modified on a cache miss.  */
-#define PMAP_WRITE_BACK		0x00000300	/* [BOTH] */
+#define PMAP_WRITE_BACK 0x00000300 /* [BOTH] */
 
 /* = PMAP_NOCACHE but overrideable (e.g. on x86 by MTRRs) */
-#define PMAP_NOCACHE_OVR	0x00000400	/* [BOTH] */
+#define PMAP_NOCACHE_OVR 0x00000400 /* [BOTH] */
 
 #ifdef _KERNEL
 #include <machine/pmap.h>
@@ -124,95 +124,95 @@ extern struct pmap	*const kernel_pmap_ptr;
  * apply to pmap_kenter_pa() and pmap_enter().  All other flags are valid
  * for pmap_enter() only.
  */
-#define	PMAP_WIRED	0x00000010	/* wired mapping */
-#define	PMAP_CANFAIL	0x00000020	/* can fail if resource shortage */
+#define PMAP_WIRED 0x00000010   /* wired mapping */
+#define PMAP_CANFAIL 0x00000020 /* can fail if resource shortage */
 #if defined(PMAP_ENABLE_PMAP_KMPAGE)
-#define	PMAP_KMPAGE	0x00000040	/* [PA] page used for kernel memory */
+#define PMAP_KMPAGE 0x00000040 /* [PA] page used for kernel memory */
 #else
-#define	PMAP_KMPAGE	0x00000000
+#define PMAP_KMPAGE 0x00000000
 #endif /* PMAP_ENABLE_PMAP_KMPAGE */
 
-#define	PMAP_MD_MASK	0xff000000	/* [BOTH] Machine-dependent bits */
-#define PMAP_PROT_MASK	0x0000000f	/* [BOTH] VM_PROT_* bit mask */
+#define PMAP_MD_MASK 0xff000000   /* [BOTH] Machine-dependent bits */
+#define PMAP_PROT_MASK 0x0000000f /* [BOTH] VM_PROT_* bit mask */
 
-#ifndef PMAP_EXCLUDE_DECLS	/* Used in Sparc port to virtualize pmap mod */
+#ifndef PMAP_EXCLUDE_DECLS /* Used in Sparc port to virtualize pmap mod */
 #ifdef _KERNEL
-void		pmap_activate(struct lwp *);
-void		pmap_deactivate(struct lwp *);
-void		pmap_unwire(pmap_t, vaddr_t);
+void pmap_activate(struct lwp *);
+void pmap_deactivate(struct lwp *);
+void pmap_unwire(pmap_t, vaddr_t);
 
 #if !defined(pmap_clear_modify)
-bool		pmap_clear_modify(struct vm_page *);
+bool pmap_clear_modify(struct vm_page *);
 #endif
 #if !defined(pmap_clear_reference)
-bool		pmap_clear_reference(struct vm_page *);
+bool pmap_clear_reference(struct vm_page *);
 #endif
 
 #if !defined(pmap_copy)
-void		pmap_copy(pmap_t, pmap_t, vaddr_t, vsize_t, vaddr_t);
+void pmap_copy(pmap_t, pmap_t, vaddr_t, vsize_t, vaddr_t);
 #endif
 #if !defined(pmap_copy_page)
-void		pmap_copy_page(paddr_t, paddr_t);
+void pmap_copy_page(paddr_t, paddr_t);
 #endif
-struct pmap	*pmap_create(void);
-void		pmap_destroy(pmap_t);
-int		pmap_enter(pmap_t, vaddr_t, paddr_t, vm_prot_t, u_int);
-bool		pmap_extract(pmap_t, vaddr_t, paddr_t *);
+struct pmap *pmap_create(void);
+void pmap_destroy(pmap_t);
+int pmap_enter(pmap_t, vaddr_t, paddr_t, vm_prot_t, u_int);
+bool pmap_extract(pmap_t, vaddr_t, paddr_t *);
 #if defined(PMAP_GROWKERNEL)
-vaddr_t		pmap_growkernel(vaddr_t);
+vaddr_t pmap_growkernel(vaddr_t);
 #endif
 
-void		pmap_init(void);
+void pmap_init(void);
 
 #if !defined(pmap_kenter_pa)
-void		pmap_kenter_pa(vaddr_t, paddr_t, vm_prot_t, u_int);
+void pmap_kenter_pa(vaddr_t, paddr_t, vm_prot_t, u_int);
 #endif
-void		pmap_kremove(vaddr_t, vsize_t);
+void pmap_kremove(vaddr_t, vsize_t);
 #if !defined(pmap_is_modified)
-bool		pmap_is_modified(struct vm_page *);
+bool pmap_is_modified(struct vm_page *);
 #endif
 #if !defined(pmap_is_referenced)
-bool		pmap_is_referenced(struct vm_page *);
+bool pmap_is_referenced(struct vm_page *);
 #endif
 
-void		pmap_page_protect(struct vm_page *, vm_prot_t);
+void pmap_page_protect(struct vm_page *, vm_prot_t);
 
 #if !defined(pmap_phys_address)
-paddr_t		pmap_phys_address(paddr_t);
+paddr_t pmap_phys_address(paddr_t);
 #endif
 #if !defined(pmap_mmap_flags)
-#define pmap_mmap_flags(x)	0
+#define pmap_mmap_flags(x) 0
 #endif
-void		pmap_protect(pmap_t, vaddr_t, vaddr_t, vm_prot_t);
+void pmap_protect(pmap_t, vaddr_t, vaddr_t, vm_prot_t);
 #if !defined(pmap_reference)
-void		pmap_reference(pmap_t);
+void pmap_reference(pmap_t);
 #endif
 #if !defined(pmap_remove)
-void		pmap_remove(pmap_t, vaddr_t, vaddr_t);
+void pmap_remove(pmap_t, vaddr_t, vaddr_t);
 #endif
-void		pmap_remove_all(struct pmap *);
+void pmap_remove_all(struct pmap *);
 #if !defined(pmap_update)
-void		pmap_update(pmap_t);
+void pmap_update(pmap_t);
 #endif
 #if !defined(pmap_resident_count)
-long		pmap_resident_count(pmap_t);
+long pmap_resident_count(pmap_t);
 #endif
 #if !defined(pmap_wired_count)
-long		pmap_wired_count(pmap_t);
+long pmap_wired_count(pmap_t);
 #endif
 #if !defined(pmap_zero_page)
-void		pmap_zero_page(paddr_t);
+void pmap_zero_page(paddr_t);
 #endif
 
-void		pmap_virtual_space(vaddr_t *, vaddr_t *);
+void pmap_virtual_space(vaddr_t *, vaddr_t *);
 #if defined(PMAP_STEAL_MEMORY)
-vaddr_t		pmap_steal_memory(vsize_t, vaddr_t *, vaddr_t *);
+vaddr_t pmap_steal_memory(vsize_t, vaddr_t *, vaddr_t *);
 #endif
 
 #if defined(PMAP_FORK)
-void		pmap_fork(pmap_t, pmap_t);
+void pmap_fork(pmap_t, pmap_t);
 #endif
-#endif	/* kernel*/
-#endif  /* PMAP_EXCLUDE_DECLS */
+#endif /* kernel*/
+#endif /* PMAP_EXCLUDE_DECLS */
 
 #endif /* _PMAP_VM_ */

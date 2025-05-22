@@ -44,14 +44,14 @@
 #include <machine/setjmp.h>
 
 #ifndef _JB_ATTRIBUTES
-#define _JB_ATTRIBUTES	/**/
+#define _JB_ATTRIBUTES /**/
 #else
 #endif
 #ifndef _BSD_JBSLOT_T_
-#define	_BSD_JBSLOT_T_	long
+#define _BSD_JBSLOT_T_ long
 #endif
 
-#if defined(_POSIX_C_SOURCE) || defined(_XOPEN_SOURCE) || \
+#if defined(_POSIX_C_SOURCE) || defined(_XOPEN_SOURCE) ||                      \
     defined(_NETBSD_SOURCE)
 typedef _BSD_JBSLOT_T_ sigjmp_buf[_JBLEN + 1] _JB_ATTRIBUTES;
 #endif /* not ANSI */
@@ -62,23 +62,23 @@ typedef _BSD_JBSLOT_T_ jmp_buf[_JBLEN] _JB_ATTRIBUTES;
 
 __BEGIN_DECLS
 #ifndef __LIBC12_SOURCE__
-int	setjmp(jmp_buf)			 __RENAME(__setjmp14) __returns_twice;
-void	longjmp(jmp_buf, int)		 __RENAME(__longjmp14) __dead;
+int setjmp(jmp_buf) __RENAME(__setjmp14) __returns_twice;
+void longjmp(jmp_buf, int) __RENAME(__longjmp14) __dead;
 
-#if defined(_POSIX_C_SOURCE) || defined(_XOPEN_SOURCE) || \
+#if defined(_POSIX_C_SOURCE) || defined(_XOPEN_SOURCE) ||                      \
     defined(_NETBSD_SOURCE)
-int	sigsetjmp(sigjmp_buf, int)	__RENAME(__sigsetjmp14) __returns_twice;
-void	siglongjmp(sigjmp_buf, int)	 __RENAME(__siglongjmp14) __dead;
+int sigsetjmp(sigjmp_buf, int) __RENAME(__sigsetjmp14) __returns_twice;
+void siglongjmp(sigjmp_buf, int) __RENAME(__siglongjmp14) __dead;
 #endif /* not ANSI */
 #endif /* __LIBC12_SOURCE__ */
 
 #if defined(_XOPEN_SOURCE) || defined(_NETBSD_SOURCE)
-int	_setjmp(jmp_buf) __returns_twice;
-void	_longjmp(jmp_buf, int) __dead;
+int _setjmp(jmp_buf) __returns_twice;
+void _longjmp(jmp_buf, int) __dead;
 #endif
 
 #if defined(_NETBSD_SOURCE)
-void	longjmperror(void);
+void longjmperror(void);
 #endif
 __END_DECLS
 

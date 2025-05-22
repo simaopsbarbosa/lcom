@@ -1,4 +1,5 @@
-/*	$NetBSD: ext2fs_dir.h,v 1.19 2012/05/09 00:21:18 riastradh Exp $	*/
+/*	$NetBSD: ext2fs_dir.h,v 1.19 2012/05/09 00:21:18 riastradh Exp $
+ */
 
 /*
  * Copyright (c) 1982, 1986, 1989, 1993
@@ -65,7 +66,7 @@
  */
 
 #ifndef _UFS_EXT2FS_EXT2FS_DIR_H_
-#define	_UFS_EXT2FS_EXT2FS_DIR_H_
+#define _UFS_EXT2FS_EXT2FS_DIR_H_
 
 #include <ufs/ext2fs/ext2fs_dinode.h>
 
@@ -74,8 +75,8 @@
  * practice this seems unlikely. So, we define the type doff_t as a 32-bit
  * quantity to keep down the cost of doing lookup on a 32-bit machine.
  */
-#define	doff_t			int32_t
-#define	EXT2FS_MAXDIRSIZE	INT32_MAX
+#define doff_t int32_t
+#define EXT2FS_MAXDIRSIZE INT32_MAX
 
 /*
  * A directory consists of some number of blocks of e2fs_bsize bytes.
@@ -104,53 +105,51 @@
  * It's safe to use this for rev 0 as well because all ext2 are little-endian.
  */
 
-#define	EXT2FS_MAXNAMLEN	255
+#define EXT2FS_MAXNAMLEN 255
 
-struct	ext2fs_direct {
-	uint32_t e2d_ino;		/* inode number of entry */
-	uint16_t e2d_reclen;		/* length of this record */
-	uint8_t e2d_namlen;		/* length of string in d_name */
-	uint8_t e2d_type;		/* file type */
-	char e2d_name[EXT2FS_MAXNAMLEN];/* name with length<=EXT2FS_MAXNAMLEN */
+struct ext2fs_direct {
+  uint32_t e2d_ino;                /* inode number of entry */
+  uint16_t e2d_reclen;             /* length of this record */
+  uint8_t e2d_namlen;              /* length of string in d_name */
+  uint8_t e2d_type;                /* file type */
+  char e2d_name[EXT2FS_MAXNAMLEN]; /* name with length<=EXT2FS_MAXNAMLEN */
 };
 
 /* Ext2 directory file types (not the same as FFS. Sigh.) */
-#define EXT2_FT_UNKNOWN         0
-#define EXT2_FT_REG_FILE        1
-#define EXT2_FT_DIR             2
-#define EXT2_FT_CHRDEV          3
-#define EXT2_FT_BLKDEV          4
-#define EXT2_FT_FIFO            5
-#define EXT2_FT_SOCK            6
-#define EXT2_FT_SYMLINK         7
+#define EXT2_FT_UNKNOWN 0
+#define EXT2_FT_REG_FILE 1
+#define EXT2_FT_DIR 2
+#define EXT2_FT_CHRDEV 3
+#define EXT2_FT_BLKDEV 4
+#define EXT2_FT_FIFO 5
+#define EXT2_FT_SOCK 6
+#define EXT2_FT_SYMLINK 7
 
-#define EXT2_FT_MAX             8
+#define EXT2_FT_MAX 8
 
-#define E2IFTODT(mode)    (((mode) & 0170000) >> 12)
+#define E2IFTODT(mode) (((mode) & 0170000) >> 12)
 
 static __inline uint8_t inot2ext2dt(uint16_t) __unused;
-static __inline uint8_t
-inot2ext2dt(uint16_t type)
-{
+static __inline uint8_t inot2ext2dt(uint16_t type) {
 
-	switch (type) {
-	case E2IFTODT(EXT2_IFIFO):
-		return EXT2_FT_FIFO;
-	case E2IFTODT(EXT2_IFCHR):
-		return EXT2_FT_CHRDEV;
-	case E2IFTODT(EXT2_IFDIR):
-		return EXT2_FT_DIR;
-	case E2IFTODT(EXT2_IFBLK):
-		return EXT2_FT_BLKDEV;
-	case E2IFTODT(EXT2_IFREG):
-		return EXT2_FT_REG_FILE;
-	case E2IFTODT(EXT2_IFLNK):
-		return EXT2_FT_SYMLINK;
-	case E2IFTODT(EXT2_IFSOCK):
-		return EXT2_FT_SOCK;
-	default:
-		return 0;
-	}
+  switch (type) {
+  case E2IFTODT(EXT2_IFIFO):
+    return EXT2_FT_FIFO;
+  case E2IFTODT(EXT2_IFCHR):
+    return EXT2_FT_CHRDEV;
+  case E2IFTODT(EXT2_IFDIR):
+    return EXT2_FT_DIR;
+  case E2IFTODT(EXT2_IFBLK):
+    return EXT2_FT_BLKDEV;
+  case E2IFTODT(EXT2_IFREG):
+    return EXT2_FT_REG_FILE;
+  case E2IFTODT(EXT2_IFLNK):
+    return EXT2_FT_SYMLINK;
+  case E2IFTODT(EXT2_IFSOCK):
+    return EXT2_FT_SOCK;
+  default:
+    return 0;
+  }
 }
 
 /*
@@ -160,23 +159,23 @@ inot2ext2dt(uint16_t type)
  * without the d_name field, plus enough space for the name without a
  * terminating null byte, rounded up to a 4 byte boundary.
  */
-#define EXT2FS_DIRSIZ(len)	roundup2(8 + len, 4)
+#define EXT2FS_DIRSIZ(len) roundup2(8 + len, 4)
 
 /*
  * Template for manipulating directories.  Should use struct direct's,
  * but the name field is EXT2FS_MAXNAMLEN - 1, and this just won't do.
  */
 struct ext2fs_dirtemplate {
-	uint32_t	dot_ino;
-	int16_t		dot_reclen;
-	uint8_t		dot_namlen;
-	uint8_t		dot_type;
-	char		dot_name[4];	/* must be multiple of 4 */
-	uint32_t	dotdot_ino;
-	int16_t		dotdot_reclen;
-	uint8_t		dotdot_namlen;
-	uint8_t		dotdot_type;
-	char		dotdot_name[4];	/* ditto */
+  uint32_t dot_ino;
+  int16_t dot_reclen;
+  uint8_t dot_namlen;
+  uint8_t dot_type;
+  char dot_name[4]; /* must be multiple of 4 */
+  uint32_t dotdot_ino;
+  int16_t dotdot_reclen;
+  uint8_t dotdot_namlen;
+  uint8_t dotdot_type;
+  char dotdot_name[4]; /* ditto */
 };
 
 #endif /* !_UFS_EXT2FS_EXT2FS_DIR_H_ */

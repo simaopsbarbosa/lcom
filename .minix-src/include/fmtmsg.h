@@ -33,49 +33,48 @@
 #define _FMTMSG_H_
 
 /* Major Classifications: identifies the source of the condition. */
-#define MM_HARD		0x01L	/* Hardware */
-#define MM_SOFT		0x02L	/* Software */
-#define MM_FIRM		0x03L	/* Firmware */
+#define MM_HARD 0x01L /* Hardware */
+#define MM_SOFT 0x02L /* Software */
+#define MM_FIRM 0x03L /* Firmware */
 
 /* Message Source Subclassifications: type of software. */
-#define MM_APPL		0x04L	/* Application */
-#define MM_UTIL		0x08L	/* Utility */
-#define MM_OPSYS	0x0cL	/* Operating system */
+#define MM_APPL 0x04L  /* Application */
+#define MM_UTIL 0x08L  /* Utility */
+#define MM_OPSYS 0x0cL /* Operating system */
 
 /* Display Subclassifications: where to display the message. */
-#define MM_PRINT	0x10L	/* Display on standard error */
-#define MM_CONSOLE	0x20L	/* Display on system console */
+#define MM_PRINT 0x10L   /* Display on standard error */
+#define MM_CONSOLE 0x20L /* Display on system console */
 
 /* Status subclassifications: whether the application will recover. */
-#define MM_RECOVER	0x40L	/* Recoverable */
-#define MM_NRECOV	0x80L	/* Non-recoverable */
+#define MM_RECOVER 0x40L /* Recoverable */
+#define MM_NRECOV 0x80L  /* Non-recoverable */
 
 /* Severity: seriousness of the condition. */
-#define MM_NOSEV	0	/* No severity level provided */
-#define MM_HALT		1	/* Error causing application to halt */
-#define MM_ERROR	2	/* Encountered a non-fatal fault */
-#define MM_WARNING	3	/* Unusual non-error condition */
-#define MM_INFO		4	/* Informative message */
+#define MM_NOSEV 0   /* No severity level provided */
+#define MM_HALT 1    /* Error causing application to halt */
+#define MM_ERROR 2   /* Encountered a non-fatal fault */
+#define MM_WARNING 3 /* Unusual non-error condition */
+#define MM_INFO 4    /* Informative message */
 
 /* `Null' values for message components. */
-#define MM_NULLMC	0L		/* `Null' classsification component */
-#define MM_NULLLBL	(char *)0	/* `Null' label component */
-#define MM_NULLSEV	0		/* `Null' severity component */
-#define MM_NULLTXT	(char *)0	/* `Null' text component */
-#define MM_NULLACT	(char *)0	/* `Null' action component */
-#define MM_NULLTAG	(char *)0	/* `Null' tag component */
+#define MM_NULLMC 0L         /* `Null' classsification component */
+#define MM_NULLLBL (char *)0 /* `Null' label component */
+#define MM_NULLSEV 0         /* `Null' severity component */
+#define MM_NULLTXT (char *)0 /* `Null' text component */
+#define MM_NULLACT (char *)0 /* `Null' action component */
+#define MM_NULLTAG (char *)0 /* `Null' tag component */
 
 /* Return values for fmtmsg(). */
-#define MM_OK		0	/* Function succeeded */
-#define MM_NOTOK	(-1)	/* Function failed completely */
-#define MM_NOMSG	0x01	/* Unable to perform MM_PRINT */
-#define MM_NOCON	0x02	/* Unable to perform MM_CONSOLE */
+#define MM_OK 0       /* Function succeeded */
+#define MM_NOTOK (-1) /* Function failed completely */
+#define MM_NOMSG 0x01 /* Unable to perform MM_PRINT */
+#define MM_NOCON 0x02 /* Unable to perform MM_CONSOLE */
 
 #include <sys/cdefs.h>
 
 __BEGIN_DECLS
-int	fmtmsg(long, const char *, int, const char *, const char *,
-	    const char *);
+int fmtmsg(long, const char *, int, const char *, const char *, const char *);
 __END_DECLS
 
 #endif /* !_FMTMSG_H_ */

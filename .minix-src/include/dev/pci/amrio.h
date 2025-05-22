@@ -67,8 +67,8 @@
 /*
  * Fetch the driver's interface version.
  */
-#define AMR_IO_VERSION_NUMBER	153
-#define AMR_IO_VERSION	_IOR('A', 0x200, int)
+#define AMR_IO_VERSION_NUMBER 153
+#define AMR_IO_VERSION _IOR('A', 0x200, int)
 
 /*
  * Pass a command from userspace through to the adapter.
@@ -98,17 +98,17 @@
  */
 
 struct amr_user_ioctl {
-    unsigned char	au_cmd[32];	/* command text from userspace */
-    void		*au_buffer;	/* data buffer in userspace */
-    unsigned long	au_length;	/* data buffer size (0 == no data) */
-    int			au_direction;	/* data transfer direction */
-#define AMR_IO_NODATA	0
-#define AMR_IO_READ	1
-#define AMR_IO_WRITE	2
-    int			au_status;	/* command status returned by adapter */
+  unsigned char au_cmd[32]; /* command text from userspace */
+  void *au_buffer;          /* data buffer in userspace */
+  unsigned long au_length;  /* data buffer size (0 == no data) */
+  int au_direction;         /* data transfer direction */
+#define AMR_IO_NODATA 0
+#define AMR_IO_READ 1
+#define AMR_IO_WRITE 2
+  int au_status; /* command status returned by adapter */
 };
 
-#define AMR_IO_COMMAND	_IOWR('A', 0x201, struct amr_user_ioctl)
+#define AMR_IO_COMMAND _IOWR('A', 0x201, struct amr_user_ioctl)
 
 #if 0 /* defined(__amd64__) || defined(__ia64__) */
 
@@ -120,5 +120,5 @@ struct amr_user_ioctl32 {
     int32_t		au_status;	/* command status returned by adapter */
 };
 
-#	define AMR_IO_COMMAND32	_IOWR('A', 0x201, struct amr_user_ioctl32)
+#define AMR_IO_COMMAND32 _IOWR('A', 0x201, struct amr_user_ioctl32)
 #endif

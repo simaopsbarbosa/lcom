@@ -29,23 +29,23 @@
  */
 
 #ifndef _MONETARY_H_
-#define	_MONETARY_H_
+#define _MONETARY_H_
 
-#include <sys/cdefs.h>
 #include <machine/ansi.h>
+#include <sys/cdefs.h>
 
-#ifdef	_BSD_SIZE_T_
-typedef	_BSD_SIZE_T_	size_t;
-#undef	_BSD_SIZE_T_
+#ifdef _BSD_SIZE_T_
+typedef _BSD_SIZE_T_ size_t;
+#undef _BSD_SIZE_T_
 #endif
 
-#ifdef	_BSD_SSIZE_T_
-typedef	_BSD_SSIZE_T_	ssize_t;
-#undef	_BSD_SSIZE_T_
+#ifdef _BSD_SSIZE_T_
+typedef _BSD_SSIZE_T_ ssize_t;
+#undef _BSD_SSIZE_T_
 #endif
 
 __BEGIN_DECLS
-ssize_t	strfmon(char * __restrict, size_t, const char * __restrict, ...)
+ssize_t strfmon(char *__restrict, size_t, const char *__restrict, ...)
     __attribute__((__format__(__strfmon__, 3, 4)));
 __END_DECLS
 

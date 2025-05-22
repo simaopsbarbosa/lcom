@@ -32,10 +32,10 @@
  * SUCH DAMAGE.
  *
  *	from: @(#)signal.h	8.1 (Berkeley) 6/11/93
- *	from: Id: signal.h,v 1.4 1994/08/21 04:55:30 paul Exp 
+ *	from: Id: signal.h,v 1.4 1994/08/21 04:55:30 paul Exp
  *
  *	from: @(#)frame.h	5.2 (Berkeley) 1/18/91
- *	from: Id: frame.h,v 1.10 1995/03/16 18:11:42 bde Exp 
+ *	from: Id: frame.h,v 1.10 1995/03/16 18:11:42 bde Exp
  */
 #ifndef _FREEBSD_MACHDEP_H
 #define _FREEBSD_MACHDEP_H
@@ -47,23 +47,23 @@
  */
 
 struct freebsd_osigcontext {
-	int	sc_onstack;	/* sigstack state to restore */
-	sigset13_t sc_mask;	/* signal mask to restore */
-	int	sc_esp;		/* machine state */
-	int	sc_ebp;
-	int	sc_isp;
-	int	sc_eip;
-	int	sc_eflags;
-	int	sc_es;
-	int	sc_ds;
-	int	sc_cs;
-	int	sc_ss;
-	int	sc_edi;
-	int	sc_esi;
-	int	sc_ebx;
-	int	sc_edx;
-	int	sc_ecx;
-	int	sc_eax;
+  int sc_onstack;     /* sigstack state to restore */
+  sigset13_t sc_mask; /* signal mask to restore */
+  int sc_esp;         /* machine state */
+  int sc_ebp;
+  int sc_isp;
+  int sc_eip;
+  int sc_eflags;
+  int sc_es;
+  int sc_ds;
+  int sc_cs;
+  int sc_ss;
+  int sc_edi;
+  int sc_esi;
+  int sc_ebx;
+  int sc_edx;
+  int sc_ecx;
+  int sc_eax;
 };
 
 /*
@@ -71,47 +71,47 @@ struct freebsd_osigcontext {
  * those in mcontext_t.
  */
 struct freebsd_sigcontext {
-	sigset_t sc_mask;		/* signal mask to restore */
-	int	sc_onstack;		/* sigstack state to restore */
-	int	sc_gs;			/* machine state (struct trapframe): */
-	int	sc_fs;
-	int	sc_es;
-	int	sc_ds;
-	int	sc_edi;
-	int	sc_esi;
-	int	sc_ebp;
-	int	sc_isp;
-	int	sc_ebx;
-	int	sc_edx;
-	int	sc_ecx;
-	int	sc_eax;
-	int	sc_trapno;
-	int	sc_err;
-	int	sc_eip;
-	int	sc_cs;
-	int	sc_efl;
-	int	sc_esp;
-	int	sc_ss;
-	/*
-	 * XXX FPU state is 27 * 4 bytes h/w, 1 * 4 bytes s/w (probably not
-	 * needed here), or that + 16 * 4 bytes for emulators (probably all
-	 * needed here).  The "spare" bytes are mostly not spare.
-	 */
-	int	sc_fpregs[28];		/* machine state (FPU): */
-	int	sc_spare[17];
+  sigset_t sc_mask; /* signal mask to restore */
+  int sc_onstack;   /* sigstack state to restore */
+  int sc_gs;        /* machine state (struct trapframe): */
+  int sc_fs;
+  int sc_es;
+  int sc_ds;
+  int sc_edi;
+  int sc_esi;
+  int sc_ebp;
+  int sc_isp;
+  int sc_ebx;
+  int sc_edx;
+  int sc_ecx;
+  int sc_eax;
+  int sc_trapno;
+  int sc_err;
+  int sc_eip;
+  int sc_cs;
+  int sc_efl;
+  int sc_esp;
+  int sc_ss;
+  /*
+   * XXX FPU state is 27 * 4 bytes h/w, 1 * 4 bytes s/w (probably not
+   * needed here), or that + 16 * 4 bytes for emulators (probably all
+   * needed here).  The "spare" bytes are mostly not spare.
+   */
+  int sc_fpregs[28]; /* machine state (FPU): */
+  int sc_spare[17];
 };
 
 struct freebsd_sigframe {
-	int	sf_signum;
-	int	sf_code;
-	struct	freebsd_sigcontext *sf_scp;
-	char	*sf_addr;
-	sig_t	sf_handler;
-	struct	freebsd_sigcontext sf_sc;
+  int sf_signum;
+  int sf_code;
+  struct freebsd_sigcontext *sf_scp;
+  char *sf_addr;
+  sig_t sf_handler;
+  struct freebsd_sigcontext sf_sc;
 };
 
 /* sys/i386/include/exec.h */
-#define FREEBSD___LDPGSZ	4096
+#define FREEBSD___LDPGSZ 4096
 
 void freebsd_syscall_intern(struct proc *);
 

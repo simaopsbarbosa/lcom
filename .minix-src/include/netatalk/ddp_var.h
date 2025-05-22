@@ -30,27 +30,27 @@
 #define _NETATALK_DDP_VAR_H_
 
 struct ddpcb {
-	struct sockaddr_at ddp_fsat, ddp_lsat;
-	struct route    ddp_route;
-	struct socket  *ddp_socket;
-	struct ddpcb   *ddp_prev, *ddp_next;
-	struct ddpcb   *ddp_pprev, *ddp_pnext;
+  struct sockaddr_at ddp_fsat, ddp_lsat;
+  struct route ddp_route;
+  struct socket *ddp_socket;
+  struct ddpcb *ddp_prev, *ddp_next;
+  struct ddpcb *ddp_pprev, *ddp_pnext;
 };
 
-#define sotoddpcb(so)	((struct ddpcb *)(so)->so_pcb)
+#define sotoddpcb(so) ((struct ddpcb *)(so)->so_pcb)
 
-#define	DDP_STAT_SHORT		0	/* short header packets received */
-#define	DDP_STAT_LONG		1	/* long header packets received */
-#define	DDP_STAT_NOSUM		2	/* no checksum */
-#define	DDP_STAT_BADSUM		3	/* bad checksum */
-#define	DDP_STAT_TOOSHORT	4	/* packet too short */
-#define	DDP_STAT_TOOSMALL	5	/* not enough data */
-#define	DDP_STAT_FORWARD	6	/* packets forwarded */
-#define	DDP_STAT_ENCAP		7	/* packets encapsulated */
-#define	DDP_STAT_CANTFORWARD	8	/* packets rcvd for unreachable net */
-#define	DDP_STAT_NOSOCKSPACE	9	/* no space in sockbuf for packet */
+#define DDP_STAT_SHORT 0       /* short header packets received */
+#define DDP_STAT_LONG 1        /* long header packets received */
+#define DDP_STAT_NOSUM 2       /* no checksum */
+#define DDP_STAT_BADSUM 3      /* bad checksum */
+#define DDP_STAT_TOOSHORT 4    /* packet too short */
+#define DDP_STAT_TOOSMALL 5    /* not enough data */
+#define DDP_STAT_FORWARD 6     /* packets forwarded */
+#define DDP_STAT_ENCAP 7       /* packets encapsulated */
+#define DDP_STAT_CANTFORWARD 8 /* packets rcvd for unreachable net */
+#define DDP_STAT_NOSOCKSPACE 9 /* no space in sockbuf for packet */
 
-#define	DDP_NSTATS		10
+#define DDP_NSTATS 10
 
 #ifdef _KERNEL
 extern struct ddpcb *ddp_ports[];

@@ -26,40 +26,37 @@
 #endif
 
 #ifndef __LZCNT__
-# error "LZCNT instruction is not enabled"
+#error "LZCNT instruction is not enabled"
 #endif /* __LZCNT__ */
 
 #ifndef __LZCNTINTRIN_H
 #define __LZCNTINTRIN_H
 
 static __inline__ unsigned short __attribute__((__always_inline__, __nodebug__))
-__lzcnt16(unsigned short __X)
-{
+__lzcnt16(unsigned short __X) {
   return __X ? __builtin_clzs(__X) : 16;
 }
 
 static __inline__ unsigned int __attribute__((__always_inline__, __nodebug__))
-__lzcnt32(unsigned int __X)
-{
+__lzcnt32(unsigned int __X) {
   return __X ? __builtin_clz(__X) : 32;
 }
 
 static __inline__ unsigned int __attribute__((__always_inline__, __nodebug__))
-_lzcnt_u32(unsigned int __X)
-{
+_lzcnt_u32(unsigned int __X) {
   return __X ? __builtin_clz(__X) : 32;
 }
 
 #ifdef __x86_64__
-static __inline__ unsigned long long __attribute__((__always_inline__, __nodebug__))
-__lzcnt64(unsigned long long __X)
-{
+static __inline__ unsigned long long
+    __attribute__((__always_inline__, __nodebug__))
+    __lzcnt64(unsigned long long __X) {
   return __X ? __builtin_clzll(__X) : 64;
 }
 
-static __inline__ unsigned long long __attribute__((__always_inline__, __nodebug__))
-_lzcnt_u64(unsigned long long __X)
-{
+static __inline__ unsigned long long
+    __attribute__((__always_inline__, __nodebug__))
+    _lzcnt_u64(unsigned long long __X) {
   return __X ? __builtin_clzll(__X) : 64;
 }
 #endif

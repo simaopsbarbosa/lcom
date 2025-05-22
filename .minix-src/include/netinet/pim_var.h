@@ -29,7 +29,8 @@
  * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
  * SUCH DAMAGE.
  *
- * $FreeBSD: /repoman/r/ncvs/src/sys/netinet/pim_var.h,v 1.1 2003/08/07 18:17:43 hsu Exp $
+ * $FreeBSD: /repoman/r/ncvs/src/sys/netinet/pim_var.h,v 1.1 2003/08/07 18:17:43
+ * hsu Exp $
  */
 
 #ifndef _NETINET_PIM_VAR_H_
@@ -48,34 +49,35 @@
  * PIM statistics kept in the kernel
  */
 struct pimstat {
-	u_quad_t pims_rcv_total_msgs;	   /* total PIM messages received    */
-	u_quad_t pims_rcv_total_bytes;	   /* total PIM bytes received	     */
-	u_quad_t pims_rcv_tooshort;	   /* rcvd with too few bytes	     */
-	u_quad_t pims_rcv_badsum;	   /* rcvd with bad checksum	     */
-	u_quad_t pims_rcv_badversion;	   /* rcvd bad PIM version	     */
-	u_quad_t pims_rcv_registers_msgs;  /* rcvd regs. msgs (data only)    */
-	u_quad_t pims_rcv_registers_bytes; /* rcvd regs. bytes (data only)   */
-	u_quad_t pims_rcv_registers_wrongiif; /* rcvd regs. on wrong iif     */
-	u_quad_t pims_rcv_badregisters;	   /* rcvd invalid registers	     */
-	u_quad_t pims_snd_registers_msgs;  /* sent regs. msgs (data only)    */
-	u_quad_t pims_snd_registers_bytes; /* sent regs. bytes (data only)   */
+  u_quad_t pims_rcv_total_msgs;         /* total PIM messages received    */
+  u_quad_t pims_rcv_total_bytes;        /* total PIM bytes received	     */
+  u_quad_t pims_rcv_tooshort;           /* rcvd with too few bytes	     */
+  u_quad_t pims_rcv_badsum;             /* rcvd with bad checksum	     */
+  u_quad_t pims_rcv_badversion;         /* rcvd bad PIM version	     */
+  u_quad_t pims_rcv_registers_msgs;     /* rcvd regs. msgs (data only)    */
+  u_quad_t pims_rcv_registers_bytes;    /* rcvd regs. bytes (data only)   */
+  u_quad_t pims_rcv_registers_wrongiif; /* rcvd regs. on wrong iif     */
+  u_quad_t pims_rcv_badregisters;       /* rcvd invalid registers	     */
+  u_quad_t pims_snd_registers_msgs;     /* sent regs. msgs (data only)    */
+  u_quad_t pims_snd_registers_bytes;    /* sent regs. bytes (data only)   */
 };
 
 /*
  * Names for PIM sysctl objects
  */
-#define PIMCTL_STATS		1	/* statistics (read-only) */
-#define PIMCTL_MAXID		2
+#define PIMCTL_STATS 1 /* statistics (read-only) */
+#define PIMCTL_MAXID 2
 
-#define PIMCTL_NAMES {			\
-	{ 0, 0 },			\
-	{ "stats", CTLTYPE_STRUCT },	\
-}
+#define PIMCTL_NAMES                                                           \
+  {                                                                            \
+      {0, 0},                                                                  \
+      {"stats", CTLTYPE_STRUCT},                                               \
+  }
 
 #ifdef _KERNEL
 extern struct pimstat pimstat;
 
-void	pim_input(struct mbuf *, ...);
+void pim_input(struct mbuf *, ...);
 #endif
 
 #endif /* !_NETINET_PIM_VAR_H_ */

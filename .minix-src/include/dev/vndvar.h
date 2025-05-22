@@ -79,10 +79,10 @@
  * Vnode disk pseudo-geometry information.
  */
 struct vndgeom {
-	u_int32_t	vng_secsize;	/* # bytes per sector */
-	u_int32_t	vng_nsectors;	/* # data sectors per track */
-	u_int32_t	vng_ntracks;	/* # tracks per cylinder */
-	u_int32_t	vng_ncylinders;	/* # cylinders per unit */
+  u_int32_t vng_secsize;    /* # bytes per sector */
+  u_int32_t vng_nsectors;   /* # data sectors per track */
+  u_int32_t vng_ntracks;    /* # tracks per cylinder */
+  u_int32_t vng_ncylinders; /* # cylinders per unit */
 };
 
 /*
@@ -90,22 +90,22 @@ struct vndgeom {
  */
 struct vnd_ioctl {
 #if !defined(__minix)
-	char		*vnd_file;	/* pathname of file to mount */
+  char *vnd_file; /* pathname of file to mount */
 #else
-	int		vnd_fildes;	/* file descriptor of file to mount */
-#endif /* !defined(__minix)*/
-	int		vnd_flags;	/* flags; see below */
-	struct vndgeom	vnd_geom;	/* geometry to emulate */
+  int vnd_fildes; /* file descriptor of file to mount */
+#endif                     /* !defined(__minix)*/
+  int vnd_flags;           /* flags; see below */
+  struct vndgeom vnd_geom; /* geometry to emulate */
 #if !defined(__minix)
-	unsigned int	vnd_osize;	/* (returned) size of disk */
-#endif /* !defined(__minix)*/
-	uint64_t	vnd_size;	/* (returned) size of disk */
+  unsigned int vnd_osize; /* (returned) size of disk */
+#endif                    /* !defined(__minix)*/
+  uint64_t vnd_size;      /* (returned) size of disk */
 };
 
 /* vnd_flags */
-#define	VNDIOF_HASGEOM	0x01		/* use specified geometry */
-#define	VNDIOF_READONLY	0x02		/* as read-only device */
-#define	VNDIOF_FORCE	0x04		/* force close */
+#define VNDIOF_HASGEOM 0x01  /* use specified geometry */
+#define VNDIOF_READONLY 0x02 /* as read-only device */
+#define VNDIOF_FORCE 0x04    /* force close */
 
 #if !defined(__minix)
 #ifdef _KERNEL
@@ -116,51 +116,50 @@ struct vnode;
  * A vnode disk's state information.
  */
 struct vnd_softc {
-	device_t	 sc_dev;
-	int		 sc_flags;	/* flags */
-	uint64_t	 sc_size;	/* size of vnd */
-	struct vnode	*sc_vp;		/* vnode */
-	kauth_cred_t	 sc_cred;	/* credentials */
-	int		 sc_maxactive;	/* max # of active requests */
-	struct bufq_state *sc_tab;	/* transfer queue */
-	int		 sc_pending;	/* number of pending transfers */
-	int		 sc_active;	/* number of active transfers */
-	struct disk	 sc_dkdev;	/* generic disk device info */
-	struct vndgeom	 sc_geom;	/* virtual geometry */
-	struct pool	 sc_vxpool;	/* vndxfer pool */
-	struct pool	 sc_vbpool;	/* vndbuf pool */
-	struct lwp 	*sc_kthread;	/* kernel thread */
-	u_int32_t	 sc_comp_blksz;	/* precompressed block size */
-	u_int32_t	 sc_comp_numoffs;/* count of compressed block offsets */
-	u_int64_t	*sc_comp_offsets;/* file idx's to compressed blocks */
-	unsigned char	*sc_comp_buff;	/* compressed data buffer */
-	unsigned char	*sc_comp_decombuf;/* decompressed data buffer */
-	int32_t		 sc_comp_buffblk;/*current decompressed block */
-	z_stream	 sc_comp_stream;/* decompress descriptor */
+  device_t sc_dev;
+  int sc_flags;                    /* flags */
+  uint64_t sc_size;                /* size of vnd */
+  struct vnode *sc_vp;             /* vnode */
+  kauth_cred_t sc_cred;            /* credentials */
+  int sc_maxactive;                /* max # of active requests */
+  struct bufq_state *sc_tab;       /* transfer queue */
+  int sc_pending;                  /* number of pending transfers */
+  int sc_active;                   /* number of active transfers */
+  struct disk sc_dkdev;            /* generic disk device info */
+  struct vndgeom sc_geom;          /* virtual geometry */
+  struct pool sc_vxpool;           /* vndxfer pool */
+  struct pool sc_vbpool;           /* vndbuf pool */
+  struct lwp *sc_kthread;          /* kernel thread */
+  u_int32_t sc_comp_blksz;         /* precompressed block size */
+  u_int32_t sc_comp_numoffs;       /* count of compressed block offsets */
+  u_int64_t *sc_comp_offsets;      /* file idx's to compressed blocks */
+  unsigned char *sc_comp_buff;     /* compressed data buffer */
+  unsigned char *sc_comp_decombuf; /* decompressed data buffer */
+  int32_t sc_comp_buffblk;         /*current decompressed block */
+  z_stream sc_comp_stream;         /* decompress descriptor */
 };
 #endif
 
 /* sc_flags */
-#define	VNF_INITED	0x001	/* unit has been initialized */
-#define	VNF_WLABEL	0x002	/* label area is writable */
-#define	VNF_LABELLING	0x004	/* unit is currently being labelled */
-#define	VNF_WANTED	0x008	/* someone is waiting to obtain a lock */
-#define	VNF_LOCKED	0x010	/* unit is locked */
-#define	VNF_READONLY	0x020	/* unit is read-only */
-#define	VNF_KLABEL	0x040	/* keep label on close */
-#define	VNF_VLABEL	0x080	/* label is valid */
-#define	VNF_KTHREAD	0x100	/* thread is running */
-#define	VNF_VUNCONF	0x200	/* device is unconfiguring */
-#define VNF_COMP	0x400	/* file is compressed */
-#define VNF_CLEARING	0x800	/* unit is being torn down */
-#define VNF_USE_VN_RDWR	0x1000	/* have to use vn_rdwr() */
+#define VNF_INITED 0x001       /* unit has been initialized */
+#define VNF_WLABEL 0x002       /* label area is writable */
+#define VNF_LABELLING 0x004    /* unit is currently being labelled */
+#define VNF_WANTED 0x008       /* someone is waiting to obtain a lock */
+#define VNF_LOCKED 0x010       /* unit is locked */
+#define VNF_READONLY 0x020     /* unit is read-only */
+#define VNF_KLABEL 0x040       /* keep label on close */
+#define VNF_VLABEL 0x080       /* label is valid */
+#define VNF_KTHREAD 0x100      /* thread is running */
+#define VNF_VUNCONF 0x200      /* device is unconfiguring */
+#define VNF_COMP 0x400         /* file is compressed */
+#define VNF_CLEARING 0x800     /* unit is being torn down */
+#define VNF_USE_VN_RDWR 0x1000 /* have to use vn_rdwr() */
 
 /* structure of header in a compressed file */
-struct vnd_comp_header
-{
-	char preamble[128];
-	u_int32_t block_size;
-	u_int32_t num_blocks;
+struct vnd_comp_header {
+  char preamble[128];
+  u_int32_t block_size;
+  u_int32_t num_blocks;
 };
 #endif /* !defined(__minix) */
 
@@ -169,9 +168,9 @@ struct vnd_comp_header
  */
 
 struct vnd_user {
-	int		vnu_unit;	/* which vnd unit */
-	dev_t		vnu_dev;	/* file is on this device... */
-	ino_t		vnu_ino;	/* ...at this inode */
+  int vnu_unit;  /* which vnd unit */
+  dev_t vnu_dev; /* file is on this device... */
+  ino_t vnu_ino; /* ...at this inode */
 };
 
 /*
@@ -180,9 +179,9 @@ struct vnd_user {
  * an VNDIOCCLR must be used to reset a configuration.  An attempt to
  * VNDIOCSET an already active unit will return EBUSY.
  */
-#define VNDIOCSET	_IOWR('F', 0, struct vnd_ioctl)	/* enable disk */
-#define VNDIOCCLR	_IOW('F', 1, struct vnd_ioctl)	/* disable disk */
-#define VNDIOCGET	_IOWR('F', 3, struct vnd_user)	/* get list */
+#define VNDIOCSET _IOWR('F', 0, struct vnd_ioctl) /* enable disk */
+#define VNDIOCCLR _IOW('F', 1, struct vnd_ioctl)  /* disable disk */
+#define VNDIOCGET _IOWR('F', 3, struct vnd_user)  /* get list */
 
 #ifdef _KERNEL
 /*
@@ -193,27 +192,27 @@ struct vnd_user {
  * NetBSD 5.0 had a 32-bit value for vnu_dev, and vnd_size.
  */
 struct vnd_user30 {
-	int		vnu_unit;	/* which vnd unit */
-	uint32_t	vnu_dev;	/* file is on this device... */
-	uint32_t	vnu_ino;	/* ...at this inode */
+  int vnu_unit;     /* which vnd unit */
+  uint32_t vnu_dev; /* file is on this device... */
+  uint32_t vnu_ino; /* ...at this inode */
 };
-#define VNDIOCGET30	_IOWR('F', 2, struct vnd_user30)	/* get list */
+#define VNDIOCGET30 _IOWR('F', 2, struct vnd_user30) /* get list */
 
 struct vnd_user50 {
-	int		vnu_unit;	/* which vnd unit */
-	uint32_t	vnu_dev;	/* file is on this device... */
-	ino_t		vnu_ino;	/* ...at this inode */
+  int vnu_unit;     /* which vnd unit */
+  uint32_t vnu_dev; /* file is on this device... */
+  ino_t vnu_ino;    /* ...at this inode */
 };
-#define VNDIOCGET50	_IOWR('F', 3, struct vnd_user50)	/* get list */
+#define VNDIOCGET50 _IOWR('F', 3, struct vnd_user50) /* get list */
 
 struct vnd_ioctl50 {
-	char		*vnd_file;	/* pathname of file to mount */
-	int		vnd_flags;	/* flags; see below */
-	struct vndgeom	vnd_geom;	/* geometry to emulate */
-	unsigned int	vnd_size;	/* (returned) size of disk */
+  char *vnd_file;          /* pathname of file to mount */
+  int vnd_flags;           /* flags; see below */
+  struct vndgeom vnd_geom; /* geometry to emulate */
+  unsigned int vnd_size;   /* (returned) size of disk */
 };
-#define VNDIOCSET50	_IOWR('F', 0, struct vnd_ioctl50)
-#define VNDIOCCLR50	_IOW('F', 1, struct vnd_ioctl50)
+#define VNDIOCSET50 _IOWR('F', 0, struct vnd_ioctl50)
+#define VNDIOCCLR50 _IOW('F', 1, struct vnd_ioctl50)
 
 #endif /* _KERNEL */
 

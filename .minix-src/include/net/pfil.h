@@ -40,30 +40,30 @@ struct ifnet;
  */
 typedef int (*pfil_func_t)(void *, struct mbuf **, struct ifnet *, int);
 
-#define PFIL_IN		0x00000001
-#define PFIL_OUT	0x00000002
-#define PFIL_ALL	(PFIL_IN|PFIL_OUT)
-#define PFIL_IFADDR	0x00000008
-#define PFIL_IFNET	0x00000010
+#define PFIL_IN 0x00000001
+#define PFIL_OUT 0x00000002
+#define PFIL_ALL (PFIL_IN | PFIL_OUT)
+#define PFIL_IFADDR 0x00000008
+#define PFIL_IFNET 0x00000010
 
 /* events notified by PFIL_IFNET */
-#define	PFIL_IFNET_ATTACH	0
-#define	PFIL_IFNET_DETACH	1
+#define PFIL_IFNET_ATTACH 0
+#define PFIL_IFNET_DETACH 1
 
-#define	PFIL_TYPE_AF		1	/* key is AF_* type */
-#define	PFIL_TYPE_IFNET		2	/* key is ifnet pointer */
+#define PFIL_TYPE_AF 1    /* key is AF_* type */
+#define PFIL_TYPE_IFNET 2 /* key is ifnet pointer */
 
-typedef struct pfil_head	pfil_head_t;
+typedef struct pfil_head pfil_head_t;
 
 #ifdef _KERNEL
 
-int	pfil_run_hooks(pfil_head_t *, struct mbuf **, struct ifnet *, int);
-int	pfil_add_hook(pfil_func_t, void *, int, pfil_head_t *);
-int	pfil_remove_hook(pfil_func_t, void *, int, pfil_head_t *);
+int pfil_run_hooks(pfil_head_t *, struct mbuf **, struct ifnet *, int);
+int pfil_add_hook(pfil_func_t, void *, int, pfil_head_t *);
+int pfil_remove_hook(pfil_func_t, void *, int, pfil_head_t *);
 
-pfil_head_t *	pfil_head_create(int, void *);
-void		pfil_head_destroy(pfil_head_t *);
-pfil_head_t *	pfil_head_get(int, void *);
+pfil_head_t *pfil_head_create(int, void *);
+void pfil_head_destroy(pfil_head_t *);
+pfil_head_t *pfil_head_get(int, void *);
 
 /* Packet filtering hook for interfaces (in sys/net/if.c module). */
 extern pfil_head_t *if_pfil;

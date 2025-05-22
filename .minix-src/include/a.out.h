@@ -57,12 +57,12 @@
  *	@(#)a.out.h	8.1 (Berkeley) 6/2/93
  */
 
-#ifndef	_AOUT_H_
-#define	_AOUT_H_
+#ifndef _AOUT_H_
+#define _AOUT_H_
 
 #include <sys/exec_aout.h>
 
-#define	_AOUT_INCLUDE_
+#define _AOUT_INCLUDE_
 #include <nlist.h>
 
 #endif /* !_AOUT_H_ */

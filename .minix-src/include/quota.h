@@ -30,12 +30,11 @@
 #ifndef _QUOTA_H_
 #define _QUOTA_H_
 
-#include <sys/types.h>
 #include <sys/quota.h>
+#include <sys/types.h>
 
 struct quotahandle; /* Opaque. */
 struct quotacursor; /* Opaque. */
-
 
 void quotaval_clear(struct quotaval *);
 
@@ -58,11 +57,10 @@ int quota_objtype_isbytes(struct quotahandle *, int /*objtype*/);
 int quota_quotaon(struct quotahandle *, int /*idtype*/);
 int quota_quotaoff(struct quotahandle *, int /*idtype*/);
 
-int quota_get(struct quotahandle *, const struct quotakey *,
-	      struct quotaval *);
+int quota_get(struct quotahandle *, const struct quotakey *, struct quotaval *);
 
 int quota_put(struct quotahandle *, const struct quotakey *,
-	      const struct quotaval *);
+              const struct quotaval *);
 
 int quota_delete(struct quotahandle *, const struct quotakey *);
 
@@ -71,11 +69,10 @@ void quotacursor_close(struct quotacursor *);
 
 int quotacursor_skipidtype(struct quotacursor *, int /*idtype*/);
 
-int quotacursor_get(struct quotacursor *, struct quotakey *,
-		    struct quotaval *);
+int quotacursor_get(struct quotacursor *, struct quotakey *, struct quotaval *);
 
-int quotacursor_getn(struct quotacursor *, struct quotakey *,
-		     struct quotaval *, unsigned /*maxnum*/);
+int quotacursor_getn(struct quotacursor *, struct quotakey *, struct quotaval *,
+                     unsigned /*maxnum*/);
 
 int quotacursor_atend(struct quotacursor *);
 int quotacursor_rewind(struct quotacursor *);

@@ -44,10 +44,10 @@
  *	VA_SEQL		Sequential behaviour expected.
  *	VA_FLUSH	Invalidate all page table entries.
  */
-#define	VA_NORM		0
-#define	VA_ANOM		1
-#define	VA_SEQL		2
-#define	VA_FLUSH 	3
+#define VA_NORM 0
+#define VA_ANOM 1
+#define VA_SEQL 2
+#define VA_FLUSH 3
 
 #ifndef _KERNEL
 __BEGIN_DECLS

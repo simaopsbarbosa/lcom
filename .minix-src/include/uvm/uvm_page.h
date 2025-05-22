@@ -145,37 +145,38 @@
  */
 
 struct vm_page {
-	struct rb_node		rb_node;	/* o: tree of pages in obj */
+  struct rb_node rb_node; /* o: tree of pages in obj */
 
-	union {
-		TAILQ_ENTRY(vm_page) queue;	/* w: wired page queue
-						 * or uvm_pglistalloc output */
-		LIST_ENTRY(vm_page) list;	/* f: global free page queue */
-	} pageq;
+  union {
+    TAILQ_ENTRY(vm_page)
+    queue;                    /* w: wired page queue
+                               * or uvm_pglistalloc output */
+    LIST_ENTRY(vm_page) list; /* f: global free page queue */
+  } pageq;
 
-	union {
-		TAILQ_ENTRY(vm_page) queue;	/* o: pages in same object */
-		LIST_ENTRY(vm_page) list;	/* f: CPU free page queue */
-	} listq;
+  union {
+    TAILQ_ENTRY(vm_page) queue; /* o: pages in same object */
+    LIST_ENTRY(vm_page) list;   /* f: CPU free page queue */
+  } listq;
 
-	struct vm_anon		*uanon;		/* o,p: anon */
-	struct uvm_object	*uobject;	/* o,p: object */
-	voff_t			offset;		/* o,p: offset into object */
-	uint16_t		flags;		/* o: object flags */
-	uint16_t		loan_count;	/* o,p: num. active loans */
-	uint16_t		wire_count;	/* p: wired down map refs */
-	uint16_t		pqflags;	/* p: page queue flags */
-	paddr_t			phys_addr;	/* physical address of page */
+  struct vm_anon *uanon;      /* o,p: anon */
+  struct uvm_object *uobject; /* o,p: object */
+  voff_t offset;              /* o,p: offset into object */
+  uint16_t flags;             /* o: object flags */
+  uint16_t loan_count;        /* o,p: num. active loans */
+  uint16_t wire_count;        /* p: wired down map refs */
+  uint16_t pqflags;           /* p: page queue flags */
+  paddr_t phys_addr;          /* physical address of page */
 
 #ifdef __HAVE_VM_PAGE_MD
-	struct vm_page_md	mdpage;		/* ?: pmap-specific data */
+  struct vm_page_md mdpage; /* ?: pmap-specific data */
 #endif
 
 #if defined(UVM_PAGE_TRKOWN)
-	/* debugging fields to track page ownership */
-	pid_t			owner;		/* proc that set PG_BUSY */
-	lwpid_t			lowner;		/* lwp that set PG_BUSY */
-	const char		*owner_tag;	/* why it was set busy */
+  /* debugging fields to track page ownership */
+  pid_t owner;           /* proc that set PG_BUSY */
+  lwpid_t lowner;        /* lwp that set PG_BUSY */
+  const char *owner_tag; /* why it was set busy */
 #endif
 };
 
@@ -238,44 +239,46 @@ struct vm_page {
  *	Dummy marker page.
  */
 
-#define	PG_BUSY		0x0001
-#define	PG_WANTED	0x0002
-#define	PG_TABLED	0x0004
-#define	PG_CLEAN	0x0008
-#define	PG_PAGEOUT	0x0010
-#define	PG_RELEASED	0x0020
-#define	PG_FAKE		0x0040
-#define	PG_RDONLY	0x0080
-#define	PG_ZERO		0x0100
-#define	PG_MARKER	0x0200
+#define PG_BUSY 0x0001
+#define PG_WANTED 0x0002
+#define PG_TABLED 0x0004
+#define PG_CLEAN 0x0008
+#define PG_PAGEOUT 0x0010
+#define PG_RELEASED 0x0020
+#define PG_FAKE 0x0040
+#define PG_RDONLY 0x0080
+#define PG_ZERO 0x0100
+#define PG_MARKER 0x0200
 
-#define PG_PAGER1	0x1000		/* pager-specific flag */
+#define PG_PAGER1 0x1000 /* pager-specific flag */
 
-#define	UVM_PGFLAGBITS \
-	"\20\1BUSY\2WANTED\3TABLED\4CLEAN\5PAGEOUT\6RELEASED\7FAKE\10RDONLY" \
-	"\11ZERO\12MARKER\15PAGER1"
+#define UVM_PGFLAGBITS                                                         \
+  "\20\1BUSY\2WANTED\3TABLED\4CLEAN\5PAGEOUT\6RELEASED\7FAKE\10RDONLY"         \
+  "\11ZERO\12MARKER\15PAGER1"
 
-#define PQ_FREE		0x0001		/* page is on free list */
-#define PQ_ANON		0x0002		/* page is part of an anon, rather
-					   than an uvm_object */
-#define PQ_AOBJ		0x0004		/* page is part of an anonymous
-					   uvm_object */
-#define PQ_SWAPBACKED	(PQ_ANON|PQ_AOBJ)
-#define PQ_READAHEAD	0x0008	/* read-ahead but has not been "hit" yet */
+#define PQ_FREE 0x0001 /* page is on free list */
+#define PQ_ANON                                                                \
+  0x0002 /* page is part of an anon, rather                                    \
+            than an uvm_object */
+#define PQ_AOBJ                                                                \
+  0x0004 /* page is part of an anonymous                                       \
+            uvm_object */
+#define PQ_SWAPBACKED (PQ_ANON | PQ_AOBJ)
+#define PQ_READAHEAD 0x0008 /* read-ahead but has not been "hit" yet */
 
-#define PQ_PRIVATE1	0x0100
-#define PQ_PRIVATE2	0x0200
-#define PQ_PRIVATE3	0x0400
-#define PQ_PRIVATE4	0x0800
-#define PQ_PRIVATE5	0x1000
-#define PQ_PRIVATE6	0x2000
-#define PQ_PRIVATE7	0x4000
-#define PQ_PRIVATE8	0x8000
+#define PQ_PRIVATE1 0x0100
+#define PQ_PRIVATE2 0x0200
+#define PQ_PRIVATE3 0x0400
+#define PQ_PRIVATE4 0x0800
+#define PQ_PRIVATE5 0x1000
+#define PQ_PRIVATE6 0x2000
+#define PQ_PRIVATE7 0x4000
+#define PQ_PRIVATE8 0x8000
 
-#define	UVM_PQFLAGBITS \
-	"\20\1FREE\2ANON\3AOBJ\4READAHEAD" \
-	"\11PRIVATE1\12PRIVATE2\13PRIVATE3\14PRIVATE4" \
-	"\15PRIVATE5\16PRIVATE6\17PRIVATE7\20PRIVATE8"
+#define UVM_PQFLAGBITS                                                         \
+  "\20\1FREE\2ANON\3AOBJ\4READAHEAD"                                           \
+  "\11PRIVATE1\12PRIVATE2\13PRIVATE3\14PRIVATE4"                               \
+  "\15PRIVATE5\16PRIVATE6\17PRIVATE7\20PRIVATE8"
 
 /*
  * physical memory layout structure
@@ -290,25 +293,25 @@ struct vm_page {
  *      - others?
  *   XXXCDC: eventually we should purge all left-over global variables...
  */
-#define VM_PSTRAT_RANDOM	1
-#define VM_PSTRAT_BSEARCH	2
-#define VM_PSTRAT_BIGFIRST	3
+#define VM_PSTRAT_RANDOM 1
+#define VM_PSTRAT_BSEARCH 2
+#define VM_PSTRAT_BIGFIRST 3
 
 /*
  * vm_physseg: describes one segment of physical memory
  */
 struct vm_physseg {
-	paddr_t	start;			/* PF# of first page in segment */
-	paddr_t	end;			/* (PF# of last page in segment) + 1 */
-	paddr_t	avail_start;		/* PF# of first free page in segment */
-	paddr_t	avail_end;		/* (PF# of last free page in segment) +1  */
-	struct	vm_page *pgs;		/* vm_page structures (from start) */
-	struct	vm_page *lastpg;	/* vm_page structure for end */
-	int	free_list;		/* which free list they belong on */
-	u_int	start_hint;		/* start looking for free pages here */
-					/* protected by uvm_fpageqlock */
+  paddr_t start;          /* PF# of first page in segment */
+  paddr_t end;            /* (PF# of last page in segment) + 1 */
+  paddr_t avail_start;    /* PF# of first free page in segment */
+  paddr_t avail_end;      /* (PF# of last free page in segment) +1  */
+  struct vm_page *pgs;    /* vm_page structures (from start) */
+  struct vm_page *lastpg; /* vm_page structure for end */
+  int free_list;          /* which free list they belong on */
+  u_int start_hint;       /* start looking for free pages here */
+                          /* protected by uvm_fpageqlock */
 #ifdef __HAVE_PMAP_PHYSSEG
-	struct	pmap_physseg pmseg;	/* pmap specific (MD) data */
+  struct pmap_physseg pmseg; /* pmap specific (MD) data */
 #endif
 };
 
@@ -324,12 +327,14 @@ extern bool vm_page_zero_enable;
  * physical memory config is stored in vm_physmem.
  */
 
-#define	VM_PHYSMEM_PTR(i)	(&vm_physmem[i])
+#define VM_PHYSMEM_PTR(i) (&vm_physmem[i])
 #if VM_PHYSSEG_MAX == 1
 #define VM_PHYSMEM_PTR_SWAP(i, j) /* impossible */
 #else
-#define VM_PHYSMEM_PTR_SWAP(i, j) \
-	do { vm_physmem[(i)] = vm_physmem[(j)]; } while (0)
+#define VM_PHYSMEM_PTR_SWAP(i, j)                                              \
+  do {                                                                         \
+    vm_physmem[(i)] = vm_physmem[(j)];                                         \
+  } while (0)
 #endif
 
 extern struct vm_physseg vm_physmem[VM_PHYSSEG_MAX];
@@ -374,24 +379,23 @@ paddr_t uvm_vm_page_to_phys(const struct vm_page *);
  * macros
  */
 
-#define UVM_PAGE_TREE_PENALTY	4	/* XXX: a guess */
+#define UVM_PAGE_TREE_PENALTY 4 /* XXX: a guess */
 
-#define VM_PAGE_TO_PHYS(entry)	uvm_vm_page_to_phys(entry)
+#define VM_PAGE_TO_PHYS(entry) uvm_vm_page_to_phys(entry)
 
 #ifdef __HAVE_VM_PAGE_MD
-#define	VM_PAGE_TO_MD(pg)	(&(pg)->mdpage)
+#define VM_PAGE_TO_MD(pg) (&(pg)->mdpage)
 #endif
 
 /*
  * Compute the page color bucket for a given page.
  */
-#define	VM_PGCOLOR_BUCKET(pg) \
-	(atop(VM_PAGE_TO_PHYS((pg))) & uvmexp.colormask)
+#define VM_PGCOLOR_BUCKET(pg) (atop(VM_PAGE_TO_PHYS((pg))) & uvmexp.colormask)
 
-#define	PHYS_TO_VM_PAGE(pa)	uvm_phys_to_vm_page(pa)
+#define PHYS_TO_VM_PAGE(pa) uvm_phys_to_vm_page(pa)
 
-#define VM_PAGE_IS_FREE(entry)  ((entry)->pqflags & PQ_FREE)
-#define	VM_FREE_PAGE_TO_CPU(pg)	((struct uvm_cpu *)((uintptr_t)pg->offset))
+#define VM_PAGE_IS_FREE(entry) ((entry)->pqflags & PQ_FREE)
+#define VM_FREE_PAGE_TO_CPU(pg) ((struct uvm_cpu *)((uintptr_t)pg->offset))
 
 #ifdef DEBUG
 void uvm_pagezerocheck(struct vm_page *);

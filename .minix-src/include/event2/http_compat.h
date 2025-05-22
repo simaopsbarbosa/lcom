@@ -69,8 +69,8 @@ struct evhttp *evhttp_start(const char *address, unsigned short port);
  *
  * @deprecated It does not allow an event base to be specified
  */
-struct evhttp_connection *evhttp_connection_new(
-	const char *address, unsigned short port);
+struct evhttp_connection *evhttp_connection_new(const char *address,
+                                                unsigned short port);
 
 /**
  * Associates an event base with the connection - can only be called
@@ -79,8 +79,7 @@ struct evhttp_connection *evhttp_connection_new(
  * @deprecated XXXX Why?
  */
 void evhttp_connection_set_base(struct evhttp_connection *evcon,
-    struct event_base *base);
-
+                                struct event_base *base);
 
 /** Returns the request URI */
 #define evhttp_request_uri evhttp_request_get_uri

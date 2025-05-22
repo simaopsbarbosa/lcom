@@ -83,10 +83,10 @@
 #include <sys/device.h>
 #endif
 #include <sys/dkio.h>
-#include <sys/time.h>
-#include <sys/queue.h>
-#include <sys/mutex.h>
 #include <sys/iostat.h>
+#include <sys/mutex.h>
+#include <sys/queue.h>
+#include <sys/time.h>
 
 #include <prop/proplib.h>
 
@@ -168,12 +168,12 @@ struct vnode;
  *	disk wedge.
  */
 struct dkwedge_info {
-	char		dkw_devname[16];/* device-style name (e.g. "dk0") */
-	uint8_t		dkw_wname[128];	/* wedge name (Unicode, UTF-8) */
-	char		dkw_parent[16];	/* parent disk device name */
-	daddr_t		dkw_offset;	/* LBA offset of wedge in parent */
-	uint64_t	dkw_size;	/* size of wedge in blocks */
-	char		dkw_ptype[32];	/* partition type string */
+  char dkw_devname[16];   /* device-style name (e.g. "dk0") */
+  uint8_t dkw_wname[128]; /* wedge name (Unicode, UTF-8) */
+  char dkw_parent[16];    /* parent disk device name */
+  daddr_t dkw_offset;     /* LBA offset of wedge in parent */
+  uint64_t dkw_size;      /* size of wedge in blocks */
+  char dkw_ptype[32];     /* partition type string */
 };
 
 /*
@@ -182,10 +182,10 @@ struct dkwedge_info {
  *	Structure used to query a list of wedges.
  */
 struct dkwedge_list {
-	void		*dkwl_buf;	/* storage for dkwedge_info array */
-	size_t		dkwl_bufsize;	/* size of that buffer */
-	u_int		dkwl_nwedges;	/* total number of wedges */
-	u_int		dkwl_ncopied;	/* number actually copied */
+  void *dkwl_buf;      /* storage for dkwedge_info array */
+  size_t dkwl_bufsize; /* size of that buffer */
+  u_int dkwl_nwedges;  /* total number of wedges */
+  u_int dkwl_ncopied;  /* number actually copied */
 };
 
 #ifdef _KERNEL
@@ -196,67 +196,63 @@ struct dkwedge_list {
  *	used for wedge autodiscovery.
  */
 struct dkwedge_discovery_method {
-					/* link in wedge driver's list */
-	LIST_ENTRY(dkwedge_discovery_method) ddm_list;
-	const char	*ddm_name;	/* name of this method */
-	int		ddm_priority;	/* search priority */
-	int		(*ddm_discover)(struct disk *, struct vnode *);
+  /* link in wedge driver's list */
+  LIST_ENTRY(dkwedge_discovery_method) ddm_list;
+  const char *ddm_name; /* name of this method */
+  int ddm_priority;     /* search priority */
+  int (*ddm_discover)(struct disk *, struct vnode *);
 };
 
-#define	DKWEDGE_DISCOVERY_METHOD_DECL(name, prio, discover)		\
-static struct dkwedge_discovery_method name ## _ddm = {			\
-	{ NULL, NULL },							\
-	#name,								\
-	prio,								\
-	discover							\
-};									\
-__link_set_add_data(dkwedge_methods, name ## _ddm)
+#define DKWEDGE_DISCOVERY_METHOD_DECL(name, prio, discover)                    \
+  static struct dkwedge_discovery_method name##_ddm = {                        \
+      {NULL, NULL}, #name, prio, discover};                                    \
+  __link_set_add_data(dkwedge_methods, name##_ddm)
 #endif /* _KERNEL */
 
 /* Some common partition types */
-#define	DKW_PTYPE_UNKNOWN	""
-#define	DKW_PTYPE_UNUSED	"unused"
-#define	DKW_PTYPE_SWAP		"swap"
-#define	DKW_PTYPE_V6		"v6"
-#define	DKW_PTYPE_V7		"v7"
-#define	DKW_PTYPE_SYSV		"sysv"
-#define	DKW_PTYPE_V71K		"v71k"
-#define	DKW_PTYPE_V8		"v8"
-#define	DKW_PTYPE_FFS		"ffs"
-#define	DKW_PTYPE_FAT		"msdos"
-#define	DKW_PTYPE_LFS		"lfs"
-#define	DKW_PTYPE_OTHER		"other"
-#define	DKW_PTYPE_HPFS		"hpfs"
-#define	DKW_PTYPE_ISO9660	"cd9660"
-#define	DKW_PTYPE_BOOT		"boot"
-#define	DKW_PTYPE_AMIGADOS	"ados"
-#define	DKW_PTYPE_HFS		"hfs"
-#define	DKW_PTYPE_FILECORE	"filecore"
-#define	DKW_PTYPE_EXT2FS	"ext2fs"
-#define	DKW_PTYPE_NTFS		"ntfs"
-#define	DKW_PTYPE_RAIDFRAME	"raidframe"
-#define	DKW_PTYPE_CCD		"ccd"
-#define	DKW_PTYPE_JFS2		"jfs2"
-#define	DKW_PTYPE_APPLEUFS	"appleufs"
-#define	DKW_PTYPE_VINUM		"vinum"
-#define	DKW_PTYPE_UDF		"udf"
-#define	DKW_PTYPE_APPLEHFS	"hfs"
-#define	DKW_PTYPE_SYSVBFS	"sysvbfs"
-#define	DKW_PTYPE_EFS		"efs"
-#define	DKW_PTYPE_NILFS		"nilfs"
-#define	DKW_PTYPE_CGD		"cgd"
-#define	DKW_PTYPE_MINIXFS3	"minixfs3"
+#define DKW_PTYPE_UNKNOWN ""
+#define DKW_PTYPE_UNUSED "unused"
+#define DKW_PTYPE_SWAP "swap"
+#define DKW_PTYPE_V6 "v6"
+#define DKW_PTYPE_V7 "v7"
+#define DKW_PTYPE_SYSV "sysv"
+#define DKW_PTYPE_V71K "v71k"
+#define DKW_PTYPE_V8 "v8"
+#define DKW_PTYPE_FFS "ffs"
+#define DKW_PTYPE_FAT "msdos"
+#define DKW_PTYPE_LFS "lfs"
+#define DKW_PTYPE_OTHER "other"
+#define DKW_PTYPE_HPFS "hpfs"
+#define DKW_PTYPE_ISO9660 "cd9660"
+#define DKW_PTYPE_BOOT "boot"
+#define DKW_PTYPE_AMIGADOS "ados"
+#define DKW_PTYPE_HFS "hfs"
+#define DKW_PTYPE_FILECORE "filecore"
+#define DKW_PTYPE_EXT2FS "ext2fs"
+#define DKW_PTYPE_NTFS "ntfs"
+#define DKW_PTYPE_RAIDFRAME "raidframe"
+#define DKW_PTYPE_CCD "ccd"
+#define DKW_PTYPE_JFS2 "jfs2"
+#define DKW_PTYPE_APPLEUFS "appleufs"
+#define DKW_PTYPE_VINUM "vinum"
+#define DKW_PTYPE_UDF "udf"
+#define DKW_PTYPE_APPLEHFS "hfs"
+#define DKW_PTYPE_SYSVBFS "sysvbfs"
+#define DKW_PTYPE_EFS "efs"
+#define DKW_PTYPE_NILFS "nilfs"
+#define DKW_PTYPE_CGD "cgd"
+#define DKW_PTYPE_MINIXFS3 "minixfs3"
 
 /*
  * Ensure each symbol used in FSTYPE_DEFN in <sys/disklabel.h>
  * has a corresponding DKW_PTYPE_* definition.
  */
-#define	DKW_PTYPE_MSDOS		DKW_PTYPE_FAT
-#define	DKW_PTYPE_BSDFFS	DKW_PTYPE_FFS
-#define	DKW_PTYPE_BSDLFS	DKW_PTYPE_LFS
-#define	DKW_PTYPE_ADOS		DKW_PTYPE_AMIGADOS
-#define	DKW_PTYPE_EX2FS		DKW_PTYPE_EXT2FS
-#define	DKW_PTYPE_RAID		DKW_PTYPE_RAIDFRAME
+#define DKW_PTYPE_MSDOS DKW_PTYPE_FAT
+#define DKW_PTYPE_BSDFFS DKW_PTYPE_FFS
+#define DKW_PTYPE_BSDLFS DKW_PTYPE_LFS
+#define DKW_PTYPE_ADOS DKW_PTYPE_AMIGADOS
+#define DKW_PTYPE_EX2FS DKW_PTYPE_EXT2FS
+#define DKW_PTYPE_RAID DKW_PTYPE_RAIDFRAME
 
 /*
  * Disk geometry dictionary.
@@ -287,27 +283,27 @@ __link_set_add_data(dkwedge_methods, name ## _ddm)
  */
 
 struct disk_geom {
-	int64_t		dg_secperunit;	/* # of data sectors per unit */
-	uint32_t	dg_secsize;	/* # of bytes per sector */
-	uint32_t	dg_nsectors;	/* # of data sectors per track */
-	uint32_t	dg_ntracks;	/* # of tracks per cylinder */
-	uint32_t	dg_ncylinders;	/* # of data cylinders per unit */
-	uint32_t	dg_secpercyl;	/* # of data sectors per cylinder */
-	uint32_t	dg_pcylinders;	/* # of physical cylinders per unit */
+  int64_t dg_secperunit;  /* # of data sectors per unit */
+  uint32_t dg_secsize;    /* # of bytes per sector */
+  uint32_t dg_nsectors;   /* # of data sectors per track */
+  uint32_t dg_ntracks;    /* # of tracks per cylinder */
+  uint32_t dg_ncylinders; /* # of data cylinders per unit */
+  uint32_t dg_secpercyl;  /* # of data sectors per cylinder */
+  uint32_t dg_pcylinders; /* # of physical cylinders per unit */
 
-	/*
-	 * Spares (bad sector replacements) below are not counted in
-	 * dg_nsectors or dg_secpercyl.  Spare sectors are assumed to
-	 * be physical sectors which occupy space at the end of each
-	 * track and/or cylinder.
-	 */
-	uint32_t	dg_sparespertrack;
-	uint32_t	dg_sparespercyl;
-	/*
-	 * Alternative cylinders include maintenance, replacement,
-	 * configuration description areas, etc.
-	 */
-	uint32_t	dg_acylinders;
+  /*
+   * Spares (bad sector replacements) below are not counted in
+   * dg_nsectors or dg_secpercyl.  Spare sectors are assumed to
+   * be physical sectors which occupy space at the end of each
+   * track and/or cylinder.
+   */
+  uint32_t dg_sparespertrack;
+  uint32_t dg_sparespercyl;
+  /*
+   * Alternative cylinders include maintenance, replacement,
+   * configuration description areas, etc.
+   */
+  uint32_t dg_acylinders;
 };
 
 /*
@@ -429,124 +425,124 @@ struct disk_geom {
  */
 
 struct disk {
-	TAILQ_ENTRY(disk) dk_link;	/* link in global disklist */
-	const char	*dk_name;	/* disk name */
-	prop_dictionary_t dk_info;	/* reference to disk-info dictionary */
-	struct disk_geom dk_geom;	/* cooked version of dk_info */
-	int		dk_bopenmask;	/* block devices open */
-	int		dk_copenmask;	/* character devices open */
-	int		dk_openmask;	/* composite (bopen|copen) */
-	int		dk_state;	/* label state   ### */
-	int		dk_blkshift;	/* shift to convert DEV_BSIZE to blks */
-	int		dk_byteshift;	/* shift to convert bytes to blks */
+  TAILQ_ENTRY(disk) dk_link; /* link in global disklist */
+  const char *dk_name;       /* disk name */
+  prop_dictionary_t dk_info; /* reference to disk-info dictionary */
+  struct disk_geom dk_geom;  /* cooked version of dk_info */
+  int dk_bopenmask;          /* block devices open */
+  int dk_copenmask;          /* character devices open */
+  int dk_openmask;           /* composite (bopen|copen) */
+  int dk_state;              /* label state   ### */
+  int dk_blkshift;           /* shift to convert DEV_BSIZE to blks */
+  int dk_byteshift;          /* shift to convert bytes to blks */
 
-	/*
-	 * Metrics data; note that some metrics may have no meaning
-	 * on certain types of disks.
-	 */
-	struct io_stats	*dk_stats;
+  /*
+   * Metrics data; note that some metrics may have no meaning
+   * on certain types of disks.
+   */
+  struct io_stats *dk_stats;
 
-	const struct dkdriver *dk_driver;	/* pointer to driver */
+  const struct dkdriver *dk_driver; /* pointer to driver */
 
-	/*
-	 * Information required to be the parent of a disk wedge.
-	 */
-	kmutex_t	dk_rawlock;	/* lock on these fields */
-	u_int		dk_rawopens;	/* # of openes of rawvp */
-	struct vnode	*dk_rawvp;	/* vnode for the RAW_PART bdev */
+  /*
+   * Information required to be the parent of a disk wedge.
+   */
+  kmutex_t dk_rawlock;    /* lock on these fields */
+  u_int dk_rawopens;      /* # of openes of rawvp */
+  struct vnode *dk_rawvp; /* vnode for the RAW_PART bdev */
 
-	kmutex_t	dk_openlock;	/* lock on these and openmask */
-	u_int		dk_nwedges;	/* # of configured wedges */
-					/* all wedges on this disk */
-	LIST_HEAD(, dkwedge_softc) dk_wedges;
+  kmutex_t dk_openlock; /* lock on these and openmask */
+  u_int dk_nwedges;     /* # of configured wedges */
+                        /* all wedges on this disk */
+  LIST_HEAD(, dkwedge_softc) dk_wedges;
 
-	/*
-	 * Disk label information.  Storage for the in-core disk label
-	 * must be dynamically allocated, otherwise the size of this
-	 * structure becomes machine-dependent.
-	 */
-	daddr_t		dk_labelsector;		/* sector containing label */
-	struct disklabel *dk_label;	/* label */
-	struct cpu_disklabel *dk_cpulabel;
+  /*
+   * Disk label information.  Storage for the in-core disk label
+   * must be dynamically allocated, otherwise the size of this
+   * structure becomes machine-dependent.
+   */
+  daddr_t dk_labelsector;     /* sector containing label */
+  struct disklabel *dk_label; /* label */
+  struct cpu_disklabel *dk_cpulabel;
 };
 
 #ifdef _KERNEL
 struct dkdriver {
-	void	(*d_strategy)(struct buf *);
-	void	(*d_minphys)(struct buf *);
-	int	(*d_open)(dev_t, int, int, struct lwp *);
-	int	(*d_close)(dev_t, int, int, struct lwp *);
-	int	(*d_diskstart)(device_t, struct buf *);
-	void	(*d_iosize)(device_t, int *);
-	int	(*d_dumpblocks)(device_t, void *, daddr_t, int);
-	int	(*d_lastclose)(device_t);
-	int	(*d_discard)(device_t, off_t, off_t);
+  void (*d_strategy)(struct buf *);
+  void (*d_minphys)(struct buf *);
+  int (*d_open)(dev_t, int, int, struct lwp *);
+  int (*d_close)(dev_t, int, int, struct lwp *);
+  int (*d_diskstart)(device_t, struct buf *);
+  void (*d_iosize)(device_t, int *);
+  int (*d_dumpblocks)(device_t, void *, daddr_t, int);
+  int (*d_lastclose)(device_t);
+  int (*d_discard)(device_t, off_t, off_t);
 };
 #endif
 
 /* states */
-#define	DK_CLOSED	0		/* drive is closed */
-#define	DK_WANTOPEN	1		/* drive being opened */
-#define	DK_WANTOPENRAW	2		/* drive being opened */
-#define	DK_RDLABEL	3		/* label being read */
-#define	DK_OPEN		4		/* label read, drive open */
-#define	DK_OPENRAW	5		/* open without label */
+#define DK_CLOSED 0      /* drive is closed */
+#define DK_WANTOPEN 1    /* drive being opened */
+#define DK_WANTOPENRAW 2 /* drive being opened */
+#define DK_RDLABEL 3     /* label being read */
+#define DK_OPEN 4        /* label read, drive open */
+#define DK_OPENRAW 5     /* open without label */
 
 /*
  * Bad sector lists per fixed disk
  */
 struct disk_badsectors {
-	SLIST_ENTRY(disk_badsectors)	dbs_next;
-	daddr_t		dbs_min;	/* min. sector number */
-	daddr_t		dbs_max;	/* max. sector number */
-	struct timeval	dbs_failedat;	/* first failure at */
+  SLIST_ENTRY(disk_badsectors) dbs_next;
+  daddr_t dbs_min;             /* min. sector number */
+  daddr_t dbs_max;             /* max. sector number */
+  struct timeval dbs_failedat; /* first failure at */
 };
 
 struct disk_badsecinfo {
-	uint32_t	dbsi_bufsize;	/* size of region pointed to */
-	uint32_t	dbsi_skip;	/* how many to skip past */
-	uint32_t	dbsi_copied;	/* how many got copied back */
-	uint32_t	dbsi_left;	/* remaining to copy */
-	void *		dbsi_buffer;	/* region to copy disk_badsectors to */
+  uint32_t dbsi_bufsize; /* size of region pointed to */
+  uint32_t dbsi_skip;    /* how many to skip past */
+  uint32_t dbsi_copied;  /* how many got copied back */
+  uint32_t dbsi_left;    /* remaining to copy */
+  void *dbsi_buffer;     /* region to copy disk_badsectors to */
 };
 
-#define	DK_STRATEGYNAMELEN	32
+#define DK_STRATEGYNAMELEN 32
 struct disk_strategy {
-	char dks_name[DK_STRATEGYNAMELEN]; /* name of strategy */
-	char *dks_param;		/* notyet; should be NULL */
-	size_t dks_paramlen;		/* notyet; should be 0 */
+  char dks_name[DK_STRATEGYNAMELEN]; /* name of strategy */
+  char *dks_param;                   /* notyet; should be NULL */
+  size_t dks_paramlen;               /* notyet; should be 0 */
 };
 
-#define	DK_BSIZE2BLKSHIFT(b)	((ffs((b) / DEV_BSIZE)) - 1)
-#define	DK_BSIZE2BYTESHIFT(b)	(ffs((b)) - 1)
+#define DK_BSIZE2BLKSHIFT(b) ((ffs((b) / DEV_BSIZE)) - 1)
+#define DK_BSIZE2BYTESHIFT(b) (ffs((b)) - 1)
 
 #ifdef _KERNEL
-extern	int disk_count;			/* number of disks in global disklist */
+extern int disk_count; /* number of disks in global disklist */
 
 struct proc;
 
-void	disk_attach(struct disk *);
-int	disk_begindetach(struct disk *, int (*)(device_t), device_t, int);
-void	disk_detach(struct disk *);
-void	disk_init(struct disk *, const char *, const struct dkdriver *);
-void	disk_destroy(struct disk *);
-void	disk_busy(struct disk *);
-void	disk_unbusy(struct disk *, long, int);
-bool	disk_isbusy(struct disk *);
+void disk_attach(struct disk *);
+int disk_begindetach(struct disk *, int (*)(device_t), device_t, int);
+void disk_detach(struct disk *);
+void disk_init(struct disk *, const char *, const struct dkdriver *);
+void disk_destroy(struct disk *);
+void disk_busy(struct disk *);
+void disk_unbusy(struct disk *, long, int);
+bool disk_isbusy(struct disk *);
 struct disk *disk_find(const char *);
-int	disk_ioctl(struct disk *, dev_t, u_long, void *, int, struct lwp *);
-void	disk_set_info(device_t, struct disk *, const char *);
+int disk_ioctl(struct disk *, dev_t, u_long, void *, int, struct lwp *);
+void disk_set_info(device_t, struct disk *, const char *);
 
-void	dkwedge_init(void);
-int	dkwedge_add(struct dkwedge_info *);
-int	dkwedge_del(struct dkwedge_info *);
-void	dkwedge_delall(struct disk *);
-int	dkwedge_list(struct disk *, struct dkwedge_list *, struct lwp *);
-void	dkwedge_discover(struct disk *);
-int	dkwedge_read(struct disk *, struct vnode *, daddr_t, void *, size_t);
+void dkwedge_init(void);
+int dkwedge_add(struct dkwedge_info *);
+int dkwedge_del(struct dkwedge_info *);
+void dkwedge_delall(struct disk *);
+int dkwedge_list(struct disk *, struct dkwedge_list *, struct lwp *);
+void dkwedge_discover(struct disk *);
+int dkwedge_read(struct disk *, struct vnode *, daddr_t, void *, size_t);
 device_t dkwedge_find_by_wname(const char *);
 const char *dkwedge_get_parent_name(dev_t);
-void	dkwedge_print_wnames(void);
+void dkwedge_print_wnames(void);
 device_t dkwedge_find_partition(device_t, daddr_t, uint64_t);
 #endif
 

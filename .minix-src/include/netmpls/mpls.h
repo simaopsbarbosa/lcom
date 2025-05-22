@@ -33,42 +33,41 @@
 #define _NETMPLS_MPLS_H_
 
 #include <sys/param.h>
-#include <sys/time.h>
 #include <sys/proc.h>
 #include <sys/queue.h>
+#include <sys/time.h>
 
 #include <net/if.h>
 #include <net/if_dl.h>
 
-#define MPLS_LABEL_IPV4NULL	0	/* IPv4 Explicit NULL Label	*/
-#define MPLS_LABEL_RTALERT	1	/* Router Alert Label		*/
-#define MPLS_LABEL_IPV6NULL	2	/* IPv6 Explicit NULL Label	*/
-#define MPLS_LABEL_IMPLNULL	3	/* Implicit NULL Label		*/
-#define MPLS_LABEL_RESMAX	15	/* Maximum reserved Label	*/
+#define MPLS_LABEL_IPV4NULL 0 /* IPv4 Explicit NULL Label	*/
+#define MPLS_LABEL_RTALERT 1  /* Router Alert Label		*/
+#define MPLS_LABEL_IPV6NULL 2 /* IPv6 Explicit NULL Label	*/
+#define MPLS_LABEL_IMPLNULL 3 /* Implicit NULL Label		*/
+#define MPLS_LABEL_RESMAX 15  /* Maximum reserved Label	*/
 
 union mpls_shim {
-	uint32_t s_addr;		/* the whole shim */
-	struct {
+  uint32_t s_addr; /* the whole shim */
+  struct {
 #if BYTE_ORDER == LITTLE_ENDIAN
-		uint32_t ttl:8;
-		uint32_t bos:1;
-		uint32_t exp:3;
-		uint32_t label:20;
+    uint32_t ttl : 8;
+    uint32_t bos : 1;
+    uint32_t exp : 3;
+    uint32_t label : 20;
 #else
-		uint32_t label:20;
-		uint32_t exp:3;
-		uint32_t bos:1;
-		uint32_t ttl:8;
+    uint32_t label : 20;
+    uint32_t exp : 3;
+    uint32_t bos : 1;
+    uint32_t ttl : 8;
 #endif
-	} shim;
+  } shim;
 };
 
 struct sockaddr_mpls {
-	uint8_t smpls_len;
-	uint8_t smpls_family;
-	uint8_t smpls_pad[2];
-	union mpls_shim smpls_addr;
+  uint8_t smpls_len;
+  uint8_t smpls_family;
+  uint8_t smpls_pad[2];
+  union mpls_shim smpls_addr;
 } __packed;
-
 
 #endif /* !_NETMPLS_MPLS_H_ */

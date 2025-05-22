@@ -37,7 +37,7 @@
  */
 
 #ifndef _SYS_TYPES_H_
-#define	_SYS_TYPES_H_
+#define _SYS_TYPES_H_
 
 #include <sys/featuretest.h>
 
@@ -47,80 +47,79 @@
 #include <machine/ansi.h>
 #include <machine/int_types.h>
 
-
 #include <sys/ansi.h>
 
-#ifndef	int8_t
-typedef	__int8_t	int8_t;
-#define	int8_t		__int8_t
+#ifndef int8_t
+typedef __int8_t int8_t;
+#define int8_t __int8_t
 #endif
 
-#ifndef	uint8_t
-typedef	__uint8_t	uint8_t;
-#define	uint8_t		__uint8_t
+#ifndef uint8_t
+typedef __uint8_t uint8_t;
+#define uint8_t __uint8_t
 #endif
 
-#ifndef	int16_t
-typedef	__int16_t	int16_t;
-#define	int16_t		__int16_t
+#ifndef int16_t
+typedef __int16_t int16_t;
+#define int16_t __int16_t
 #endif
 
-#ifndef	uint16_t
-typedef	__uint16_t	uint16_t;
-#define	uint16_t	__uint16_t
+#ifndef uint16_t
+typedef __uint16_t uint16_t;
+#define uint16_t __uint16_t
 #endif
 
-#ifndef	int32_t
-typedef	__int32_t	int32_t;
-#define	int32_t		__int32_t
+#ifndef int32_t
+typedef __int32_t int32_t;
+#define int32_t __int32_t
 #endif
 
-#ifndef	uint32_t
-typedef	__uint32_t	uint32_t;
-#define	uint32_t	__uint32_t
+#ifndef uint32_t
+typedef __uint32_t uint32_t;
+#define uint32_t __uint32_t
 #endif
 
-#ifndef	int64_t
-typedef	__int64_t	int64_t;
-#define	int64_t		__int64_t
+#ifndef int64_t
+typedef __int64_t int64_t;
+#define int64_t __int64_t
 #endif
 
-#ifndef	uint64_t
-typedef	__uint64_t	uint64_t;
-#define	uint64_t	__uint64_t
+#ifndef uint64_t
+typedef __uint64_t uint64_t;
+#define uint64_t __uint64_t
 #endif
 
-typedef	uint8_t		u_int8_t;
-typedef	uint16_t	u_int16_t;
-typedef	uint32_t	u_int32_t;
-typedef	uint64_t	u_int64_t;
+typedef uint8_t u_int8_t;
+typedef uint16_t u_int16_t;
+typedef uint32_t u_int32_t;
+typedef uint64_t u_int64_t;
 
 #if defined(__minix)
-typedef uint8_t 	u8_t;
-#define u8_t		uint8_t
-typedef uint16_t	u16_t;
-#define u16_t		uint16_t
-typedef uint32_t	u32_t;
-#define u32_t		uint32_t
-typedef uint64_t 	u64_t;
-#define u64_t		uint64_t
+typedef uint8_t u8_t;
+#define u8_t uint8_t
+typedef uint16_t u16_t;
+#define u16_t uint16_t
+typedef uint32_t u32_t;
+#define u32_t uint32_t
+typedef uint64_t u64_t;
+#define u64_t uint64_t
 
-typedef int8_t		i8_t;
-#define i8_t		int8_t
-typedef int16_t		i16_t;
-#define i16_t		int16_t
-typedef int32_t		i32_t;
-#define i32_t		int32_t
-typedef int64_t		i64_t;
-#define i64_t		int64_t
+typedef int8_t i8_t;
+#define i8_t int8_t
+typedef int16_t i16_t;
+#define i16_t int16_t
+typedef int32_t i32_t;
+#define i32_t int32_t
+typedef int64_t i64_t;
+#define i64_t int64_t
 
 #ifdef _NETBSD_SOURCE
 /* some Minix specific types that do not conflict with posix */
-typedef uint32_t zone_t;      /* zone number */
-typedef uint32_t block_t;     /* block number */
-typedef uint64_t block64_t;   /* block number, 64-bit */
-typedef uint32_t bit_t;       /* bit number in a bit map */
-typedef uint16_t zone1_t;     /* zone number for V1 file systems */
+typedef uint32_t zone_t;     /* zone number */
+typedef uint32_t block_t;    /* block number */
+typedef uint64_t block64_t;  /* block number, 64-bit */
+typedef uint32_t bit_t;      /* bit number in a bit map */
+typedef uint16_t zone1_t;    /* zone number for V1 file systems */
 typedef uint32_t bitchunk_t; /* collection of bits in a bitmap */
 #endif
 #endif /* defined(__minix) */
@@ -128,20 +127,20 @@ typedef uint32_t bitchunk_t; /* collection of bits in a bitmap */
 #include <machine/endian.h>
 
 #if defined(_NETBSD_SOURCE)
-typedef	unsigned char	u_char;
-typedef	unsigned short	u_short;
-typedef	unsigned int	u_int;
-typedef	unsigned long	u_long;
+typedef unsigned char u_char;
+typedef unsigned short u_short;
+typedef unsigned int u_int;
+typedef unsigned long u_long;
 
-typedef unsigned char	unchar;		/* Sys V compatibility */
-typedef	unsigned short	ushort;		/* Sys V compatibility */
-typedef	unsigned int	uint;		/* Sys V compatibility */
-typedef unsigned long	ulong;		/* Sys V compatibility */
+typedef unsigned char unchar;  /* Sys V compatibility */
+typedef unsigned short ushort; /* Sys V compatibility */
+typedef unsigned int uint;     /* Sys V compatibility */
+typedef unsigned long ulong;   /* Sys V compatibility */
 #endif
 
-typedef	uint64_t	u_quad_t;	/* quads */
-typedef	int64_t		quad_t;
-typedef	quad_t *	qaddr_t;
+typedef uint64_t u_quad_t; /* quads */
+typedef int64_t quad_t;
+typedef quad_t *qaddr_t;
 
 /*
  * The types longlong_t and u_longlong_t exist for use with the
@@ -153,81 +152,81 @@ typedef	quad_t *	qaddr_t;
  * the C99 types int64_t and uint64_t instead.
  */
 
-typedef	int64_t		longlong_t;	/* for XDR */
-typedef	uint64_t	u_longlong_t;	/* for XDR */
+typedef int64_t longlong_t;    /* for XDR */
+typedef uint64_t u_longlong_t; /* for XDR */
 
-typedef	int64_t		blkcnt_t;	/* fs block count */
-typedef	int32_t		blksize_t;	/* fs optimal block size */
+typedef int64_t blkcnt_t;  /* fs block count */
+typedef int32_t blksize_t; /* fs optimal block size */
 
-#ifndef	fsblkcnt_t
-typedef	__fsblkcnt_t	fsblkcnt_t;	/* fs block count (statvfs) */
-#define fsblkcnt_t	__fsblkcnt_t
+#ifndef fsblkcnt_t
+typedef __fsblkcnt_t fsblkcnt_t; /* fs block count (statvfs) */
+#define fsblkcnt_t __fsblkcnt_t
 #endif
 
-#ifndef	fsfilcnt_t
-typedef	__fsfilcnt_t	fsfilcnt_t;	/* fs file count */
-#define fsfilcnt_t	__fsfilcnt_t
+#ifndef fsfilcnt_t
+typedef __fsfilcnt_t fsfilcnt_t; /* fs file count */
+#define fsfilcnt_t __fsfilcnt_t
 #endif
 
 #if !defined(_KERNEL) && !defined(_STANDALONE)
 /* We don't and shouldn't use caddr_t in the kernel anymore */
-#ifndef	caddr_t
-typedef	__caddr_t	caddr_t;	/* core address */
-#define	caddr_t		__caddr_t
+#ifndef caddr_t
+typedef __caddr_t caddr_t; /* core address */
+#define caddr_t __caddr_t
 #endif
 #endif
 
 #ifdef __daddr_t
-typedef	__daddr_t	daddr_t;	/* disk address */
+typedef __daddr_t daddr_t; /* disk address */
 #undef __daddr_t
 #else
-typedef	int64_t		daddr_t;	/* disk address */
+typedef int64_t daddr_t; /* disk address */
 #endif
 
-typedef	uint64_t	dev_t;		/* device number */
-typedef	uint32_t	fixpt_t;	/* fixed point number */
+typedef uint64_t dev_t;   /* device number */
+typedef uint32_t fixpt_t; /* fixed point number */
 
-#ifndef	gid_t
-typedef	__gid_t		gid_t;		/* group id */
-#define	gid_t		__gid_t
+#ifndef gid_t
+typedef __gid_t gid_t; /* group id */
+#define gid_t __gid_t
 #endif
 
-typedef	int		idtype_t;	/* type of the id */
-typedef	uint32_t	id_t;		/* group id, process id or user id */
-typedef	uint64_t	ino_t;		/* inode number */
-typedef	long		key_t;		/* IPC key (for Sys V IPC) */
+typedef int idtype_t;   /* type of the id */
+typedef uint32_t id_t;  /* group id, process id or user id */
+typedef uint64_t ino_t; /* inode number */
+typedef long key_t;     /* IPC key (for Sys V IPC) */
 
-#ifndef	mode_t
-typedef	__mode_t	mode_t;		/* permissions */
-#define	mode_t		__mode_t
+#ifndef mode_t
+typedef __mode_t mode_t; /* permissions */
+#define mode_t __mode_t
 #endif
 
-typedef	uint32_t	nlink_t;	/* link count */
+typedef uint32_t nlink_t; /* link count */
 
-#ifndef	off_t
-typedef	__off_t		off_t;		/* file offset */
-#define	off_t		__off_t
+#ifndef off_t
+typedef __off_t off_t; /* file offset */
+#define off_t __off_t
 #endif
 
-#ifndef	pid_t
-typedef	__pid_t		pid_t;		/* process id */
-#define	pid_t		__pid_t
+#ifndef pid_t
+typedef __pid_t pid_t; /* process id */
+#define pid_t __pid_t
 #endif
-typedef int32_t		lwpid_t;	/* LWP id */
-typedef uint64_t	rlim_t;		/* resource limit */
-typedef	int32_t		segsz_t;	/* segment size */
-typedef	int32_t		swblk_t;	/* swap offset */
+typedef int32_t lwpid_t; /* LWP id */
+typedef uint64_t rlim_t; /* resource limit */
+typedef int32_t segsz_t; /* segment size */
+typedef int32_t swblk_t; /* swap offset */
 
-#ifndef	uid_t
-typedef	__uid_t		uid_t;		/* user id */
-#define	uid_t		__uid_t
+#ifndef uid_t
+typedef __uid_t uid_t; /* user id */
+#define uid_t __uid_t
 #endif
 
-typedef int		mqd_t;
+typedef int mqd_t;
 
-typedef	unsigned long	cpuid_t;
+typedef unsigned long cpuid_t;
 
-typedef	int		psetid_t;
+typedef int psetid_t;
 
 typedef volatile __cpu_simple_lock_nv_t __cpu_simple_lock_t;
 
@@ -238,12 +237,12 @@ typedef volatile __cpu_simple_lock_nv_t __cpu_simple_lock_t;
 /*
  * Deprecated Mach-style boolean_t type.  Should not be used by new code.
  */
-typedef int	boolean_t;
+typedef int boolean_t;
 #ifndef TRUE
-#define	TRUE	1
+#define TRUE 1
 #endif
 #ifndef FALSE
-#define	FALSE	0
+#define FALSE 0
 #endif
 
 #endif /* _KERNEL || _STANDALONE */
@@ -255,9 +254,9 @@ typedef int	boolean_t;
  * The SUSv2 semctl(2) takes variable arguments.
  */
 union __semun {
-	int		val;		/* value for SETVAL */
-	struct semid_ds	*buf;		/* buffer for IPC_STAT & IPC_SET */
-	unsigned short	*array;		/* array for GETALL & SETALL */
+  int val;               /* value for SETVAL */
+  struct semid_ds *buf;  /* buffer for IPC_STAT & IPC_SET */
+  unsigned short *array; /* array for GETALL & SETALL */
 };
 #include <sys/stdint.h>
 #endif /* _KERNEL || _LIBC */
@@ -273,9 +272,9 @@ union __semun {
 #ifndef _KERNEL
 #include <sys/cdefs.h>
 __BEGIN_DECLS
-off_t	 lseek(int, off_t, int);
-int	 ftruncate(int, off_t);
-int	 truncate(const char *, off_t);
+off_t lseek(int, off_t, int);
+int ftruncate(int, off_t);
+int truncate(const char *, off_t);
 __END_DECLS
 #endif /* !_KERNEL */
 #endif /* __OFF_T_SYSCALLS_DECLARED */
@@ -287,64 +286,65 @@ typedef int32_t __devmajor_t, __devminor_t;
 #define devmajor_t __devmajor_t
 #define devminor_t __devminor_t
 #define NODEVMAJOR (-1)
-#define	major(x)	((devmajor_t)(((uint32_t)(x) & 0x000fff00) >>  8))
-#define	minor(x)	((devminor_t)((((uint32_t)(x) & 0xfff00000) >> 12) | \
-				   (((uint32_t)(x) & 0x000000ff) >>  0)))
-#define	makedev(x,y)	((dev_t)((((x) <<  8) & 0x000fff00) | \
-				 (((y) << 12) & 0xfff00000) | \
-				 (((y) <<  0) & 0x000000ff)))
+#define major(x) ((devmajor_t)(((uint32_t)(x) & 0x000fff00) >> 8))
+#define minor(x)                                                               \
+  ((devminor_t)((((uint32_t)(x) & 0xfff00000) >> 12) |                         \
+                (((uint32_t)(x) & 0x000000ff) >> 0)))
+#define makedev(x, y)                                                          \
+  ((dev_t)((((x) << 8) & 0x000fff00) | (((y) << 12) & 0xfff00000) |            \
+           (((y) << 0) & 0x000000ff)))
 #endif
 
-#ifdef	_BSD_CLOCK_T_
-typedef	_BSD_CLOCK_T_		clock_t;
-#undef	_BSD_CLOCK_T_
+#ifdef _BSD_CLOCK_T_
+typedef _BSD_CLOCK_T_ clock_t;
+#undef _BSD_CLOCK_T_
 #endif
 
-#ifdef	_BSD_PTRDIFF_T_
-typedef	_BSD_PTRDIFF_T_		ptrdiff_t;
-#undef	_BSD_PTRDIFF_T_
+#ifdef _BSD_PTRDIFF_T_
+typedef _BSD_PTRDIFF_T_ ptrdiff_t;
+#undef _BSD_PTRDIFF_T_
 #endif
 
-#ifdef	_BSD_SIZE_T_
-typedef	_BSD_SIZE_T_		size_t;
+#ifdef _BSD_SIZE_T_
+typedef _BSD_SIZE_T_ size_t;
 #define _SIZE_T
-#undef	_BSD_SIZE_T_
+#undef _BSD_SIZE_T_
 #endif
 
-#ifdef	_BSD_SSIZE_T_
-typedef	_BSD_SSIZE_T_		ssize_t;
-#undef	_BSD_SSIZE_T_
+#ifdef _BSD_SSIZE_T_
+typedef _BSD_SSIZE_T_ ssize_t;
+#undef _BSD_SSIZE_T_
 #endif
 
-#ifdef	_BSD_TIME_T_
-typedef	_BSD_TIME_T_		time_t;
-#undef	_BSD_TIME_T_
+#ifdef _BSD_TIME_T_
+typedef _BSD_TIME_T_ time_t;
+#undef _BSD_TIME_T_
 #endif
 
-#ifdef	_BSD_CLOCKID_T_
-typedef	_BSD_CLOCKID_T_		clockid_t;
-#undef	_BSD_CLOCKID_T_
+#ifdef _BSD_CLOCKID_T_
+typedef _BSD_CLOCKID_T_ clockid_t;
+#undef _BSD_CLOCKID_T_
 #endif
 
-#ifdef	_BSD_TIMER_T_
-typedef	_BSD_TIMER_T_		timer_t;
-#undef	_BSD_TIMER_T_
+#ifdef _BSD_TIMER_T_
+typedef _BSD_TIMER_T_ timer_t;
+#undef _BSD_TIMER_T_
 #endif
 
-#ifdef	_BSD_SUSECONDS_T_
-typedef	_BSD_SUSECONDS_T_	suseconds_t;
-#undef	_BSD_SUSECONDS_T_
+#ifdef _BSD_SUSECONDS_T_
+typedef _BSD_SUSECONDS_T_ suseconds_t;
+#undef _BSD_SUSECONDS_T_
 #endif
 
-#ifdef	_BSD_USECONDS_T_
-typedef	_BSD_USECONDS_T_	useconds_t;
-#undef	_BSD_USECONDS_T_
+#ifdef _BSD_USECONDS_T_
+typedef _BSD_USECONDS_T_ useconds_t;
+#undef _BSD_USECONDS_T_
 #endif
 
 #ifdef _NETBSD_SOURCE
 #include <sys/fd_set.h>
 
-#define	NBBY			8
+#define NBBY 8
 
 typedef struct kauth_cred *kauth_cred_t;
 
@@ -358,30 +358,30 @@ typedef int pri_t;
  * common structures that cross subsystem boundaries here; others are mostly
  * used in the same place that the structure is defined.
  */
-struct	lwp;
+struct lwp;
 typedef struct lwp lwp_t;
-struct	__ucontext;
-struct	proc;
+struct __ucontext;
+struct proc;
 typedef struct proc proc_t;
-struct	pgrp;
-struct	rusage;
-struct	file;
+struct pgrp;
+struct rusage;
+struct file;
 typedef struct file file_t;
-struct	buf;
+struct buf;
 typedef struct buf buf_t;
-struct	tty;
-struct	uio;
+struct tty;
+struct uio;
 #endif
 
 #ifdef _KERNEL
-#define SET(t, f)	((t) |= (f))
-#define	ISSET(t, f)	((t) & (f))
-#define	CLR(t, f)	((t) &= ~(f))
+#define SET(t, f) ((t) |= (f))
+#define ISSET(t, f) ((t) & (f))
+#define CLR(t, f) ((t) &= ~(f))
 #endif
 
 #if !defined(__minix)
 #if !defined(_KERNEL) && !defined(_STANDALONE)
-#if (_POSIX_C_SOURCE - 0L) >= 199506L || (_XOPEN_SOURCE - 0) >= 500 || \
+#if (_POSIX_C_SOURCE - 0L) >= 199506L || (_XOPEN_SOURCE - 0) >= 500 ||         \
     defined(_NETBSD_SOURCE)
 #include <pthread_types.h>
 #endif

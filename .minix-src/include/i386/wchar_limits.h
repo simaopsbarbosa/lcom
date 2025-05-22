@@ -37,11 +37,11 @@
  */
 
 /* limits of wchar_t */
-#define	WCHAR_MIN	(-0x7fffffff-1)			/* wchar_t	  */
-#define	WCHAR_MAX	0x7fffffff			/* wchar_t	  */
+#define WCHAR_MIN (-0x7fffffff - 1) /* wchar_t	  */
+#define WCHAR_MAX 0x7fffffff        /* wchar_t	  */
 
 /* limits of wint_t */
-#define	WINT_MIN	(-0x7fffffff-1)			/* wint_t	  */
-#define	WINT_MAX	0x7fffffff			/* wint_t	  */
+#define WINT_MIN (-0x7fffffff - 1) /* wint_t	  */
+#define WINT_MAX 0x7fffffff        /* wint_t	  */
 
 #endif /* !_I386_WCHAR_LIMITS_H_ */

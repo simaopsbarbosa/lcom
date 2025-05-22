@@ -37,71 +37,71 @@
 /*
  * UDP kernel structures and variables.
  */
-struct	udpiphdr {
-	struct 	ipovly ui_i;		/* overlaid ip structure */
-	struct	udphdr ui_u;		/* udp header */
+struct udpiphdr {
+  struct ipovly ui_i; /* overlaid ip structure */
+  struct udphdr ui_u; /* udp header */
 } __packed;
-#define	ui_x1		ui_i.ih_x1
-#define	ui_pr		ui_i.ih_pr
-#define	ui_len		ui_i.ih_len
-#define	ui_src		ui_i.ih_src
-#define	ui_dst		ui_i.ih_dst
-#define	ui_sport	ui_u.uh_sport
-#define	ui_dport	ui_u.uh_dport
-#define	ui_ulen		ui_u.uh_ulen
-#define	ui_sum		ui_u.uh_sum
+#define ui_x1 ui_i.ih_x1
+#define ui_pr ui_i.ih_pr
+#define ui_len ui_i.ih_len
+#define ui_src ui_i.ih_src
+#define ui_dst ui_i.ih_dst
+#define ui_sport ui_u.uh_sport
+#define ui_dport ui_u.uh_dport
+#define ui_ulen ui_u.uh_ulen
+#define ui_sum ui_u.uh_sum
 
 /*
  * UDP statistics.
  * Each counter is an unsigned 64-bit value.
  */
-#define	UDP_STAT_IPACKETS	0	/* total input packets */
-#define	UDP_STAT_HDROPS		1	/* packet shorter than header */
-#define	UDP_STAT_BADSUM		2	/* checksum error */
-#define	UDP_STAT_BADLEN		3	/* data length larger than packet */
-#define	UDP_STAT_NOPORT		4	/* no socket on port */
-#define	UDP_STAT_NOPORTBCAST	5	/* of above, arrived as broadcast */
-#define	UDP_STAT_FULLSOCK	6	/* not delivered, input socket full */
-#define	UDP_STAT_PCBHASHMISS	7	/* input packets missing PCB hash */
-#define	UDP_STAT_OPACKETS	8	/* total output packets */
+#define UDP_STAT_IPACKETS 0    /* total input packets */
+#define UDP_STAT_HDROPS 1      /* packet shorter than header */
+#define UDP_STAT_BADSUM 2      /* checksum error */
+#define UDP_STAT_BADLEN 3      /* data length larger than packet */
+#define UDP_STAT_NOPORT 4      /* no socket on port */
+#define UDP_STAT_NOPORTBCAST 5 /* of above, arrived as broadcast */
+#define UDP_STAT_FULLSOCK 6    /* not delivered, input socket full */
+#define UDP_STAT_PCBHASHMISS 7 /* input packets missing PCB hash */
+#define UDP_STAT_OPACKETS 8    /* total output packets */
 
-#define	UDP_NSTATS		9
+#define UDP_NSTATS 9
 
 /*
  * Names for UDP sysctl objects
  */
-#define	UDPCTL_CHECKSUM		1	/* checksum UDP packets */
-#define	UDPCTL_SENDSPACE	2	/* default send buffer */
-#define	UDPCTL_RECVSPACE	3	/* default recv buffer */
-#define	UDPCTL_LOOPBACKCKSUM	4	/* do UDP checksum on loopback */
-#define	UDPCTL_STATS		5	/* UDP statistics */
-#define	UDPCTL_MAXID		7
+#define UDPCTL_CHECKSUM 1      /* checksum UDP packets */
+#define UDPCTL_SENDSPACE 2     /* default send buffer */
+#define UDPCTL_RECVSPACE 3     /* default recv buffer */
+#define UDPCTL_LOOPBACKCKSUM 4 /* do UDP checksum on loopback */
+#define UDPCTL_STATS 5         /* UDP statistics */
+#define UDPCTL_MAXID 7
 
-#define UDPCTL_NAMES { \
-	{ 0, 0 }, \
-	{ "checksum", CTLTYPE_INT }, \
-	{ "sendspace", CTLTYPE_INT }, \
-	{ "recvspace", CTLTYPE_INT }, \
-	{ "do_loopback_cksum", CTLTYPE_INT }, \
-	{ "stats", CTLTYPE_STRUCT }, \
-}
+#define UDPCTL_NAMES                                                           \
+  {                                                                            \
+      {0, 0},                                                                  \
+      {"checksum", CTLTYPE_INT},                                               \
+      {"sendspace", CTLTYPE_INT},                                              \
+      {"recvspace", CTLTYPE_INT},                                              \
+      {"do_loopback_cksum", CTLTYPE_INT},                                      \
+      {"stats", CTLTYPE_STRUCT},                                               \
+  }
 
 #ifdef _KERNEL
 
-extern	struct	inpcbtable udbtable;
+extern struct inpcbtable udbtable;
 extern const struct pr_usrreqs udp_usrreqs;
 
-void	 *udp_ctlinput(int, const struct sockaddr *, void *);
-int	 udp_ctloutput(int, struct socket *, struct sockopt *);
-void	 udp_init(void);
-void	 udp_init_common(void);
-void	 udp_input(struct mbuf *, ...);
-int	 udp_output(struct mbuf *, ...);
-int	 udp_sysctl(int *, u_int, void *, size_t *, void *, size_t);
+void *udp_ctlinput(int, const struct sockaddr *, void *);
+int udp_ctloutput(int, struct socket *, struct sockopt *);
+void udp_init(void);
+void udp_init_common(void);
+void udp_input(struct mbuf *, ...);
+int udp_output(struct mbuf *, ...);
+int udp_sysctl(int *, u_int, void *, size_t *, void *, size_t);
 
-int	udp_input_checksum(int af, struct mbuf *, const struct udphdr *, int,
-	    int);
-void	udp_statinc(u_int);
+int udp_input_checksum(int af, struct mbuf *, const struct udphdr *, int, int);
+void udp_statinc(u_int);
 #endif /* _KERNEL */
 
 #endif /* !_NETINET_UDP_VAR_H_ */

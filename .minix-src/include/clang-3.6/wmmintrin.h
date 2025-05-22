@@ -26,8 +26,8 @@
 
 #include <emmintrin.h>
 
-#if !defined (__AES__) && !defined (__PCLMUL__)
-# error "AES/PCLMUL instructions not enabled"
+#if !defined(__AES__) && !defined(__PCLMUL__)
+#error "AES/PCLMUL instructions not enabled"
 #else
 
 #ifdef __AES__

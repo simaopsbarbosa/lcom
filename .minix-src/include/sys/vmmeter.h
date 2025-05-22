@@ -35,22 +35,21 @@
 #define _SYS_VMMETER_H_
 
 /* systemwide totals computed every five seconds */
-struct vmtotal
-{
-	int16_t	t_rq;		/* length of the run queue */
-	int16_t	t_dw;		/* jobs in ``disk wait'' (neg priority) */
-	int16_t	t_pw;		/* jobs in page wait */
-	int16_t	t_sl;		/* jobs sleeping in core */
-	int16_t	_reserved1;
-	int32_t	t_vm;		/* total virtual memory */
-	int32_t	t_avm;		/* active virtual memory */
-	int32_t	t_rm;		/* total real memory in use */
-	int32_t	t_arm;		/* active real memory */
-	int32_t	t_vmshr;	/* shared virtual memory */
-	int32_t	t_avmshr;	/* active shared virtual memory */
-	int32_t	t_rmshr;	/* shared real memory */
-	int32_t	t_armshr;	/* active shared real memory */
-	int32_t	t_free;		/* free memory pages */
+struct vmtotal {
+  int16_t t_rq; /* length of the run queue */
+  int16_t t_dw; /* jobs in ``disk wait'' (neg priority) */
+  int16_t t_pw; /* jobs in page wait */
+  int16_t t_sl; /* jobs sleeping in core */
+  int16_t _reserved1;
+  int32_t t_vm;     /* total virtual memory */
+  int32_t t_avm;    /* active virtual memory */
+  int32_t t_rm;     /* total real memory in use */
+  int32_t t_arm;    /* active real memory */
+  int32_t t_vmshr;  /* shared virtual memory */
+  int32_t t_avmshr; /* active shared virtual memory */
+  int32_t t_rmshr;  /* shared real memory */
+  int32_t t_armshr; /* active shared real memory */
+  int32_t t_free;   /* free memory pages */
 };
 
 /*
@@ -58,37 +57,37 @@ struct vmtotal
  */
 #ifdef PGINPROF
 
-#define	NDMON	128
-#define	NSMON	128
+#define NDMON 128
+#define NSMON 128
 
-#define	DRES	20
-#define	SRES	5
+#define DRES 20
+#define SRES 5
 
-#define	PMONMIN	20
-#define	PRES	50
-#define	NPMON	64
+#define PMONMIN 20
+#define PRES 50
+#define NPMON 64
 
-#define	RMONMIN	130
-#define	RRES	5
-#define	NRMON	64
+#define RMONMIN 130
+#define RRES 5
+#define NRMON 64
 
 /* data and stack size distribution counters */
-u_int	dmon[NDMON+1];
-u_int	smon[NSMON+1];
+u_int dmon[NDMON + 1];
+u_int smon[NSMON + 1];
 
 /* page in time distribution counters */
-u_int	pmon[NPMON+2];
+u_int pmon[NPMON + 2];
 
 /* reclaim time distribution counters */
-u_int	rmon[NRMON+2];
+u_int rmon[NRMON + 2];
 
-int	pmonmin;
-int	pres;
-int	rmonmin;
-int	rres;
+int pmonmin;
+int pres;
+int rmonmin;
+int rres;
 
-u_int rectime;		/* accumulator for reclaim times */
-u_int pgintime;		/* accumulator for page in times */
-#endif /* PGINPROF */
+u_int rectime;  /* accumulator for reclaim times */
+u_int pgintime; /* accumulator for page in times */
+#endif          /* PGINPROF */
 
 #endif /* !_SYS_VMMETER_H_ */

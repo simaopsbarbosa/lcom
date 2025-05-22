@@ -30,7 +30,7 @@
  */
 
 #ifndef _SYS_WAPBL_H
-#define	_SYS_WAPBL_H
+#define _SYS_WAPBL_H
 
 #include <sys/mutex.h>
 
@@ -46,11 +46,11 @@
 
 #ifdef WAPBL_DEBUG
 #ifndef WAPBL_DEBUG_PRINT
-#define	WAPBL_DEBUG_PRINT (WAPBL_PRINT_REPLAY | WAPBL_PRINT_OPEN)
+#define WAPBL_DEBUG_PRINT (WAPBL_PRINT_REPLAY | WAPBL_PRINT_OPEN)
 #endif
 
 #if 0
-#define	WAPBL_DEBUG_BUFBYTES
+#define WAPBL_DEBUG_BUFBYTES
 #endif
 
 #endif
@@ -58,33 +58,35 @@
 #ifdef WAPBL_DEBUG_PRINT
 
 enum {
-	WAPBL_PRINT_OPEN = 0x1,
-	WAPBL_PRINT_FLUSH = 0x2,
-	WAPBL_PRINT_TRUNCATE = 0x4,
-	WAPBL_PRINT_TRANSACTION = 0x8,
-	WAPBL_PRINT_BUFFER = 0x10,
-	WAPBL_PRINT_BUFFER2 = 0x20,
-	WAPBL_PRINT_ALLOC = 0x40,
-	WAPBL_PRINT_INODE = 0x80,
-	WAPBL_PRINT_WRITE = 0x100,
-	WAPBL_PRINT_IO = 0x200,
-	WAPBL_PRINT_REPLAY = 0x400,
-	WAPBL_PRINT_ERROR = 0x800,
-	WAPBL_PRINT_DISCARD = 0x1000,
-	WAPBL_PRINT_BIODONE = 0x2000,
+  WAPBL_PRINT_OPEN = 0x1,
+  WAPBL_PRINT_FLUSH = 0x2,
+  WAPBL_PRINT_TRUNCATE = 0x4,
+  WAPBL_PRINT_TRANSACTION = 0x8,
+  WAPBL_PRINT_BUFFER = 0x10,
+  WAPBL_PRINT_BUFFER2 = 0x20,
+  WAPBL_PRINT_ALLOC = 0x40,
+  WAPBL_PRINT_INODE = 0x80,
+  WAPBL_PRINT_WRITE = 0x100,
+  WAPBL_PRINT_IO = 0x200,
+  WAPBL_PRINT_REPLAY = 0x400,
+  WAPBL_PRINT_ERROR = 0x800,
+  WAPBL_PRINT_DISCARD = 0x1000,
+  WAPBL_PRINT_BIODONE = 0x2000,
 };
 
-#define	WAPBL_PRINTF(mask, a) if (wapbl_debug_print & (mask)) printf  a
+#define WAPBL_PRINTF(mask, a)                                                  \
+  if (wapbl_debug_print & (mask))                                              \
+  printf a
 extern int wapbl_debug_print;
 #else
-#define	WAPBL_PRINTF(mask, a)
+#define WAPBL_PRINTF(mask, a)
 #endif
 
 /****************************************************************/
 
+#include <sys/buf.h>
 #include <sys/queue.h>
 #include <sys/vnode.h>
-#include <sys/buf.h>
 
 #ifdef _KERNEL
 
@@ -98,38 +100,37 @@ typedef void (*wapbl_flush_fn_t)(struct mount *, daddr_t *, int *, int);
  * This structure holds per transaction log information
  */
 struct wapbl_entry {
-	struct wapbl *we_wapbl;
-	SIMPLEQ_ENTRY(wapbl_entry) we_entries;
-	size_t we_bufcount;		/* Count of unsynced buffers */
-	size_t we_reclaimable_bytes;	/* Number on disk bytes for this
-					   transaction */
-	int	we_error;
+  struct wapbl *we_wapbl;
+  SIMPLEQ_ENTRY(wapbl_entry) we_entries;
+  size_t we_bufcount;          /* Count of unsynced buffers */
+  size_t we_reclaimable_bytes; /* Number on disk bytes for this
+                                  transaction */
+  int we_error;
 #ifdef WAPBL_DEBUG_BUFBYTES
-	size_t we_unsynced_bufbytes;	/* Byte count of unsynced buffers */
+  size_t we_unsynced_bufbytes; /* Byte count of unsynced buffers */
 #endif
 };
 
 /* Start using a log */
-int	wapbl_start(struct wapbl **, struct mount *, struct vnode *, daddr_t,
-		    size_t, size_t, struct wapbl_replay *,
-		    wapbl_flush_fn_t, wapbl_flush_fn_t);
+int wapbl_start(struct wapbl **, struct mount *, struct vnode *, daddr_t,
+                size_t, size_t, struct wapbl_replay *, wapbl_flush_fn_t,
+                wapbl_flush_fn_t);
 
 /* Discard the current transaction, potentially dangerous */
-void	wapbl_discard(struct wapbl *);
+void wapbl_discard(struct wapbl *);
 
 /* stop using a log */
-int	wapbl_stop(struct wapbl *, int);
+int wapbl_stop(struct wapbl *, int);
 
 /*
  * Begin a new transaction or increment transaction recursion
  * level if called while a transaction is already in progress
  * by the current process.
  */
-int	wapbl_begin(struct wapbl *, const char *, int);
-
+int wapbl_begin(struct wapbl *, const char *, int);
 
 /* End a transaction or decrement the transaction recursion level */
-void	wapbl_end(struct wapbl *);
+void wapbl_end(struct wapbl *);
 
 /*
  * Add a new buffer to the current transaction.  The buffers
@@ -137,18 +138,18 @@ void	wapbl_end(struct wapbl *);
  * buffer will be marked B_LOCKED so that it will not be
  * flushed to disk by the syncer or reallocated.
  */
-void	wapbl_add_buf(struct wapbl *, struct buf *);
+void wapbl_add_buf(struct wapbl *, struct buf *);
 
 /* Remove a buffer from the current transaction. */
-void	wapbl_remove_buf(struct wapbl *, struct buf *);
+void wapbl_remove_buf(struct wapbl *, struct buf *);
 
-void	wapbl_resize_buf(struct wapbl *, struct buf *, long, long);
+void wapbl_resize_buf(struct wapbl *, struct buf *, long, long);
 
 /*
  * This will flush all completed transactions to disk and
  * start asynchronous writes on the associated buffers
  */
-int	wapbl_flush(struct wapbl *, int);
+int wapbl_flush(struct wapbl *, int);
 
 /*
  * Inodes that are allocated but have zero link count
@@ -156,8 +157,8 @@ int	wapbl_flush(struct wapbl *, int);
  * so they may be recorded in the log and cleaned up later.
  * registration/unregistration of ino numbers already registered is ok.
  */
-void	wapbl_register_inode(struct wapbl *, ino_t, mode_t);
-void	wapbl_unregister_inode(struct wapbl *, ino_t, mode_t);
+void wapbl_register_inode(struct wapbl *, ino_t, mode_t);
+void wapbl_unregister_inode(struct wapbl *, ino_t, mode_t);
 
 /*
  * Metadata block deallocations must be registered so
@@ -165,48 +166,44 @@ void	wapbl_unregister_inode(struct wapbl *, ino_t, mode_t);
  * the corresponding blocks from being reused as data
  * blocks until the log is on disk.
  */
-void	wapbl_register_deallocation(struct wapbl *, daddr_t, int);
+void wapbl_register_deallocation(struct wapbl *, daddr_t, int);
 
-void	wapbl_jlock_assert(struct wapbl *wl);
-void	wapbl_junlock_assert(struct wapbl *wl);
+void wapbl_jlock_assert(struct wapbl *wl);
+void wapbl_junlock_assert(struct wapbl *wl);
 
-void	wapbl_print(struct wapbl *wl, int full, void (*pr)(const char *, ...)
-    __printflike(1, 2));
+void wapbl_print(struct wapbl *wl, int full,
+                 void (*pr)(const char *, ...) __printflike(1, 2));
 
 #if defined(WAPBL_DEBUG) || defined(DDB)
-void	wapbl_dump(struct wapbl *);
+void wapbl_dump(struct wapbl *);
 #endif
 
-void	wapbl_biodone(struct buf *);
+void wapbl_biodone(struct buf *);
 
 extern struct wapbl_ops wapbl_ops;
 
-static __inline struct mount *
-wapbl_vptomp(struct vnode *vp)
-{
-	struct mount *mp;
+static __inline struct mount *wapbl_vptomp(struct vnode *vp) {
+  struct mount *mp;
 
-	mp = NULL;
-	if (vp != NULL) {
-		if (vp->v_type == VBLK)
-			mp = spec_node_getmountedfs(vp);
-		else
-			mp = vp->v_mount;
-	}
+  mp = NULL;
+  if (vp != NULL) {
+    if (vp->v_type == VBLK)
+      mp = spec_node_getmountedfs(vp);
+    else
+      mp = vp->v_mount;
+  }
 
-	return mp;
+  return mp;
 }
 
-static __inline bool
-wapbl_vphaswapbl(struct vnode *vp)
-{
-	struct mount *mp;
+static __inline bool wapbl_vphaswapbl(struct vnode *vp) {
+  struct mount *mp;
 
-	if (vp == NULL)
-		return false;
+  if (vp == NULL)
+    return false;
 
-	mp = wapbl_vptomp(vp);
-	return mp && mp->mnt_wapbl;
+  mp = wapbl_vptomp(vp);
+  return mp && mp->mnt_wapbl;
 }
 
 #endif /* _KERNEL */
@@ -217,32 +214,32 @@ wapbl_vphaswapbl(struct vnode *vp)
 #ifdef WAPBL_INTERNAL
 LIST_HEAD(wapbl_blk_head, wapbl_blk);
 struct wapbl_replay {
-	struct vnode *wr_logvp;
-	struct vnode *wr_devvp;
-	daddr_t wr_logpbn;
+  struct vnode *wr_logvp;
+  struct vnode *wr_devvp;
+  daddr_t wr_logpbn;
 
-	int wr_log_dev_bshift;
-	int wr_fs_dev_bshift;
-	int64_t wr_circ_off;
-	int64_t wr_circ_size;	
-	uint32_t wr_generation;
+  int wr_log_dev_bshift;
+  int wr_fs_dev_bshift;
+  int64_t wr_circ_off;
+  int64_t wr_circ_size;
+  uint32_t wr_generation;
 
-	void *wr_scratch;
+  void *wr_scratch;
 
-	struct wapbl_blk_head *wr_blkhash;
-	u_long wr_blkhashmask;
-	int wr_blkhashcnt;
+  struct wapbl_blk_head *wr_blkhash;
+  u_long wr_blkhashmask;
+  int wr_blkhashcnt;
 
-	off_t wr_inodeshead;
-	off_t wr_inodestail;
-	int wr_inodescnt;
-	struct {
-		uint32_t wr_inumber;
-		uint32_t wr_imode;
-	} *wr_inodes;
+  off_t wr_inodeshead;
+  off_t wr_inodestail;
+  int wr_inodescnt;
+  struct {
+    uint32_t wr_inumber;
+    uint32_t wr_imode;
+  } *wr_inodes;
 };
 
-#define	wapbl_replay_isopen(wr) ((wr)->wr_scratch != 0)
+#define wapbl_replay_isopen(wr) ((wr)->wr_scratch != 0)
 
 /* Supply this to provide i/o support */
 int wapbl_write(void *, size_t, struct vnode *, daddr_t);
@@ -255,13 +252,13 @@ struct wapbl_replay;
 
 /****************************************************************/
 
-int	wapbl_replay_start(struct wapbl_replay **, struct vnode *,
-	daddr_t, size_t, size_t);
-void	wapbl_replay_stop(struct wapbl_replay *);
-void	wapbl_replay_free(struct wapbl_replay *);
-int	wapbl_replay_write(struct wapbl_replay *, struct vnode *);
-int	wapbl_replay_can_read(struct wapbl_replay *, daddr_t, long);
-int	wapbl_replay_read(struct wapbl_replay *, void *, daddr_t, long);
+int wapbl_replay_start(struct wapbl_replay **, struct vnode *, daddr_t, size_t,
+                       size_t);
+void wapbl_replay_stop(struct wapbl_replay *);
+void wapbl_replay_free(struct wapbl_replay *);
+int wapbl_replay_write(struct wapbl_replay *, struct vnode *);
+int wapbl_replay_can_read(struct wapbl_replay *, daddr_t, long);
+int wapbl_replay_read(struct wapbl_replay *, void *, daddr_t, long);
 
 /****************************************************************/
 

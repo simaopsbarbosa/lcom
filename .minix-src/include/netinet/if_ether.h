@@ -34,7 +34,6 @@
 #ifndef _NETINET_IF_ETHER_H_
 #define _NETINET_IF_ETHER_H_
 
-
 #ifdef _KERNEL
 #error You should NOT be doing this.
 /*
@@ -43,7 +42,6 @@
  * Kernel drivers should be properly ported.
  */
 #endif
-
 
 #ifndef _netinet_if_ether_compat_h_
 #define _netinet_if_ether_compat_h_
@@ -69,18 +67,18 @@
  * maintained and need it.
  */
 
-struct	ether_arp {
-	struct	 arphdr ea_hdr;			/* fixed-size header */
-	u_int8_t arp_sha[ETHER_ADDR_LEN];	/* sender hardware address */
-	u_int8_t arp_spa[4];			/* sender protocol address */
-	u_int8_t arp_tha[ETHER_ADDR_LEN];	/* target hardware address */
-	u_int8_t arp_tpa[4];			/* target protocol address */
+struct ether_arp {
+  struct arphdr ea_hdr;             /* fixed-size header */
+  u_int8_t arp_sha[ETHER_ADDR_LEN]; /* sender hardware address */
+  u_int8_t arp_spa[4];              /* sender protocol address */
+  u_int8_t arp_tha[ETHER_ADDR_LEN]; /* target hardware address */
+  u_int8_t arp_tpa[4];              /* target protocol address */
 } __packed;
-#define	arp_hrd	ea_hdr.ar_hrd
-#define	arp_pro	ea_hdr.ar_pro
-#define	arp_hln	ea_hdr.ar_hln
-#define	arp_pln	ea_hdr.ar_pln
-#define	arp_op	ea_hdr.ar_op
+#define arp_hrd ea_hdr.ar_hrd
+#define arp_pro ea_hdr.ar_pro
+#define arp_hln ea_hdr.ar_hln
+#define arp_pln ea_hdr.ar_pln
+#define arp_op ea_hdr.ar_op
 
 #endif /* _netinet_if_ether_compat_h_ */
 

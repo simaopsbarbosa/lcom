@@ -1,5 +1,7 @@
-/*	$NetBSD: buffer_compat.h,v 1.1.1.2 2015/01/29 06:38:25 spz Exp $	*/
-/*	$NetBSD: buffer_compat.h,v 1.1.1.2 2015/01/29 06:38:25 spz Exp $	*/
+/*	$NetBSD: buffer_compat.h,v 1.1.1.2 2015/01/29 06:38:25 spz Exp $
+ */
+/*	$NetBSD: buffer_compat.h,v 1.1.1.2 2015/01/29 06:38:25 spz Exp $
+ */
 /*
  * Copyright (c) 2007-2012 Niels Provos and Nick Mathewson
  *
@@ -31,10 +33,9 @@
 
 /** @file event2/buffer_compat.h
 
-	Obsolete and deprecated versions of the functions in buffer.h: provided
-	only for backward compatibility.
+        Obsolete and deprecated versions of the functions in buffer.h: provided
+        only for backward compatibility.
  */
-
 
 /**
    Obsolete alias for evbuffer_readln(buffer, NULL, EOL_STYLE_ANY).
@@ -69,7 +70,8 @@ char *evbuffer_readline(struct evbuffer *buffer);
     @param new_len the current length of the buffer
     @param arg a pointer to user data
 */
-typedef void (*evbuffer_cb)(struct evbuffer *buffer, size_t old_len, size_t new_len, void *arg);
+typedef void (*evbuffer_cb)(struct evbuffer *buffer, size_t old_len,
+                            size_t new_len, void *arg);
 
 /**
   Replace all callbacks on an evbuffer with a single new callback, or
@@ -87,11 +89,10 @@ typedef void (*evbuffer_cb)(struct evbuffer *buffer, size_t old_len, size_t new_
 
   @param buffer the evbuffer to be monitored
   @param cb the callback function to invoke when the evbuffer is modified,
-	 or NULL to remove all callbacks.
+         or NULL to remove all callbacks.
   @param cbarg an argument to be provided to the callback function
  */
 void evbuffer_setcb(struct evbuffer *buffer, evbuffer_cb cb, void *cbarg);
-
 
 /**
   Find a string within an evbuffer.
@@ -99,14 +100,15 @@ void evbuffer_setcb(struct evbuffer *buffer, evbuffer_cb cb, void *cbarg);
   @param buffer the evbuffer to be searched
   @param what the string to be searched for
   @param len the length of the search string
-  @return a pointer to the beginning of the search string, or NULL if the search failed.
+  @return a pointer to the beginning of the search string, or NULL if the search
+  failed.
  */
-unsigned char *evbuffer_find(struct evbuffer *buffer, const unsigned char *what, size_t len);
+unsigned char *evbuffer_find(struct evbuffer *buffer, const unsigned char *what,
+                             size_t len);
 
 /** deprecated in favor of calling the functions directly */
-#define EVBUFFER_LENGTH(x)	evbuffer_get_length(x)
+#define EVBUFFER_LENGTH(x) evbuffer_get_length(x)
 /** deprecated in favor of calling the functions directly */
-#define EVBUFFER_DATA(x)	evbuffer_pullup((x), -1)
+#define EVBUFFER_DATA(x) evbuffer_pullup((x), -1)
 
 #endif
-

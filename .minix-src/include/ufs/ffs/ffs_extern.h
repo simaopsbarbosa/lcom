@@ -1,4 +1,5 @@
-/*	$NetBSD: ffs_extern.h,v 1.82 2015/03/27 17:27:56 riastradh Exp $	*/
+/*	$NetBSD: ffs_extern.h,v 1.82 2015/03/27 17:27:56 riastradh Exp $
+ */
 
 /*-
  * Copyright (c) 1991, 1993, 1994
@@ -37,13 +38,13 @@
 /*
  * Sysctl values for the fast filesystem.
  */
-#define FFS_CLUSTERREAD		1	/* cluster reading enabled */
-#define FFS_CLUSTERWRITE	2	/* cluster writing enabled */
-#define FFS_REALLOCBLKS		3	/* block reallocation enabled */
-#define FFS_ASYNCFREE		4	/* asynchronous block freeing enabled */
-#define FFS_LOG_CHANGEOPT	5	/* log optimalization strategy change */
-#define FFS_EXTATTR_AUTOCREATE	6	/* size for backing file autocreation */
-#define FFS_MAXID		7	/* number of valid ffs ids */
+#define FFS_CLUSTERREAD 1        /* cluster reading enabled */
+#define FFS_CLUSTERWRITE 2       /* cluster writing enabled */
+#define FFS_REALLOCBLKS 3        /* block reallocation enabled */
+#define FFS_ASYNCFREE 4          /* asynchronous block freeing enabled */
+#define FFS_LOG_CHANGEOPT 5      /* log optimalization strategy change */
+#define FFS_EXTATTR_AUTOCREATE 6 /* size for backing file autocreation */
+#define FFS_MAXID 7              /* number of valid ffs ids */
 
 struct buf;
 struct fid;
@@ -67,15 +68,15 @@ struct cg;
 
 #include <sys/pool.h>
 
-#define FFS_NOBLK		((daddr_t)-1)
+#define FFS_NOBLK ((daddr_t) - 1)
 
-#define	FFS_ITIMES(ip, acc, mod, cre) \
-	while ((ip)->i_flag & (IN_ACCESS | IN_CHANGE | IN_UPDATE | IN_MODIFY)) \
-		ffs_itimes(ip, acc, mod, cre)
+#define FFS_ITIMES(ip, acc, mod, cre)                                          \
+  while ((ip)->i_flag & (IN_ACCESS | IN_CHANGE | IN_UPDATE | IN_MODIFY))       \
+  ffs_itimes(ip, acc, mod, cre)
 
-extern pool_cache_t ffs_inode_cache;	/* memory pool for inodes */
-extern pool_cache_t ffs_dinode1_cache;	/* memory pool for UFS1 dinodes */
-extern pool_cache_t ffs_dinode2_cache;	/* memory pool for UFS2 dinodes */
+extern pool_cache_t ffs_inode_cache;   /* memory pool for inodes */
+extern pool_cache_t ffs_dinode1_cache; /* memory pool for UFS1 dinodes */
+extern pool_cache_t ffs_dinode2_cache; /* memory pool for UFS2 dinodes */
 
 #endif /* defined(_KERNEL) */
 
@@ -83,93 +84,92 @@ __BEGIN_DECLS
 
 #if defined(_KERNEL)
 
-#include <sys/param.h>
 #include <sys/mount.h>
+#include <sys/param.h>
 #include <sys/wapbl.h>
 
 /* ffs_alloc.c */
-int	ffs_alloc(struct inode *, daddr_t, daddr_t , int, int, kauth_cred_t,
-		  daddr_t *);
-int	ffs_realloccg(struct inode *, daddr_t, daddr_t, int, int ,
-		      kauth_cred_t, struct buf **, daddr_t *);
-int	ffs_valloc(struct vnode *, int, kauth_cred_t, ino_t *);
-daddr_t	ffs_blkpref_ufs1(struct inode *, daddr_t, int, int, int32_t *);
-daddr_t	ffs_blkpref_ufs2(struct inode *, daddr_t, int, int, int64_t *);
-int	ffs_blkalloc(struct inode *, daddr_t, long);
-int	ffs_blkalloc_ump(struct ufsmount *, daddr_t, long);
-void	ffs_blkfree(struct fs *, struct vnode *, daddr_t, long, ino_t);
-void	*ffs_discard_init(struct vnode *, struct fs *);
-void	ffs_discard_finish(void *, int);
-void	ffs_blkfree_snap(struct fs *, struct vnode *, daddr_t, long, ino_t);
-int	ffs_vfree(struct vnode *, ino_t, int);
-int	ffs_checkfreefile(struct fs *, struct vnode *, ino_t);
-int	ffs_freefile(struct mount *, ino_t, int);
-int	ffs_freefile_snap(struct fs *, struct vnode *, ino_t, int);
+int ffs_alloc(struct inode *, daddr_t, daddr_t, int, int, kauth_cred_t,
+              daddr_t *);
+int ffs_realloccg(struct inode *, daddr_t, daddr_t, int, int, kauth_cred_t,
+                  struct buf **, daddr_t *);
+int ffs_valloc(struct vnode *, int, kauth_cred_t, ino_t *);
+daddr_t ffs_blkpref_ufs1(struct inode *, daddr_t, int, int, int32_t *);
+daddr_t ffs_blkpref_ufs2(struct inode *, daddr_t, int, int, int64_t *);
+int ffs_blkalloc(struct inode *, daddr_t, long);
+int ffs_blkalloc_ump(struct ufsmount *, daddr_t, long);
+void ffs_blkfree(struct fs *, struct vnode *, daddr_t, long, ino_t);
+void *ffs_discard_init(struct vnode *, struct fs *);
+void ffs_discard_finish(void *, int);
+void ffs_blkfree_snap(struct fs *, struct vnode *, daddr_t, long, ino_t);
+int ffs_vfree(struct vnode *, ino_t, int);
+int ffs_checkfreefile(struct fs *, struct vnode *, ino_t);
+int ffs_freefile(struct mount *, ino_t, int);
+int ffs_freefile_snap(struct fs *, struct vnode *, ino_t, int);
 
 /* ffs_balloc.c */
-int	ffs_balloc(struct vnode *, off_t, int, kauth_cred_t, int,
-    struct buf **);
+int ffs_balloc(struct vnode *, off_t, int, kauth_cred_t, int, struct buf **);
 
 /* ffs_inode.c */
-int	ffs_update(struct vnode *, const struct timespec *,
-    const struct timespec *, int);
-int	ffs_truncate(struct vnode *, off_t, int, kauth_cred_t);
+int ffs_update(struct vnode *, const struct timespec *, const struct timespec *,
+               int);
+int ffs_truncate(struct vnode *, off_t, int, kauth_cred_t);
 
 /* ffs_vfsops.c */
 VFS_PROTOS(ffs);
 
-int     ffs_reload(struct mount *, kauth_cred_t, struct lwp *);
-int     ffs_mountfs(struct vnode *, struct mount *, struct lwp *);
-int	ffs_flushfiles(struct mount *, int, struct lwp *);
-int	ffs_sbupdate(struct ufsmount *, int);
-int	ffs_cgupdate(struct ufsmount *, int);
+int ffs_reload(struct mount *, kauth_cred_t, struct lwp *);
+int ffs_mountfs(struct vnode *, struct mount *, struct lwp *);
+int ffs_flushfiles(struct mount *, int, struct lwp *);
+int ffs_sbupdate(struct ufsmount *, int);
+int ffs_cgupdate(struct ufsmount *, int);
 
 /* ffs_vnops.c */
-int	ffs_read(void *);
-int	ffs_write(void *);
-int	ffs_bufio(enum uio_rw, struct vnode *, void *, size_t, off_t, int,
-	    kauth_cred_t, size_t *, struct lwp *);
-int	ffs_bufrd(struct vnode *, struct uio *, int, kauth_cred_t);
-int	ffs_bufwr(struct vnode *, struct uio *, int, kauth_cred_t);
-int	ffs_fsync(void *);
-int	ffs_spec_fsync(void *);
-int	ffs_reclaim(void *);
-int	ffs_getpages(void *);
-void	ffs_gop_size(struct vnode *, off_t, off_t *, int);
-int	ffs_openextattr(void *);
-int	ffs_closeextattr(void *);
-int	ffs_getextattr(void *);
-int	ffs_setextattr(void *);
-int	ffs_listextattr(void *);
-int	ffs_deleteextattr(void *);
-int	ffs_lock(void *);
-int	ffs_unlock(void *);
-int	ffs_islocked(void *);
-int	ffs_full_fsync(struct vnode *, int);
+int ffs_read(void *);
+int ffs_write(void *);
+int ffs_bufio(enum uio_rw, struct vnode *, void *, size_t, off_t, int,
+              kauth_cred_t, size_t *, struct lwp *);
+int ffs_bufrd(struct vnode *, struct uio *, int, kauth_cred_t);
+int ffs_bufwr(struct vnode *, struct uio *, int, kauth_cred_t);
+int ffs_fsync(void *);
+int ffs_spec_fsync(void *);
+int ffs_reclaim(void *);
+int ffs_getpages(void *);
+void ffs_gop_size(struct vnode *, off_t, off_t *, int);
+int ffs_openextattr(void *);
+int ffs_closeextattr(void *);
+int ffs_getextattr(void *);
+int ffs_setextattr(void *);
+int ffs_listextattr(void *);
+int ffs_deleteextattr(void *);
+int ffs_lock(void *);
+int ffs_unlock(void *);
+int ffs_islocked(void *);
+int ffs_full_fsync(struct vnode *, int);
 
 /*
  * Snapshot function prototypes.
  */
-int	ffs_snapshot_init(struct ufsmount *);
-void	ffs_snapshot_fini(struct ufsmount *);
-int	ffs_snapblkfree(struct fs *, struct vnode *, daddr_t, long, ino_t);
-void	ffs_snapremove(struct vnode *);
-int	ffs_snapshot(struct mount *, struct vnode *, struct timespec *);
-void	ffs_snapshot_mount(struct mount *);
-void	ffs_snapshot_unmount(struct mount *);
-void	ffs_snapgone(struct vnode *);
-int	ffs_snapshot_read(struct vnode *, struct uio *, int);
+int ffs_snapshot_init(struct ufsmount *);
+void ffs_snapshot_fini(struct ufsmount *);
+int ffs_snapblkfree(struct fs *, struct vnode *, daddr_t, long, ino_t);
+void ffs_snapremove(struct vnode *);
+int ffs_snapshot(struct mount *, struct vnode *, struct timespec *);
+void ffs_snapshot_mount(struct mount *);
+void ffs_snapshot_unmount(struct mount *);
+void ffs_snapgone(struct vnode *);
+int ffs_snapshot_read(struct vnode *, struct uio *, int);
 
 /* Write Ahead Physical Block Logging */
-void	ffs_wapbl_verify_inodes(struct mount *, const char *);
-void	ffs_wapbl_replay_finish(struct mount *);
-int	ffs_wapbl_start(struct mount *);
-int	ffs_wapbl_stop(struct mount *, int);
-int	ffs_wapbl_replay_start(struct mount *, struct fs *, struct vnode *);
-void	ffs_wapbl_blkalloc(struct fs *, struct vnode *, daddr_t, int);
+void ffs_wapbl_verify_inodes(struct mount *, const char *);
+void ffs_wapbl_replay_finish(struct mount *);
+int ffs_wapbl_start(struct mount *);
+int ffs_wapbl_stop(struct mount *, int);
+int ffs_wapbl_replay_start(struct mount *, struct fs *, struct vnode *);
+void ffs_wapbl_blkalloc(struct fs *, struct vnode *, daddr_t, int);
 
-void	ffs_wapbl_sync_metadata(struct mount *, daddr_t *, int *, int);
-void	ffs_wapbl_abort_sync_metadata(struct mount *, daddr_t *, int *, int);
+void ffs_wapbl_sync_metadata(struct mount *, daddr_t *, int *, int);
+void ffs_wapbl_abort_sync_metadata(struct mount *, daddr_t *, int *, int);
 
 extern int (**ffs_vnodeop_p)(void *);
 extern int (**ffs_specop_p)(void *);
@@ -180,37 +180,36 @@ extern int (**ffs_fifoop_p)(void *);
 /* ffs_appleufs.c */
 struct appleufslabel;
 u_int16_t ffs_appleufs_cksum(const struct appleufslabel *);
-int	ffs_appleufs_validate(const char*, const struct appleufslabel *,
-			      struct appleufslabel *);
-void	ffs_appleufs_set(struct appleufslabel *, const char *, time_t,
-			 uint64_t);
+int ffs_appleufs_validate(const char *, const struct appleufslabel *,
+                          struct appleufslabel *);
+void ffs_appleufs_set(struct appleufslabel *, const char *, time_t, uint64_t);
 
 /* ffs_bswap.c */
-void	ffs_sb_swap(struct fs*, struct fs *);
-void	ffs_dinode1_swap(struct ufs1_dinode *, struct ufs1_dinode *);
-void	ffs_dinode2_swap(struct ufs2_dinode *, struct ufs2_dinode *);
+void ffs_sb_swap(struct fs *, struct fs *);
+void ffs_dinode1_swap(struct ufs1_dinode *, struct ufs1_dinode *);
+void ffs_dinode2_swap(struct ufs2_dinode *, struct ufs2_dinode *);
 struct csum;
-void	ffs_csum_swap(struct csum *, struct csum *, int);
+void ffs_csum_swap(struct csum *, struct csum *, int);
 struct csum_total;
-void	ffs_csumtotal_swap(struct csum_total *, struct csum_total *);
-void	ffs_cg_swap(struct cg *, struct cg *, struct fs *);
+void ffs_csumtotal_swap(struct csum_total *, struct csum_total *);
+void ffs_cg_swap(struct cg *, struct cg *, struct fs *);
 
 /* ffs_subr.c */
 #if defined(_KERNEL)
-void	ffs_load_inode(struct buf *, struct inode *, struct fs *, ino_t);
-int	ffs_getblk(struct vnode *, daddr_t, daddr_t, int, bool, buf_t **);
+void ffs_load_inode(struct buf *, struct inode *, struct fs *, ino_t);
+int ffs_getblk(struct vnode *, daddr_t, daddr_t, int, bool, buf_t **);
 #endif /* defined(_KERNEL) */
-void	ffs_fragacct(struct fs *, int, int32_t[], int, int);
-int	ffs_isblock(struct fs *, u_char *, int32_t);
-int	ffs_isfreeblock(struct fs *, u_char *, int32_t);
-void	ffs_clrblock(struct fs *, u_char *, int32_t);
-void	ffs_setblock(struct fs *, u_char *, int32_t);
-void	ffs_itimes(struct inode *, const struct timespec *,
-    const struct timespec *, const struct timespec *);
-void	ffs_clusteracct(struct fs *, struct cg *, int32_t, int);
+void ffs_fragacct(struct fs *, int, int32_t[], int, int);
+int ffs_isblock(struct fs *, u_char *, int32_t);
+int ffs_isfreeblock(struct fs *, u_char *, int32_t);
+void ffs_clrblock(struct fs *, u_char *, int32_t);
+void ffs_setblock(struct fs *, u_char *, int32_t);
+void ffs_itimes(struct inode *, const struct timespec *,
+                const struct timespec *, const struct timespec *);
+void ffs_clusteracct(struct fs *, struct cg *, int32_t, int);
 
 /* ffs_quota2.c */
-int	ffs_quota2_mount(struct mount *);
+int ffs_quota2_mount(struct mount *);
 
 __END_DECLS
 

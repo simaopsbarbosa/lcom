@@ -35,10 +35,10 @@
 #define _SGTTY_H_
 
 #ifndef USE_OLD_TTY
-#define	USE_OLD_TTY
+#define USE_OLD_TTY
 #endif
-#include <sys/ioctl.h>
 #include <sys/cdefs.h>
+#include <sys/ioctl.h>
 
 __BEGIN_DECLS
 int gtty(int, struct sgttyb *);

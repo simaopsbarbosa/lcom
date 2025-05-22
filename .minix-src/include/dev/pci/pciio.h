@@ -36,7 +36,7 @@
  */
 
 #ifndef _DEV_PCI_PCIIO_H_
-#define	_DEV_PCI_PCIIO_H_
+#define _DEV_PCI_PCIIO_H_
 
 /*
  * User -> kernel interface for PCI bus access.
@@ -50,16 +50,16 @@
  *	Representation of a PCI config space register.
  */
 struct pciio_cfgreg {
-	u_int	 reg;	/* offset into PCI configuration space */
-	uint32_t val;	/* value of the register */
+  u_int reg;    /* offset into PCI configuration space */
+  uint32_t val; /* value of the register */
 };
 
 /*
  * Read and write PCI configuration space registers on a
  * specific device.
  */
-#define	PCI_IOC_CFGREAD		_IOWR('P', 0, struct pciio_cfgreg)
-#define	PCI_IOC_CFGWRITE	 _IOW('P', 1, struct pciio_cfgreg)
+#define PCI_IOC_CFGREAD _IOWR('P', 0, struct pciio_cfgreg)
+#define PCI_IOC_CFGWRITE _IOW('P', 1, struct pciio_cfgreg)
 
 /*
  * pciio_bdf_cfgreg:
@@ -68,18 +68,18 @@ struct pciio_cfgreg {
  *	a given PCI domain.
  */
 struct pciio_bdf_cfgreg {
-	u_int	bus;
-	u_int	device;
-	u_int	function;
-	struct pciio_cfgreg cfgreg;
+  u_int bus;
+  u_int device;
+  u_int function;
+  struct pciio_cfgreg cfgreg;
 };
 
 /*
  * Read and write PCI configuration space registers on any
  * device within a given PCI domain.
  */
-#define	PCI_IOC_BDF_CFGREAD	_IOWR('P', 2, struct pciio_bdf_cfgreg)
-#define	PCI_IOC_BDF_CFGWRITE	 _IOW('P', 3, struct pciio_bdf_cfgreg)
+#define PCI_IOC_BDF_CFGREAD _IOWR('P', 2, struct pciio_bdf_cfgreg)
+#define PCI_IOC_BDF_CFGWRITE _IOW('P', 3, struct pciio_bdf_cfgreg)
 
 /*
  * pciio_businfo:
@@ -87,11 +87,11 @@ struct pciio_bdf_cfgreg {
  *	Information for a PCI bus (autoconfiguration node) instance.
  */
 struct pciio_businfo {
-	u_int	busno;		/* bus number */
-	u_int	maxdevs;	/* max devices on bus */
+  u_int busno;   /* bus number */
+  u_int maxdevs; /* max devices on bus */
 };
 
-#define	PCI_IOC_BUSINFO		 _IOR('P', 4, struct pciio_businfo)
+#define PCI_IOC_BUSINFO _IOR('P', 4, struct pciio_businfo)
 
 /*
  * pciio_drvname:
@@ -100,38 +100,37 @@ struct pciio_businfo {
  *      Must be run on the correct bus.
  */
 
-#define PCI_IO_DRVNAME_LEN	16
+#define PCI_IO_DRVNAME_LEN 16
 struct pciio_drvname {
-	u_int	device;				/* in: device number */
-	u_int	function;			/* in: function number */
-	char	name[PCI_IO_DRVNAME_LEN];
+  u_int device;   /* in: device number */
+  u_int function; /* in: function number */
+  char name[PCI_IO_DRVNAME_LEN];
 };
 
-#define	PCI_IOC_DRVNAME		_IOWR('P', 5, struct pciio_drvname)
-
+#define PCI_IOC_DRVNAME _IOWR('P', 5, struct pciio_drvname)
 
 #if defined(__minix)
 struct pciio_map {
-	int	flags;		/* reserved, must be 0 */
-	u_int	phys_offset;
-	size_t	size;
-	int	readonly;
-	char	reserved[36];	/* reserved, must be 0 */
-	void	*vaddr;
-	void	*vaddr_ret;
+  int flags; /* reserved, must be 0 */
+  u_int phys_offset;
+  size_t size;
+  int readonly;
+  char reserved[36]; /* reserved, must be 0 */
+  void *vaddr;
+  void *vaddr_ret;
 };
 
-#define	PCI_IOC_MAP		_IOWR('P', 100, struct pciio_map)
-#define	PCI_IOC_UNMAP		 _IOW('P', 101, struct pciio_map)
+#define PCI_IOC_MAP _IOWR('P', 100, struct pciio_map)
+#define PCI_IOC_UNMAP _IOW('P', 101, struct pciio_map)
 
 struct pciio_acl {
-	u_int	domain;
-	u_int	bus;
-	u_int	device;
-	u_int	function;
+  u_int domain;
+  u_int bus;
+  u_int device;
+  u_int function;
 };
 
-#define	PCI_IOC_RESERVE		 _IOW('P', 102, struct pciio_acl)
-#define	PCI_IOC_RELEASE		 _IOW('P', 103, struct pciio_acl)
+#define PCI_IOC_RESERVE _IOW('P', 102, struct pciio_acl)
+#define PCI_IOC_RELEASE _IOW('P', 103, struct pciio_acl)
 #endif /* defined(__minix) */
 #endif /* _DEV_PCI_PCIIO_H_ */

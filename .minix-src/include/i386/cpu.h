@@ -45,58 +45,51 @@
 static struct cpu_info *x86_curcpu(void);
 static lwp_t *x86_curlwp(void);
 
-__inline static struct cpu_info * __unused
-x86_curcpu(void)
-{
-	struct cpu_info *ci;
+__inline static struct cpu_info *__unused x86_curcpu(void) {
+  struct cpu_info *ci;
 
-	__asm volatile("movl %%fs:%1, %0" :
-	    "=r" (ci) :
-	    "m"
-	    (*(struct cpu_info * const *)offsetof(struct cpu_info, ci_self)));
-	return ci;
+  __asm volatile(
+      "movl %%fs:%1, %0"
+      : "=r"(ci)
+      : "m"(*(struct cpu_info *const *)offsetof(struct cpu_info, ci_self)));
+  return ci;
 }
 
-__inline static lwp_t * __attribute__ ((const))
-x86_curlwp(void)
-{
-	lwp_t *l;
+__inline static lwp_t *__attribute__((const)) x86_curlwp(void) {
+  lwp_t *l;
 
-	__asm volatile("movl %%fs:%1, %0" :
-	    "=r" (l) :
-	    "m"
-	    (*(struct cpu_info * const *)offsetof(struct cpu_info, ci_curlwp)));
-	return l;
+  __asm volatile(
+      "movl %%fs:%1, %0"
+      : "=r"(l)
+      : "m"(*(struct cpu_info *const *)offsetof(struct cpu_info, ci_curlwp)));
+  return l;
 }
 
-__inline static void __unused
-cpu_set_curpri(int pri)
-{
+__inline static void __unused cpu_set_curpri(int pri) {
 
-	__asm volatile(
-	    "movl %1, %%fs:%0" :
-	    "=m" (*(struct cpu_info *)offsetof(struct cpu_info, ci_schedstate.spc_curpriority)) :
-	    "r" (pri)
-	);
+  __asm volatile("movl %1, %%fs:%0"
+                 : "=m"(*(struct cpu_info *)offsetof(
+                     struct cpu_info, ci_schedstate.spc_curpriority))
+                 : "r"(pri));
 }
 #endif
 
-#define	CLKF_USERMODE(frame)	USERMODE((frame)->cf_if.if_cs, (frame)->cf_if.if_eflags)
-#define	CLKF_PC(frame)		((frame)->cf_if.if_eip)
-#define	CLKF_INTR(frame)	(curcpu()->ci_idepth > 0)
-#define	LWP_PC(l)		((l)->l_md.md_regs->tf_eip)
+#define CLKF_USERMODE(frame)                                                   \
+  USERMODE((frame)->cf_if.if_cs, (frame)->cf_if.if_eflags)
+#define CLKF_PC(frame) ((frame)->cf_if.if_eip)
+#define CLKF_INTR(frame) (curcpu()->ci_idepth > 0)
+#define LWP_PC(l) ((l)->l_md.md_regs->tf_eip)
 
 #ifdef PAE
 void cpu_alloc_l3_page(struct cpu_info *);
 #endif /* PAE */
 
-#endif	/* _KERNEL */
+#endif /* _KERNEL */
 
 #if defined(__minix)
 #include <x86/psl.h>
 /* User flags are S (Status) and C (Control) flags. */
-#define X86_FLAGS_USER (PSL_C | PSL_PF | PSL_AF | PSL_Z | \
-	PSL_N | PSL_D | PSL_V)
+#define X86_FLAGS_USER (PSL_C | PSL_PF | PSL_AF | PSL_Z | PSL_N | PSL_D | PSL_V)
 #endif /* defined(__minix) */
 
 #endif /* !_I386_CPU_H_ */

@@ -29,23 +29,23 @@
  */
 
 /* SIOCGIFMEDIA: retrieve interface media status and types. */
-#define MINIX_IF_MAXMEDIA	256
+#define MINIX_IF_MAXMEDIA 256
 
 struct minix_ifmediareq {
-	struct ifmediareq mifm_ifm;			/* MUST be first */
-	int mifm_list[MINIX_IF_MAXMEDIA];
+  struct ifmediareq mifm_ifm; /* MUST be first */
+  int mifm_list[MINIX_IF_MAXMEDIA];
 };
 
-#define MINIX_SIOCGIFMEDIA	_IOWR('i', 54, struct minix_ifmediareq)
+#define MINIX_SIOCGIFMEDIA _IOWR('i', 54, struct minix_ifmediareq)
 
 /* SIOCIFGCLONERS: retrieve interface "cloners" (virtual types). */
-#define MINIX_IF_MAXCLONERS	128
+#define MINIX_IF_MAXCLONERS 128
 
 struct minix_if_clonereq {
-	struct if_clonereq mifcr_ifcr;			/* MUST be first */
-	char mifcr_buffer[MINIX_IF_MAXCLONERS * IFNAMSIZ];
+  struct if_clonereq mifcr_ifcr; /* MUST be first */
+  char mifcr_buffer[MINIX_IF_MAXCLONERS * IFNAMSIZ];
 };
 
-#define MINIX_SIOCIFGCLONERS	_IOWR('i', 120, struct minix_if_clonereq)
+#define MINIX_SIOCIFGCLONERS _IOWR('i', 120, struct minix_if_clonereq)
 
 #endif /* !_MINIX_IF_H */

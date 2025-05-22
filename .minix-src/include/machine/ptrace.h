@@ -66,93 +66,85 @@
  */
 
 #ifndef _I386_PTRACE_H_
-#define	_I386_PTRACE_H_
+#define _I386_PTRACE_H_
 
 /*
  * i386-dependent ptrace definitions
  */
-#define	PT_STEP		(PT_FIRSTMACH + 0)
-#define	PT_GETREGS	(PT_FIRSTMACH + 1)
-#define	PT_SETREGS	(PT_FIRSTMACH + 2)
-#define	PT_GETFPREGS	(PT_FIRSTMACH + 3)
-#define	PT_SETFPREGS	(PT_FIRSTMACH + 4)
+#define PT_STEP (PT_FIRSTMACH + 0)
+#define PT_GETREGS (PT_FIRSTMACH + 1)
+#define PT_SETREGS (PT_FIRSTMACH + 2)
+#define PT_GETFPREGS (PT_FIRSTMACH + 3)
+#define PT_SETFPREGS (PT_FIRSTMACH + 4)
 
 /* We have machine-dependent process tracing needs. */
-#define	__HAVE_PTRACE_MACHDEP
+#define __HAVE_PTRACE_MACHDEP
 
 /* We have machine-dependent procfs nodes. */
-#define	__HAVE_PROCFS_MACHDEP
+#define __HAVE_PROCFS_MACHDEP
 
 /* The machine-dependent ptrace(2) requests. */
-#define	PT_GETXMMREGS	(PT_FIRSTMACH + 5)
-#define	PT_SETXMMREGS	(PT_FIRSTMACH + 6)
+#define PT_GETXMMREGS (PT_FIRSTMACH + 5)
+#define PT_SETXMMREGS (PT_FIRSTMACH + 6)
 
-#define PT_MACHDEP_STRINGS \
-	"PT_STEP", \
-	"PT_GETREGS", \
-	"PT_SETREGS", \
-	"PT_GETFPREGS", \
-	"PT_SETFPREGS", \
-	"PT_GETXMMREGS", \
-	"PT_SETXMMREGS",
+#define PT_MACHDEP_STRINGS                                                     \
+  "PT_STEP", "PT_GETREGS", "PT_SETREGS", "PT_GETFPREGS", "PT_SETFPREGS",       \
+      "PT_GETXMMREGS", "PT_SETXMMREGS",
 
 #include <machine/reg.h>
-#define PTRACE_REG_PC(r)	(r)->r_eip
-#define PTRACE_REG_SET_PC(r, v)	(r)->r_eip = (v)
-#define PTRACE_REG_SP(r)	(r)->r_esp
-#define PTRACE_REG_INTRV(r)	(r)->r_eax
+#define PTRACE_REG_PC(r) (r)->r_eip
+#define PTRACE_REG_SET_PC(r, v) (r)->r_eip = (v)
+#define PTRACE_REG_SP(r) (r)->r_esp
+#define PTRACE_REG_INTRV(r) (r)->r_eax
 
-#define PTRACE_BREAKPOINT	((const uint8_t[]) { 0xcc })
-#define PTRACE_BREAKPOINT_SIZE	1
-#define PTRACE_BREAKPOINT_ADJ	sizeof(PTRACE_BREAKPOINT)
+#define PTRACE_BREAKPOINT ((const uint8_t[]){0xcc})
+#define PTRACE_BREAKPOINT_SIZE 1
+#define PTRACE_BREAKPOINT_ADJ sizeof(PTRACE_BREAKPOINT)
 
 #ifdef _KERNEL
 
 /*
  * These are used in sys_ptrace() to find good ptrace(2) requests.
  */
-#define	PTRACE_MACHDEP_REQUEST_CASES					\
-	case PT_GETXMMREGS:						\
-	case PT_SETXMMREGS:
+#define PTRACE_MACHDEP_REQUEST_CASES                                           \
+  case PT_GETXMMREGS:                                                          \
+  case PT_SETXMMREGS:
 
 /*
  * These are used to define machine-dependent procfs node types.
  */
-#define	PROCFS_MACHDEP_NODE_TYPES					\
-	Pmachdep_xmmregs,	/* extended FP register set */
+#define PROCFS_MACHDEP_NODE_TYPES                                              \
+  Pmachdep_xmmregs, /* extended FP register set */
 
 /*
  * These are used in switch statements to catch machine-dependent
  * procfs node types.
  */
-#define	PROCFS_MACHDEP_NODETYPE_CASES					\
-	case Pmachdep_xmmregs:
+#define PROCFS_MACHDEP_NODETYPE_CASES case Pmachdep_xmmregs:
 
 /*
  * These are used to protect a privileged process's state.
  */
-#define	PROCFS_MACHDEP_PROTECT_CASES					\
-	case Pmachdep_xmmregs:
+#define PROCFS_MACHDEP_PROTECT_CASES case Pmachdep_xmmregs:
 
 /*
  * These are used to define the machine-dependent procfs nodes.
  */
-#define	PROCFS_MACHDEP_NODETYPE_DEFNS					\
-	{ DT_REG, N("xmmregs"), Pmachdep_xmmregs,			\
-	  procfs_machdep_validxmmregs },
+#define PROCFS_MACHDEP_NODETYPE_DEFNS                                          \
+  {DT_REG, N("xmmregs"), Pmachdep_xmmregs, procfs_machdep_validxmmregs},
 
 struct xmmregs;
 
 /* Functions used by both ptrace(2) and procfs. */
-int	process_machdep_doxmmregs(struct lwp *, struct lwp *, struct uio *);
-int	process_machdep_validxmmregs(struct proc *);
+int process_machdep_doxmmregs(struct lwp *, struct lwp *, struct uio *);
+int process_machdep_validxmmregs(struct proc *);
 
 /* Functions used by procfs. */
 struct mount;
 struct pfsnode;
-int	procfs_machdep_doxmmregs(struct lwp *, struct lwp *,
-	    struct pfsnode *, struct uio *);
-int	procfs_machdep_validxmmregs(struct lwp *, struct mount *);
+int procfs_machdep_doxmmregs(struct lwp *, struct lwp *, struct pfsnode *,
+                             struct uio *);
+int procfs_machdep_validxmmregs(struct lwp *, struct mount *);
 
 #endif /* _KERNEL */
 

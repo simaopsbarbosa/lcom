@@ -32,7 +32,7 @@
  */
 
 #ifndef _SYS_UCRED_H_
-#define	_SYS_UCRED_H_
+#define _SYS_UCRED_H_
 
 #ifdef _KERNEL
 #include <sys/syslimits.h>
@@ -46,11 +46,11 @@
 
 /* Userland's view of credentials. This should not change */
 struct uucred {
-	unsigned short	cr_unused;		/* not used, compat */
-	uid_t		cr_uid;			/* effective user id */
-	gid_t		cr_gid;			/* effective group id */
-	short		cr_ngroups;		/* number of groups */
-	gid_t		cr_groups[NGROUPS_MAX];	/* groups */
+  unsigned short cr_unused;     /* not used, compat */
+  uid_t cr_uid;                 /* effective user id */
+  gid_t cr_gid;                 /* effective group id */
+  short cr_ngroups;             /* number of groups */
+  gid_t cr_groups[NGROUPS_MAX]; /* groups */
 };
 
 #endif /* !_SYS_UCRED_H_ */

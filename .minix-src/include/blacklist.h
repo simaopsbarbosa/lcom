@@ -39,8 +39,8 @@ void blacklist_close(struct blacklist *);
 int blacklist(int, int, const char *);
 int blacklist_r(struct blacklist *, int, int, const char *);
 int blacklist_sa(int, int, const struct sockaddr *, socklen_t, const char *);
-int blacklist_sa_r(struct blacklist *, int, int,
-    const struct sockaddr *, socklen_t, const char *);
+int blacklist_sa_r(struct blacklist *, int, int, const struct sockaddr *,
+                   socklen_t, const char *);
 __END_DECLS
 
 #endif /* _BLACKLIST_H */

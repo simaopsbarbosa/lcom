@@ -33,18 +33,18 @@
 #define _SYS_RAS_H_
 
 #ifndef __ASSEMBLER__
-#include <sys/types.h>
 #include <sys/queue.h>
+#include <sys/types.h>
 
 struct ras {
-	struct ras	*ras_next;
-	void		*ras_startaddr;
-	void		*ras_endaddr;
+  struct ras *ras_next;
+  void *ras_startaddr;
+  void *ras_endaddr;
 };
 
-#define RAS_INSTALL		0
-#define RAS_PURGE		1
-#define RAS_PURGE_ALL		2
+#define RAS_INSTALL 0
+#define RAS_PURGE 1
+#define RAS_PURGE_ALL 2
 #else
 #include <sys/cdefs.h>
 #endif /* __ASSEMBLER__ */
@@ -54,19 +54,19 @@ struct ras {
 #ifndef __ASSEMBLER__
 struct proc;
 
-void	*ras_lookup(struct proc *, void *);
-int	ras_fork(struct proc *, struct proc *);
-int	ras_purgeall(void);
+void *ras_lookup(struct proc *, void *);
+int ras_fork(struct proc *, struct proc *);
+int ras_purgeall(void);
 #endif /* __ASSEMBLER__ */
 
 #else /* !_KERNEL */
 
-#ifndef	RAS_DECL
+#ifndef RAS_DECL
 
-#define	RAS_DECL(name)							\
-extern void __CONCAT(name,_ras_start(void)), __CONCAT(name,_ras_end(void))
+#define RAS_DECL(name)                                                         \
+  extern void __CONCAT(name, _ras_start(void)), __CONCAT(name, _ras_end(void))
 
-#endif	/* RAS_DECL */
+#endif /* RAS_DECL */
 
 /*
  * RAS_START and RAS_END contain implicit instruction reordering
@@ -75,19 +75,20 @@ extern void __CONCAT(name,_ras_start(void)), __CONCAT(name,_ras_end(void))
  * Note: You are strongly advised to avoid coding RASs in C. There is a
  * good chance the compiler will generate code which cannot be restarted.
  */
-#define	RAS_START(name)							\
-	__asm volatile(".globl " ___STRING(name) "_ras_start\n"	\
-			 ___STRING(name) "_ras_start:" 			\
-	    ::: "memory")
+#define RAS_START(name)                                                        \
+  __asm volatile(".globl " ___STRING(name) "_ras_start\n" ___STRING(           \
+                     name) "_ras_start:" ::                                    \
+                     : "memory")
 
-#define	RAS_END(name)							\
-	__asm volatile(".globl " ___STRING(name) "_ras_end\n"		\
-			 ___STRING(name) "_ras_end:"			\
-	    ::: "memory")
+#define RAS_END(name)                                                          \
+  __asm volatile(                                                              \
+      ".globl " ___STRING(name) "_ras_end\n" ___STRING(name) "_ras_end:" ::    \
+          : "memory")
 
-#define	RAS_ADDR(name)	((void *)(uintptr_t) __CONCAT(name,_ras_start))
-#define	RAS_SIZE(name)	((size_t)((uintptr_t) __CONCAT(name,_ras_end) -	\
-				  (uintptr_t) __CONCAT(name,_ras_start)))
+#define RAS_ADDR(name) ((void *)(uintptr_t)__CONCAT(name, _ras_start))
+#define RAS_SIZE(name)                                                         \
+  ((size_t)((uintptr_t)__CONCAT(name, _ras_end) -                              \
+            (uintptr_t)__CONCAT(name, _ras_start)))
 
 #ifndef __ASSEMBLER__
 __BEGIN_DECLS
@@ -96,21 +97,23 @@ __END_DECLS
 
 #else /* __ASSEMBLER__ */
 
-#ifndef	_ASM_LS_CHAR
-#define	_ASM_LS_CHAR	;
+#ifndef _ASM_LS_CHAR
+#define _ASM_LS_CHAR ;
 #endif
 
 /*
  * RAS_START_ASM and RAS_END_ASM are for use within assembly code.
  * This is the prefered method of coding a RAS.
  */
-#define	RAS_START_ASM(name)						\
-	.globl _C_LABEL(__CONCAT(name,_ras_start))	 _ASM_LS_CHAR	\
-	_C_LABEL(__CONCAT(name,_ras_start)):
+#define RAS_START_ASM(name)                                                    \
+  .globl _C_LABEL(__CONCAT(name, _ras_start))                                  \
+      _ASM_LS_CHAR _C_LABEL(__CONCAT(name, _ras_start))                        \
+      :
 
-#define	RAS_END_ASM(name)						\
-	.globl _C_LABEL(__CONCAT(name,_ras_end)) 	_ASM_LS_CHAR	\
-	_C_LABEL(__CONCAT(name,_ras_end)):
+#define RAS_END_ASM(name)                                                      \
+  .globl _C_LABEL(__CONCAT(name, _ras_end))                                    \
+      _ASM_LS_CHAR _C_LABEL(__CONCAT(name, _ras_end))                          \
+      :
 
 /*
  * RAS_START_ASM_HIDDEN and RAS_END_ASM_HIDDEN are similar to the above,
@@ -118,15 +121,17 @@ __END_DECLS
  * be placed into the dynamic symbol table. Thus no other module (executable
  * or shared library) can reference it directly.
  */
-#define	RAS_START_ASM_HIDDEN(name)					\
-	.globl _C_LABEL(__CONCAT(name,_ras_start)) 	_ASM_LS_CHAR	\
-	.hidden _C_LABEL(__CONCAT(name,_ras_start)) 	_ASM_LS_CHAR	\
-	_C_LABEL(__CONCAT(name,_ras_start)):
+#define RAS_START_ASM_HIDDEN(name)                                             \
+  .globl _C_LABEL(__CONCAT(name, _ras_start))                                  \
+      _ASM_LS_CHAR.hidden _C_LABEL(__CONCAT(name, _ras_start))                 \
+          _ASM_LS_CHAR _C_LABEL(__CONCAT(name, _ras_start))                    \
+      :
 
-#define	RAS_END_ASM_HIDDEN(name)					\
-	.globl _C_LABEL(__CONCAT(name,_ras_end)) 	_ASM_LS_CHAR	\
-	.hidden _C_LABEL(__CONCAT(name,_ras_end)) 	_ASM_LS_CHAR	\
-	_C_LABEL(__CONCAT(name,_ras_end)):
+#define RAS_END_ASM_HIDDEN(name)                                               \
+  .globl _C_LABEL(__CONCAT(name, _ras_end))                                    \
+      _ASM_LS_CHAR.hidden _C_LABEL(__CONCAT(name, _ras_end))                   \
+          _ASM_LS_CHAR _C_LABEL(__CONCAT(name, _ras_end))                      \
+      :
 #endif /* __ASSEMBLER__ */
 
 #endif /* _KERNEL */
