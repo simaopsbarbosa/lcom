@@ -19,7 +19,6 @@ void update_keyboard_state() {
     switch (scancode) {
         case ESC_KEY:
             gameState = EXIT;
-            printf("ESC key pressed\n");
             break;
         default:
             break;
@@ -29,5 +28,6 @@ void update_keyboard_state() {
 
 void update_mouse_state() {
     // todo
+    (mouse_ih)();
     return;
 }

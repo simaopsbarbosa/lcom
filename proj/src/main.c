@@ -85,10 +85,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
       switch(_ENDPOINT_P(msg.m_source)) {
         case HARDWARE: 
           if (msg.m_notify.interrupts & mask_timer) update_timer_state();
-          if (msg.m_notify.interrupts & mask_keyboard) {
-            printf("Keyboard interrupt\n");
-            update_keyboard_state();
-          }
+          if (msg.m_notify.interrupts & mask_keyboard) update_keyboard_state();
           if (msg.m_notify.interrupts & mask_mouse) update_mouse_state();
         }
     }
