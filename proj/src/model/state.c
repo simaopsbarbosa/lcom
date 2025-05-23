@@ -5,7 +5,6 @@ extern uint8_t byte_index;
 extern vbe_mode_info_t mode_info;
 
 GameState gameState = RUNNING;
-MenuState menuState = START;
 
 int timer_interrupts = 0;
 
