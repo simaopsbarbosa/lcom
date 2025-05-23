@@ -7,7 +7,6 @@
 #include "controllers/KBC/keyboard.h"
 #include "controllers/KBC/mouse.h"
 #include "controllers/video/video.h"
-#include "../xpm/smile.xpm"
 #include "view/view.h"
 
 typedef enum {

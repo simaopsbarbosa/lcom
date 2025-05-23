@@ -24,5 +24,6 @@ void swap_buffers() {
 }
 
 void draw_new_frame() {
-    (video_draw_rectangle)(0, 0, mode_info.XResolution, mode_info.YResolution, 0xFF0000, drawing_frame_buffer);
+    video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x0000FF, drawing_frame_buffer);
+    video_draw_xpm((xpm_row_t *)plane, 40, 40, drawing_frame_buffer);
 }

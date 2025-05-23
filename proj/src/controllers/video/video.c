@@ -113,17 +113,18 @@ int(video_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t heigh
 }
 
 int video_draw_xpm(xpm_map_t xpm, uint16_t x, uint16_t y, uint8_t* frame_buffer) {
-
   xpm_image_t img;
-  uint8_t *sprite_color = xpm_load(xpm, XPM_8_8_8_8, &img);
+  uint32_t *sprite_color = (uint32_t *)xpm_load(xpm, XPM_8_8_8_8, &img); // array of 32-bit colors
+  uint32_t current_color;
 
   for (int h = 0 ; h < img.height ; h++) {
     for (int w = 0 ; w < img.width ; w++) {
-      if (video_draw_pixel(x + w, y + h, *sprite_color, frame_buffer) != 0) {
+      current_color = sprite_color[w + h * img.width];
+      if (current_color == TRANSPARENT_COLOR) continue;
+      if (video_draw_pixel(x + w, y + h, current_color, frame_buffer) != 0) {
         printf("[ERROR] video_draw_pixel() failed \n");
         return 1;
       }
-      sprite_color++;
     }
   }
 
