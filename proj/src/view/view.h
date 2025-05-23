@@ -7,6 +7,7 @@
 #include "controllers/video/video.h"
 #include "model/state.h"
 #include "xpm/xpm.h"
+#include "xpm/xpm2.h"
 
 int set_frame_buffers(uint16_t mode);
 void swap_buffers();
