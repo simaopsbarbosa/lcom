@@ -8,11 +8,9 @@ PROG=proj
 .PATH: ${.CURDIR}/controllers/timer
 .PATH: ${.CURDIR}/model/
 .PATH: ${.CURDIR}/view/
-.PATH: ${.CURDIR}/utils/
-.PATH: ${.CURDIR}/modes/
 
 # source code files to be compiled
-SRCS = 	main.c timer.c utils.c video.c KBC.c keyboard.c mouse.c modes.c guess_mode.c
+SRCS = 	main.c timer.c utils.c video.c KBC.c keyboard.c mouse.c state.c view.c
 
 # additional compilation flags
 # "-Wall -Wextra -Werror -I . -std=c11 -Wno-unused-parameter" are already set
