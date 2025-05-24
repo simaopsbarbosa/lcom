@@ -64,7 +64,17 @@ char scancode_to_char(uint8_t scancode){
     if (scancode == 0x11) return 'W';
     if (scancode == 0x2D) return 'X';
     if (scancode == 0x15) return 'Y';
-    if (scancode == 0x2C) return 'Z'; 
+    if (scancode == 0x2C) return 'Z';
+    if (scancode == 0x02) return '1';
+    if (scancode == 0x03) return '2'; 
+    if (scancode == 0x04) return '3'; 
+    if (scancode == 0x05) return '4'; 
+    if (scancode == 0x06) return '5'; 
+    if (scancode == 0x07) return '6'; 
+    if (scancode == 0x08) return '7'; 
+    if (scancode == 0x09) return '8'; 
+    if (scancode == 0x0A) return '9'; 
+    if (scancode == 0x0B) return '0';  
     
     return '\0';
 }
