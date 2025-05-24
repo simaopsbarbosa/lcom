@@ -1,6 +1,7 @@
 #include "video.h"
 #include <lcom/lcf.h>
 #include <math.h>
+#include "font8x8_basic.h"
 
 int enable_graphic_mode(uint16_t res) {
   reg86_t r86;
@@ -128,5 +129,24 @@ int video_draw_xpm(xpm_map_t xpm, uint16_t x, uint16_t y, uint8_t* frame_buffer)
     }
   }
 
+  return 0;
+}
+
+int video_draw_char(uint16_t x, uint16_t y, char c, uint32_t color, uint8_t* frame_buffer) {
+  for (int row = 0; row < 8; row++) {
+    for (int col = 0; col < 8; col++) {
+      if (font8x8_basic[(uint8_t)c][row] & (1 << (7 - col))) {
+        video_draw_pixel(x + col, y + row, color, frame_buffer);
+      }
+    }
+  }
+  return 0;
+}
+
+int video_draw_text(uint16_t x, uint16_t y, char* text, uint8_t* frame_buffer) {
+  uint32_t color = 0xFFFFFF;
+  for (int i = 0; text[i] != '\0'; i++) {
+    video_draw_char(x + i * 8, y, text[i], color, frame_buffer);
+  }
   return 0;
 }
