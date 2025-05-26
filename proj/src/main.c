@@ -1,15 +1,18 @@
 #include <lcom/lcf.h>
+
 #include "controllers/KBC/keyboard.h"
 #include "controllers/KBC/mouse.h"
 #include "controllers/timer/timer.h"
-#include "controllers/display/display.h"
-#include "utils/modes.h"
+#include "controllers/video/video.h"
 
-bool running = true;
-extern uint8_t scancode;
-extern uint32_t counter;
-extern uint8_t frame_counter;
-int mode = PLAYER_MENU;
+#include "model/state.h"
+#include "view/view.h"
+
+extern GameState gameState;
+
+uint8_t mask_timer = 0;
+uint8_t mask_keyboard = 0;
+uint8_t mask_mouse = 0;
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -17,11 +20,11 @@ int main(int argc, char *argv[]) {
 
   // enables to log function invocations that are being "wrapped" by LCF
   // [comment this out if you don't want/need it]
-  lcf_trace_calls("/home/lcom/labs/lab5/trace.txt");
+  lcf_trace_calls("/home/lcom/labs/proj/debug/trace.txt");
 
   // enables to save the output of printf function calls on a file
   // [comment this out if you don't want/need it]
-  lcf_log_output("/home/lcom/labs/lab5/output.txt");
+  lcf_log_output("/home/lcom/labs/proj/debug/output.txt");
 
   // handles control over to LCF
   // [LCF handles command line arguments and invokes the right function]
@@ -35,58 +38,60 @@ int main(int argc, char *argv[]) {
   return 0;
 }
 
-int (proj_main_loop)() {
-    int ipc_status;
-    uint8_t irq_kb = 2, irq_mouse = 12, irq_timer = 0;
-    message msg;
+int game_setup() {
+  if (timer_set_frequency(0, 60) != 0) return 1;
 
-    if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT) != 0) {return 1;}
+  if (set_frame_buffers(0x115) != 0) return 1;
+  if (enable_graphic_mode(0x115) != 0) return 1;
+
+  if (timer_subscribe_int(&mask_timer) != 0) return 1;
+  if (keyboard_subscribe_interrupts(&mask_keyboard) != 0) return 1;
+  if (mouse_subscribe_int(&mask_mouse) != 0) return 1;
+  
+  if (mouse_write_command(MOUSE_ENABLE_DATA_REPORT) != 0) return 1;
+  
+  return 0;
+}
+
+int game_exit() {
+  if (vg_exit() != 0) return 1;
+
+  if (timer_unsubscribe_int() != 0) return 1;
+  if (keyboard_unsubscribe_interrupts() != 0) return 1;
+  if (mouse_unsubscribe_int() != 0) return 1;
+
+  if (mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) return 1;
+
+  return 0;
+}
+
+
+
+int (proj_main_loop)(int argc, char *argv[]) {
+  if (game_setup() != 0) return game_exit();
+
+  draw_new_frame();
+
+  int ipc_status;
+  message msg;
+  while (gameState == RUNNING) {
     
-    if (mouse_subscribe_int(&irq_mouse) != 0) {return 1;}
-    if (keyboard_subscribe_interrupts(&irq_kb) != 0) {return 1;}
-    if (timer_subscribe_int(&irq_timer) != 0) {return 1;}
-
-    if (timer_set_frequency(0, 60) != 0) {return 1;}
-
-    if (get_frame_buffer(0x115) != 0) {return 1;}
-    if (enable_graphic_mode() != 0) {return 1;}
-
-    while (running) {
-        if (driver_receive(ANY, &msg, &ipc_status) != 0) {
-            printf("[ERROR] driver_receive() failed \n");
-            continue;
-        }
-
-        if (is_ipc_notify(ipc_status)) {
-            switch (_ENDPOINT_P(msg.m_source)) {
-                case HARDWARE:
-                    if (msg.m_notify.interrupts & irq_kb) {
-                        kbc_ih();
-                        keyboard_ih_array[mode]();
-                    }
-                    if (msg.m_notify.interrupts & irq_mouse) {
-                        mouse_ih();
-                        mouse_ih_array[mode]();
-                    }
-                    if (msg.m_notify.interrupts & irq_timer) {
-                        timer_int_handler();
-                        draw_ih_array[mode](); // Mode specific drawing function
-
-                        // Draw mouse (if needed)
-                        //Page flipping 
-
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
+    if (driver_receive(ANY, &msg, &ipc_status) != 0) {
+      printf("Error");
+      continue;
     }
 
-    if(mouse_unsubscribe_int() != 0) {return 1;}
-    if(mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) {return 1;}
-    if(timer_unsubscribe_int() != 0) {return 1;}
-    if(keyboard_unsubscribe_interrupts() != 0) {return 1;}
-    if(vg_exit() != 0) {return 1;}
-    return 0;
+    if (is_ipc_notify(ipc_status)) {
+      switch(_ENDPOINT_P(msg.m_source)) {
+        case HARDWARE: 
+          if (msg.m_notify.interrupts & mask_timer) update_timer_state();
+          if (msg.m_notify.interrupts & mask_keyboard) update_keyboard_state();
+          if (msg.m_notify.interrupts & mask_mouse) update_mouse_state();
+        }
+    }
+  }
+  
+  if (game_exit() != 0) return 1;
+
+  return 0;
 }

@@ -1,9 +1,7 @@
 #include "video.h"
 #include <lcom/lcf.h>
 #include <math.h>
-
-vbe_mode_info_t mode_info;
-uint8_t *frame_buffer;
+#include "font8x8_basic.h"
 
 int enable_graphic_mode(uint16_t res) {
   reg86_t r86;
@@ -20,7 +18,7 @@ int enable_graphic_mode(uint16_t res) {
 }
 
 // read 4.2 - Mapping Video RAM in a Process's Address Space
-int get_frame_buffer(uint16_t mode) {
+int get_frame_buffer(uint16_t mode, uint8_t** frame_buffer) {
   memset(&mode_info, 0, sizeof(mode_info)); // clear the structure
   if (vbe_get_mode_info(mode, &mode_info)) {
     return 1;
@@ -37,7 +35,7 @@ int get_frame_buffer(uint16_t mode) {
     return 1;
   }
 
-  frame_buffer = vm_map_phys(SELF, (void *)phys_addr.mr_base, frame_size);
+  *frame_buffer = vm_map_phys(SELF, (void *)phys_addr.mr_base, frame_size);
   if (frame_buffer == NULL) {
     printf("[ERROR] failed to allocate virtual memory : frame buffer is empty \n");
     return 1;
@@ -46,26 +44,13 @@ int get_frame_buffer(uint16_t mode) {
   return 0;
 }
 
-uint32_t get_normalized_color(uint32_t color) {
-  uint32_t res;
-
-  if (mode_info.BitsPerPixel == 32) {
-    res = color;
-  } else {
-    // this mask ensures that the color value doesn't contain 
-    // bits beyond what the current video mode can display
-    res = color & (BIT(mode_info.BitsPerPixel) - 1);
-  }
-  return res;
-}
-
-int vg_draw_pixel(uint16_t x, uint16_t y, uint32_t color) {
+int video_draw_pixel(uint16_t x, uint16_t y, uint32_t color, uint8_t* frame_buffer) {
   if (x >= mode_info.XResolution) {
-    printf("[ERROR] vg_draw_pixel() failed : x is out of bounds \n");
+    printf("[ERROR] video_draw_pixel() failed : x is out of bounds \n");
     return 1;
   }
   if (y >= mode_info.YResolution) {
-    printf("[ERROR] vg_draw_pixel() failed : y is out of bounds \n");
+    printf("[ERROR] video_draw_pixel() failed : y is out of bounds \n");
     return 1;
   }
 
@@ -73,30 +58,30 @@ int vg_draw_pixel(uint16_t x, uint16_t y, uint32_t color) {
   uint32_t index = (mode_info.XResolution * y + x) * bytes_per_pixel;
 
   if (memcpy(&frame_buffer[index], &color, bytes_per_pixel) == NULL) {
-    printf("[ERROR] vg_draw_pixel() failed : memcpy() null \n");
+    printf("[ERROR] video_draw_pixel() failed : memcpy() null \n");
     return 1;
   };
 
   return 0;
 }
 
-int(vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
+int(video_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color, uint8_t* frame_buffer) {
   if (x >= mode_info.XResolution) {
-    printf("[ERROR] vg_draw_hline() failed : x is out of bounds \n");
+    printf("[ERROR] video_draw_hline() failed : x is out of bounds \n");
     return 1;
   }
   if (y >= mode_info.YResolution) {
-    printf("[ERROR] vg_draw_hline() failed : y is out of bounds \n");
+    printf("[ERROR] video_draw_hline() failed : y is out of bounds \n");
     return 1;
   }
   if (len == 0) {
-    printf("[ERROR] vg_draw_hline() failed : length is zero \n");
+    printf("[ERROR] video_draw_hline() failed : length is zero \n");
     return 1;
   }
 
   for (uint16_t i = x; i < x + len; i++) {
-    if (vg_draw_pixel(i, y, color)) {
-      printf("[ERROR] vg_draw_hline() failed : vg_draw_pixel() failed \n");
+    if (video_draw_pixel(i, y, color, frame_buffer)) {
+      printf("[ERROR] video_draw_hline() failed : video_draw_pixel() failed \n");
       return 1;
     }
   }
@@ -104,23 +89,23 @@ int(vg_draw_hline)(uint16_t x, uint16_t y, uint16_t len, uint32_t color) {
   return 0;
 }
 
-int(vg_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color) {
+int(video_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, uint32_t color, uint8_t* frame_buffer) {
   if (x >= mode_info.XResolution) {
-    printf("[ERROR] vg_draw_rectangle() failed : x is out of bounds \n");
+    printf("[ERROR] video_draw_rectangle() failed : x is out of bounds \n");
     return 1;
   }
   if (y >= mode_info.YResolution) {
-    printf("[ERROR] vg_draw_rectangle() failed : y is out of bounds \n");
+    printf("[ERROR] video_draw_rectangle() failed : y is out of bounds \n");
     return 1;
   }
   if (width == 0 || height == 0) {
-    printf("[ERROR] vg_draw_rectangle() failed : width or height is zero \n");
+    printf("[ERROR] video_draw_rectangle() failed : width or height is zero \n");
     return 1;
   }
 
   for (uint16_t i = y; i < y + height; i++) {
-    if (vg_draw_hline(x, i, width, color)) {
-      printf("[ERROR] vg_draw_rectangle() failed : vg_draw_hline() failed \n");
+    if (video_draw_hline(x, i, width, color, frame_buffer)) {
+      printf("[ERROR] video_draw_rectangle() failed : video_draw_hline() failed \n");
       return 1;
     }
   }
@@ -128,32 +113,48 @@ int(vg_draw_rectangle)(uint16_t x, uint16_t y, uint16_t width, uint16_t height, 
   return 0;
 }
 
-int vg_draw_xpm(xpm_map_t xpm, uint16_t x, uint16_t y) {
-
+int video_draw_xpm(xpm_map_t xpm, uint16_t x, uint16_t y, uint8_t* frame_buffer) {
   xpm_image_t img;
-  uint8_t *sprite_color = xpm_load(xpm, XPM_INDEXED, &img);
+  uint32_t *sprite_color = (uint32_t *)xpm_load(xpm, XPM_8_8_8_8, &img); // array of 32-bit colors
+  uint32_t current_color;
 
   for (int h = 0 ; h < img.height ; h++) {
     for (int w = 0 ; w < img.width ; w++) {
-      if (vg_draw_pixel(x + w, y + h, *sprite_color) != 0) {
-        printf("[ERROR] vg_draw_pixel() failed \n");
+      current_color = sprite_color[w + h * img.width];
+      if (current_color == TRANSPARENT_COLOR) continue;
+      if (video_draw_pixel(x + w, y + h, current_color, frame_buffer) != 0) {
+        printf("[ERROR] video_draw_pixel() failed \n");
         return 1;
       }
-      sprite_color++;
     }
   }
 
   return 0;
 }
 
-uint32_t get_red_component(uint32_t color) {
-  return ((1 << mode_info.RedMaskSize) - 1) & (color >> mode_info.RedFieldPosition);
+int video_draw_char(uint16_t x, uint16_t y, char c, uint32_t color, uint8_t* frame_buffer, uint8_t scale) {
+  for (int row = 0; row < 8; row++) {
+    for (int col = 0; col < 8; col++) {
+      if (font8x8_basic[(uint8_t)c][row] & (1 << (7 - col))) {
+        for (uint8_t dy = 0; dy < scale; dy++) {
+          for (uint8_t dx = 0; dx < scale; dx++) {
+            video_draw_pixel(x + col * scale + dx, y + row * scale + dy, color, frame_buffer);
+          }
+        }
+      }
+    }
+  }
+  return 0;
 }
 
-uint32_t get_green_component(uint32_t color) {
-  return ((1 << mode_info.GreenMaskSize) - 1) & (color >> mode_info.GreenFieldPosition);
+int video_draw_text_scaled(uint16_t x, uint16_t y, char* text, uint8_t* frame_buffer, uint8_t scale) {
+  uint32_t color = 0xFFFFFF;
+  for (int i = 0; text[i] != '\0'; i++) {
+    video_draw_char(x + i * 8 * scale, y, text[i], color, frame_buffer, scale);
+  }
+  return 0;
 }
 
-uint32_t get_blue_component(uint32_t color) {
-  return ((1 << mode_info.BlueMaskSize) - 1) & (color >> mode_info.BlueFieldPosition);
+int video_draw_text(uint16_t x, uint16_t y, char* text, uint8_t* frame_buffer) {
+  return video_draw_text_scaled(x, y, text, frame_buffer, 1);
 }

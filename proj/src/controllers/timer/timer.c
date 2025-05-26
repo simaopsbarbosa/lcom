@@ -1,5 +1,5 @@
 #include <lcom/lcf.h>
-#include <lcom/timer.h>
+#include "timer.h"
 
 #include <stdint.h>
 
@@ -7,6 +7,9 @@
 
 int timer_hook_id = 0;
 uint32_t counter = 0;
+
+extern vbe_mode_info_t mode_info;
+extern uint8_t scancode;
 
 int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
 
