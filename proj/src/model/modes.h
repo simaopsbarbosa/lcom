@@ -1,6 +1,7 @@
 #ifndef _MODES_H_
 #define _MODES_H_
 #include <lcom/lcf.h>
+#include "view/view.h"
 
 typedef void (*HandlerFn)(void);
 
