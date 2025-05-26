@@ -12,9 +12,9 @@
 extern GameState gameState;
 extern GameMode gameMode;
 
-extern void* mouse_ih_array[5];
-extern void* keyboard_ih_array[5];
-extern void* display_ih_array[5];
+extern HandlerFn mouse_ih_array[5];
+extern HandlerFn keyboard_ih_array[5];
+extern HandlerFn display_ih_array[5];
 
 uint8_t mask_timer = 0;
 uint8_t mask_keyboard = 0;
