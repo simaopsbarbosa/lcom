@@ -32,11 +32,6 @@ void update_keyboard_state() {
     draw_new_frame();
 }
 
-void update_mouse_state() {
-    // todo
-    (mouse_ih)();
-    return;
-}
 
 char scancode_to_char(uint8_t scancode){
     if (scancode == 0x1E) return 'A';

@@ -7,11 +7,16 @@
 #include "KBC.h"
 #include "i8042.h"
 
+
 void(mouse_ih)();
 int mouse_subscribe_int(uint8_t *bit_no);
 int mouse_unsubscribe_int();
 int mouse_write_command(uint8_t command);
 void mouse_sync();
 void generate_packet();
+extern int cursor_x;
+extern int cursor_y;
+extern char last_mouse_button[32];
+
 
 #endif

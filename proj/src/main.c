@@ -14,6 +14,9 @@ uint8_t mask_timer = 0;
 uint8_t mask_keyboard = 0;
 uint8_t mask_mouse = 0;
 
+int cursor_x = 0;
+int cursor_y = 0;
+
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
   lcf_set_language("EN-US");
@@ -95,3 +98,4 @@ int (proj_main_loop)(int argc, char *argv[]) {
 
   return 0;
 }
+

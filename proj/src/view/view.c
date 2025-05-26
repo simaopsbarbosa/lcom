@@ -8,6 +8,10 @@ uint32_t frame_buffer_size;
 extern int timer_interrupts;
 extern vbe_mode_info_t mode_info;
 extern char last_key_pressed[16];
+extern int cursor_x, cursor_y;
+extern char last_mouse_button[32];
+
+
 
 
 int set_frame_buffers(uint16_t mode) {
@@ -28,4 +32,8 @@ void draw_new_frame() {
     video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x0000FF, drawing_frame_buffer);
     video_draw_xpm((xpm_row_t *)plane, 40, 40, drawing_frame_buffer);
     video_draw_text_scaled(10, 10, last_key_pressed, drawing_frame_buffer, 3);
+
+    // Draw mouse button text below the key text
+    video_draw_text_scaled(10, 50, last_mouse_button, drawing_frame_buffer, 3);
 }
+
