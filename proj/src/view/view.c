@@ -25,7 +25,12 @@ void swap_buffers() {
 }
 
 void draw_new_frame() {
-    video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x0000FF, drawing_frame_buffer);
-    video_draw_xpm((xpm_row_t *)plane, 40, 40, drawing_frame_buffer);
-    video_draw_text(10, 10, last_key_pressed, drawing_frame_buffer, 3);
+    video_draw_rectangle(0, 0,mode_info.XResolution, mode_info.YResolution, 0x0000FF, drawing_frame_buffer);
+    video_draw_xpm((xpm_row_t *)plane, 50, 40, drawing_frame_buffer);
+    video_draw_text(10, 10, 0xFFFFFF, last_key_pressed, drawing_frame_buffer, 3);
+    char timer_str[16];
+    video_draw_text(10, 30, 0xFFFFFF, timer_str, drawing_frame_buffer, 3); // current time passed  
+    char countdown[16];
+    video_draw_text(10, 48, 0xFFFFFF, countdown, drawing_frame_buffer, 3); // current time passed  
+    
 }

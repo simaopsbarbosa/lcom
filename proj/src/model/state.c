@@ -1,4 +1,5 @@
 #include "state.h"
+#include <stdlib.h>
 
 extern uint8_t scancode;
 extern uint8_t byte_index;
@@ -7,12 +8,25 @@ extern vbe_mode_info_t mode_info;
 GameState gameState = RUNNING;
 
 int timer_interrupts = 0;
+RAND_MAX
+int countdown = 10 + rand();
+printf("Countdown set to %d seconds\n", countdown);
 
 char last_key_pressed[16];
 
 void update_timer_state() {
     swap_buffers();
     timer_interrupts++;
+
+    // ------ other function 
+
+    if (timer_interrupts % 60 == 0) {
+        draw_new_frame();
+        countdown--;
+    }
+    if (countdown <= 0) {
+        gameState = EXIT;
+    }
 }
 
 void update_keyboard_state() {
