@@ -2,7 +2,6 @@
 #include "../../view/view.h"
 #include <stdio.h> 
 
-extern char last_mouse_button[32];
 int mouse_hook_id = 2;
 struct packet pp;
 uint8_t current_mouse_byte;
@@ -88,11 +87,10 @@ void update_mouse_state() {
     mouse_ih();
     mouse_sync();
 
-    if (current_mouse_byte_index == 2) {
+    if (current_mouse_byte_index == 3) {
         generate_packet();
         current_mouse_byte_index = 0;
 
-        // Update cursor position (as before)
         cursor_x += pp.delta_x;
         cursor_y -= pp.delta_y;
         if (cursor_x < 0) cursor_x = 0;
@@ -100,7 +98,6 @@ void update_mouse_state() {
         if (cursor_x > mode_info.XResolution) cursor_x = mode_info.XResolution;
         if (cursor_y > mode_info.YResolution) cursor_y = mode_info.YResolution;
 
-        // Update the mouse button text
         if (pp.lb)
             sprintf(last_mouse_button, "Mouse: Left button pressed");
         else if (pp.mb)
@@ -108,7 +105,9 @@ void update_mouse_state() {
         else if (pp.rb)
             sprintf(last_mouse_button, "Mouse: Right button pressed");
         else
-            last_mouse_button[0] = '\0'; // Clear text when no button is pressed
+            last_mouse_button[0] = '\0'; 
     }
+
+    draw_new_frame();
 }
 
