@@ -6,9 +6,15 @@
 #include "controllers/video/video.h"
 
 #include "model/state.h"
+#include "model/modes.h"
 #include "view/view.h"
 
 extern GameState gameState;
+extern GameMode gameMode;
+
+extern void* mouse_ih_array[5];
+extern void* keyboard_ih_array[5];
+extern void* display_ih_array[5];
 
 uint8_t mask_timer = 0;
 uint8_t mask_keyboard = 0;
@@ -56,11 +62,11 @@ int game_setup() {
 int game_exit() {
   if (vg_exit() != 0) return 1;
 
+  if (mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) return 1;
+
   if (timer_unsubscribe_int() != 0) return 1;
   if (keyboard_unsubscribe_interrupts() != 0) return 1;
   if (mouse_unsubscribe_int() != 0) return 1;
-
-  if (mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) return 1;
 
   return 0;
 }
@@ -84,14 +90,30 @@ int (proj_main_loop)(int argc, char *argv[]) {
     if (is_ipc_notify(ipc_status)) {
       switch(_ENDPOINT_P(msg.m_source)) {
         case HARDWARE: 
-          if (msg.m_notify.interrupts & mask_timer) update_timer_state();
-          if (msg.m_notify.interrupts & mask_keyboard) update_keyboard_state();
-          if (msg.m_notify.interrupts & mask_mouse) update_mouse_state();
-        }
+          if (msg.m_notify.interrupts & mask_timer) {
+            update_timer_state();
+            if (display_ih_array[gameMode] != NULL) {
+              display_ih_array[gameMode]();
+            }
+          }
+          if (msg.m_notify.interrupts & mask_keyboard){
+            update_keyboard_state();
+            if (keyboard_ih_array[gameMode] != NULL) {
+              keyboard_ih_array[gameMode]();
+            }
+          }
+          if (msg.m_notify.interrupts & mask_mouse){
+            update_mouse_state();
+            if (mouse_ih_array[gameMode] != NULL) {
+              mouse_ih_array[gameMode]();
+            }
+          }
     }
   }
+ }
   
   if (game_exit() != 0) return 1;
 
   return 0;
 }
+
