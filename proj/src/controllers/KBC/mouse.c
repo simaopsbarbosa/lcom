@@ -8,7 +8,6 @@ uint8_t current_mouse_byte;
 int current_mouse_byte_index = 0;
 uint8_t read_bytes[3];
 extern vbe_mode_info_t mode_info;
-char last_mouse_button[32] = "";
 
 
 void(mouse_ih)() {
@@ -82,32 +81,10 @@ int mouse_write_command(uint8_t command) {
   return 1;
 }
 
-
-void update_mouse_state() {
-    mouse_ih();
-    mouse_sync();
-
-    if (current_mouse_byte_index == 3) {
-        generate_packet();
-        current_mouse_byte_index = 0;
-
-        cursor_x += pp.delta_x;
-        cursor_y -= pp.delta_y;
-        if (cursor_x < 0) cursor_x = 0;
-        if (cursor_y < 0) cursor_y = 0;
-        if (cursor_x > mode_info.XResolution) cursor_x = mode_info.XResolution;
-        if (cursor_y > mode_info.YResolution) cursor_y = mode_info.YResolution;
-
-        if (pp.lb)
-            sprintf(last_mouse_button, "Mouse: Left button pressed");
-        else if (pp.mb)
-            sprintf(last_mouse_button, "Mouse: Middle button pressed");
-        else if (pp.rb)
-            sprintf(last_mouse_button, "Mouse: Right button pressed");
-        else
-            last_mouse_button[0] = '\0'; 
-    }
-
-    draw_new_frame();
+bool isLeftButtonPressed() {
+  return (pp.lb != 0);
 }
 
+bool isRightButtonPressed() {
+  return (pp.rb != 0);
+}
