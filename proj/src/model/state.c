@@ -1,7 +1,7 @@
 #include "state.h"
 #include "../controllers/KBC/mouse.h"
 
-#define MOUSE_SENSITIVITY 1
+#define MOUSE_SENSITIVITY 4
 
 extern uint8_t scancode;
 extern uint8_t byte_index;
@@ -35,7 +35,6 @@ void update_keyboard_state() {
             break;
     }
 }
-
 
 char scancode_to_char(uint8_t scancode){
     if (scancode == 0x1E) return 'A';
@@ -90,6 +89,12 @@ void update_mouse_state_menu() {
         int16_t scaled_dx = (int16_t) (pp.delta_x * MOUSE_SENSITIVITY);
         int16_t scaled_dy = (int16_t) (pp.delta_y * MOUSE_SENSITIVITY);
         
+        if (!isLeftButtonPressed() && !isRightButtonPressed()) last_mouse_button[0] = '\0';
+        
+        if (scaled_dx == 0 && scaled_dy == 0) {
+            return;
+        }
+
         cursor_x += scaled_dx;
         cursor_y -= scaled_dy;
         
@@ -98,7 +103,6 @@ void update_mouse_state_menu() {
         if (cursor_x + 16 >= mode_info.XResolution) cursor_x = mode_info.XResolution - 16;
         if (cursor_y + 16 >= mode_info.YResolution) cursor_y = mode_info.YResolution - 16;
         
-        if (!isLeftButtonPressed() && !isRightButtonPressed()) last_mouse_button[0] = '\0';
+        draw_menu_frame();
     }
-    draw_new_frame();
 }
