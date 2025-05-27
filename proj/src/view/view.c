@@ -1,4 +1,5 @@
 #include "view.h"
+#include "../xpm/cursor_xpm.h"
 
 uint8_t *main_frame_buffer;
 uint8_t *secondary_frame_buffer;
@@ -33,8 +34,6 @@ void draw_new_frame() {
     video_draw_xpm((xpm_row_t *)plane, 40, 40, drawing_frame_buffer);
     video_draw_text_scaled(10, 10, last_key_pressed, drawing_frame_buffer, 3);
 
-    // Draw mouse button text below the key text
-    video_draw_rectangle(cursor_x, cursor_y, 30, 30, 0xFFFFFF, drawing_frame_buffer);
+    video_draw_xpm((xpm_row_t *)cursor, cursor_x, cursor_y, drawing_frame_buffer);
     video_draw_text_scaled(10, 50, last_mouse_button, drawing_frame_buffer, 3);
 }
-
