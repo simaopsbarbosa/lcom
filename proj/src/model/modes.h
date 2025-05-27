@@ -2,6 +2,8 @@
 #define _MODES_H_
 #include <lcom/lcf.h>
 #include "view/view.h"
+#include "model/state.h"
+
 
 typedef void (*HandlerFn)(void);
 

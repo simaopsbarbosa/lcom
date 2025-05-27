@@ -1,4 +1,5 @@
 #include "view.h"
+#include "../xpm/cursor_xpm.h"
 
 uint8_t *main_frame_buffer;
 uint8_t *secondary_frame_buffer;
@@ -8,6 +9,9 @@ uint32_t frame_buffer_size;
 extern int timer_interrupts;
 extern vbe_mode_info_t mode_info;
 extern char last_key_pressed[16];
+extern int constrained_mouse_x, constrained_mouse_y;
+extern char last_mouse_button[32];
+
 
 
 int set_frame_buffers(uint16_t mode) {
@@ -40,4 +44,6 @@ void draw_menu_frame() {
 
     video_draw_xpm((xpm_row_t *)button, 268, 472, drawing_frame_buffer); // exit game
     video_draw_text(268 + 62, 472 + 20, 0x292929, "Exit Game", drawing_frame_buffer, 2);
+
+    video_draw_xpm((xpm_row_t *)cursor, cursor_x, cursor_y, drawing_frame_buffer);
 }
