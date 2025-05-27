@@ -17,14 +17,10 @@ extern char last_key_pressed[16];
 
 int elapsed_int;
 int target_int;
-int max_int = 13 * 60; // 13 seconds
+int max_int_react = 13 * 60; // 13 seconds
 
 bool p1_pressed;
 bool p2_pressed;
-
-int random_number(int min, int max) {
-    return min + rand() % (max - min + 1);
-}
 
 void react_mode_timer_ih(void) {
     if(gameMode != REACT_MODE) return;
@@ -34,7 +30,13 @@ void react_mode_timer_ih(void) {
         elapsed_int = 0;
         target_int = random_number(3*60, 10*60); // Random timer interrupt between 3 and 10 seconds
         previousGameMode = REACT_MODE;
-        draw_react_mode_frame();
+        draw_react_mode_frame(elapsed_int, target_int);
+        return;
+    }
+
+    if(elapsed_int >= max_int_react) {
+        winner = NO_ONE;
+        change_mode(GAME_OVER);
         return;
     }
 
@@ -44,7 +46,7 @@ void react_mode_timer_ih(void) {
         elapsed_int += 1;
     }
 
-    if( elapsed_int == target_int) {draw_react_mode_frame();}
+    if( elapsed_int == target_int) {draw_react_mode_frame(elapsed_int, target_int);}
 }
 
 void react_mode_keyboard_ih(void) {

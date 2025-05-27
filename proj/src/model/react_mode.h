@@ -4,8 +4,7 @@
 #include "model/modes.h"
 #include "model/state.h"
 #include "view/view.h"
-
-int random_number(int min, int max);
+#include "utils/random.h"
 
 void react_mode_keyboard_ih(void);
 void react_mode_mouse_ih(void);

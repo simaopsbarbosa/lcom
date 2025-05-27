@@ -5,6 +5,8 @@
 #include "model/state.h"
 #include "model/player_menu.h"
 #include "model/game_menu.h"
+#include "model/react_mode.h"
+#include "model/guess_mode.h"
 
 typedef void (*HandlerFn)(void);
 
@@ -18,8 +20,7 @@ typedef enum {
 } PlayerMode;
 
 typedef enum {
-    P1,
-    P2,
+    SOMEONE,
     NO_ONE,
 } Winner;
 
@@ -31,8 +32,8 @@ typedef struct {
 typedef enum {
     PLAYER_MENU,
     GAMEMODE_MENU,
-    GUESS_MODE,
     REACT_MODE,
+    GUESS_MODE,
     GAME_OVER
 } GameMode;
 
