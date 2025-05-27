@@ -85,28 +85,24 @@ char scancode_to_char(uint8_t scancode){
 void update_mouse_state() {
     mouse_ih();
     mouse_sync();
+}
 
+void update_mouse_state_menu() {
     if (current_mouse_byte_index == 3) {
         generate_packet();
         current_mouse_byte_index = 0;        
         int16_t scaled_dx = (int16_t) (pp.delta_x * MOUSE_SENSITIVITY);
         int16_t scaled_dy = (int16_t) (pp.delta_y * MOUSE_SENSITIVITY);
-
+        
         cursor_x += scaled_dx;
         cursor_y -= scaled_dy;
-
+        
         if (cursor_x < 0) cursor_x = 0;
         if (cursor_y < 0) cursor_y = 0;
         if (cursor_x + 16 >= mode_info.XResolution) cursor_x = mode_info.XResolution - 16;
         if (cursor_y + 16 >= mode_info.YResolution) cursor_y = mode_info.YResolution - 16;
-
-        if (isLeftButtonPressed())
-            sprintf(last_mouse_button, "Mouse: Left button pressed");
-        else if (isRightButtonPressed())
-            sprintf(last_mouse_button, "Mouse: Right button pressed");
-        else
-            last_mouse_button[0] = '\0';
+        
+        if (!isLeftButtonPressed() && !isRightButtonPressed()) last_mouse_button[0] = '\0';
     }
-
     draw_new_frame();
 }

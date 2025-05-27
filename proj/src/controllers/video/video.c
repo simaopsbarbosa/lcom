@@ -147,14 +147,9 @@ int video_draw_char(uint16_t x, uint16_t y, char c, uint32_t color, uint8_t* fra
   return 0;
 }
 
-int video_draw_text_scaled(uint16_t x, uint16_t y, char* text, uint8_t* frame_buffer, uint8_t scale) {
-  uint32_t color = 0xFFFFFF;
+int video_draw_text(uint16_t x, uint16_t y, uint32_t color, char* text, uint8_t* frame_buffer, uint8_t scale) {
   for (int i = 0; text[i] != '\0'; i++) {
     video_draw_char(x + i * 8 * scale, y, text[i], color, frame_buffer, scale);
   }
   return 0;
-}
-
-int video_draw_text(uint16_t x, uint16_t y, char* text, uint8_t* frame_buffer) {
-  return video_draw_text_scaled(x, y, text, frame_buffer, 1);
 }
