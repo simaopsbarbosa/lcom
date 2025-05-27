@@ -37,7 +37,6 @@ void update_keyboard_state() {
             }
             break;
     }
-    draw_new_frame();
 }
 
 
@@ -104,5 +103,4 @@ void update_mouse_state_menu() {
         
         if (!isLeftButtonPressed() && !isRightButtonPressed()) last_mouse_button[0] = '\0';
     }
-    draw_new_frame();
 }

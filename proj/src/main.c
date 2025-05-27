@@ -95,8 +95,8 @@ int (proj_main_loop)(int argc, char *argv[]) {
         case HARDWARE: 
           if (msg.m_notify.interrupts & mask_timer) {
             update_timer_state();
-            if (display_ih_array[gameMode] != NULL) {
-              display_ih_array[gameMode]();
+            if (timer_ih_array[gameMode] != NULL) {
+              timer_ih_array[gameMode]();
             }
           }
           if (msg.m_notify.interrupts & mask_keyboard){
