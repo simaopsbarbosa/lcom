@@ -15,5 +15,6 @@ int set_frame_buffers(uint16_t mode);
 void swap_buffers();
 
 void draw_player_menu_frame();
+void draw_game_menu_frame();
 
 #endif

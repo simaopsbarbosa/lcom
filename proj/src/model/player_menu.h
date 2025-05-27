@@ -8,9 +8,8 @@
 #ifndef _LCOM_PLAYER_MENU_H_
 #define _LCOM_PLAYER_MENU_H_
 
-extern int selected_option;
+extern int player_menu_selected_option;
 
-void mouse_player_menu();
 void keyboard_player_menu();
 
 #endif
