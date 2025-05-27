@@ -6,11 +6,16 @@
 
 #include "controllers/video/video.h"
 #include "model/state.h"
-#include "xpm/xpm.h"
-#include "xpm/xpm2.h"
+#include "xpm/background.h"
+#include "xpm/buttons.h"
+#include "xpm/logo.h"
+#include "xpm/cursor.h"
 
 int set_frame_buffers(uint16_t mode);
 void swap_buffers();
-void draw_new_frame();
+
+void draw_player_menu_frame();
+void draw_game_menu_frame();
+void draw_react_mode_frame();
 
 #endif

@@ -26,20 +26,7 @@ int random_number(int min, int max) {
     return min + rand() % (max - min + 1);
 }
 
-
-void (draw_react_mode)(void) { //Draw NOT finished
-
-    if(elapsed_int < target_int) {
-        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0xFF0000, drawing_frame_buffer);
-    }else {
-        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x00FF00, drawing_frame_buffer);
-    }
-
-    video_draw_text(10, 10, 0xFFFFFF, "Reaction Test", drawing_frame_buffer, 3);
-    video_draw_text(10, 50, 0xFFFFFF, "Press psace to stop", drawing_frame_buffer, 3);
-}
-
-void (react_mode_timer_ih)(void) {
+void react_mode_timer_ih(void) {
     if(gameMode != REACT_MODE) return;
     if (previousGameMode != REACT_MODE) {
         p1_pressed = false;
@@ -47,7 +34,7 @@ void (react_mode_timer_ih)(void) {
         elapsed_int = 0;
         target_int = random_number(3*60, 10*60); // Random timer interrupt between 3 and 10 seconds
         previousGameMode = REACT_MODE;
-        draw_react_mode();
+        draw_react_mode_frame();
         return;
     }
 
@@ -57,10 +44,10 @@ void (react_mode_timer_ih)(void) {
         elapsed_int += 1;
     }
 
-    if( elapsed_int == target_int) {draw_react_mode();}
+    if( elapsed_int == target_int) {draw_react_mode_frame();}
 }
 
-void (react_mode_keyboard_ih)(void) {
+void react_mode_keyboard_ih(void) {
     if(gameMode != REACT_MODE) return;
 
     if (last_key_pressed[0] == ' ' && !p1_pressed) {
@@ -70,10 +57,7 @@ void (react_mode_keyboard_ih)(void) {
     }
 }
 
-void (react_mode_mouse_ih)(void) { // Not implemented yet (Need full mouse buttons implementation)
+void react_mode_mouse_ih(void) { // Not implemented yet (Need full mouse buttons implementation)
    if(gameMode != REACT_MODE) return;
    if(playerMode == ONE_PLAYER) return;
-
-   if()
-
 }

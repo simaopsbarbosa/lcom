@@ -10,5 +10,6 @@ void(kbc_ih)();
 int keyboard_subscribe_interrupts(uint8_t *bit_no);
 int keyboard_unsubscribe_interrupts();
 int keyboard_restore();
+char scancode_to_char(uint8_t scancode);
 
 #endif /* _LCOM_KEYBOARD_H_ */

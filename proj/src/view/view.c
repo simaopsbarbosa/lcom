@@ -1,5 +1,4 @@
 #include "view.h"
-#include "../xpm/cursor_xpm.h"
 
 uint8_t *main_frame_buffer;
 uint8_t *secondary_frame_buffer;
@@ -9,10 +8,8 @@ uint32_t frame_buffer_size;
 extern int timer_interrupts;
 extern vbe_mode_info_t mode_info;
 extern char last_key_pressed[16];
-extern int constrained_mouse_x, constrained_mouse_y;
+extern int cursor_x, cursor_y;
 extern char last_mouse_button[32];
-
-
 
 int set_frame_buffers(uint16_t mode) {
     if (get_frame_buffer(mode, &main_frame_buffer)) return 1;
@@ -28,7 +25,61 @@ void swap_buffers() {
     memcpy(main_frame_buffer, secondary_frame_buffer, frame_buffer_size);
 }
 
-void draw_new_frame() {
-    video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x000000, drawing_frame_buffer);
-    video_draw_xpm((xpm_row_t *)cursor, cursor_x, cursor_y, drawing_frame_buffer);
+
+// -------- draw modes --------
+
+extern int player_menu_selected_option;
+
+void draw_player_menu_frame() {
+    video_draw_xpm((xpm_row_t *)background, 0, 0, drawing_frame_buffer);
+    video_draw_xpm((xpm_row_t *)logo, 194, 46, drawing_frame_buffer);
+
+    for (int i = 0; i < 4; i++) {
+        if (i == player_menu_selected_option) {
+            video_draw_xpm((xpm_row_t *)button_hovered, 268, 284 + 62 * i, drawing_frame_buffer); // highlight selected option
+        } else {
+            video_draw_xpm((xpm_row_t *)button, 268, 284 + 62 * i, drawing_frame_buffer);  // normal option
+        }
+    }
+    
+    // Centered text math: 264 is button width, 8 is font width, 2 is scale
+    video_draw_text(268 + (264 - 8 * 2 * strlen("1 PLAYER")) / 2, 284 + 20 + 62 * 0, 0x292929, "1 PLAYER", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("2 PLAYERS")) / 2, 284 + 20 + 62 * 1, 0x292929, "2 PLAYERS", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("INSTRUCTIONS")) / 2, 284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("EXIT GAME")) / 2, 284 + 20 + 62 * 3, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
+}
+
+extern int game_menu_selected_option;
+
+void draw_game_menu_frame() {
+    video_draw_xpm((xpm_row_t *)background, 0, 0, drawing_frame_buffer);
+    video_draw_xpm((xpm_row_t *)logo, 194, 46, drawing_frame_buffer);
+
+    for (int i = 0; i < 4; i++) {
+        if (i == game_menu_selected_option) {
+            video_draw_xpm((xpm_row_t *)button_hovered, 268, 284 + 62 * i, drawing_frame_buffer); // highlight selected option
+        } else {
+            video_draw_xpm((xpm_row_t *)button, 268, 284 + 62 * i, drawing_frame_buffer);  // normal option
+        }
+    }
+    
+    video_draw_text(268 + (264 - 8 * 2 * strlen("GUESS MODE")) / 2, 284 + 20 + 62 * 0, 0x292929, "GUESS MODE", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("REACT MODE")) / 2, 284 + 20 + 62 * 1, 0x292929, "REACT MODE", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("INSTRUCTIONS")) / 2, 284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("GO BACK")) / 2, 284 + 20 + 62 * 3, 0x292929, "GO BACK", drawing_frame_buffer, 2);
+}
+
+extern int elapsed_int;
+extern int target_int;
+
+void draw_react_mode_frame() { //Draw NOT finished
+
+    if(elapsed_int < target_int) {
+        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0xFF0000, drawing_frame_buffer);
+    }else {
+        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x00FF00, drawing_frame_buffer);
+    }
+
+    video_draw_text(10, 10, 0xFFFFFF, "Reaction Test", drawing_frame_buffer, 3);
+    video_draw_text(10, 50, 0xFFFFFF, "Press psace to stop", drawing_frame_buffer, 3);
 }

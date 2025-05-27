@@ -11,7 +11,12 @@
     "state.h": "c",
     "sysutil.h": "c",
     "*.xpm": "c",
-    "view.h": "c"
+    "view.h": "c",
+    "background.h": "c",
+    "player_menu.h": "c",
+    "cursor_xpm.h": "c",
+    "game_menu.h": "c",
+    "react_mode.h": "c"
   },
   "C_Cpp.default.compilerPath": "/opt/homebrew/bin/gcc-14",
   "C_Cpp.errorSquiggles": "disabled"
