@@ -1,6 +1,6 @@
 #include "state.h"
 #include "../controllers/KBC/mouse.h"
-#define MOUSE_SENSITIVITY 4
+#define MOUSE_SENSITIVITY 5
 
 
 extern uint8_t scancode;
