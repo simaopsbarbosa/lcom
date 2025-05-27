@@ -9,9 +9,8 @@ uint32_t frame_buffer_size;
 extern int timer_interrupts;
 extern vbe_mode_info_t mode_info;
 extern char last_key_pressed[16];
-extern int cursor_x, cursor_y;
+extern int constrained_mouse_x, constrained_mouse_y;
 extern char last_mouse_button[32];
-extern int cursor_x, cursor_y;
 
 
 
@@ -30,10 +29,6 @@ void swap_buffers() {
 }
 
 void draw_new_frame() {
-    video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x0000FF, drawing_frame_buffer);
-    video_draw_xpm((xpm_row_t *)plane, 40, 40, drawing_frame_buffer);
-    video_draw_text_scaled(10, 10, last_key_pressed, drawing_frame_buffer, 3);
-
+    video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x000000, drawing_frame_buffer);
     video_draw_xpm((xpm_row_t *)cursor, cursor_x, cursor_y, drawing_frame_buffer);
-    video_draw_text_scaled(10, 50, last_mouse_button, drawing_frame_buffer, 3);
 }

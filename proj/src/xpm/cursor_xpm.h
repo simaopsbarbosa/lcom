@@ -1,6 +1,6 @@
 static char * cursor[] = {
     "16 16 3 1",
-    " 	c None",
+    " 	c #FFFFFE",
     ".	c #000000",
     "+	c #FFFFFF",
     "                ",
