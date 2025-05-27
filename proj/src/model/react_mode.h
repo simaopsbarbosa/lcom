@@ -1,6 +1,7 @@
 #ifndef _REACT_MODE_H_
 #define _REACT_MODE_H_
 #include <lcom/lcf.h>
+#include "controllers/KBC/mouse.h"
 #include "model/modes.h"
 #include "model/state.h"
 #include "view/view.h"

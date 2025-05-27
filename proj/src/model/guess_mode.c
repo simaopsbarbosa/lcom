@@ -70,8 +70,13 @@ void guess_mode_keyboard_ih(void) {
     }
 }
 
-void guess_mode_mouse_ih(void) { // Not implemented yet (Need full mouse buttons implementation)
+void guess_mode_mouse_ih(void) { // Not TESTED
    if(gameMode != GUESS_MODE) return;
    if(playerMode == ONE_PLAYER) return;
    if(count_down) return; // Ignore mouse clicks during countdown
+
+    if (isLeftButtonPressed() && !p2_pressed) {
+          p2_pressed = true;
+          timeDiff.player2 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
+     }
 }

@@ -59,7 +59,12 @@ void react_mode_keyboard_ih(void) {
     }
 }
 
-void react_mode_mouse_ih(void) { // Not implemented yet (Need full mouse buttons implementation)
+void react_mode_mouse_ih(void) { // Not TESTED
    if(gameMode != REACT_MODE) return;
    if(playerMode == ONE_PLAYER) return;
+
+   if (isLeftButtonPressed() && !p2_pressed) {
+        p2_pressed = true;
+        timeDiff.player2 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
+   }
 }

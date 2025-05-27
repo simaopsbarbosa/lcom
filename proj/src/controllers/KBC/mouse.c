@@ -9,6 +9,7 @@ int current_mouse_byte_index = 0;
 uint8_t read_bytes[3];
 extern vbe_mode_info_t mode_info;
 
+bool new_packet = false;
 
 void(mouse_ih)() {
   if (KBC_read_output(KBC_OUT_CMD, &current_mouse_byte, 1)) {
@@ -35,6 +36,11 @@ void mouse_sync() {
     read_bytes[current_mouse_byte_index] = current_mouse_byte;
     current_mouse_byte_index++;
   }
+  if(current_mouse_byte_index == 3) {
+    generate_packet();
+    new_packet = true;
+    current_mouse_byte_index = 0;
+  } else { new_packet = false; }
 }
 
 // parses 3 bytes into a packet

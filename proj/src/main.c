@@ -16,6 +16,8 @@ extern HandlerFn mouse_ih_array[5];
 extern HandlerFn keyboard_ih_array[5];
 extern HandlerFn display_ih_array[5];
 
+extern bool new_packet;
+
 uint8_t mask_timer = 0;
 uint8_t mask_keyboard = 0;
 uint8_t mask_mouse = 0;
@@ -107,7 +109,7 @@ int (proj_main_loop)(int argc, char *argv[]) {
           }
           if (msg.m_notify.interrupts & mask_mouse){
             update_mouse_state();
-            if (mouse_ih_array[gameMode] != NULL) {
+            if (mouse_ih_array[gameMode] != NULL && new_packet) {
               mouse_ih_array[gameMode]();
             }
           }
