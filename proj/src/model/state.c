@@ -1,5 +1,6 @@
 #include "state.h"
 #include "../controllers/KBC/mouse.h"
+#define MOUSE_SENSITIVITY 4
 
 
 extern uint8_t scancode;
@@ -88,8 +89,11 @@ void update_mouse_state() {
         generate_packet();
         current_mouse_byte_index = 0;
 
-        cursor_x += pp.delta_x;
-        cursor_y -= pp.delta_y;
+        int16_t scaled_dx = pp.delta_x * MOUSE_SENSITIVITY;
+        int16_t scaled_dy = pp.delta_y * MOUSE_SENSITIVITY;
+
+        cursor_x += scaled_dx;
+        cursor_y -= scaled_dy;
 
         if (cursor_x < 0) cursor_x = 0;
         if (cursor_y < 0) cursor_y = 0;
