@@ -1,9 +1,9 @@
 #include "model/modes.h"
 
 GameMode gameMode = PLAYER_MENU;
-Gamemode previousGameMode = NULL;
-Winner winner = NULL;
-PlayerMode playerMode = NULL;
+GameMode previousGameMode = PLAYER_MENU;
+Winner winner = NO_ONE;
+PlayerMode playerMode = ONE_PLAYER;
 TimeDiff timeDiff = {0, 0};
 
 HandlerFn mouse_ih_array[5] = {NULL, NULL, NULL, NULL, NULL};
