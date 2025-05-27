@@ -24,12 +24,8 @@ void update_keyboard_state() {
             break;
         default:
             c = scancode_to_char(scancode);
-            if (c) {
-                sprintf(last_key_pressed, "Key: %c", c);
-            }
             break;
     }
-    draw_new_frame();
 }
 
 void update_mouse_state() {

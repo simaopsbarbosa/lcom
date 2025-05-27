@@ -24,8 +24,9 @@ void swap_buffers() {
     memcpy(main_frame_buffer, secondary_frame_buffer, frame_buffer_size);
 }
 
-void draw_new_frame() {
-    video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x0000FF, drawing_frame_buffer);
-    video_draw_xpm((xpm_row_t *)plane, 40, 40, drawing_frame_buffer);
-    video_draw_text(10, 10, 0xFFFFFF, last_key_pressed, drawing_frame_buffer, 3);
+void draw_menu_frame() {
+    video_draw_xpm((xpm_row_t *)background, 0, 0, drawing_frame_buffer);
+    video_draw_xpm((xpm_row_t *)logo, 194, 46, drawing_frame_buffer);
+    video_draw_xpm((xpm_row_t *)button, 268, 284, drawing_frame_buffer);
+    video_draw_xpm((xpm_row_t *)button_hovered, 268, 354, drawing_frame_buffer);
 }
