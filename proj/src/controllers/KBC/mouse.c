@@ -1,10 +1,14 @@
 #include "mouse.h"
+#include "../../view/view.h"
+#include <stdio.h> 
 
 int mouse_hook_id = 2;
 struct packet pp;
 uint8_t current_mouse_byte;
 int current_mouse_byte_index = 0;
 uint8_t read_bytes[3];
+extern vbe_mode_info_t mode_info;
+
 
 void(mouse_ih)() {
   if (KBC_read_output(KBC_OUT_CMD, &current_mouse_byte, 1)) {
@@ -75,4 +79,12 @@ int mouse_write_command(uint8_t command) {
   }
 
   return 1;
+}
+
+bool isLeftButtonPressed() {
+  return (pp.lb != 0);
+}
+
+bool isRightButtonPressed() {
+  return (pp.rb != 0);
 }
