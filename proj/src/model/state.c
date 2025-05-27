@@ -8,24 +8,28 @@ extern vbe_mode_info_t mode_info;
 GameState gameState = RUNNING;
 
 int timer_interrupts = 0;
-RAND_MAX
-int countdown = 10 + rand(); //usar o rand dentro de uma função 
-printf("Countdown set to %d seconds\n", countdown);
+int countdown;
 
 char last_key_pressed[16];
+
+int init_state() {
+    srand(time(NULL));
+    return 10 + (rand() % 6);
+}
 
 void update_timer_state() {
     swap_buffers();
     timer_interrupts++;
 
     // ------ other function 
-
+    
     if (timer_interrupts % 60 == 0) {
-        draw_new_frame();
         countdown--;
-    }
-    if (countdown <= 0) {
-        gameState = EXIT;
+        if (countdown <= 0) {
+            gameState = EXIT;
+            return;
+        }
+        draw_new_frame();
     }
 }
 

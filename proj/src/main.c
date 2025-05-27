@@ -9,6 +9,7 @@
 #include "view/view.h"
 
 extern GameState gameState;
+extern int countdown;
 
 uint8_t mask_timer = 0;
 uint8_t mask_keyboard = 0;
@@ -69,6 +70,8 @@ int game_exit() {
 
 int (proj_main_loop)(int argc, char *argv[]) {
   if (game_setup() != 0) return game_exit();
+  
+  countdown = init_state();
 
   draw_new_frame();
 
