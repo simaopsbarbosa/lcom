@@ -2,7 +2,7 @@
 
 // GAME externs
 extern GameMode gameMode;
-extern Gamemode previousGameMode;
+extern GameMode previousGameMode;
 extern Winner winner;
 extern PlayerMode playerMode;
 extern TimeDiff timeDiff;
