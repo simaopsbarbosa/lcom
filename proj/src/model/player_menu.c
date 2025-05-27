@@ -3,7 +3,8 @@
 extern uint8_t scancode;
 
 extern GameMode gameMode;
-extern int gameState;
+extern GameState gameState;
+extern PlayerMode playerMode;
 
 int player_menu_selected_option = 0;
 int num_players = 1; // default to 1 player mode
@@ -19,13 +20,13 @@ void keyboard_player_menu() {
         case ENTER_KEY: 
             switch (player_menu_selected_option) {
                 case 0: // 1 player mode
-                    num_players = 1;
-                    gameMode = GAMEMODE_MENU;
+                    playerMode = ONE_PLAYER;
+                    change_mode(GAMEMODE_MENU);
                     draw_game_menu_frame(); // first frame of game menu
                     break;
                 case 1: // 2 players mode
-                    num_players = 2;
-                    gameMode = GAMEMODE_MENU;
+                    playerMode = TWO_PLAYERS;
+                    change_mode(GAMEMODE_MENU);
                     draw_game_menu_frame(); // first frame of game menu
                     break;
                 case 2: // instructions

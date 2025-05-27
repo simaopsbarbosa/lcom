@@ -16,5 +16,6 @@ void swap_buffers();
 
 void draw_player_menu_frame();
 void draw_game_menu_frame();
+void draw_react_mode_frame();
 
 #endif

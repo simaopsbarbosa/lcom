@@ -18,10 +18,10 @@ void keyboard_game_menu() {
         case ENTER_KEY: 
             switch (game_menu_selected_option) {
                 case 0: // guess mode
-                    gameMode = GUESS_MODE;
+                    change_mode(GUESS_MODE);
                     break;
                 case 1: // react mode
-                    gameMode = REACT_MODE;
+                    change_mode(REACT_MODE);
                     break;
                 case 2: // instructions
                     // should open instructions screen

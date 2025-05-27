@@ -39,3 +39,4 @@ void update_mouse_state() {
     mouse_ih();
     mouse_sync();
 }
+

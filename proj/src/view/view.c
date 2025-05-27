@@ -25,6 +25,9 @@ void swap_buffers() {
     memcpy(main_frame_buffer, secondary_frame_buffer, frame_buffer_size);
 }
 
+
+// -------- draw modes --------
+
 extern int player_menu_selected_option;
 
 void draw_player_menu_frame() {
@@ -39,10 +42,11 @@ void draw_player_menu_frame() {
         }
     }
     
-    video_draw_text(268 - (8 * 16 + 8 - 1), 284 + 20 + 62 * 0, 0x292929, "1 PLAYER", drawing_frame_buffer, 2);
-    video_draw_text(268 - (9 * 16 + 9 - 1), 284 + 20 + 62 * 1, 0x292929, "2 PLAYERS", drawing_frame_buffer, 2);
-    video_draw_text(268 - (12 * 16 + 12 - 1), 284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
-    video_draw_text(268 - (9 * 16 + 9 - 1), 284 + 20 + 62 * 3, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
+    // Centered text math: 264 is button width, 8 is font width, 2 is scale
+    video_draw_text(268 + (264 - 8 * 2 * strlen("1 PLAYER")) / 2, 284 + 20 + 62 * 0, 0x292929, "1 PLAYER", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("2 PLAYERS")) / 2, 284 + 20 + 62 * 1, 0x292929, "2 PLAYERS", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("INSTRUCTIONS")) / 2, 284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("EXIT GAME")) / 2, 284 + 20 + 62 * 3, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
 }
 
 extern int game_menu_selected_option;
@@ -59,8 +63,23 @@ void draw_game_menu_frame() {
         }
     }
     
-    video_draw_text(268 - (10 * 16 + 10 - 1), 284 + 20 + 62 * 0, 0x292929, "GUESS MODE", drawing_frame_buffer, 2);
-    video_draw_text(268 - (10 * 16 + 10 - 1), 284 + 20 + 62 * 1, 0x292929, "REACT MODE", drawing_frame_buffer, 2);
-    video_draw_text(268 - (12 * 16 + 12 - 1), 284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
-    video_draw_text(268 - (7 * 16 + 7 - 1), 284 + 20 + 62 * 3, 0x292929, "GO BACK", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("GUESS MODE")) / 2, 284 + 20 + 62 * 0, 0x292929, "GUESS MODE", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("REACT MODE")) / 2, 284 + 20 + 62 * 1, 0x292929, "REACT MODE", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("INSTRUCTIONS")) / 2, 284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("GO BACK")) / 2, 284 + 20 + 62 * 3, 0x292929, "GO BACK", drawing_frame_buffer, 2);
+}
+
+extern int elapsed_int;
+extern int target_int;
+
+void draw_react_mode_frame() { //Draw NOT finished
+
+    if(elapsed_int < target_int) {
+        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0xFF0000, drawing_frame_buffer);
+    }else {
+        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x00FF00, drawing_frame_buffer);
+    }
+
+    video_draw_text(10, 10, 0xFFFFFF, "Reaction Test", drawing_frame_buffer, 3);
+    video_draw_text(10, 50, 0xFFFFFF, "Press psace to stop", drawing_frame_buffer, 3);
 }
