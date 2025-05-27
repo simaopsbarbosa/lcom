@@ -1,5 +1,4 @@
 #include "view.h"
-#include "../xpm/cursor_xpm.h"
 
 uint8_t *main_frame_buffer;
 uint8_t *secondary_frame_buffer;
@@ -28,22 +27,22 @@ void swap_buffers() {
     memcpy(main_frame_buffer, secondary_frame_buffer, frame_buffer_size);
 }
 
-void draw_menu_frame() {
+extern int selected_option;
 
+void draw_player_menu_frame() {
     video_draw_xpm((xpm_row_t *)background, 0, 0, drawing_frame_buffer);
     video_draw_xpm((xpm_row_t *)logo, 194, 46, drawing_frame_buffer);
 
-    video_draw_xpm((xpm_row_t *)button, 268, 284, drawing_frame_buffer); // guess mode 
-    video_draw_text(268 + 53, 284 + 20, 0x292929, "GUESS MODE", drawing_frame_buffer, 2);
-
-    video_draw_xpm((xpm_row_t *)button, 268, 346, drawing_frame_buffer); // react mode
-    video_draw_text(268 + 53, 346 + 20, 0x292929, "REACT MODE", drawing_frame_buffer, 2);
-
-    video_draw_xpm((xpm_row_t *)button, 268, 410, drawing_frame_buffer); // instructions
-    video_draw_text(268 + 35, 410 + 20, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
-
-    video_draw_xpm((xpm_row_t *)button, 268, 472, drawing_frame_buffer); // exit game
-    video_draw_text(268 + 62, 472 + 20, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
-
-    video_draw_xpm((xpm_row_t *)cursor, cursor_x, cursor_y, drawing_frame_buffer);
+    for (int i = 0; i < 4; i++) {
+        if (i == selected_option) {
+            video_draw_xpm((xpm_row_t *)button_hovered, 268, 284 + 62 * i, drawing_frame_buffer); // highlight selected option
+        } else {
+            video_draw_xpm((xpm_row_t *)button, 268, 284 + 62 * i, drawing_frame_buffer);  // normal option
+        }
+    }
+    
+    video_draw_text(268 + 53, 284 + 20 + 62 * 0, 0x292929, "GUESS MODE", drawing_frame_buffer, 2);
+    video_draw_text(268 + 53, 284 + 20 + 62 * 1, 0x292929, "REACT MODE", drawing_frame_buffer, 2);
+    video_draw_text(268 + 35, 284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
+    video_draw_text(268 + 62, 284 + 20 + 62 * 3, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
 }

@@ -9,9 +9,11 @@
 #include "xpm/background.h"
 #include "xpm/buttons.h"
 #include "xpm/logo.h"
+#include "xpm/cursor.h"
 
 int set_frame_buffers(uint16_t mode);
 void swap_buffers();
-void draw_menu_frame();
+
+void draw_player_menu_frame();
 
 #endif

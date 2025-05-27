@@ -79,9 +79,7 @@ int game_exit() {
 int (proj_main_loop)(int argc, char *argv[]) {
   if (game_setup() != 0) return game_exit();
 
-  if (display_ih_array[gameMode] != NULL) {
-    display_ih_array[gameMode]();
-  }
+  draw_player_menu_frame();
 
   int ipc_status;
   message msg;

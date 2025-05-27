@@ -17,7 +17,5 @@ typedef enum {
 void update_timer_state();
 void update_keyboard_state();
 void update_mouse_state();
-void update_mouse_state_menu();
-char scancode_to_char(uint8_t scancode);
 
 #endif

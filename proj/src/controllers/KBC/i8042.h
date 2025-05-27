@@ -13,10 +13,15 @@
 #define KBC_READ_CMD 0x20 // returns command byte
 
 // keyboard
-#define ESC_KEY 0x81
 #define MAKE_CODE BIT(7)  // 10000000
 #define TWO_BYTES 0xE0    // 11100000
 #define ENABLE_INT BIT(0) // 00000001
+
+#define ESC_KEY 0x81
+#define UP_ARROW 0x48
+#define DOWN_ARROW 0x50
+#define ENTER_KEY 0x1C
+#define SPACE_KEY 0x39
 
 // mouse
 #define MOUSE_LB BIT(0)

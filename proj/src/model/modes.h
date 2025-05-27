@@ -3,7 +3,7 @@
 #include <lcom/lcf.h>
 #include "view/view.h"
 #include "model/state.h"
-
+#include "model/player_menu.h"
 
 typedef void (*HandlerFn)(void);
 
