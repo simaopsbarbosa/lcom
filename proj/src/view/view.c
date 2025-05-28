@@ -128,8 +128,9 @@ void draw_instructions_frame() {
 
     video_draw_text(268 + (264 - 8 * 3 * strlen("INSTRUCTIONS")) / 2, 230, 0xFFFFFF, "INSTRUCTIONS", drawing_frame_buffer, 3);
 
-    // Example instructions text
-    video_draw_text(50, 300, 0xFFFFFF, "GUESS MODE: .", drawing_frame_buffer, 2);
-    video_draw_text(50, 330, 0xFFFFFF, "REACT MODE: .", drawing_frame_buffer, 2);
+    video_draw_text(50, 300, 0xFFFFFF, "GUESS MODE: Press ENTER when you think 3 seconds passed.", drawing_frame_buffer, 2);
+    video_draw_text(50, 330, 0xFFFFFF, "REACT MODE: Press SPACE as fast as possible after green screen.", drawing_frame_buffer, 2);
+
+    video_draw_xpm((xpm_row_t *)button_hovered, 268, 284 + 62 * 3, drawing_frame_buffer);
     video_draw_text(268 + (264 - 8 * 2 * strlen("GO BACK")) / 2, 284 + 20 + 62 * 3, 0x292929, "GO BACK", drawing_frame_buffer, 2);
 }

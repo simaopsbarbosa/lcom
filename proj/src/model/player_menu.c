@@ -32,7 +32,6 @@ void keyboard_player_menu() {
                     draw_game_menu_frame(); // first frame of game menu
                     break;
                 case 2: // instructions
-                    previousMode = gameMode;
                     change_mode(INSTRUCTIONS_SCREEN);
                     draw_instructions_frame(); // first frame of instructions
                     break;

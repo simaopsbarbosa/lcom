@@ -25,7 +25,6 @@ void keyboard_game_menu() {
                     change_mode(REACT_MODE);
                     break;
                 case 2: // instructions
-                    previousMode = gameMode;
                     change_mode(INSTRUCTIONS_SCREEN);
                     draw_instructions_frame(); // first frame of instructions
                     break;
