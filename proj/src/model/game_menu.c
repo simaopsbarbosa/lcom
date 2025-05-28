@@ -4,7 +4,6 @@ extern uint8_t scancode;
 
 extern GameMode gameMode;
 extern int gameState;
-
 int game_menu_selected_option = 0;
 
 void keyboard_game_menu() {

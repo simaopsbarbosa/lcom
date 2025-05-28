@@ -5,6 +5,7 @@
 #include "model/state.h"
 #include "model/player_menu.h"
 #include "model/game_menu.h"
+#include "model/game_over_menu.h"
 
 typedef void (*HandlerFn)(void);
 

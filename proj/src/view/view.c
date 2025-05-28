@@ -83,3 +83,23 @@ void draw_react_mode_frame() { //Draw NOT finished
     video_draw_text(10, 10, 0xFFFFFF, "Reaction Test", drawing_frame_buffer, 3);
     video_draw_text(10, 50, 0xFFFFFF, "Press psace to stop", drawing_frame_buffer, 3);
 }
+
+extern int game_over_menu_selected_option;
+
+void draw_game_over_menu_frame(){
+    video_draw_xpm((xpm_row_t *)background, 0, 0, drawing_frame_buffer);
+
+    video_draw_text(268 + (264 - 8 * 2 * strlen("GAME OVER")) / 2, 284 + 20 + 62 * 0, 0x292929, "GAME OVER", drawing_frame_buffer, 2);
+
+    for (int i = 0; i < 2; i++) {
+        if (i == game_over_menu_selected_option) {
+            video_draw_xpm((xpm_row_t *)button_hovered, 268, 284 + 62 * i, drawing_frame_buffer); // highlight selected option
+        } else {
+            video_draw_xpm((xpm_row_t *)button, 268, 284 + 62 * i, drawing_frame_buffer);  // normal option
+        }
+    }
+
+    video_draw_text(268 + (264 - 8 * 2 * strlen("TRY AGAIN")) / 2, 284 + 20 + 62 * 2, 0x292929, "TRY AGAIN", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("EXIT GAME")) / 2, 284 + 20 + 62 * 3, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
+
+}
