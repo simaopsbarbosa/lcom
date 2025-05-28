@@ -13,7 +13,7 @@ extern uint8_t *drawing_frame_buffer;
 extern vbe_mode_info_t mode_info;
 
 // KEYBOARD externs
-extern char last_key_pressed[16];
+extern uint8_t scancode;
 
 
 int elapsed_int;
@@ -38,12 +38,11 @@ void guess_mode_timer_ih(void) {
         return;
     } else if(elapsed_int < 3*60 && elapsed_int % 60 == 0 && count_down) {
         draw_guess_mode_frame(elapsed_int, target_int);
-
     } else if(elapsed_int == 3*60 && count_down) {
-            count_down = false;
-            elapsed_int = 0;
-            draw_guess_mode_frame(60*3 + elapsed_int, target_int);
-            return;
+        count_down = false;
+        elapsed_int = 0;
+        draw_guess_mode_frame(60*3 + elapsed_int, target_int);
+        return;
     } // Reset after 3 seconds to start guess time
 
     if(elapsed_int >= max_int_guess) {
@@ -65,7 +64,7 @@ void guess_mode_keyboard_ih(void) {
     if(gameMode != GUESS_MODE) return;
     if(count_down) return; // Ignore key presses during countdown
 
-    if (last_key_pressed[0] == ' ' && !p1_pressed) {
+    if (scancode == SPACE_KEY && !p1_pressed) {
         p1_pressed = true;
         timeDiff.player1 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
         if(playerMode == ONE_PLAYER) {
@@ -74,13 +73,13 @@ void guess_mode_keyboard_ih(void) {
     }
 }
 
-void guess_mode_mouse_ih(void) { // Not TESTED
-   if(gameMode != GUESS_MODE) return;
-   if(playerMode == ONE_PLAYER) return;
-   if(count_down) return; // Ignore mouse clicks during countdown
+void guess_mode_mouse_ih(void) {
+    if(gameMode != GUESS_MODE) return;
+    if(playerMode == ONE_PLAYER) return;
+    if(count_down) return; // Ignore mouse clicks during countdown
 
     if (isLeftButtonPressed() && !p2_pressed) {
-          p2_pressed = true;
-          timeDiff.player2 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
-     }
+        p2_pressed = true;
+        timeDiff.player2 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
+    }
 }
