@@ -64,29 +64,18 @@ int game_setup() {
   return 0;
 }
 
-void restore_text_mode() {
-  reg86_t r86;
-  memset(&r86, 0, sizeof(r86));
-
-  r86.intno = 0x10;   
-  r86.ah = 0x00;      
-  r86.al = 0x03;      
-
-  if (sys_int86(&r86) != OK) {
-      printf("Error: Could not set text mode\n");
-  }
-}
-
 int game_exit() {
-  mouse_write_command(MOUSE_DISABLE_DATA_REPORT);
-  timer_unsubscribe_int();
-  keyboard_unsubscribe_interrupts();
-  mouse_unsubscribe_int();
-  vg_exit();
-  restore_text_mode();
+  if (vg_exit() != 0) return 1;
+
+  if (mouse_write_command(MOUSE_DISABLE_DATA_REPORT) != 0) return 1;
+
+  if (timer_unsubscribe_int() != 0) return 1;
+  if (keyboard_unsubscribe_interrupts() != 0) return 1;
+  if (mouse_unsubscribe_int() != 0) return 1;
 
   return 0;
 }
+
 
 
 int (proj_main_loop)(int argc, char *argv[]) {
@@ -131,11 +120,6 @@ int (proj_main_loop)(int argc, char *argv[]) {
   }
 
  }
-  // Exit the game if the game state is EXIT
-  if (gameState == EXIT) {
-    game_exit(); // Clean up and exit the game
-    printf("Exiting game...\n");
-  }
   
   if (game_exit() != 0) return 1;
 

@@ -60,11 +60,13 @@ int(timer_subscribe_int)(uint8_t *bit_no) {
                                 // sys_irqsetpolicy()."
   // The policy you should specify in sys_irqsetpolicy() is IRQ_REENABLE, so that the generic
   // interrupt handler will acknowledge the interrupt
-  return sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &timer_hook_id);
+  sys_irqsetpolicy(TIMER0_IRQ, IRQ_REENABLE, &timer_hook_id);
+  return 0;
 }
 
 int(timer_unsubscribe_int)() {
-  return sys_irqrmpolicy(&timer_hook_id);
+  sys_irqrmpolicy(&timer_hook_id);
+  return 0;
 }
 
 void(timer_int_handler)() {
