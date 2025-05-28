@@ -17,8 +17,9 @@ void swap_buffers();
 void draw_player_menu_frame();
 void draw_game_menu_frame();
 void draw_game_over_menu_frame();
+void draw_instructions_frame();
+
 void draw_react_mode_frame(int elapsed_int, int target_int);
 void draw_guess_mode_frame(int elapsed_int, int target_int);
-void draw_instructions_frame();
 
 #endif

@@ -27,7 +27,7 @@ void swap_buffers() {
 }
 
 
-// -------- draw modes --------
+// -------- draw menus --------
 
 extern int player_menu_selected_option;
 
@@ -43,11 +43,10 @@ void draw_player_menu_frame() {
         }
     }
     
-    // Centered text math: 264 is button width, 8 is font width, 2 is scale
-    video_draw_text(268 + (264 - 8 * 2 * strlen("1 PLAYER")) / 2, 284 + 20 + 62 * 0, 0x292929, "1 PLAYER", drawing_frame_buffer, 2);
-    video_draw_text(268 + (264 - 8 * 2 * strlen("2 PLAYERS")) / 2, 284 + 20 + 62 * 1, 0x292929, "2 PLAYERS", drawing_frame_buffer, 2);
-    video_draw_text(268 + (264 - 8 * 2 * strlen("INSTRUCTIONS")) / 2, 284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
-    video_draw_text(268 + (264 - 8 * 2 * strlen("EXIT GAME")) / 2, 284 + 20 + 62 * 3, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 0, 0x292929, "1 PLAYER", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 1, 0x292929, "2 PLAYERS", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 3, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
 }
 
 extern int game_menu_selected_option;
@@ -68,38 +67,6 @@ void draw_game_menu_frame() {
     video_draw_centered_text(284 + 20 + 62 * 1, 0x292929, "REACT MODE", drawing_frame_buffer, 2);
     video_draw_centered_text(284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
     video_draw_centered_text(284 + 20 + 62 * 3, 0x292929, "GO BACK", drawing_frame_buffer, 2);
-}
-
-void draw_react_mode_frame(int elapsed_int, int target_int) { //Draw NOT finished
-
-    if(elapsed_int < target_int) {
-        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0xFF0000, drawing_frame_buffer);
-    }else {
-        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x00FF00, drawing_frame_buffer);
-    }
-
-    video_draw_text(10, 10, 0xFFFFFF, "Reaction Test", drawing_frame_buffer, 3);
-    video_draw_text(10, 50, 0xFFFFFF, "Press space to stop", drawing_frame_buffer, 3);
-}
-
-void draw_guess_mode_frame(int elapsed_int, int target_int) {
-    if (elapsed_int < 3 * 60) {
-        int seconds_passed = elapsed_int / 60;
-        int seconds_left = 3 - seconds_passed;
-
-        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0xFF0000, drawing_frame_buffer);
-
-        char message[64];
-        sprintf(message, "Guess when %d seconds have passed", target_int / 60);  // target_int em segundos
-
-        video_draw_text(10, 10, 0xFFFFFF, message, drawing_frame_buffer, 3);
-
-        char buffer[16];
-        sprintf(buffer, "%d", seconds_left);
-        video_draw_text(150, 50, 0xFFFFFF, buffer, drawing_frame_buffer, 5);
-    } else {
-        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x00FF00, drawing_frame_buffer);
-    }
 }
 
 extern int game_over_menu_selected_option;
@@ -137,4 +104,39 @@ void draw_instructions_frame() {
     video_draw_xpm((xpm_row_t *)button_hovered, 268, 284, drawing_frame_buffer);
     video_draw_text(268 + (264 - 8 * 2 * strlen("GO BACK")) / 2, 284 + 20, 0x292929, "GO BACK", drawing_frame_buffer, 2);
     video_draw_centered_text(284 + 20, 0x292929, "GO BACK", drawing_frame_buffer, 2);
+}
+
+
+// -------- draw game modes --------
+
+void draw_react_mode_frame(int elapsed_int, int target_int) { //Draw NOT finished
+
+    if(elapsed_int < target_int) {
+        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0xFF0000, drawing_frame_buffer);
+    }else {
+        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x00FF00, drawing_frame_buffer);
+    }
+
+    video_draw_text(10, 10, 0xFFFFFF, "Reaction Test", drawing_frame_buffer, 3);
+    video_draw_text(10, 50, 0xFFFFFF, "Press space to stop", drawing_frame_buffer, 3);
+}
+
+void draw_guess_mode_frame(int elapsed_int, int target_int) {
+    if (elapsed_int < 3 * 60) {
+        int seconds_passed = elapsed_int / 60;
+        int seconds_left = 3 - seconds_passed;
+
+        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0xFF0000, drawing_frame_buffer);
+
+        char message[64];
+        sprintf(message, "Guess when %d seconds have passed", target_int / 60);  // target_int em segundos
+
+        video_draw_text(10, 10, 0xFFFFFF, message, drawing_frame_buffer, 3);
+
+        char buffer[16];
+        sprintf(buffer, "%d", seconds_left);
+        video_draw_text(150, 50, 0xFFFFFF, buffer, drawing_frame_buffer, 5);
+    } else {
+        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x00FF00, drawing_frame_buffer);
+    }
 }
