@@ -1,3 +1,4 @@
+#include <lcom/lcf.h>
 #include "view.h"
 
 uint8_t *main_frame_buffer;
@@ -69,10 +70,7 @@ void draw_game_menu_frame() {
     video_draw_text(268 + (264 - 8 * 2 * strlen("GO BACK")) / 2, 284 + 20 + 62 * 3, 0x292929, "GO BACK", drawing_frame_buffer, 2);
 }
 
-extern int elapsed_int;
-extern int target_int;
-
-void draw_react_mode_frame() { //Draw NOT finished
+void draw_react_mode_frame(int elapsed_int, int target_int) { //Draw NOT finished
 
     if(elapsed_int < target_int) {
         video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0xFF0000, drawing_frame_buffer);
@@ -82,6 +80,26 @@ void draw_react_mode_frame() { //Draw NOT finished
 
     video_draw_text(10, 10, 0xFFFFFF, "Reaction Test", drawing_frame_buffer, 3);
     video_draw_text(10, 50, 0xFFFFFF, "Press psace to stop", drawing_frame_buffer, 3);
+}
+
+void draw_guess_mode_frame(int elapsed_int, int target_int) {
+    if (elapsed_int < 3 * 60) {
+        int seconds_passed = elapsed_int / 60;
+        int seconds_left = 3 - seconds_passed;
+
+        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0xFF0000, drawing_frame_buffer);
+
+        char message[64];
+        sprintf(message, "Guess when %d seconds have passed", target_int / 60);  // target_int em segundos
+
+        video_draw_text(10, 10, 0xFFFFFF, message, drawing_frame_buffer, 3);
+
+        char buffer[16];
+        sprintf(buffer, "%d", seconds_left);
+        video_draw_text(150, 50, 0xFFFFFF, buffer, drawing_frame_buffer, 5);
+    } else {
+        video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x00FF00, drawing_frame_buffer);
+    }
 }
 
 extern int game_over_menu_selected_option;

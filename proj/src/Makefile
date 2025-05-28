@@ -7,9 +7,10 @@ PROG=proj
 .PATH: ${.CURDIR}/controllers/timer
 .PATH: ${.CURDIR}/model/
 .PATH: ${.CURDIR}/view/
+.PATH: ${.CURDIR}/utils/
 
 # source code files to be compiled
-SRCS = 	main.c timer.c utils.c video.c KBC.c keyboard.c mouse.c state.c modes.c view.c font8x8_basic.c player_menu.c game_menu.c react_mode.c game_over_menu.c
+SRCS = 	main.c timer.c random.c utils.c video.c KBC.c keyboard.c mouse.c state.c modes.c view.c font8x8_basic.c player_menu.c game_menu.c react_mode.c guess_mode.c game_over_menu.c
 
 # additional compilation flags
 # "-Wall -Wextra -Werror -I . -std=c11 -Wno-unused-parameter" are already set
