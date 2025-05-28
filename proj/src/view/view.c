@@ -79,7 +79,7 @@ void draw_react_mode_frame(int elapsed_int, int target_int) { //Draw NOT finishe
     }
 
     video_draw_text(10, 10, 0xFFFFFF, "Reaction Test", drawing_frame_buffer, 3);
-    video_draw_text(10, 50, 0xFFFFFF, "Press psace to stop", drawing_frame_buffer, 3);
+    video_draw_text(10, 50, 0xFFFFFF, "Press space to stop", drawing_frame_buffer, 3);
 }
 
 void draw_guess_mode_frame(int elapsed_int, int target_int) {

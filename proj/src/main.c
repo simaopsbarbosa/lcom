@@ -115,6 +115,10 @@ int (proj_main_loop)(int argc, char *argv[]) {
           }
     }
   }
+  if (gameMode== GAME_OVER) {
+      draw_game_over_menu_frame(); // Draw the Game Over Menu
+  }
+
  }
   
   if (game_exit() != 0) return 1;

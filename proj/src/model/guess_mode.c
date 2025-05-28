@@ -49,11 +49,13 @@ void guess_mode_timer_ih(void) {
     if(elapsed_int >= max_int_guess) {
         winner = NO_ONE;
         change_mode(GAME_OVER);
+        draw_game_over_menu_frame();
         return;
     }
 
     if (p1_pressed && p2_pressed) {
         change_mode(GAME_OVER);
+        draw_game_over_menu_frame();
     } else {
         elapsed_int += 1;
     }
@@ -66,7 +68,9 @@ void guess_mode_keyboard_ih(void) {
     if (last_key_pressed[0] == ' ' && !p1_pressed) {
         p1_pressed = true;
         timeDiff.player1 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
-        if(playerMode == ONE_PLAYER) {change_mode(GAME_OVER);}
+        if(playerMode == ONE_PLAYER) {
+            change_mode(GAME_OVER);
+            draw_game_over_menu_frame();}
     }
 }
 
