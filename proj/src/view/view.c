@@ -93,18 +93,20 @@ void draw_game_over_menu_frame(){
 void draw_instructions_frame() {
     video_draw_xpm((xpm_row_t *)background, 0, 0, drawing_frame_buffer);
 
-    video_draw_text(268, 10, 0xFFFFFF, "INSTRUCTIONS", drawing_frame_buffer, 3);
-    video_draw_text(10, 50, 0xFF0000, "GUESS MODE: ", drawing_frame_buffer, 3);
-    video_draw_text(10, 90, 0xFFFFFF, "Guess when 5 seconds have passed.", drawing_frame_buffer, 2);
-    video_draw_text(10, 120, 0xFFFFFF, "Press SPACE to stop the timer.", drawing_frame_buffer, 2);
+    video_draw_text((mode_info.XResolution - (strlen("INSTRUCTIONS") * 8 * 4)) / 2, 10, 0xFFFFFF, "INSTRUCTIONS", drawing_frame_buffer, 4);
+    video_draw_text(10, 70, 0xFF0000, "GUESS MODE: ", drawing_frame_buffer, 3);
+    video_draw_text(10, 100, 0xFFFFFF, "Guess when an amount of seconds have passed", drawing_frame_buffer, 2);
+    video_draw_text(10, 130, 0xFFFFFF, "Game starts when screen turns green", drawing_frame_buffer, 2);
+    video_draw_text(10, 160, 0xFFFFFF, "Press SPACE to stop the timer", drawing_frame_buffer, 2);
 
-    video_draw_text(10, 170, 0x00FF00, "REACT MODE: ", drawing_frame_buffer, 3);
-    video_draw_text(10, 210, 0xFFFFFF, "React as fast as you can.", drawing_frame_buffer, 2);
-    video_draw_text(10, 240, 0xFFFFFF, "When the screen turns green press SPACE.", drawing_frame_buffer, 2);
 
-    video_draw_xpm((xpm_row_t *)button_hovered, 268, 284, drawing_frame_buffer);
-    video_draw_text(268 + (264 - 8 * 2 * strlen("GO BACK")) / 2, 284 + 20, 0x292929, "GO BACK", drawing_frame_buffer, 2);
-    video_draw_centered_text(284 + 20, 0x292929, "GO BACK", drawing_frame_buffer, 2);
+    video_draw_text(10, 250, 0x00FF00, "REACT MODE: ", drawing_frame_buffer, 3);
+    video_draw_text(10, 280, 0xFFFFFF, "React as fast as you can!", drawing_frame_buffer, 2);
+    video_draw_text(10, 310, 0xFFFFFF, "Press SPACE when the screen turns green", drawing_frame_buffer, 2);
+
+    video_draw_xpm((xpm_row_t *)button_hovered, 268, 500, drawing_frame_buffer);
+    video_draw_text((mode_info.XResolution - (strlen("GO BACK") * 8 * 2)) / 2, 520, 0x292929, "GO BACK", drawing_frame_buffer, 2);
+
 }
 
 
@@ -119,7 +121,9 @@ void draw_react_mode_frame(int elapsed_int, int target_int) { //Draw NOT finishe
     }
 
     video_draw_text(10, 10, 0xFFFFFF, "Reaction Test", drawing_frame_buffer, 3);
-    video_draw_text(10, 50, 0xFFFFFF, "Press space to stop", drawing_frame_buffer, 3);
+    video_draw_text(10, 70, 0xFFFFFF, "Press SPACE when the screen", drawing_frame_buffer, 3);
+    video_draw_text(10, 110, 0xFFFFFF, "turns green", drawing_frame_buffer, 3);
+    
 }
 
 void draw_guess_mode_frame(int elapsed_int, int target_int) {
@@ -131,12 +135,12 @@ void draw_guess_mode_frame(int elapsed_int, int target_int) {
 
         char message[64];
         sprintf(message, "Guess when %d seconds have passed", target_int / 60);  // target_int em segundos
-
         video_draw_text(10, 10, 0xFFFFFF, message, drawing_frame_buffer, 3);
+        video_draw_text(10, 70, 0xFFFFFF, "Press SPACE to stop the timer", drawing_frame_buffer, 3);
 
         char buffer[16];
         sprintf(buffer, "%d", seconds_left);
-        video_draw_text(150, 50, 0xFFFFFF, buffer, drawing_frame_buffer, 5);
+        video_draw_text(150, 100, 0xFFFFFF, buffer, drawing_frame_buffer, 5);
     } else {
         video_draw_rectangle(0, 0, mode_info.XResolution, mode_info.YResolution, 0x00FF00, drawing_frame_buffer);
     }
