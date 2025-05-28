@@ -64,10 +64,10 @@ void draw_game_menu_frame() {
         }
     }
     
-    video_draw_text(268 + (264 - 8 * 2 * strlen("GUESS MODE")) / 2, 284 + 20 + 62 * 0, 0x292929, "GUESS MODE", drawing_frame_buffer, 2);
-    video_draw_text(268 + (264 - 8 * 2 * strlen("REACT MODE")) / 2, 284 + 20 + 62 * 1, 0x292929, "REACT MODE", drawing_frame_buffer, 2);
-    video_draw_text(268 + (264 - 8 * 2 * strlen("INSTRUCTIONS")) / 2, 284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
-    video_draw_text(268 + (264 - 8 * 2 * strlen("GO BACK")) / 2, 284 + 20 + 62 * 3, 0x292929, "GO BACK", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 0, 0x292929, "GUESS MODE", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 1, 0x292929, "REACT MODE", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 3, 0x292929, "GO BACK", drawing_frame_buffer, 2);
 }
 
 void draw_react_mode_frame(int elapsed_int, int target_int) { //Draw NOT finished
@@ -108,9 +108,8 @@ void draw_game_over_menu_frame(){
     video_draw_xpm((xpm_row_t *)background, 0, 0, drawing_frame_buffer);
     video_draw_xpm((xpm_row_t *)logo, 194, 46, drawing_frame_buffer);
 
-
-    video_draw_text(268 + (264 - 8 * 3 * strlen("GAME OVER")) / 2, 230, 0xFFFFFF, "GAME OVER", drawing_frame_buffer, 3);
-
+    video_draw_centered_text(230, 0xFFFFFF, "GAME OVER", drawing_frame_buffer, 3);
+    
     for (int i = 0; i < 2; i++) {
         if (i == game_over_menu_selected_option) {
             video_draw_xpm((xpm_row_t *)button_hovered, 268, 284 + 62 * i, drawing_frame_buffer); // highlight selected option
@@ -119,8 +118,8 @@ void draw_game_over_menu_frame(){
         }
     }
 
-    video_draw_text(268 + (264 - 8 * 2 * strlen("TRY AGAIN")) / 2, 284 + 20 + 62 * 0, 0x292929, "TRY AGAIN", drawing_frame_buffer, 2);
-    video_draw_text(268 + (264 - 8 * 2 * strlen("EXIT GAME")) / 2, 284 + 20 + 62 * 1, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 0, 0x292929, "PLAY AGAIN", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 1, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
 }
 
 void draw_instructions_frame() {
@@ -137,4 +136,5 @@ void draw_instructions_frame() {
 
     video_draw_xpm((xpm_row_t *)button_hovered, 268, 284, drawing_frame_buffer);
     video_draw_text(268 + (264 - 8 * 2 * strlen("GO BACK")) / 2, 284 + 20, 0x292929, "GO BACK", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20, 0x292929, "GO BACK", drawing_frame_buffer, 2);
 }

@@ -153,3 +153,9 @@ int video_draw_text(uint16_t x, uint16_t y, uint32_t color, char* text, uint8_t*
   }
   return 0;
 }
+
+int video_draw_centered_text(uint16_t y, uint32_t color, char* text, uint8_t* frame_buffer, uint8_t scale) {
+  uint16_t text_width = strlen(text) * 8 * scale;
+  uint16_t x = (mode_info.XResolution - text_width) / 2;
+  return video_draw_text(x, y, color, text, frame_buffer, scale);
+}
