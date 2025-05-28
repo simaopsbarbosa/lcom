@@ -6,6 +6,7 @@
 
 #include "controllers/video/video.h"
 #include "model/state.h"
+#include "model/modes.h"
 #include "xpm/background.h"
 #include "xpm/buttons.h"
 #include "xpm/logo.h"

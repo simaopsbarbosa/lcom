@@ -31,6 +31,9 @@ void guess_mode_timer_ih(void) {
         count_down = true; // Start countdown
         p1_pressed = false;
         p2_pressed = false;
+        winner = SOMEONE; // reset winner
+        timeDiff.player1 = 0;
+        timeDiff.player2 = 0;
         elapsed_int = 0;
         target_int = random_number(4*60, 15*60); // Random timer interrupt between 4 and 15 seconds
         previousGameMode = GUESS_MODE;  
@@ -46,7 +49,11 @@ void guess_mode_timer_ih(void) {
     } // Reset after 3 seconds to start guess time
 
     if(elapsed_int >= max_int_guess) {
-        winner = NO_ONE;
+        if (playerMode == TWO_PLAYERS && !p1_pressed && !p2_pressed) {
+            winner = NO_ONE;
+        } else if (playerMode == ONE_PLAYER && !p1_pressed) {
+            winner = NO_ONE;
+        }
         change_mode(GAME_OVER);
         draw_game_over_menu_frame();
         return;
@@ -66,8 +73,9 @@ void guess_mode_keyboard_ih(void) {
 
     if (scancode == SPACE_KEY && !p1_pressed) {
         p1_pressed = true;
+        winner = SOMEONE;
         timeDiff.player1 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
-        if(playerMode == ONE_PLAYER) {
+        if(playerMode == ONE_PLAYER || p2_pressed) {
             change_mode(GAME_OVER);
             draw_game_over_menu_frame();}
     }
@@ -80,6 +88,7 @@ void guess_mode_mouse_ih(void) {
 
     if (isLeftButtonPressed() && !p2_pressed) {
         p2_pressed = true;
+        winner = SOMEONE;
         timeDiff.player2 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
     }
 }
