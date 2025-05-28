@@ -6,8 +6,6 @@ extern GameMode gameMode;
 extern int gameState;
 int game_menu_selected_option = 0;
 
-GameMode previousMode;
-
 void keyboard_game_menu() {
     switch (scancode) {
         case UP_ARROW:

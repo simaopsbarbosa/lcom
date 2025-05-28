@@ -9,7 +9,6 @@ extern PlayerMode playerMode;
 int player_menu_selected_option = 0;
 int num_players = 1; // default to 1 player mode
 
-GameMode previousMode;
 
 void keyboard_player_menu() {
     switch (scancode) {
