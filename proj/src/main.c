@@ -13,7 +13,7 @@ extern GameState gameState;
 extern GameMode gameMode;
 
 extern HandlerFn mouse_ih_array[5];
-extern HandlerFn keyboard_ih_array[5];
+extern HandlerFn keyboard_ih_array[6];
 extern HandlerFn display_ih_array[5];
 
 extern bool new_packet;

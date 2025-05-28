@@ -14,6 +14,8 @@ void keyboard_instructions() {
                 case GAMEMODE_MENU:
                     draw_game_menu_frame();
                     break;
+                default:
+                    return;
             }
             return;
     }

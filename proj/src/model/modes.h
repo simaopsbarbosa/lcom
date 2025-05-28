@@ -13,7 +13,7 @@
 typedef void (*HandlerFn)(void);
 
 extern HandlerFn  mouse_ih_array[5];
-extern HandlerFn  keyboard_ih_array[5];
+extern HandlerFn  keyboard_ih_array[6];
 extern HandlerFn  timer_ih_array[5];
 
 typedef enum {
