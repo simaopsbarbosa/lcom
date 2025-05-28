@@ -76,14 +76,15 @@ void guess_mode_timer_ih(void) {
 void guess_mode_keyboard_ih(void) {
     if(gameMode != GUESS_MODE) return;
     if(count_down) return; // Ignore key presses during countdown
-
+  
     if (scancode == SPACE_KEY && !p1_pressed) {
         p1_pressed = true;
         winner = SOMEONE;
         timeDiff.player1 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
         if(playerMode == ONE_PLAYER || p2_pressed) {
             change_mode(GAME_OVER);
-            draw_game_over_menu_frame();}
+            draw_game_over_menu_frame();
+        }
     }
 }
 
@@ -96,5 +97,9 @@ void guess_mode_mouse_ih(void) {
         p2_pressed = true;
         winner = SOMEONE;
         timeDiff.player2 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
+        if (p1_pressed) {
+            change_mode(GAME_OVER);
+            draw_game_over_menu_frame();
+        }
     }
 }
