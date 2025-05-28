@@ -5,19 +5,10 @@ extern GameMode previousMode;
 
 void keyboard_instructions() {
     switch (scancode) {
-        case ENTER_KEY:
+        case ENTER_KEY:  // go back
             change_mode(previousMode);
-            switch (previousMode) {
-                case PLAYER_MENU:
-                    draw_player_menu_frame();
-                    break;
-                case GAMEMODE_MENU:
-                    draw_game_menu_frame();
-                    break;
-                default:
-                    return;
-            }
-            return;
+            break;
     }
     draw_instructions_frame();
 }
+
