@@ -8,11 +8,12 @@
 #include "model/react_mode.h"
 #include "model/guess_mode.h"
 #include "model/game_over_menu.h"
+#include "model/instructions.h"
 
 typedef void (*HandlerFn)(void);
 
 extern HandlerFn  mouse_ih_array[5];
-extern HandlerFn  keyboard_ih_array[5];
+extern HandlerFn  keyboard_ih_array[6];
 extern HandlerFn  timer_ih_array[5];
 
 typedef enum {
@@ -35,6 +36,7 @@ typedef enum {
     GAMEMODE_MENU,
     REACT_MODE,
     GUESS_MODE,
+    INSTRUCTIONS_SCREEN,
     GAME_OVER
 } GameMode;
 

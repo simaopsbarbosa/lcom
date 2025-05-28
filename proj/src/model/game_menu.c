@@ -23,7 +23,8 @@ void keyboard_game_menu() {
                     change_mode(REACT_MODE);
                     break;
                 case 2: // instructions
-                    // should open instructions screen
+                    change_mode(INSTRUCTIONS_SCREEN);
+                    draw_instructions_frame(); // first frame of instructions
                     break;
                 case 3: // go back to player menu
                     gameMode = PLAYER_MENU;

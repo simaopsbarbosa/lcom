@@ -121,5 +121,20 @@ void draw_game_over_menu_frame(){
 
     video_draw_text(268 + (264 - 8 * 2 * strlen("TRY AGAIN")) / 2, 284 + 20 + 62 * 0, 0x292929, "TRY AGAIN", drawing_frame_buffer, 2);
     video_draw_text(268 + (264 - 8 * 2 * strlen("EXIT GAME")) / 2, 284 + 20 + 62 * 1, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
+}
 
+void draw_instructions_frame() {
+    video_draw_xpm((xpm_row_t *)background, 0, 0, drawing_frame_buffer);
+
+    video_draw_text(268, 10, 0xFFFFFF, "INSTRUCTIONS", drawing_frame_buffer, 3);
+    video_draw_text(10, 50, 0xFF0000, "GUESS MODE: ", drawing_frame_buffer, 3);
+    video_draw_text(10, 90, 0xFFFFFF, "Guess when 5 seconds have passed.", drawing_frame_buffer, 2);
+    video_draw_text(10, 120, 0xFFFFFF, "Press SPACE to stop the timer.", drawing_frame_buffer, 2);
+
+    video_draw_text(10, 170, 0x00FF00, "REACT MODE: ", drawing_frame_buffer, 3);
+    video_draw_text(10, 210, 0xFFFFFF, "React as fast as you can.", drawing_frame_buffer, 2);
+    video_draw_text(10, 240, 0xFFFFFF, "When the screen turns green press SPACE", drawing_frame_buffer, 2);
+
+    video_draw_xpm((xpm_row_t *)button_hovered, 268, 284, drawing_frame_buffer);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("GO BACK")) / 2, 284 + 20, 0x292929, "GO BACK", drawing_frame_buffer, 2);
 }
