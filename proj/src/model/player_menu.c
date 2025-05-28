@@ -9,6 +9,8 @@ extern PlayerMode playerMode;
 int player_menu_selected_option = 0;
 int num_players = 1; // default to 1 player mode
 
+GameMode previousMode;
+
 void keyboard_player_menu() {
     switch (scancode) {
         case UP_ARROW:
@@ -30,7 +32,9 @@ void keyboard_player_menu() {
                     draw_game_menu_frame(); // first frame of game menu
                     break;
                 case 2: // instructions
-                    // should open instructions screen
+                    previousMode = gameMode;
+                    change_mode(INSTRUCTIONS_SCREEN);
+                    draw_instructions_frame(); // first frame of instructions
                     break;
                 case 3: // exit game
                     gameState = EXIT;

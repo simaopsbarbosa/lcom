@@ -121,5 +121,15 @@ void draw_game_over_menu_frame(){
 
     video_draw_text(268 + (264 - 8 * 2 * strlen("TRY AGAIN")) / 2, 284 + 20 + 62 * 0, 0x292929, "TRY AGAIN", drawing_frame_buffer, 2);
     video_draw_text(268 + (264 - 8 * 2 * strlen("EXIT GAME")) / 2, 284 + 20 + 62 * 1, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
+}
 
+void draw_instructions_frame() {
+    video_draw_xpm((xpm_row_t *)background, 0, 0, drawing_frame_buffer);
+
+    video_draw_text(268 + (264 - 8 * 3 * strlen("INSTRUCTIONS")) / 2, 230, 0xFFFFFF, "INSTRUCTIONS", drawing_frame_buffer, 3);
+
+    // Example instructions text
+    video_draw_text(50, 300, 0xFFFFFF, "GUESS MODE: .", drawing_frame_buffer, 2);
+    video_draw_text(50, 330, 0xFFFFFF, "REACT MODE: .", drawing_frame_buffer, 2);
+    video_draw_text(268 + (264 - 8 * 2 * strlen("GO BACK")) / 2, 284 + 20 + 62 * 3, 0x292929, "GO BACK", drawing_frame_buffer, 2);
 }

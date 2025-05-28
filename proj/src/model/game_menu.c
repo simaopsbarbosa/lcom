@@ -6,6 +6,8 @@ extern GameMode gameMode;
 extern int gameState;
 int game_menu_selected_option = 0;
 
+GameMode previousMode;
+
 void keyboard_game_menu() {
     switch (scancode) {
         case UP_ARROW:
@@ -23,7 +25,9 @@ void keyboard_game_menu() {
                     change_mode(REACT_MODE);
                     break;
                 case 2: // instructions
-                    // should open instructions screen
+                    previousMode = gameMode;
+                    change_mode(INSTRUCTIONS_SCREEN);
+                    draw_instructions_frame(); // first frame of instructions
                     break;
                 case 3: // go back to player menu
                     gameMode = PLAYER_MENU;
