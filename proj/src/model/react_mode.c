@@ -60,6 +60,9 @@ void react_mode_keyboard_ih(void) {
         if(playerMode == ONE_PLAYER) {
             change_mode(GAME_OVER);
             draw_game_over_menu_frame();
+        } else if (p2_pressed) {
+            change_mode(GAME_OVER);
+            draw_game_over_menu_frame();
         }
     }
 }
@@ -71,5 +74,9 @@ void react_mode_mouse_ih(void) { // Not TESTED
    if (isLeftButtonPressed() && !p2_pressed) {
         p2_pressed = true;
         timeDiff.player2 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
+        if (p1_pressed) {
+            change_mode(GAME_OVER);
+            draw_game_over_menu_frame();
+        }
    }
 }
