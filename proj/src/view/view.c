@@ -75,18 +75,19 @@ void draw_game_over_menu_frame(){
     video_draw_xpm((xpm_row_t *)background, 0, 0, drawing_frame_buffer);
     video_draw_xpm((xpm_row_t *)logo, 194, 46, drawing_frame_buffer);
 
-    video_draw_centered_text(230, 0xFFFFFF, "GAME OVER", drawing_frame_buffer, 3);
+    video_draw_centered_text(233, 0xFF0000, "RESULTS", drawing_frame_buffer, 3);
+    video_draw_centered_text(230, 0xFFFFFF, "RESULTS", drawing_frame_buffer, 3);
     
     for (int i = 0; i < 2; i++) {
         if (i == game_over_menu_selected_option) {
-            video_draw_xpm((xpm_row_t *)button_hovered, 268, 284 + 62 * i, drawing_frame_buffer); // highlight selected option
+            video_draw_xpm((xpm_row_t *)button_hovered, 268, 284 + 62 * i + 62 * 2, drawing_frame_buffer); // highlight selected option
         } else {
-            video_draw_xpm((xpm_row_t *)button, 268, 284 + 62 * i, drawing_frame_buffer);  // normal option
+            video_draw_xpm((xpm_row_t *)button, 268, 284 + 62 * i + 62 * 2, drawing_frame_buffer);  // normal option
         }
     }
 
-    video_draw_centered_text(284 + 20 + 62 * 0, 0x292929, "PLAY AGAIN", drawing_frame_buffer, 2);
-    video_draw_centered_text(284 + 20 + 62 * 1, 0x292929, "EXIT GAME", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 2, 0x292929, "PLAY AGAIN", drawing_frame_buffer, 2);
+    video_draw_centered_text(284 + 20 + 62 * 3, 0x292929, "BACK TO MENU", drawing_frame_buffer, 2);
 }
 
 void draw_instructions_frame() {

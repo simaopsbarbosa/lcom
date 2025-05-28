@@ -5,6 +5,9 @@ extern GameMode gameMode;
 extern GameState gameState;
 extern GameMode previousGameMode;
 
+extern PlayerMode playerMode;
+extern Winner winner;
+extern TimeDiff timeDiff;
 
 int game_over_menu_selected_option = 0;
 
@@ -21,8 +24,8 @@ void keyboard_game_over_menu() {
                 case 0: // play again
                     change_mode(previousGameMode);
                     break;
-                case 1: // exit game
-                    gameState = EXIT;
+                case 1: // go back
+                    change_mode(GAMEMODE_MENU);
                     break;
             }
             break;
