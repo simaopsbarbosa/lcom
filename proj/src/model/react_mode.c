@@ -12,7 +12,7 @@ extern uint8_t *drawing_frame_buffer;
 extern vbe_mode_info_t mode_info;
 
 // KEYBOARD externs
-extern char last_key_pressed[16];
+extern uint8_t scancode;
 
 
 int elapsed_int;
@@ -54,7 +54,7 @@ void react_mode_timer_ih(void) {
 void react_mode_keyboard_ih(void) {
     if(gameMode != REACT_MODE) return;
 
-    if (last_key_pressed[0] == ' ' && !p1_pressed) {
+    if (scancode == SPACE_KEY && !p1_pressed) {
         p1_pressed = true;
         timeDiff.player1 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
         if(playerMode == ONE_PLAYER) {
