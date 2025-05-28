@@ -1,5 +1,4 @@
 #include "game_over_menu.h"
-#include <lcom/lcf.h>
 
 extern uint8_t scancode;
 extern GameMode gameMode;
