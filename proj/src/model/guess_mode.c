@@ -51,6 +51,12 @@ void guess_mode_timer_ih(void) {
     if(elapsed_int >= max_int_guess) {
         if (playerMode == TWO_PLAYERS && !p1_pressed && !p2_pressed) {
             winner = NO_ONE;
+        } else if (playerMode == TWO_PLAYERS && p1_pressed && !p2_pressed) {
+            winner = SOMEONE;
+            timeDiff.player2 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
+        } else if (playerMode == TWO_PLAYERS && !p1_pressed && p2_pressed) {
+            winner = SOMEONE;
+            timeDiff.player1 = (int)((elapsed_int - target_int) * 1000 / 60.0); // in milliseconds
         } else if (playerMode == ONE_PLAYER && !p1_pressed) {
             winner = NO_ONE;
         }
