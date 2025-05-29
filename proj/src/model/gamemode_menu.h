@@ -13,5 +13,6 @@ extern int game_menu_selected_option;
 void gamemode_menu_init();
 void keyboard_game_menu();
 void gamemode_menu_timer_ih();
+void mouse_game_menu();
 
 #endif

@@ -11,5 +11,6 @@
 void instructions_init();
 void keyboard_instructions();
 void instructions_timer_ih();
+void mouse_instructions();
 
 #endif

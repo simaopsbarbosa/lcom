@@ -14,5 +14,6 @@ extern int game_over_menu_selected_option;
 void game_over_init();
 void keyboard_game_over_menu();
 void game_over_timer_ih();
+void mouse_game_over_menu();
 
 #endif

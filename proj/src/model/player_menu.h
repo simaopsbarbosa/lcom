@@ -12,6 +12,7 @@ extern int player_menu_selected_option;
 
 void player_menu_init();
 void keyboard_player_menu();
+void mouse_player_menu();
 void player_menu_timer_ih();
 
 #endif
