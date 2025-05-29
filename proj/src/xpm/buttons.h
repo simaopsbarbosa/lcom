@@ -1,5 +1,5 @@
 /* XPM */
-static char *button[] = {
+static char *button_xpm[] = {
 /* columns rows colors chars-per-pixel */
 "264 51 214 2 ",
 "   c #FFFFFE",       /* black */
@@ -271,7 +271,7 @@ static char *button[] = {
 };
 
 /* XPM */
-static char *button_hovered[] = {
+static char *button_hovered_xpm[] = {
 /* columns rows colors chars-per-pixel */
 "267 54 187 2 ",
 "   c #FFFFFE",

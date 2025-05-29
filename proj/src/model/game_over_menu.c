@@ -9,7 +9,12 @@ extern PlayerMode playerMode;
 extern Winner winner;
 extern TimeDiff timeDiff;
 
-int game_over_menu_selected_option = 0;
+int game_over_menu_selected_option;
+
+void game_over_init() {
+    game_over_menu_selected_option = 0;
+    draw_game_over_frame();
+}
 
 void keyboard_game_over_menu() {
     switch (scancode) {
@@ -30,5 +35,9 @@ void keyboard_game_over_menu() {
             }
             break;
     }
-    draw_game_over_menu_frame();
+}
+
+void game_over_timer_ih() {
+    if (gameMode != GAME_OVER) return;
+    draw_game_over_frame();
 }

@@ -7,6 +7,7 @@
 #include "view/view.h"
 #include "utils/random.h"
 
+void react_mode_init(void);
 void react_mode_keyboard_ih(void);
 void react_mode_mouse_ih(void);
 void react_mode_timer_ih(void);

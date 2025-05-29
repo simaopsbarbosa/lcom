@@ -2,6 +2,11 @@
 
 extern uint8_t scancode;
 extern GameMode previousGameMode;
+extern GameMode gameMode;
+
+void instructions_init() {
+    draw_instructions_frame();
+}
 
 void keyboard_instructions() {
     switch (scancode) {
@@ -9,6 +14,9 @@ void keyboard_instructions() {
             change_mode(previousGameMode);
             break;
     }
-    draw_instructions_frame();
 }
 
+void instructions_timer_ih() {
+    if (gameMode != INSTRUCTIONS_SCREEN) return;
+    draw_instructions_frame();
+}

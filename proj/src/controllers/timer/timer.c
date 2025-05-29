@@ -7,9 +7,7 @@
 
 int timer_hook_id = 0;
 uint32_t counter = 0;
-
-extern vbe_mode_info_t mode_info;
-extern uint8_t scancode;
+int timer_frequency = 1193182; // Default frequency of the timer in Hz
 
 int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
 
@@ -43,6 +41,8 @@ int(timer_set_frequency)(uint8_t timer, uint32_t freq) {
     return 1;
     break;
   }
+
+  timer_frequency = (int)freq;
 
   // send control word to timer control register
   sys_outb(TIMER_CTRL, st);

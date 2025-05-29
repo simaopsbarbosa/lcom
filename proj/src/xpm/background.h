@@ -1,5 +1,5 @@
 /* XPM */
-static char *background[] = {
+static char *background_xpm[] = {
 "800 600 29 1 ",
 "  c #080808",     /* gray3 */
 ". c #090909",

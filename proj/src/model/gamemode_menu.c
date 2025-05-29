@@ -1,10 +1,15 @@
-#include "game_menu.h"
+#include "gamemode_menu.h"
 
 extern uint8_t scancode;
 
 extern GameMode gameMode;
 extern int gameState;
-int game_menu_selected_option = 0;
+int game_menu_selected_option;
+
+void gamemode_menu_init() {
+    game_menu_selected_option = 0;
+    draw_gamemode_menu_frame();
+}
 
 void keyboard_game_menu() {
     switch (scancode) {
@@ -24,14 +29,16 @@ void keyboard_game_menu() {
                     break;
                 case 2: // instructions
                     change_mode(INSTRUCTIONS_SCREEN);
-                    draw_instructions_frame(); // first frame of instructions
                     break;
                 case 3: // go back to player menu
                     gameMode = PLAYER_MENU;
-                    draw_player_menu_frame(); // first frame of player menu
                     break;
             }
             break;
     }
-    draw_game_menu_frame();
+}
+
+void gamemode_menu_timer_ih() {
+    if (gameMode != GAMEMODE_MENU) return;
+    draw_gamemode_menu_frame();
 }

@@ -1,5 +1,5 @@
 /* XPM */
-static char *logo[] = {
+static char *logo_xpm[] = {
 "414 158 212 2 ",
 "   c #FFFFFE",
 ".  c #3F3F3F",

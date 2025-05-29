@@ -1,4 +1,4 @@
-static char * cursor[] = {
+static char * cursor_xpm[] = {
     "16 16 3 1",
     " 	c #FFFFFE",
     ".	c #000000",
