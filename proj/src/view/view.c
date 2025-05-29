@@ -33,12 +33,14 @@ struct Sprite background;
 struct Sprite logo;
 struct Sprite button;
 struct Sprite button_hovered;
+struct Sprite cursor;
 
 void view_init() {
     background.data = (uint32_t *)xpm_load((xpm_row_t *)background_xpm, XPM_8_8_8_8, &background.img);
     logo.data = (uint32_t *)xpm_load((xpm_row_t *)logo_xpm, XPM_8_8_8_8, &logo.img);
     button.data = (uint32_t *)xpm_load((xpm_row_t *)button_xpm, XPM_8_8_8_8, &button.img);
     button_hovered.data = (uint32_t *)xpm_load((xpm_row_t *)button_hovered_xpm, XPM_8_8_8_8, &button_hovered.img);
+    cursor.data = (uint32_t *)xpm_load((xpm_row_t *)cursor_xpm, XPM_8_8_8_8, &cursor.img);
 }
 
 void destroy_xpms() {
@@ -46,4 +48,5 @@ void destroy_xpms() {
     free(logo.data);
     free(button.data);
     free(button_hovered.data);
+    free(cursor.data);
 }

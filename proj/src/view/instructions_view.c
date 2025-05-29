@@ -3,6 +3,12 @@
 extern struct Sprite background;
 extern struct Sprite button_hovered;
 
+extern struct Sprite background;
+extern struct Sprite logo;
+extern struct Sprite button;
+extern struct Sprite button_hovered;
+extern struct Sprite cursor;
+
 void draw_instructions_frame() {
     video_draw_xpm(background, 0, 0, drawing_frame_buffer);
 
@@ -20,4 +26,5 @@ void draw_instructions_frame() {
     video_draw_xpm(button_hovered, 268, 500, drawing_frame_buffer);
     video_draw_text((mode_info.XResolution - (strlen("GO BACK") * 8 * 2)) / 2, 520, 0x292929, "GO BACK", drawing_frame_buffer, 2);
 
+    video_draw_xpm(cursor, cursor_x, cursor_y, drawing_frame_buffer);
 }

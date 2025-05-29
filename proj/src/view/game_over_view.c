@@ -7,6 +7,12 @@ extern Winner winner;
 extern PlayerMode playerMode;
 extern TimeDiff timeDiff;
 
+extern struct Sprite background;
+extern struct Sprite logo;
+extern struct Sprite button;
+extern struct Sprite button_hovered;
+extern struct Sprite cursor;
+
 void draw_game_over_frame(){
     video_draw_xpm(background, 0, 0, drawing_frame_buffer);
     video_draw_xpm(logo, 194, 46, drawing_frame_buffer);
@@ -57,4 +63,6 @@ void draw_game_over_frame(){
 
     video_draw_centered_text(284 + 20 + 62 * 2, 0x292929, "PLAY AGAIN", drawing_frame_buffer, 2);
     video_draw_centered_text(284 + 20 + 62 * 3, 0x292929, "BACK TO MENU", drawing_frame_buffer, 2);
+
+    video_draw_xpm(cursor, cursor_x, cursor_y, drawing_frame_buffer);
 }

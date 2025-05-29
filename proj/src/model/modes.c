@@ -7,12 +7,12 @@ PlayerMode playerMode = ONE_PLAYER;
 TimeDiff timeDiff = {0, 0};
 
 HandlerFn mouse_ih_array[6] = {
-    NULL, 
-    NULL, 
+    update_mouse_state_menus, 
+    update_mouse_state_menus, 
     react_mode_mouse_ih, 
     guess_mode_mouse_ih, 
-    NULL, 
-    NULL
+    update_mouse_state_menus, 
+    update_mouse_state_menus
 };
 
 HandlerFn keyboard_ih_array[6] = {
@@ -29,7 +29,7 @@ HandlerFn timer_ih_array[6] = {
     gamemode_menu_timer_ih,
     react_mode_timer_ih, 
     guess_mode_timer_ih, 
-    NULL, 
+    instructions_timer_ih, 
     game_over_timer_ih
 };
 

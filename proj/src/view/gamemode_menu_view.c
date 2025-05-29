@@ -4,6 +4,7 @@ extern struct Sprite background;
 extern struct Sprite logo;
 extern struct Sprite button;
 extern struct Sprite button_hovered;
+extern struct Sprite cursor;
 
 extern int game_menu_selected_option;
 
@@ -23,4 +24,6 @@ void draw_gamemode_menu_frame() {
     video_draw_centered_text(284 + 20 + 62 * 1, 0x292929, "REACT MODE", drawing_frame_buffer, 2);
     video_draw_centered_text(284 + 20 + 62 * 2, 0x292929, "INSTRUCTIONS", drawing_frame_buffer, 2);
     video_draw_centered_text(284 + 20 + 62 * 3, 0x292929, "GO BACK", drawing_frame_buffer, 2);
+
+    video_draw_xpm(cursor, cursor_x, cursor_y, drawing_frame_buffer);
 }

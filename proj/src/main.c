@@ -22,8 +22,8 @@ uint8_t mask_timer = 0;
 uint8_t mask_keyboard = 0;
 uint8_t mask_mouse = 0;
 
-int cursor_x = 0;
-int cursor_y = 0;
+int cursor_x = 40;
+int cursor_y = 40;
 
 int main(int argc, char *argv[]) {
   // sets the language of LCF messages (can be either EN-US or PT-PT)
@@ -50,7 +50,7 @@ int main(int argc, char *argv[]) {
 }
 
 int game_setup() {
-  if (timer_set_frequency(0, 60) != 0) return 1;
+  if (timer_set_frequency(0, 30) != 0) return 1;
 
   if (set_frame_buffers(0x115) != 0) return 1;
   if (enable_graphic_mode(0x115) != 0) return 1;
