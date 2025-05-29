@@ -44,7 +44,7 @@ void guess_mode_timer_ih() {
     if(gameMode != GUESS_MODE) return;
 
     if(elapsed_int < 3*timer_frequency && elapsed_int % timer_frequency == 0 && count_down) {
-        draw_guess_mode_frame(elapsed_int, target_int);
+        draw_guess_mode_frame(elapsed_int / timer_frequency, target_int / timer_frequency);
     } else if(elapsed_int == 3*timer_frequency && count_down) {
         count_down = false;
         elapsed_int = 0;
