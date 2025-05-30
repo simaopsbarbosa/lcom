@@ -1,0 +1,154 @@
+\doxysection{src/controllers/\+KBC/mouse.h File Reference}
+\hypertarget{mouse_8h}{}\label{mouse_8h}\index{src/controllers/KBC/mouse.h@{src/controllers/KBC/mouse.h}}
+
+
+Interface for mouse controller functions and interrupt handling.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include $<$minix/sysutil.\+h$>$}\newline
+{\ttfamily \#include "{}KBC.\+h"{}}\newline
+{\ttfamily \#include "{}i8042.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{mouse_8h_a834b6d7efe311484d6da234db333cb97}{mouse\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Mouse interrupt handler. Reads data from the mouse output buffer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{mouse_8h_a9da18257ff113b686bb826d154bfaa87}{mouse\+\_\+subscribe\+\_\+int}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}bit\+\_\+no)
+\begin{DoxyCompactList}\small\item\em Subscribes mouse interrupts. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{mouse_8h_a685ad2706aca36d9869a30a19b9f446a}{mouse\+\_\+unsubscribe\+\_\+int}} ()
+\begin{DoxyCompactList}\small\item\em Unsubscribes mouse interrupts. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{mouse_8h_ad35b135a465650bd58aef6ee248ca402}{mouse\+\_\+write\+\_\+command}} (uint8\+\_\+t command)
+\begin{DoxyCompactList}\small\item\em Writes a command byte to the mouse. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{mouse_8h_ae036e7a5f86cc80ed07ebe41c4152af2}{mouse\+\_\+sync}} ()
+\begin{DoxyCompactList}\small\item\em Synchronizes the mouse packet bytes. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{mouse_8h_a9f5794da3a9afe7198bf5b5b356c89a1}{generate\+\_\+packet}} ()
+\begin{DoxyCompactList}\small\item\em Generates a mouse packet from the latest bytes read. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{mouse_8h_a113fe659aec8de8ccb7705e839b992e8}{is\+Left\+Button\+Pressed}} ()
+\begin{DoxyCompactList}\small\item\em Checks if the left mouse button is currently pressed. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{mouse_8h_a01b716bbe0271da0d621e95154c28db5}{is\+Right\+Button\+Pressed}} ()
+\begin{DoxyCompactList}\small\item\em Checks if the right mouse button is currently pressed. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{mouse_8h_a1ced84253abfbe73f3dddecc6c04e6dd}\label{mouse_8h_a1ced84253abfbe73f3dddecc6c04e6dd} 
+int {\bfseries cursor\+\_\+x}
+\item 
+\Hypertarget{mouse_8h_a74697fe945d4edc7482c382f1082539b}\label{mouse_8h_a74697fe945d4edc7482c382f1082539b} 
+int {\bfseries cursor\+\_\+y}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for mouse controller functions and interrupt handling. 
+
+Provides functions to subscribe/unsubscribe mouse interrupts, send commands, synchronize packets, and check button states. 
+
+\label{doc-func-members}
+\Hypertarget{mouse_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{mouse_8h_a9f5794da3a9afe7198bf5b5b356c89a1}\index{mouse.h@{mouse.h}!generate\_packet@{generate\_packet}}
+\index{generate\_packet@{generate\_packet}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{generate\_packet()}{generate\_packet()}}
+{\footnotesize\ttfamily \label{mouse_8h_a9f5794da3a9afe7198bf5b5b356c89a1} 
+void generate\+\_\+packet (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Generates a mouse packet from the latest bytes read. 
+
+This function processes the 3 raw bytes from the mouse and fills the packet struct. \Hypertarget{mouse_8h_a113fe659aec8de8ccb7705e839b992e8}\index{mouse.h@{mouse.h}!isLeftButtonPressed@{isLeftButtonPressed}}
+\index{isLeftButtonPressed@{isLeftButtonPressed}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{isLeftButtonPressed()}{isLeftButtonPressed()}}
+{\footnotesize\ttfamily \label{mouse_8h_a113fe659aec8de8ccb7705e839b992e8} 
+bool is\+Left\+Button\+Pressed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Checks if the left mouse button is currently pressed. 
+
+\begin{DoxyReturn}{Returns}
+true if pressed, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{mouse_8h_a01b716bbe0271da0d621e95154c28db5}\index{mouse.h@{mouse.h}!isRightButtonPressed@{isRightButtonPressed}}
+\index{isRightButtonPressed@{isRightButtonPressed}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{isRightButtonPressed()}{isRightButtonPressed()}}
+{\footnotesize\ttfamily \label{mouse_8h_a01b716bbe0271da0d621e95154c28db5} 
+bool is\+Right\+Button\+Pressed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Checks if the right mouse button is currently pressed. 
+
+\begin{DoxyReturn}{Returns}
+true if pressed, false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{mouse_8h_a834b6d7efe311484d6da234db333cb97}\index{mouse.h@{mouse.h}!mouse\_ih@{mouse\_ih}}
+\index{mouse\_ih@{mouse\_ih}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_ih()}{mouse\_ih()}}
+{\footnotesize\ttfamily \label{mouse_8h_a834b6d7efe311484d6da234db333cb97} 
+void mouse\+\_\+ih (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mouse interrupt handler. Reads data from the mouse output buffer. 
+
+This function should be called on each mouse interrupt to process the latest mouse byte. \Hypertarget{mouse_8h_a9da18257ff113b686bb826d154bfaa87}\index{mouse.h@{mouse.h}!mouse\_subscribe\_int@{mouse\_subscribe\_int}}
+\index{mouse\_subscribe\_int@{mouse\_subscribe\_int}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_subscribe\_int()}{mouse\_subscribe\_int()}}
+{\footnotesize\ttfamily \label{mouse_8h_a9da18257ff113b686bb826d154bfaa87} 
+int mouse\+\_\+subscribe\+\_\+int (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{bit\+\_\+no}{}\end{DoxyParamCaption})}
+
+
+
+Subscribes mouse interrupts. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em bit\+\_\+no} & Pointer to variable where the hook id will be stored (for use with sys\+\_\+irqsetpolicy). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{mouse_8h_ae036e7a5f86cc80ed07ebe41c4152af2}\index{mouse.h@{mouse.h}!mouse\_sync@{mouse\_sync}}
+\index{mouse\_sync@{mouse\_sync}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_sync()}{mouse\_sync()}}
+{\footnotesize\ttfamily \label{mouse_8h_ae036e7a5f86cc80ed07ebe41c4152af2} 
+void mouse\+\_\+sync (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Synchronizes the mouse packet bytes. 
+
+This function ensures that the mouse packet bytes are properly aligned before further processing. \Hypertarget{mouse_8h_a685ad2706aca36d9869a30a19b9f446a}\index{mouse.h@{mouse.h}!mouse\_unsubscribe\_int@{mouse\_unsubscribe\_int}}
+\index{mouse\_unsubscribe\_int@{mouse\_unsubscribe\_int}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_unsubscribe\_int()}{mouse\_unsubscribe\_int()}}
+{\footnotesize\ttfamily \label{mouse_8h_a685ad2706aca36d9869a30a19b9f446a} 
+int mouse\+\_\+unsubscribe\+\_\+int (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Unsubscribes mouse interrupts. 
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{mouse_8h_ad35b135a465650bd58aef6ee248ca402}\index{mouse.h@{mouse.h}!mouse\_write\_command@{mouse\_write\_command}}
+\index{mouse\_write\_command@{mouse\_write\_command}!mouse.h@{mouse.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_write\_command()}{mouse\_write\_command()}}
+{\footnotesize\ttfamily \label{mouse_8h_ad35b135a465650bd58aef6ee248ca402} 
+int mouse\+\_\+write\+\_\+command (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{command}{}\end{DoxyParamCaption})}
+
+
+
+Writes a command byte to the mouse. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em command} & The command byte to send to the mouse. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}

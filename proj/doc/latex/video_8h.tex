@@ -1,0 +1,271 @@
+\doxysection{src/controllers/video/video.h File Reference}
+\hypertarget{video_8h}{}\label{video_8h}\index{src/controllers/video/video.h@{src/controllers/video/video.h}}
+
+
+Interface for video graphics operations and drawing primitives.  
+
+
+{\ttfamily \#include "{}VBE\+\_\+interface.\+h"{}}\newline
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}utils/sprite.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{video_8h_ad3a983a04e6fa14c94e1fdc34c18a165}{enable\+\_\+graphic\+\_\+mode}} (uint16\+\_\+t res)
+\begin{DoxyCompactList}\small\item\em Enables the specified VBE graphics mode and initializes video memory. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{video_8h_ac6ff511f5c85be9f134d305e313993a8}{get\+\_\+frame\+\_\+buffer}} (uint16\+\_\+t mode, uint8\+\_\+t \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}frame\+\_\+buffer)
+\begin{DoxyCompactList}\small\item\em Maps the video memory (frame buffer) for the specified VBE graphics mode into the process\textquotesingle{}s address space. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{video_8h_ae51263b6d191c3a5b3dbc2465a63ec07}{video\+\_\+draw\+\_\+pixel}} (uint16\+\_\+t x, uint16\+\_\+t y, uint32\+\_\+t color, uint8\+\_\+t \texorpdfstring{$\ast$}{*}frame\+\_\+buffer)
+\begin{DoxyCompactList}\small\item\em Draws a single pixel at (x, y) with the specified color in the given frame buffer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{video_8h_a28043c0daed780318bb384bc123932f9}{video\+\_\+draw\+\_\+hline}} (uint16\+\_\+t x, uint16\+\_\+t y, uint16\+\_\+t len, uint32\+\_\+t color, uint8\+\_\+t \texorpdfstring{$\ast$}{*}frame\+\_\+buffer)
+\begin{DoxyCompactList}\small\item\em Draws a horizontal line starting at (x, y) with the specified length and color. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{video_8h_a62dd5f1393a33c271819b7801d674652}{video\+\_\+draw\+\_\+rectangle}} (uint16\+\_\+t x, uint16\+\_\+t y, uint16\+\_\+t width, uint16\+\_\+t height, uint32\+\_\+t color, uint8\+\_\+t \texorpdfstring{$\ast$}{*}frame\+\_\+buffer)
+\begin{DoxyCompactList}\small\item\em Draws a filled rectangle at (x, y) with the specified width, height, and color. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{video_8h_a7ed3a09bb16ed23171cbca5b0163859d}{video\+\_\+draw\+\_\+xpm}} (struct \mbox{\hyperlink{struct_sprite}{Sprite}} sprite, uint16\+\_\+t x, uint16\+\_\+t y, uint8\+\_\+t \texorpdfstring{$\ast$}{*}frame\+\_\+buffer)
+\begin{DoxyCompactList}\small\item\em Draws an XPM sprite at (x, y) in the given frame buffer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{video_8h_a117b16391529e6e571068a5850d2aa32}{video\+\_\+draw\+\_\+char}} (uint16\+\_\+t x, uint16\+\_\+t y, char c, uint32\+\_\+t color, uint8\+\_\+t \texorpdfstring{$\ast$}{*}frame\+\_\+buffer, uint8\+\_\+t scale)
+\begin{DoxyCompactList}\small\item\em Draws a single character at (x, y) with the specified color and scale. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{video_8h_a7fd214ab869894a681ca8810f8bb2ea7}{video\+\_\+draw\+\_\+text}} (uint16\+\_\+t x, uint16\+\_\+t y, uint32\+\_\+t color, char \texorpdfstring{$\ast$}{*}text, uint8\+\_\+t \texorpdfstring{$\ast$}{*}frame\+\_\+buffer, uint8\+\_\+t scale)
+\begin{DoxyCompactList}\small\item\em Draws a string of text at (x, y) with the specified color and scale. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{video_8h_ab512ab100398e22ce478a5bbb628e5c3}{video\+\_\+draw\+\_\+centered\+\_\+text}} (uint16\+\_\+t y, uint32\+\_\+t color, char \texorpdfstring{$\ast$}{*}text, uint8\+\_\+t \texorpdfstring{$\ast$}{*}frame\+\_\+buffer, uint8\+\_\+t scale)
+\begin{DoxyCompactList}\small\item\em Draws a string of text centered horizontally at the given y coordinate. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{video_8h_a9fcc2243068f8e628648febc0909c509}\label{video_8h_a9fcc2243068f8e628648febc0909c509} 
+vbe\+\_\+mode\+\_\+info\+\_\+t {\bfseries mode\+\_\+info}
+\begin{DoxyCompactList}\small\item\em VBE mode information structure for the current graphics mode. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for video graphics operations and drawing primitives. 
+
+Provides functions for setting video modes, drawing pixels, lines, rectangles, sprites, and text. 
+
+\label{doc-func-members}
+\Hypertarget{video_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{video_8h_ad3a983a04e6fa14c94e1fdc34c18a165}\index{video.h@{video.h}!enable\_graphic\_mode@{enable\_graphic\_mode}}
+\index{enable\_graphic\_mode@{enable\_graphic\_mode}!video.h@{video.h}}
+\doxysubsubsection{\texorpdfstring{enable\_graphic\_mode()}{enable\_graphic\_mode()}}
+{\footnotesize\ttfamily \label{video_8h_ad3a983a04e6fa14c94e1fdc34c18a165} 
+int enable\+\_\+graphic\+\_\+mode (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{res}{}\end{DoxyParamCaption})}
+
+
+
+Enables the specified VBE graphics mode and initializes video memory. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em res} & The VBE mode to set (resolution and color depth). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video_8h_ac6ff511f5c85be9f134d305e313993a8}\index{video.h@{video.h}!get\_frame\_buffer@{get\_frame\_buffer}}
+\index{get\_frame\_buffer@{get\_frame\_buffer}!video.h@{video.h}}
+\doxysubsubsection{\texorpdfstring{get\_frame\_buffer()}{get\_frame\_buffer()}}
+{\footnotesize\ttfamily \label{video_8h_ac6ff511f5c85be9f134d305e313993a8} 
+int get\+\_\+frame\+\_\+buffer (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{mode}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{frame\+\_\+buffer}{}\end{DoxyParamCaption})}
+
+
+
+Maps the video memory (frame buffer) for the specified VBE graphics mode into the process\textquotesingle{}s address space. 
+
+This function fills the global mode\+\_\+info structure with information about the requested mode, calculates the frame buffer\textquotesingle{}s physical address and size, requests permission to map this memory, and then maps it so the process can draw directly to video memory.
+
+
+\begin{DoxyParams}{Parameters}
+{\em mode} & The VBE mode to use (resolution and color depth). \\
+\hline
+{\em frame\+\_\+buffer} & Pointer to a variable that will be set to the mapped frame buffer address on success. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video_8h_ab512ab100398e22ce478a5bbb628e5c3}\index{video.h@{video.h}!video\_draw\_centered\_text@{video\_draw\_centered\_text}}
+\index{video\_draw\_centered\_text@{video\_draw\_centered\_text}!video.h@{video.h}}
+\doxysubsubsection{\texorpdfstring{video\_draw\_centered\_text()}{video\_draw\_centered\_text()}}
+{\footnotesize\ttfamily \label{video_8h_ab512ab100398e22ce478a5bbb628e5c3} 
+int video\+\_\+draw\+\_\+centered\+\_\+text (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{y}{, }\item[{uint32\+\_\+t}]{color}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame\+\_\+buffer}{, }\item[{uint8\+\_\+t}]{scale}{}\end{DoxyParamCaption})}
+
+
+
+Draws a string of text centered horizontally at the given y coordinate. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em y} & Y coordinate. \\
+\hline
+{\em color} & Color value. \\
+\hline
+{\em text} & Null-\/terminated string to draw. \\
+\hline
+{\em frame\+\_\+buffer} & Pointer to the frame buffer. \\
+\hline
+{\em scale} & Scale factor for the text size. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video_8h_a117b16391529e6e571068a5850d2aa32}\index{video.h@{video.h}!video\_draw\_char@{video\_draw\_char}}
+\index{video\_draw\_char@{video\_draw\_char}!video.h@{video.h}}
+\doxysubsubsection{\texorpdfstring{video\_draw\_char()}{video\_draw\_char()}}
+{\footnotesize\ttfamily \label{video_8h_a117b16391529e6e571068a5850d2aa32} 
+int video\+\_\+draw\+\_\+char (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x}{, }\item[{uint16\+\_\+t}]{y}{, }\item[{char}]{c}{, }\item[{uint32\+\_\+t}]{color}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame\+\_\+buffer}{, }\item[{uint8\+\_\+t}]{scale}{}\end{DoxyParamCaption})}
+
+
+
+Draws a single character at (x, y) with the specified color and scale. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X coordinate. \\
+\hline
+{\em y} & Y coordinate. \\
+\hline
+{\em c} & Character to draw. \\
+\hline
+{\em color} & Color value. \\
+\hline
+{\em frame\+\_\+buffer} & Pointer to the frame buffer. \\
+\hline
+{\em scale} & Scale factor for the character size. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video_8h_a28043c0daed780318bb384bc123932f9}\index{video.h@{video.h}!video\_draw\_hline@{video\_draw\_hline}}
+\index{video\_draw\_hline@{video\_draw\_hline}!video.h@{video.h}}
+\doxysubsubsection{\texorpdfstring{video\_draw\_hline()}{video\_draw\_hline()}}
+{\footnotesize\ttfamily \label{video_8h_a28043c0daed780318bb384bc123932f9} 
+int video\+\_\+draw\+\_\+hline (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x}{, }\item[{uint16\+\_\+t}]{y}{, }\item[{uint16\+\_\+t}]{len}{, }\item[{uint32\+\_\+t}]{color}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame\+\_\+buffer}{}\end{DoxyParamCaption})}
+
+
+
+Draws a horizontal line starting at (x, y) with the specified length and color. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X coordinate of the start. \\
+\hline
+{\em y} & Y coordinate. \\
+\hline
+{\em len} & Length of the line in pixels. \\
+\hline
+{\em color} & Color value. \\
+\hline
+{\em frame\+\_\+buffer} & Pointer to the frame buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video_8h_ae51263b6d191c3a5b3dbc2465a63ec07}\index{video.h@{video.h}!video\_draw\_pixel@{video\_draw\_pixel}}
+\index{video\_draw\_pixel@{video\_draw\_pixel}!video.h@{video.h}}
+\doxysubsubsection{\texorpdfstring{video\_draw\_pixel()}{video\_draw\_pixel()}}
+{\footnotesize\ttfamily \label{video_8h_ae51263b6d191c3a5b3dbc2465a63ec07} 
+int video\+\_\+draw\+\_\+pixel (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x}{, }\item[{uint16\+\_\+t}]{y}{, }\item[{uint32\+\_\+t}]{color}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame\+\_\+buffer}{}\end{DoxyParamCaption})}
+
+
+
+Draws a single pixel at (x, y) with the specified color in the given frame buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X coordinate. \\
+\hline
+{\em y} & Y coordinate. \\
+\hline
+{\em color} & Color value. \\
+\hline
+{\em frame\+\_\+buffer} & Pointer to the frame buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video_8h_a62dd5f1393a33c271819b7801d674652}\index{video.h@{video.h}!video\_draw\_rectangle@{video\_draw\_rectangle}}
+\index{video\_draw\_rectangle@{video\_draw\_rectangle}!video.h@{video.h}}
+\doxysubsubsection{\texorpdfstring{video\_draw\_rectangle()}{video\_draw\_rectangle()}}
+{\footnotesize\ttfamily \label{video_8h_a62dd5f1393a33c271819b7801d674652} 
+int video\+\_\+draw\+\_\+rectangle (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x}{, }\item[{uint16\+\_\+t}]{y}{, }\item[{uint16\+\_\+t}]{width}{, }\item[{uint16\+\_\+t}]{height}{, }\item[{uint32\+\_\+t}]{color}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame\+\_\+buffer}{}\end{DoxyParamCaption})}
+
+
+
+Draws a filled rectangle at (x, y) with the specified width, height, and color. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X coordinate of the top-\/left corner. \\
+\hline
+{\em y} & Y coordinate of the top-\/left corner. \\
+\hline
+{\em width} & Rectangle width in pixels. \\
+\hline
+{\em height} & Rectangle height in pixels. \\
+\hline
+{\em color} & Color value. \\
+\hline
+{\em frame\+\_\+buffer} & Pointer to the frame buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video_8h_a7fd214ab869894a681ca8810f8bb2ea7}\index{video.h@{video.h}!video\_draw\_text@{video\_draw\_text}}
+\index{video\_draw\_text@{video\_draw\_text}!video.h@{video.h}}
+\doxysubsubsection{\texorpdfstring{video\_draw\_text()}{video\_draw\_text()}}
+{\footnotesize\ttfamily \label{video_8h_a7fd214ab869894a681ca8810f8bb2ea7} 
+int video\+\_\+draw\+\_\+text (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{x}{, }\item[{uint16\+\_\+t}]{y}{, }\item[{uint32\+\_\+t}]{color}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{text}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame\+\_\+buffer}{, }\item[{uint8\+\_\+t}]{scale}{}\end{DoxyParamCaption})}
+
+
+
+Draws a string of text at (x, y) with the specified color and scale. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X coordinate. \\
+\hline
+{\em y} & Y coordinate. \\
+\hline
+{\em color} & Color value. \\
+\hline
+{\em text} & Null-\/terminated string to draw. \\
+\hline
+{\em frame\+\_\+buffer} & Pointer to the frame buffer. \\
+\hline
+{\em scale} & Scale factor for the text size. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{video_8h_a7ed3a09bb16ed23171cbca5b0163859d}\index{video.h@{video.h}!video\_draw\_xpm@{video\_draw\_xpm}}
+\index{video\_draw\_xpm@{video\_draw\_xpm}!video.h@{video.h}}
+\doxysubsubsection{\texorpdfstring{video\_draw\_xpm()}{video\_draw\_xpm()}}
+{\footnotesize\ttfamily \label{video_8h_a7ed3a09bb16ed23171cbca5b0163859d} 
+int video\+\_\+draw\+\_\+xpm (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{struct_sprite}{Sprite}}}]{sprite}{, }\item[{uint16\+\_\+t}]{x}{, }\item[{uint16\+\_\+t}]{y}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{frame\+\_\+buffer}{}\end{DoxyParamCaption})}
+
+
+
+Draws an XPM sprite at (x, y) in the given frame buffer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em sprite} & The \doxylink{struct_sprite}{Sprite} structure containing the XPM image. \\
+\hline
+{\em x} & X coordinate of the top-\/left corner. \\
+\hline
+{\em y} & Y coordinate of the top-\/left corner. \\
+\hline
+{\em frame\+\_\+buffer} & Pointer to the frame buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}

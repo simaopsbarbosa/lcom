@@ -1,0 +1,107 @@
+\doxysection{src/model/state.h File Reference}
+\hypertarget{state_8h}{}\label{state_8h}\index{src/model/state.h@{src/model/state.h}}
+
+
+Interface for global game state management.  
+
+
+{\ttfamily \#include $<$minix/sysutil.\+h$>$}\newline
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}controllers/\+KBC/keyboard.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/\+KBC/mouse.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/video/video.\+h"{}}\newline
+{\ttfamily \#include "{}view/view.\+h"{}}\newline
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{state_8h_a7899b65f1ea0f655e4bbf8d2a5714285}{Game\+State}} \{ \mbox{\hyperlink{state_8h_a7899b65f1ea0f655e4bbf8d2a5714285a1061be6c3fb88d32829cba6f6b2be304}{RUNNING}}
+, \mbox{\hyperlink{state_8h_a7899b65f1ea0f655e4bbf8d2a5714285a7a10b5d68d31711288e1fe0fa17dbf4f}{EXIT}}
+ \}
+\begin{DoxyCompactList}\small\item\em Represents the current state of the game. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{state_8h_a2e7983abedd3fae94a24b4775a97210f}{update\+\_\+timer\+\_\+state}} ()
+\begin{DoxyCompactList}\small\item\em Updates the game state related to the timer interrupt. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{state_8h_aacf177f660c44528fc3926b3cd69fb88}{update\+\_\+keyboard\+\_\+state}} ()
+\begin{DoxyCompactList}\small\item\em Updates the game state related to keyboard input. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{state_8h_aa577e78e2462033d486b5d8fa64c7bec}{update\+\_\+mouse\+\_\+state}} ()
+\begin{DoxyCompactList}\small\item\em Updates the game state related to mouse input. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{state_8h_a1c689abb493285423693c5f9518833d9}{update\+\_\+mouse\+\_\+state\+\_\+menus}} ()
+\begin{DoxyCompactList}\small\item\em Updates the mouse state specifically for menu interactions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for global game state management. 
+
+
+
+\label{doc-enum-members}
+\Hypertarget{state_8h_doc-enum-members}
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{state_8h_a7899b65f1ea0f655e4bbf8d2a5714285}\index{state.h@{state.h}!GameState@{GameState}}
+\index{GameState@{GameState}!state.h@{state.h}}
+\doxysubsubsection{\texorpdfstring{GameState}{GameState}}
+{\footnotesize\ttfamily \label{state_8h_a7899b65f1ea0f655e4bbf8d2a5714285} 
+enum \mbox{\hyperlink{state_8h_a7899b65f1ea0f655e4bbf8d2a5714285}{Game\+State}}}
+
+
+
+Represents the current state of the game. 
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RUNNING@{RUNNING}!state.h@{state.h}}\index{state.h@{state.h}!RUNNING@{RUNNING}}}\Hypertarget{state_8h_a7899b65f1ea0f655e4bbf8d2a5714285a1061be6c3fb88d32829cba6f6b2be304}\label{state_8h_a7899b65f1ea0f655e4bbf8d2a5714285a1061be6c3fb88d32829cba6f6b2be304} 
+RUNNING&The game is running normally \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EXIT@{EXIT}!state.h@{state.h}}\index{state.h@{state.h}!EXIT@{EXIT}}}\Hypertarget{state_8h_a7899b65f1ea0f655e4bbf8d2a5714285a7a10b5d68d31711288e1fe0fa17dbf4f}\label{state_8h_a7899b65f1ea0f655e4bbf8d2a5714285a7a10b5d68d31711288e1fe0fa17dbf4f} 
+EXIT&The game should exit \\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\label{doc-func-members}
+\Hypertarget{state_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{state_8h_aacf177f660c44528fc3926b3cd69fb88}\index{state.h@{state.h}!update\_keyboard\_state@{update\_keyboard\_state}}
+\index{update\_keyboard\_state@{update\_keyboard\_state}!state.h@{state.h}}
+\doxysubsubsection{\texorpdfstring{update\_keyboard\_state()}{update\_keyboard\_state()}}
+{\footnotesize\ttfamily \label{state_8h_aacf177f660c44528fc3926b3cd69fb88} 
+void update\+\_\+keyboard\+\_\+state (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Updates the game state related to keyboard input. 
+
+Processes keyboard interrupts and updates the game state accordingly. \Hypertarget{state_8h_aa577e78e2462033d486b5d8fa64c7bec}\index{state.h@{state.h}!update\_mouse\_state@{update\_mouse\_state}}
+\index{update\_mouse\_state@{update\_mouse\_state}!state.h@{state.h}}
+\doxysubsubsection{\texorpdfstring{update\_mouse\_state()}{update\_mouse\_state()}}
+{\footnotesize\ttfamily \label{state_8h_aa577e78e2462033d486b5d8fa64c7bec} 
+void update\+\_\+mouse\+\_\+state (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Updates the game state related to mouse input. 
+
+Processes mouse interrupts and synchronizes mouse data. \Hypertarget{state_8h_a1c689abb493285423693c5f9518833d9}\index{state.h@{state.h}!update\_mouse\_state\_menus@{update\_mouse\_state\_menus}}
+\index{update\_mouse\_state\_menus@{update\_mouse\_state\_menus}!state.h@{state.h}}
+\doxysubsubsection{\texorpdfstring{update\_mouse\_state\_menus()}{update\_mouse\_state\_menus()}}
+{\footnotesize\ttfamily \label{state_8h_a1c689abb493285423693c5f9518833d9} 
+void update\+\_\+mouse\+\_\+state\+\_\+menus (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Updates the mouse state specifically for menu interactions. 
+
+Handles mouse movement and cursor positioning within menu screens, applying sensitivity scaling and screen boundary constraints. \Hypertarget{state_8h_a2e7983abedd3fae94a24b4775a97210f}\index{state.h@{state.h}!update\_timer\_state@{update\_timer\_state}}
+\index{update\_timer\_state@{update\_timer\_state}!state.h@{state.h}}
+\doxysubsubsection{\texorpdfstring{update\_timer\_state()}{update\_timer\_state()}}
+{\footnotesize\ttfamily \label{state_8h_a2e7983abedd3fae94a24b4775a97210f} 
+void update\+\_\+timer\+\_\+state (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Updates the game state related to the timer interrupt. 
+
+This function should be called on timer interrupts to update internal counters or perform timing-\/related logic. 

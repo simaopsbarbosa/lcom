@@ -1,0 +1,89 @@
+\doxysection{src/controllers/\+KBC/\+KBC.h File Reference}
+\hypertarget{_k_b_c_8h}{}\label{_k_b_c_8h}\index{src/controllers/KBC/KBC.h@{src/controllers/KBC/KBC.h}}
+
+
+Interface for low-\/level KBC operations.  
+
+
+{\ttfamily \#include "{}i8042.\+h"{}}\newline
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include $<$minix/sysutil.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{_k_b_c_8h_af9897fd4702bd227bdb9406627f76119}{KBC\+\_\+read\+\_\+status}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}status)
+\begin{DoxyCompactList}\small\item\em Reads the status register of the KBC. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_k_b_c_8h_abbe42e314e6ca84cc48344b75e21ae1b}{KBC\+\_\+read\+\_\+output}} (uint8\+\_\+t port, uint8\+\_\+t \texorpdfstring{$\ast$}{*}output, uint8\+\_\+t mouse)
+\begin{DoxyCompactList}\small\item\em Reads the output buffer from the KBC or mouse. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{_k_b_c_8h_a6ae2e1bd1fdd85cfb5a33187cb2126af}{KBC\+\_\+write\+\_\+command}} (uint8\+\_\+t port, uint8\+\_\+t command\+Byte)
+\begin{DoxyCompactList}\small\item\em Writes a command byte to the specified KBC port. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for low-\/level KBC operations. 
+
+Provides functions to read status/output and write commands to the KBC, used by keyboard and mouse drivers. 
+
+\label{doc-func-members}
+\Hypertarget{_k_b_c_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{_k_b_c_8h_abbe42e314e6ca84cc48344b75e21ae1b}\index{KBC.h@{KBC.h}!KBC\_read\_output@{KBC\_read\_output}}
+\index{KBC\_read\_output@{KBC\_read\_output}!KBC.h@{KBC.h}}
+\doxysubsubsection{\texorpdfstring{KBC\_read\_output()}{KBC\_read\_output()}}
+{\footnotesize\ttfamily \label{_k_b_c_8h_abbe42e314e6ca84cc48344b75e21ae1b} 
+int KBC\+\_\+read\+\_\+output (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{port}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{output}{, }\item[{uint8\+\_\+t}]{mouse}{}\end{DoxyParamCaption})}
+
+
+
+Reads the output buffer from the KBC or mouse. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The port to read from. \\
+\hline
+{\em output} & Pointer to variable where the read byte will be stored. \\
+\hline
+{\em mouse} & 0 if reading from keyboard, non-\/zero if reading from mouse. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{_k_b_c_8h_af9897fd4702bd227bdb9406627f76119}\index{KBC.h@{KBC.h}!KBC\_read\_status@{KBC\_read\_status}}
+\index{KBC\_read\_status@{KBC\_read\_status}!KBC.h@{KBC.h}}
+\doxysubsubsection{\texorpdfstring{KBC\_read\_status()}{KBC\_read\_status()}}
+{\footnotesize\ttfamily \label{_k_b_c_8h_af9897fd4702bd227bdb9406627f76119} 
+int KBC\+\_\+read\+\_\+status (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{status}{}\end{DoxyParamCaption})}
+
+
+
+Reads the status register of the KBC. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em status} & Pointer to variable where the status byte will be stored. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{_k_b_c_8h_a6ae2e1bd1fdd85cfb5a33187cb2126af}\index{KBC.h@{KBC.h}!KBC\_write\_command@{KBC\_write\_command}}
+\index{KBC\_write\_command@{KBC\_write\_command}!KBC.h@{KBC.h}}
+\doxysubsubsection{\texorpdfstring{KBC\_write\_command()}{KBC\_write\_command()}}
+{\footnotesize\ttfamily \label{_k_b_c_8h_a6ae2e1bd1fdd85cfb5a33187cb2126af} 
+int KBC\+\_\+write\+\_\+command (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{port}{, }\item[{uint8\+\_\+t}]{command\+Byte}{}\end{DoxyParamCaption})}
+
+
+
+Writes a command byte to the specified KBC port. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em port} & The port to write to. \\
+\hline
+{\em command\+Byte} & The command byte to write. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}

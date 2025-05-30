@@ -1,0 +1,75 @@
+\doxysection{src/model/react\+\_\+mode.h File Reference}
+\hypertarget{react__mode_8h}{}\label{react__mode_8h}\index{src/model/react\_mode.h@{src/model/react\_mode.h}}
+
+
+Interface for react mode game logic and state.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}controllers/\+KBC/mouse.\+h"{}}\newline
+{\ttfamily \#include "{}model/modes.\+h"{}}\newline
+{\ttfamily \#include "{}model/state.\+h"{}}\newline
+{\ttfamily \#include "{}view/view.\+h"{}}\newline
+{\ttfamily \#include "{}utils/random.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{react__mode_8h_a2a8ea496f7817e7ec30bd67ac1a232e7}{react\+\_\+mode\+\_\+init}} (void)
+\begin{DoxyCompactList}\small\item\em Initializes the Reaction mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{react__mode_8h_ab09e2406a479f8b5797a53748dddc9c5}{react\+\_\+mode\+\_\+keyboard\+\_\+ih}} (void)
+\begin{DoxyCompactList}\small\item\em Keyboard interrupt handler for Reaction mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{react__mode_8h_a31ef215f0de1c6305a0b9040ba58f89c}{react\+\_\+mode\+\_\+mouse\+\_\+ih}} (void)
+\begin{DoxyCompactList}\small\item\em Mouse interrupt handler for Reaction mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{react__mode_8h_a5f62c0369fefcc16f1b64db3b9ef2b67}{react\+\_\+mode\+\_\+timer\+\_\+ih}} (void)
+\begin{DoxyCompactList}\small\item\em Timer interrupt handler for Reaction mode. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for react mode game logic and state. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{react__mode_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{react__mode_8h_a2a8ea496f7817e7ec30bd67ac1a232e7}\index{react\_mode.h@{react\_mode.h}!react\_mode\_init@{react\_mode\_init}}
+\index{react\_mode\_init@{react\_mode\_init}!react\_mode.h@{react\_mode.h}}
+\doxysubsubsection{\texorpdfstring{react\_mode\_init()}{react\_mode\_init()}}
+{\footnotesize\ttfamily \label{react__mode_8h_a2a8ea496f7817e7ec30bd67ac1a232e7} 
+void react\+\_\+mode\+\_\+init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the Reaction mode. 
+
+Resets relevant variables and sets up the random reaction timer. \Hypertarget{react__mode_8h_ab09e2406a479f8b5797a53748dddc9c5}\index{react\_mode.h@{react\_mode.h}!react\_mode\_keyboard\_ih@{react\_mode\_keyboard\_ih}}
+\index{react\_mode\_keyboard\_ih@{react\_mode\_keyboard\_ih}!react\_mode.h@{react\_mode.h}}
+\doxysubsubsection{\texorpdfstring{react\_mode\_keyboard\_ih()}{react\_mode\_keyboard\_ih()}}
+{\footnotesize\ttfamily \label{react__mode_8h_ab09e2406a479f8b5797a53748dddc9c5} 
+void react\+\_\+mode\+\_\+keyboard\+\_\+ih (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Keyboard interrupt handler for Reaction mode. 
+
+Checks if Player 1 reacts by pressing SPACE. \Hypertarget{react__mode_8h_a31ef215f0de1c6305a0b9040ba58f89c}\index{react\_mode.h@{react\_mode.h}!react\_mode\_mouse\_ih@{react\_mode\_mouse\_ih}}
+\index{react\_mode\_mouse\_ih@{react\_mode\_mouse\_ih}!react\_mode.h@{react\_mode.h}}
+\doxysubsubsection{\texorpdfstring{react\_mode\_mouse\_ih()}{react\_mode\_mouse\_ih()}}
+{\footnotesize\ttfamily \label{react__mode_8h_a31ef215f0de1c6305a0b9040ba58f89c} 
+void react\+\_\+mode\+\_\+mouse\+\_\+ih (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Mouse interrupt handler for Reaction mode. 
+
+Checks if Player 2 reacts by clicking the left mouse button. \Hypertarget{react__mode_8h_a5f62c0369fefcc16f1b64db3b9ef2b67}\index{react\_mode.h@{react\_mode.h}!react\_mode\_timer\_ih@{react\_mode\_timer\_ih}}
+\index{react\_mode\_timer\_ih@{react\_mode\_timer\_ih}!react\_mode.h@{react\_mode.h}}
+\doxysubsubsection{\texorpdfstring{react\_mode\_timer\_ih()}{react\_mode\_timer\_ih()}}
+{\footnotesize\ttfamily \label{react__mode_8h_a5f62c0369fefcc16f1b64db3b9ef2b67} 
+void react\+\_\+mode\+\_\+timer\+\_\+ih (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Timer interrupt handler for Reaction mode. 
+
+Updates elapsed time and checks game-\/over conditions. 

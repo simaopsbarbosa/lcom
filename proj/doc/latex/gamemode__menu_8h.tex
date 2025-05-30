@@ -1,0 +1,81 @@
+\doxysection{src/model/gamemode\+\_\+menu.h File Reference}
+\hypertarget{gamemode__menu_8h}{}\label{gamemode__menu_8h}\index{src/model/gamemode\_menu.h@{src/model/gamemode\_menu.h}}
+
+
+Interface for game mode menu logic and state management.  
+
+
+{\ttfamily \#include "{}controllers/\+KBC/keyboard.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/\+KBC/mouse.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/video/video.\+h"{}}\newline
+{\ttfamily \#include "{}view/gamemode\+\_\+menu\+\_\+view.\+h"{}}\newline
+{\ttfamily \#include "{}model/state.\+h"{}}\newline
+{\ttfamily \#include "{}model/modes.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{gamemode__menu_8h_a2b897e9cd9adb4778e3b5c5a130bb3e6}{gamemode\+\_\+menu\+\_\+init}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the Game Mode menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{gamemode__menu_8h_afaf109782b13b6f5aeb9c02f24157bb5}{keyboard\+\_\+game\+\_\+menu}} ()
+\begin{DoxyCompactList}\small\item\em Keyboard interrupt handler for Game Mode menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{gamemode__menu_8h_ac439e2e060475ed3a87a14db4220d5da}{mouse\+\_\+game\+\_\+menu}} ()
+\begin{DoxyCompactList}\small\item\em Mouse interrupt handler for Game Mode menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{gamemode__menu_8h_a5672c9e0ba809bed6c20c2b0c89bf7e2}{gamemode\+\_\+menu\+\_\+timer\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Timer interrupt handler for Game Mode menu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{gamemode__menu_8h_a86e75526facd20555c57346ecc26f011}\label{gamemode__menu_8h_a86e75526facd20555c57346ecc26f011} 
+int {\bfseries game\+\_\+menu\+\_\+selected\+\_\+option}
+\begin{DoxyCompactList}\small\item\em Stores the currently selected option in the Game Mode menu (0–3) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for game mode menu logic and state management. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{gamemode__menu_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{gamemode__menu_8h_a2b897e9cd9adb4778e3b5c5a130bb3e6}\index{gamemode\_menu.h@{gamemode\_menu.h}!gamemode\_menu\_init@{gamemode\_menu\_init}}
+\index{gamemode\_menu\_init@{gamemode\_menu\_init}!gamemode\_menu.h@{gamemode\_menu.h}}
+\doxysubsubsection{\texorpdfstring{gamemode\_menu\_init()}{gamemode\_menu\_init()}}
+{\footnotesize\ttfamily \label{gamemode__menu_8h_a2b897e9cd9adb4778e3b5c5a130bb3e6} 
+void gamemode\+\_\+menu\+\_\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the Game Mode menu. 
+
+Resets selection and draws the initial frame. \Hypertarget{gamemode__menu_8h_a5672c9e0ba809bed6c20c2b0c89bf7e2}\index{gamemode\_menu.h@{gamemode\_menu.h}!gamemode\_menu\_timer\_ih@{gamemode\_menu\_timer\_ih}}
+\index{gamemode\_menu\_timer\_ih@{gamemode\_menu\_timer\_ih}!gamemode\_menu.h@{gamemode\_menu.h}}
+\doxysubsubsection{\texorpdfstring{gamemode\_menu\_timer\_ih()}{gamemode\_menu\_timer\_ih()}}
+{\footnotesize\ttfamily \label{gamemode__menu_8h_a5672c9e0ba809bed6c20c2b0c89bf7e2} 
+void gamemode\+\_\+menu\+\_\+timer\+\_\+ih (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Timer interrupt handler for Game Mode menu. 
+
+Draws the menu frame if in the correct mode. \Hypertarget{gamemode__menu_8h_afaf109782b13b6f5aeb9c02f24157bb5}\index{gamemode\_menu.h@{gamemode\_menu.h}!keyboard\_game\_menu@{keyboard\_game\_menu}}
+\index{keyboard\_game\_menu@{keyboard\_game\_menu}!gamemode\_menu.h@{gamemode\_menu.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_game\_menu()}{keyboard\_game\_menu()}}
+{\footnotesize\ttfamily \label{gamemode__menu_8h_afaf109782b13b6f5aeb9c02f24157bb5} 
+void keyboard\+\_\+game\+\_\+menu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Keyboard interrupt handler for Game Mode menu. 
+
+Handles user selection with ENTER based on current option. \Hypertarget{gamemode__menu_8h_ac439e2e060475ed3a87a14db4220d5da}\index{gamemode\_menu.h@{gamemode\_menu.h}!mouse\_game\_menu@{mouse\_game\_menu}}
+\index{mouse\_game\_menu@{mouse\_game\_menu}!gamemode\_menu.h@{gamemode\_menu.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_game\_menu()}{mouse\_game\_menu()}}
+{\footnotesize\ttfamily \label{gamemode__menu_8h_ac439e2e060475ed3a87a14db4220d5da} 
+void mouse\+\_\+game\+\_\+menu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mouse interrupt handler for Game Mode menu. 
+
+Updates selection based on cursor position and left mouse button click. 

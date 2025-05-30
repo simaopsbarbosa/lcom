@@ -1,0 +1,37 @@
+\doxysection{video.\+h}
+\hypertarget{video_8h_source}{}\label{video_8h_source}\index{src/controllers/video/video.h@{src/controllers/video/video.h}}
+\mbox{\hyperlink{video_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ \_LCOM\_VIDEO\_H\_}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ \_LCOM\_VIDEO\_H\_}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_v_b_e__interface_8h}{VBE\_interface.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{sprite_8h}{utils/sprite.h}}"{}}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00018\ vbe\_mode\_info\_t\ mode\_info;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00026\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{video_8h_ad3a983a04e6fa14c94e1fdc34c18a165}{enable\_graphic\_mode}}(uint16\_t\ res);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00037\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{video_8h_ac6ff511f5c85be9f134d305e313993a8}{get\_frame\_buffer}}(uint16\_t\ mode,\ uint8\_t**\ frame\_buffer);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00048\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{video_8h_ae51263b6d191c3a5b3dbc2465a63ec07}{video\_draw\_pixel}}(uint16\_t\ x,\ uint16\_t\ y,\ uint32\_t\ color,\ uint8\_t*\ frame\_buffer);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00060\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{video_8h_a28043c0daed780318bb384bc123932f9}{video\_draw\_hline}}(uint16\_t\ x,\ uint16\_t\ y,\ uint16\_t\ len,\ uint32\_t\ color,\ uint8\_t*\ frame\_buffer);}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00073\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{video_8h_a62dd5f1393a33c271819b7801d674652}{video\_draw\_rectangle}}(uint16\_t\ x,\ uint16\_t\ y,\ uint16\_t\ width,\ uint16\_t\ height,\ uint32\_t\ color,\ uint8\_t*\ frame\_buffer);}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00084\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{video_8h_a7ed3a09bb16ed23171cbca5b0163859d}{video\_draw\_xpm}}(\textcolor{keyword}{struct}\ \mbox{\hyperlink{struct_sprite}{Sprite}}\ sprite,\ uint16\_t\ x,\ uint16\_t\ y,\ uint8\_t*\ frame\_buffer);}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00097\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{video_8h_a117b16391529e6e571068a5850d2aa32}{video\_draw\_char}}(uint16\_t\ x,\ uint16\_t\ y,\ \textcolor{keywordtype}{char}\ c,\ uint32\_t\ color,\ uint8\_t*\ frame\_buffer,\ uint8\_t\ scale);}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00110\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{video_8h_a7fd214ab869894a681ca8810f8bb2ea7}{video\_draw\_text}}(uint16\_t\ x,\ uint16\_t\ y,\ uint32\_t\ color,\ \textcolor{keywordtype}{char}*\ text,\ uint8\_t*\ frame\_buffer,\ uint8\_t\ scale);}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00122\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{video_8h_ab512ab100398e22ce478a5bbb628e5c3}{video\_draw\_centered\_text}}(uint16\_t\ y,\ uint32\_t\ color,\ \textcolor{keywordtype}{char}*\ text,\ uint8\_t*\ frame\_buffer,\ uint8\_t\ scale);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_LCOM\_VIDEO\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

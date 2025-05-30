@@ -1,0 +1,88 @@
+\doxysection{src/view/view.h File Reference}
+\hypertarget{view_8h}{}\label{view_8h}\index{src/view/view.h@{src/view/view.h}}
+
+
+Interface for rendering and drawing game views and menus.  
+
+
+{\ttfamily \#include $<$minix/sysutil.\+h$>$}\newline
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}utils/sprite.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/video/video.\+h"{}}\newline
+{\ttfamily \#include "{}model/state.\+h"{}}\newline
+{\ttfamily \#include "{}model/modes.\+h"{}}\newline
+{\ttfamily \#include "{}xpm/background.\+h"{}}\newline
+{\ttfamily \#include "{}xpm/buttons.\+h"{}}\newline
+{\ttfamily \#include "{}xpm/logo.\+h"{}}\newline
+{\ttfamily \#include "{}xpm/cursor.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{view_8h_a3ad9f04212e7602618a0dd7ad4afbd4e}{set\+\_\+frame\+\_\+buffers}} (uint16\+\_\+t mode)
+\begin{DoxyCompactList}\small\item\em Initializes the frame buffers for double buffering. \end{DoxyCompactList}\item 
+\Hypertarget{view_8h_a0d157d997329169f936545f9985e334b}\label{view_8h_a0d157d997329169f936545f9985e334b} 
+void {\bfseries swap\+\_\+buffers} ()
+\begin{DoxyCompactList}\small\item\em Swaps the drawing buffer to the screen by copying it to the main frame buffer. \end{DoxyCompactList}\item 
+\Hypertarget{view_8h_a8e329145823a84bf2cc2a06d45174963}\label{view_8h_a8e329145823a84bf2cc2a06d45174963} 
+void {\bfseries view\+\_\+init} ()
+\begin{DoxyCompactList}\small\item\em Initializes all the sprites by loading their XPM. \end{DoxyCompactList}\item 
+\Hypertarget{view_8h_a589b81c0922ea16e590bff1e5bef14ce}\label{view_8h_a589b81c0922ea16e590bff1e5bef14ce} 
+void {\bfseries destroy\+\_\+xpms} ()
+\begin{DoxyCompactList}\small\item\em Frees the memory used by all sprites. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{view_8h_a9c4d5f857a98e5753d9a1b65a5b237e8}\label{view_8h_a9c4d5f857a98e5753d9a1b65a5b237e8} 
+uint8\+\_\+t \texorpdfstring{$\ast$}{*} {\bfseries main\+\_\+frame\+\_\+buffer}
+\begin{DoxyCompactList}\small\item\em Pointer to the main frame buffer. \end{DoxyCompactList}\item 
+\Hypertarget{view_8h_aa0b878733cd01083e20d9c85310285b7}\label{view_8h_aa0b878733cd01083e20d9c85310285b7} 
+uint8\+\_\+t \texorpdfstring{$\ast$}{*} {\bfseries secondary\+\_\+frame\+\_\+buffer}
+\begin{DoxyCompactList}\small\item\em Pointer to the secondary frame buffer. \end{DoxyCompactList}\item 
+\Hypertarget{view_8h_a5d7d41c450228146c9c902c582f0c289}\label{view_8h_a5d7d41c450228146c9c902c582f0c289} 
+uint8\+\_\+t \texorpdfstring{$\ast$}{*} {\bfseries drawing\+\_\+frame\+\_\+buffer}
+\begin{DoxyCompactList}\small\item\em Pointer to the buffer currently used for drawing. \end{DoxyCompactList}\item 
+\Hypertarget{view_8h_a0edf3f8c28b403daaa9927c7e883696a}\label{view_8h_a0edf3f8c28b403daaa9927c7e883696a} 
+uint32\+\_\+t {\bfseries frame\+\_\+buffer\+\_\+size}
+\begin{DoxyCompactList}\small\item\em Total size of the frame buffer. \end{DoxyCompactList}\item 
+\Hypertarget{view_8h_afe095a848a014b035265db029f620cb3}\label{view_8h_afe095a848a014b035265db029f620cb3} 
+struct \mbox{\hyperlink{struct_sprite}{Sprite}} {\bfseries background}
+\begin{DoxyCompactList}\small\item\em \doxylink{struct_sprite}{Sprite} of the background image. \end{DoxyCompactList}\item 
+\Hypertarget{view_8h_a32a7cdd41a808f25d913f1ada8d00de4}\label{view_8h_a32a7cdd41a808f25d913f1ada8d00de4} 
+struct \mbox{\hyperlink{struct_sprite}{Sprite}} {\bfseries logo}
+\begin{DoxyCompactList}\small\item\em \doxylink{struct_sprite}{Sprite} of the logo image. \end{DoxyCompactList}\item 
+\Hypertarget{view_8h_ae4a2c11f3cb7c1092fdb724145d8422c}\label{view_8h_ae4a2c11f3cb7c1092fdb724145d8422c} 
+struct \mbox{\hyperlink{struct_sprite}{Sprite}} {\bfseries button}
+\begin{DoxyCompactList}\small\item\em \doxylink{struct_sprite}{Sprite} of a normal button. \end{DoxyCompactList}\item 
+\Hypertarget{view_8h_a73d987a908cbf54da4ea453afdce1753}\label{view_8h_a73d987a908cbf54da4ea453afdce1753} 
+struct \mbox{\hyperlink{struct_sprite}{Sprite}} {\bfseries button\+\_\+hovered}
+\begin{DoxyCompactList}\small\item\em \doxylink{struct_sprite}{Sprite} of a hovered button. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for rendering and drawing game views and menus. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{view_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{view_8h_a3ad9f04212e7602618a0dd7ad4afbd4e}\index{view.h@{view.h}!set\_frame\_buffers@{set\_frame\_buffers}}
+\index{set\_frame\_buffers@{set\_frame\_buffers}!view.h@{view.h}}
+\doxysubsubsection{\texorpdfstring{set\_frame\_buffers()}{set\_frame\_buffers()}}
+{\footnotesize\ttfamily \label{view_8h_a3ad9f04212e7602618a0dd7ad4afbd4e} 
+int set\+\_\+frame\+\_\+buffers (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{mode}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the frame buffers for double buffering. 
+
+Allocates memory for the secondary buffer and sets the appropriate buffer pointers.
+
+
+\begin{DoxyParams}{Parameters}
+{\em mode} & Video mode to be set for the frame buffer. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success and 1 on failure. 
+\end{DoxyReturn}

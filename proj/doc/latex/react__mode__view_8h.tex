@@ -1,0 +1,43 @@
+\doxysection{src/view/react\+\_\+mode\+\_\+view.h File Reference}
+\hypertarget{react__mode__view_8h}{}\label{react__mode__view_8h}\index{src/view/react\_mode\_view.h@{src/view/react\_mode\_view.h}}
+
+
+Interface for rendering the react mode game view and related UI elements.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}view/view.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{react__mode__view_8h_aef9ef6d776ca30845d14fbe60c7f996b}{draw\+\_\+react\+\_\+mode\+\_\+frame}} (int elapsed\+\_\+seconds, int target\+\_\+seconds)
+\begin{DoxyCompactList}\small\item\em Draws the frame for React Mode. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for rendering the react mode game view and related UI elements. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{react__mode__view_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{react__mode__view_8h_aef9ef6d776ca30845d14fbe60c7f996b}\index{react\_mode\_view.h@{react\_mode\_view.h}!draw\_react\_mode\_frame@{draw\_react\_mode\_frame}}
+\index{draw\_react\_mode\_frame@{draw\_react\_mode\_frame}!react\_mode\_view.h@{react\_mode\_view.h}}
+\doxysubsubsection{\texorpdfstring{draw\_react\_mode\_frame()}{draw\_react\_mode\_frame()}}
+{\footnotesize\ttfamily \label{react__mode__view_8h_aef9ef6d776ca30845d14fbe60c7f996b} 
+void draw\+\_\+react\+\_\+mode\+\_\+frame (\begin{DoxyParamCaption}\item[{int}]{elapsed\+\_\+seconds}{, }\item[{int}]{target\+\_\+seconds}{}\end{DoxyParamCaption})}
+
+
+
+Draws the frame for React Mode. 
+
+Renders the screen for React Mode. It updates the background color before and after the reaction time. It also draws instructions based on the current player mode.
+
+
+\begin{DoxyParams}{Parameters}
+{\em elapsed\+\_\+seconds} & Number of seconds that have passed since the mode started. \\
+\hline
+{\em target\+\_\+seconds} & Number of seconds to wait before changing the background color. \\
+\hline
+\end{DoxyParams}

@@ -1,0 +1,45 @@
+\doxysection{src/utils/random.h File Reference}
+\hypertarget{random_8h}{}\label{random_8h}\index{src/utils/random.h@{src/utils/random.h}}
+
+
+Utility functions for random number generation and related helpers.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{random_8h_a032e109c72b2e2754ead2f88bb2e6570}{random\+\_\+number}} (int min, int max)
+\begin{DoxyCompactList}\small\item\em Generates a random integer between min and max . \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Utility functions for random number generation and related helpers. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{random_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{random_8h_a032e109c72b2e2754ead2f88bb2e6570}\index{random.h@{random.h}!random\_number@{random\_number}}
+\index{random\_number@{random\_number}!random.h@{random.h}}
+\doxysubsubsection{\texorpdfstring{random\_number()}{random\_number()}}
+{\footnotesize\ttfamily \label{random_8h_a032e109c72b2e2754ead2f88bb2e6570} 
+int random\+\_\+number (\begin{DoxyParamCaption}\item[{int}]{min}{, }\item[{int}]{max}{}\end{DoxyParamCaption})}
+
+
+
+Generates a random integer between min and max . 
+
+This function returns a random number within the specified range.
+
+
+\begin{DoxyParams}{Parameters}
+{\em min} & The minimum value in the range. \\
+\hline
+{\em max} & The maximum value in the range. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+int A random integer such that min \texorpdfstring{$<$}{<}= value \texorpdfstring{$<$}{<}= max. 
+\end{DoxyReturn}

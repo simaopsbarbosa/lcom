@@ -1,0 +1,43 @@
+\doxysection{src/view/guess\+\_\+mode\+\_\+view.h File Reference}
+\hypertarget{guess__mode__view_8h}{}\label{guess__mode__view_8h}\index{src/view/guess\_mode\_view.h@{src/view/guess\_mode\_view.h}}
+
+
+Interface for rendering the guess mode game view and related UI elements.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}view/view.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{guess__mode__view_8h_acd48fc9c13251c4b2839bdf1b5c573eb}{draw\+\_\+guess\+\_\+mode\+\_\+frame}} (int elapsed\+\_\+seconds, int target\+\_\+seconds)
+\begin{DoxyCompactList}\small\item\em Draws the frame for Guess Mode. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for rendering the guess mode game view and related UI elements. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{guess__mode__view_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{guess__mode__view_8h_acd48fc9c13251c4b2839bdf1b5c573eb}\index{guess\_mode\_view.h@{guess\_mode\_view.h}!draw\_guess\_mode\_frame@{draw\_guess\_mode\_frame}}
+\index{draw\_guess\_mode\_frame@{draw\_guess\_mode\_frame}!guess\_mode\_view.h@{guess\_mode\_view.h}}
+\doxysubsubsection{\texorpdfstring{draw\_guess\_mode\_frame()}{draw\_guess\_mode\_frame()}}
+{\footnotesize\ttfamily \label{guess__mode__view_8h_acd48fc9c13251c4b2839bdf1b5c573eb} 
+void draw\+\_\+guess\+\_\+mode\+\_\+frame (\begin{DoxyParamCaption}\item[{int}]{elapsed\+\_\+seconds}{, }\item[{int}]{target\+\_\+seconds}{}\end{DoxyParamCaption})}
+
+
+
+Draws the frame for Guess Mode. 
+
+Renders the screen for Guess Mode. It displays a countdown during the initial 3 seconds, followed by instructions for the player(s) to stop a timer after guessing the target time.
+
+
+\begin{DoxyParams}{Parameters}
+{\em elapsed\+\_\+seconds} & Number of seconds that have passed since the mode started. \\
+\hline
+{\em target\+\_\+seconds} & Number of seconds the player(s) should try to guess. \\
+\hline
+\end{DoxyParams}

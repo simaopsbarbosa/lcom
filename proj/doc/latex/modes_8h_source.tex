@@ -1,0 +1,63 @@
+\doxysection{modes.\+h}
+\hypertarget{modes_8h_source}{}\label{modes_8h_source}\index{src/model/modes.h@{src/model/modes.h}}
+\mbox{\hyperlink{modes_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ \_LCOM\_MODES\_H\_}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ \_LCOM\_MODES\_H\_}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <lcom/lcf.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{view_8h}{view/view.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{state_8h}{model/state.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{player__menu_8h}{model/player\_menu.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gamemode__menu_8h}{model/gamemode\_menu.h}}"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{react__mode_8h}{model/react\_mode.h}}"{}}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{guess__mode_8h}{model/guess\_mode.h}}"{}}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{game__over__menu_8h}{model/game\_over\_menu.h}}"{}}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{instructions_8h}{model/instructions.h}}"{}}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{player__menu__view_8h}{view/player\_menu\_view.h}}"{}}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gamemode__menu__view_8h}{view/gamemode\_menu\_view.h}}"{}}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{react__mode__view_8h}{view/react\_mode\_view.h}}"{}}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{guess__mode__view_8h}{view/guess\_mode\_view.h}}"{}}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{game__over__view_8h}{view/game\_over\_view.h}}"{}}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{instructions__view_8h}{view/instructions\_view.h}}"{}}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{typedef}\ void\ (*\mbox{\hyperlink{modes_8h_a3fbf4f31606e0f44d7e534d6256b9717}{HandlerFn}})(void);}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{extern}\ \mbox{\hyperlink{modes_8h_a3fbf4f31606e0f44d7e534d6256b9717}{HandlerFn}}\ mouse\_ih\_array[6];}
+\DoxyCodeLine{00031\ \textcolor{keyword}{extern}\ \mbox{\hyperlink{modes_8h_a3fbf4f31606e0f44d7e534d6256b9717}{HandlerFn}}\ keyboard\_ih\_array[6];}
+\DoxyCodeLine{00033\ \textcolor{keyword}{extern}\ \mbox{\hyperlink{modes_8h_a3fbf4f31606e0f44d7e534d6256b9717}{HandlerFn}}\ timer\_ih\_array[6];}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00036\ \textcolor{keyword}{extern}\ \mbox{\hyperlink{modes_8h_a3fbf4f31606e0f44d7e534d6256b9717}{HandlerFn}}\ mode\_init[6];}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00042\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \mbox{\hyperlink{modes_8h_ab126317c8449233ad1c83cf105761137ad151548b63606948ade381da9b8e2e01}{ONE\_PLAYER}},\ \ \ \ \ }
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{modes_8h_ab126317c8449233ad1c83cf105761137a87b7c4afa22eb44426f107adc006e82f}{TWO\_PLAYERS}},\ \ \ \ }
+\DoxyCodeLine{00045\ \}\ \mbox{\hyperlink{modes_8h_ab126317c8449233ad1c83cf105761137}{PlayerMode}};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \mbox{\hyperlink{modes_8h_af06e4e7a85ce74cbf2bcc2e6b36960ffaff4d33ff486d9bfceeaa212d0f9bfd98}{SOMEONE}},\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ \ \ \mbox{\hyperlink{modes_8h_af06e4e7a85ce74cbf2bcc2e6b36960ffa941f8148fb558eb6d0e04a602d58a6a1}{NO\_ONE}},\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00054\ \}\ \mbox{\hyperlink{modes_8h_af06e4e7a85ce74cbf2bcc2e6b36960ff}{Winner}};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00060\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_time_diff_a431f82bf003945284e9e5369aa17a3c8}{player1}};\ \ \ \ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{struct_time_diff_ad60e9371981a2ebf68cd1916647d89de}{player2}};\ \ \ \ }
+\DoxyCodeLine{00063\ \}\ \mbox{\hyperlink{struct_time_diff}{TimeDiff}};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00069\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00070\ \ \ \ \ \mbox{\hyperlink{modes_8h_aaf5ef5a17b53e9997c837b07015589dea1ac75f866ebbf4b3cc3f1efd9ea62dcf}{PLAYER\_MENU}},\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00071\ \ \ \ \ \mbox{\hyperlink{modes_8h_aaf5ef5a17b53e9997c837b07015589dea3609d33d096818b5a2f83f285962269f}{GAMEMODE\_MENU}},\ \ \ \ \ \ \ }
+\DoxyCodeLine{00072\ \ \ \ \ \mbox{\hyperlink{modes_8h_aaf5ef5a17b53e9997c837b07015589deaf583f49b56b41e0cd4aae9580ca843b3}{REACT\_MODE}},\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00073\ \ \ \ \ \mbox{\hyperlink{modes_8h_aaf5ef5a17b53e9997c837b07015589deafba4c5e281b9524afc22b725247120d1}{GUESS\_MODE}},\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00074\ \ \ \ \ \mbox{\hyperlink{modes_8h_aaf5ef5a17b53e9997c837b07015589deae9a77a3a0c4ea729fc925efee9dae390}{INSTRUCTIONS\_SCREEN}},\ }
+\DoxyCodeLine{00075\ \ \ \ \ \mbox{\hyperlink{modes_8h_aaf5ef5a17b53e9997c837b07015589dea871723195985a4ae22d7e10d99bf8a00}{GAME\_OVER}},\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00076\ \ \ \ \ \mbox{\hyperlink{modes_8h_aaf5ef5a17b53e9997c837b07015589dea0d077f5b932ce05e5b9f30c6087a2f31}{NO}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00077\ \}\ \mbox{\hyperlink{modes_8h_aaf5ef5a17b53e9997c837b07015589de}{GameMode}};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00086\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{modes_8h_a0bf5a7a5fe14fa684adfdf3404dbc8a7}{change\_mode}}(\mbox{\hyperlink{modes_8h_aaf5ef5a17b53e9997c837b07015589de}{GameMode}}\ new\_mode);}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ \_LCOM\_MODES\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

@@ -1,0 +1,81 @@
+\doxysection{src/model/player\+\_\+menu.h File Reference}
+\hypertarget{player__menu_8h}{}\label{player__menu_8h}\index{src/model/player\_menu.h@{src/model/player\_menu.h}}
+
+
+Interface for player menu logic and state management.  
+
+
+{\ttfamily \#include "{}controllers/\+KBC/keyboard.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/\+KBC/mouse.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/video/video.\+h"{}}\newline
+{\ttfamily \#include "{}view/player\+\_\+menu\+\_\+view.\+h"{}}\newline
+{\ttfamily \#include "{}model/state.\+h"{}}\newline
+{\ttfamily \#include "{}model/modes.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{player__menu_8h_a069757af3d695d500f6a914b4d06fc7b}{player\+\_\+menu\+\_\+init}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the Player Menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player__menu_8h_ae0f6f690604b3ded40a576ce2a497c1c}{keyboard\+\_\+player\+\_\+menu}} ()
+\begin{DoxyCompactList}\small\item\em Keyboard interrupt handler for the Player Menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player__menu_8h_a97b13d7d359409305ee7c7a0541faf7f}{mouse\+\_\+player\+\_\+menu}} ()
+\begin{DoxyCompactList}\small\item\em Mouse interrupt handler for the Player Menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{player__menu_8h_a5702ab93b782fbecacfa901d4cedb48e}{player\+\_\+menu\+\_\+timer\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Timer interrupt handler for the Player Menu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{player__menu_8h_a73397b2eed0466a7867f791989129e67}\label{player__menu_8h_a73397b2eed0466a7867f791989129e67} 
+int {\bfseries player\+\_\+menu\+\_\+selected\+\_\+option}
+\begin{DoxyCompactList}\small\item\em Stores the currently selected option in the player menu (0–3) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for player menu logic and state management. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{player__menu_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{player__menu_8h_ae0f6f690604b3ded40a576ce2a497c1c}\index{player\_menu.h@{player\_menu.h}!keyboard\_player\_menu@{keyboard\_player\_menu}}
+\index{keyboard\_player\_menu@{keyboard\_player\_menu}!player\_menu.h@{player\_menu.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_player\_menu()}{keyboard\_player\_menu()}}
+{\footnotesize\ttfamily \label{player__menu_8h_ae0f6f690604b3ded40a576ce2a497c1c} 
+void keyboard\+\_\+player\+\_\+menu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Keyboard interrupt handler for the Player Menu. 
+
+Handles menu option selection via keyboard input. \Hypertarget{player__menu_8h_a97b13d7d359409305ee7c7a0541faf7f}\index{player\_menu.h@{player\_menu.h}!mouse\_player\_menu@{mouse\_player\_menu}}
+\index{mouse\_player\_menu@{mouse\_player\_menu}!player\_menu.h@{player\_menu.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_player\_menu()}{mouse\_player\_menu()}}
+{\footnotesize\ttfamily \label{player__menu_8h_a97b13d7d359409305ee7c7a0541faf7f} 
+void mouse\+\_\+player\+\_\+menu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mouse interrupt handler for the Player Menu. 
+
+Handles menu option selection via mouse cursor and left click. \Hypertarget{player__menu_8h_a069757af3d695d500f6a914b4d06fc7b}\index{player\_menu.h@{player\_menu.h}!player\_menu\_init@{player\_menu\_init}}
+\index{player\_menu\_init@{player\_menu\_init}!player\_menu.h@{player\_menu.h}}
+\doxysubsubsection{\texorpdfstring{player\_menu\_init()}{player\_menu\_init()}}
+{\footnotesize\ttfamily \label{player__menu_8h_a069757af3d695d500f6a914b4d06fc7b} 
+void player\+\_\+menu\+\_\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the Player Menu. 
+
+Sets default values and draws the initial player menu frame. \Hypertarget{player__menu_8h_a5702ab93b782fbecacfa901d4cedb48e}\index{player\_menu.h@{player\_menu.h}!player\_menu\_timer\_ih@{player\_menu\_timer\_ih}}
+\index{player\_menu\_timer\_ih@{player\_menu\_timer\_ih}!player\_menu.h@{player\_menu.h}}
+\doxysubsubsection{\texorpdfstring{player\_menu\_timer\_ih()}{player\_menu\_timer\_ih()}}
+{\footnotesize\ttfamily \label{player__menu_8h_a5702ab93b782fbecacfa901d4cedb48e} 
+void player\+\_\+menu\+\_\+timer\+\_\+ih (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Timer interrupt handler for the Player Menu. 
+
+Periodically redraws the player menu screen if in player menu mode. 

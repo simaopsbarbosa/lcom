@@ -1,0 +1,75 @@
+\doxysection{src/model/instructions.h File Reference}
+\hypertarget{instructions_8h}{}\label{instructions_8h}\index{src/model/instructions.h@{src/model/instructions.h}}
+
+
+Interface for instructions screen logic and state.  
+
+
+{\ttfamily \#include "{}controllers/\+KBC/keyboard.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/\+KBC/mouse.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/video/video.\+h"{}}\newline
+{\ttfamily \#include "{}view/instructions\+\_\+view.\+h"{}}\newline
+{\ttfamily \#include "{}model/state.\+h"{}}\newline
+{\ttfamily \#include "{}model/modes.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{instructions_8h_a58092221259e6a6ab905c4244dde4bb0}{instructions\+\_\+init}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the instructions screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{instructions_8h_a97f583e1be7a09babdb3b928cccd6956}{keyboard\+\_\+instructions}} ()
+\begin{DoxyCompactList}\small\item\em Keyboard interrupt handler for the instructions screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{instructions_8h_ad8f5d71c58e51d9fd89e2a9bde0635d3}{instructions\+\_\+timer\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Timer interrupt handler for the instructions screen. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{instructions_8h_aedddbe511e5dea0bbd9d947a5877cd0f}{mouse\+\_\+instructions}} ()
+\begin{DoxyCompactList}\small\item\em Mouse interrupt handler for the instructions screen. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for instructions screen logic and state. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{instructions_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{instructions_8h_a58092221259e6a6ab905c4244dde4bb0}\index{instructions.h@{instructions.h}!instructions\_init@{instructions\_init}}
+\index{instructions\_init@{instructions\_init}!instructions.h@{instructions.h}}
+\doxysubsubsection{\texorpdfstring{instructions\_init()}{instructions\_init()}}
+{\footnotesize\ttfamily \label{instructions_8h_a58092221259e6a6ab905c4244dde4bb0} 
+void instructions\+\_\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the instructions screen. 
+
+Draws the initial frame of the instructions view. \Hypertarget{instructions_8h_ad8f5d71c58e51d9fd89e2a9bde0635d3}\index{instructions.h@{instructions.h}!instructions\_timer\_ih@{instructions\_timer\_ih}}
+\index{instructions\_timer\_ih@{instructions\_timer\_ih}!instructions.h@{instructions.h}}
+\doxysubsubsection{\texorpdfstring{instructions\_timer\_ih()}{instructions\_timer\_ih()}}
+{\footnotesize\ttfamily \label{instructions_8h_ad8f5d71c58e51d9fd89e2a9bde0635d3} 
+void instructions\+\_\+timer\+\_\+ih (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Timer interrupt handler for the instructions screen. 
+
+Redraws the instructions view frame. \Hypertarget{instructions_8h_a97f583e1be7a09babdb3b928cccd6956}\index{instructions.h@{instructions.h}!keyboard\_instructions@{keyboard\_instructions}}
+\index{keyboard\_instructions@{keyboard\_instructions}!instructions.h@{instructions.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_instructions()}{keyboard\_instructions()}}
+{\footnotesize\ttfamily \label{instructions_8h_a97f583e1be7a09babdb3b928cccd6956} 
+void keyboard\+\_\+instructions (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Keyboard interrupt handler for the instructions screen. 
+
+Allows returning to the previous game mode by pressing ENTER. \Hypertarget{instructions_8h_aedddbe511e5dea0bbd9d947a5877cd0f}\index{instructions.h@{instructions.h}!mouse\_instructions@{mouse\_instructions}}
+\index{mouse\_instructions@{mouse\_instructions}!instructions.h@{instructions.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_instructions()}{mouse\_instructions()}}
+{\footnotesize\ttfamily \label{instructions_8h_aedddbe511e5dea0bbd9d947a5877cd0f} 
+void mouse\+\_\+instructions (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mouse interrupt handler for the instructions screen. 
+
+Checks for hover and click on the \textquotesingle{}go back\textquotesingle{} button to return to the previous screen. 

@@ -1,0 +1,106 @@
+\doxysection{src/controllers/\+KBC/keyboard.h File Reference}
+\hypertarget{keyboard_8h}{}\label{keyboard_8h}\index{src/controllers/KBC/keyboard.h@{src/controllers/KBC/keyboard.h}}
+
+
+Interface for keyboard controller functions and interrupt handling.  
+
+
+{\ttfamily \#include "{}KBC.\+h"{}}\newline
+{\ttfamily \#include "{}i8042.\+h"{}}\newline
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include $<$minix/sysutil.\+h$>$}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{keyboard_8h_ab9e6ed7960d60aa4834f2038247d4536}{kbc\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Keyboard interrupt handler. Reads scancode from the KBC output buffer. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{keyboard_8h_ad7a7a1287d9dd5aeb44b2266e33fab96}{keyboard\+\_\+subscribe\+\_\+interrupts}} (uint8\+\_\+t \texorpdfstring{$\ast$}{*}bit\+\_\+no)
+\begin{DoxyCompactList}\small\item\em Subscribes keyboard interrupts. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{keyboard_8h_a608e970c5d30257d983bc07f80e0ec7a}{keyboard\+\_\+unsubscribe\+\_\+interrupts}} ()
+\begin{DoxyCompactList}\small\item\em Unsubscribes keyboard interrupts. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{keyboard_8h_a30aab366321c5fcad9b30c3afc1c3d4a}{keyboard\+\_\+restore}} ()
+\begin{DoxyCompactList}\small\item\em Restores the keyboard to its default state. \end{DoxyCompactList}\item 
+char \mbox{\hyperlink{keyboard_8h_a0ebb9ae988ad2a28c49e1d96c552d6af}{scancode\+\_\+to\+\_\+char}} (uint8\+\_\+t scancode)
+\begin{DoxyCompactList}\small\item\em Converts a keyboard scancode to its corresponding ASCII character, if possible. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for keyboard controller functions and interrupt handling. 
+
+Provides functions to subscribe/unsubscribe keyboard interrupts, restore the keyboard state, convert scancodes to ASCII characters, and the keyboard interrupt handler. 
+
+\label{doc-func-members}
+\Hypertarget{keyboard_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{keyboard_8h_ab9e6ed7960d60aa4834f2038247d4536}\index{keyboard.h@{keyboard.h}!kbc\_ih@{kbc\_ih}}
+\index{kbc\_ih@{kbc\_ih}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{kbc\_ih()}{kbc\_ih()}}
+{\footnotesize\ttfamily \label{keyboard_8h_ab9e6ed7960d60aa4834f2038247d4536} 
+void kbc\+\_\+ih (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Keyboard interrupt handler. Reads scancode from the KBC output buffer. 
+
+This function should be called on each keyboard interrupt to process the latest scancode. \Hypertarget{keyboard_8h_a30aab366321c5fcad9b30c3afc1c3d4a}\index{keyboard.h@{keyboard.h}!keyboard\_restore@{keyboard\_restore}}
+\index{keyboard\_restore@{keyboard\_restore}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_restore()}{keyboard\_restore()}}
+{\footnotesize\ttfamily \label{keyboard_8h_a30aab366321c5fcad9b30c3afc1c3d4a} 
+int keyboard\+\_\+restore (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Restores the keyboard to its default state. 
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{keyboard_8h_ad7a7a1287d9dd5aeb44b2266e33fab96}\index{keyboard.h@{keyboard.h}!keyboard\_subscribe\_interrupts@{keyboard\_subscribe\_interrupts}}
+\index{keyboard\_subscribe\_interrupts@{keyboard\_subscribe\_interrupts}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_subscribe\_interrupts()}{keyboard\_subscribe\_interrupts()}}
+{\footnotesize\ttfamily \label{keyboard_8h_ad7a7a1287d9dd5aeb44b2266e33fab96} 
+int keyboard\+\_\+subscribe\+\_\+interrupts (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{bit\+\_\+no}{}\end{DoxyParamCaption})}
+
+
+
+Subscribes keyboard interrupts. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em bit\+\_\+no} & Pointer to variable where the hook id will be stored (for use with sys\+\_\+irqsetpolicy). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{keyboard_8h_a608e970c5d30257d983bc07f80e0ec7a}\index{keyboard.h@{keyboard.h}!keyboard\_unsubscribe\_interrupts@{keyboard\_unsubscribe\_interrupts}}
+\index{keyboard\_unsubscribe\_interrupts@{keyboard\_unsubscribe\_interrupts}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_unsubscribe\_interrupts()}{keyboard\_unsubscribe\_interrupts()}}
+{\footnotesize\ttfamily \label{keyboard_8h_a608e970c5d30257d983bc07f80e0ec7a} 
+int keyboard\+\_\+unsubscribe\+\_\+interrupts (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Unsubscribes keyboard interrupts. 
+
+\begin{DoxyReturn}{Returns}
+0 on success, non-\/zero otherwise. 
+\end{DoxyReturn}
+\Hypertarget{keyboard_8h_a0ebb9ae988ad2a28c49e1d96c552d6af}\index{keyboard.h@{keyboard.h}!scancode\_to\_char@{scancode\_to\_char}}
+\index{scancode\_to\_char@{scancode\_to\_char}!keyboard.h@{keyboard.h}}
+\doxysubsubsection{\texorpdfstring{scancode\_to\_char()}{scancode\_to\_char()}}
+{\footnotesize\ttfamily \label{keyboard_8h_a0ebb9ae988ad2a28c49e1d96c552d6af} 
+char scancode\+\_\+to\+\_\+char (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{scancode}{}\end{DoxyParamCaption})}
+
+
+
+Converts a keyboard scancode to its corresponding ASCII character, if possible. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em scancode} & The scancode to convert. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The corresponding character, or \textbackslash{}0 if not a printable character. 
+\end{DoxyReturn}

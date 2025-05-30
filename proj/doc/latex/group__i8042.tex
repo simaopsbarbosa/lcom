@@ -1,0 +1,90 @@
+\doxysection{i8042 }
+\hypertarget{group__i8042}{}\label{group__i8042}\index{i8042@{i8042}}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__i8042_ga2d17911b50c0aeebb2e3325c5b36d4f2}\label{group__i8042_ga2d17911b50c0aeebb2e3325c5b36d4f2} 
+\#define {\bfseries KEYBOARD\+\_\+\+IRQ}~1
+\begin{DoxyCompactList}\small\item\em Keyboard IRQ line. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga85964cb90343bb1a029b1d1b4229f910}\label{group__i8042_ga85964cb90343bb1a029b1d1b4229f910} 
+\#define {\bfseries MOUSE\+\_\+\+IRQ}~12
+\begin{DoxyCompactList}\small\item\em Mouse IRQ line. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_gaa554763d6a066605edecacdea834da9b}\label{group__i8042_gaa554763d6a066605edecacdea834da9b} 
+\#define {\bfseries WAIT\+\_\+\+KBC}~20000
+\begin{DoxyCompactList}\small\item\em Wait time for KBC operations (in microseconds) \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga8c730a41dcccce68039aea9f991e1868}\label{group__i8042_ga8c730a41dcccce68039aea9f991e1868} 
+\#define {\bfseries ATTEMPTS}~10
+\begin{DoxyCompactList}\small\item\em Number of attempts for KBC operations. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga445f67cfdfb7046efc77f7df5d9835e2}\label{group__i8042_ga445f67cfdfb7046efc77f7df5d9835e2} 
+\#define {\bfseries KBC\+\_\+\+IN\+\_\+\+CMD}~0x64
+\begin{DoxyCompactList}\small\item\em KBC input and status register port. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_gade9c0b4f31cee479afed8b824fff02a0}\label{group__i8042_gade9c0b4f31cee479afed8b824fff02a0} 
+\#define {\bfseries KBC\+\_\+\+OUT\+\_\+\+CMD}~0x60
+\begin{DoxyCompactList}\small\item\em KBC output and write command port. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga595a5cad2d3c793963da50865b2c1b47}\label{group__i8042_ga595a5cad2d3c793963da50865b2c1b47} 
+\#define {\bfseries KBC\+\_\+\+READ\+\_\+\+CMD}~0x20
+\begin{DoxyCompactList}\small\item\em KBC read command byte. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga5573533027e427e3a11b4daa75621598}\label{group__i8042_ga5573533027e427e3a11b4daa75621598} 
+\#define {\bfseries MAKE\+\_\+\+CODE}~BIT(7)
+\begin{DoxyCompactList}\small\item\em Bit mask for make/break code detection. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_gab427e6926fcc47eb1c02c1f78162b6f6}\label{group__i8042_gab427e6926fcc47eb1c02c1f78162b6f6} 
+\#define {\bfseries TWO\+\_\+\+BYTES}~0x\+E0
+\begin{DoxyCompactList}\small\item\em Prefix for two-\/byte scancodes. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga34326f1c6bfccd8b9084c5ae2b4918a1}\label{group__i8042_ga34326f1c6bfccd8b9084c5ae2b4918a1} 
+\#define {\bfseries ENABLE\+\_\+\+INT}~BIT(0)
+\begin{DoxyCompactList}\small\item\em Bit mask to enable keyboard interrupts in command byte. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga9b4f59fc9220530978f12905fe51b1d0}\label{group__i8042_ga9b4f59fc9220530978f12905fe51b1d0} 
+\#define {\bfseries ESC\+\_\+\+KEY}~0x81
+\begin{DoxyCompactList}\small\item\em Scancode for ESC key release. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_gad315ce436b88e78c266532e4714dd197}\label{group__i8042_gad315ce436b88e78c266532e4714dd197} 
+\#define {\bfseries UP\+\_\+\+ARROW}~0x48
+\begin{DoxyCompactList}\small\item\em Scancode for up arrow key. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga5b1eca6358420b8748a151949d3119fa}\label{group__i8042_ga5b1eca6358420b8748a151949d3119fa} 
+\#define {\bfseries DOWN\+\_\+\+ARROW}~0x50
+\begin{DoxyCompactList}\small\item\em Scancode for down arrow key. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_gafba17fd121bcd7abc852f1ae1f3abb58}\label{group__i8042_gafba17fd121bcd7abc852f1ae1f3abb58} 
+\#define {\bfseries ENTER\+\_\+\+KEY}~0x1C
+\begin{DoxyCompactList}\small\item\em Scancode for enter key. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_gabdcd784aab1ab72e5b041fef85328927}\label{group__i8042_gabdcd784aab1ab72e5b041fef85328927} 
+\#define {\bfseries SPACE\+\_\+\+KEY}~0x39
+\begin{DoxyCompactList}\small\item\em Scancode for space key. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga81c0f94add844b0761bd142f7f708431}\label{group__i8042_ga81c0f94add844b0761bd142f7f708431} 
+\#define {\bfseries MOUSE\+\_\+\+LB}~BIT(0)
+\begin{DoxyCompactList}\small\item\em Mouse left button bit mask. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga5f47c1d60579c8691054c939c1d7c20e}\label{group__i8042_ga5f47c1d60579c8691054c939c1d7c20e} 
+\#define {\bfseries MOUSE\+\_\+\+RB}~BIT(1)
+\begin{DoxyCompactList}\small\item\em Mouse right button bit mask. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga5a934eaadd3536aabe6df0adf6728e8e}\label{group__i8042_ga5a934eaadd3536aabe6df0adf6728e8e} 
+\#define {\bfseries MOUSE\+\_\+\+MB}~BIT(2)
+\begin{DoxyCompactList}\small\item\em Mouse middle button bit mask. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga848905eb7d1319dd083ae64e39d64062}\label{group__i8042_ga848905eb7d1319dd083ae64e39d64062} 
+\#define {\bfseries IS\+\_\+\+FIRST\+\_\+\+BYTE}~BIT(3)
+\begin{DoxyCompactList}\small\item\em Mouse packet first byte flag. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_gab3682a7593eea6b3a98269c3105714b1}\label{group__i8042_gab3682a7593eea6b3a98269c3105714b1} 
+\#define {\bfseries MSB\+\_\+\+X\+\_\+\+DELTA}~BIT(4)
+\begin{DoxyCompactList}\small\item\em Mouse X delta sign bit. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga73e7f39e782c9d57707ff7a518d031a6}\label{group__i8042_ga73e7f39e782c9d57707ff7a518d031a6} 
+\#define {\bfseries MSB\+\_\+\+Y\+\_\+\+DELTA}~BIT(5)
+\begin{DoxyCompactList}\small\item\em Mouse Y delta sign bit. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga39f0e19085186976faee23616a2f48b5}\label{group__i8042_ga39f0e19085186976faee23616a2f48b5} 
+\#define {\bfseries MOUSE\+\_\+\+X\+\_\+\+OVERFLOW}~BIT(6)
+\begin{DoxyCompactList}\small\item\em Mouse X overflow bit. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga056e214bb9df1114c547e8e712b7619d}\label{group__i8042_ga056e214bb9df1114c547e8e712b7619d} 
+\#define {\bfseries MOUSE\+\_\+\+Y\+\_\+\+OVERFLOW}~BIT(7)
+\begin{DoxyCompactList}\small\item\em Mouse Y overflow bit. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga4c0ae31ac87b44634b62181eddea4cd8}\label{group__i8042_ga4c0ae31ac87b44634b62181eddea4cd8} 
+\#define {\bfseries MOUSE\+\_\+\+WRITE\+\_\+\+BYTE}~0x\+D4
+\begin{DoxyCompactList}\small\item\em Command to write a byte to the mouse. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga5cb9c0e01dc7f7537f65f5b22d7f6064}\label{group__i8042_ga5cb9c0e01dc7f7537f65f5b22d7f6064} 
+\#define {\bfseries ACKNOWLEDGMENT}~0x\+FA
+\begin{DoxyCompactList}\small\item\em Mouse acknowledgment byte. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_gae014c75da5585d18466aeb0207092885}\label{group__i8042_gae014c75da5585d18466aeb0207092885} 
+\#define {\bfseries MOUSE\+\_\+\+DISABLE\+\_\+\+DATA\+\_\+\+REPORT}~0x\+F5
+\begin{DoxyCompactList}\small\item\em Command to disable mouse data reporting. \end{DoxyCompactList}\item 
+\Hypertarget{group__i8042_ga7b23b59b0563d8b34bf025ad32848318}\label{group__i8042_ga7b23b59b0563d8b34bf025ad32848318} 
+\#define {\bfseries MOUSE\+\_\+\+ENABLE\+\_\+\+DATA\+\_\+\+REPORT}~0x\+F4
+\begin{DoxyCompactList}\small\item\em Command to enable mouse data reporting. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Constants for programming the i8042 Keyboard and Mouse Controller. 

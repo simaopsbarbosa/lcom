@@ -1,0 +1,74 @@
+\doxysection{src/model/guess\+\_\+mode.h File Reference}
+\hypertarget{guess__mode_8h}{}\label{guess__mode_8h}\index{src/model/guess\_mode.h@{src/model/guess\_mode.h}}
+
+
+Interface for guess mode game logic and state.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}model/modes.\+h"{}}\newline
+{\ttfamily \#include "{}model/state.\+h"{}}\newline
+{\ttfamily \#include "{}view/guess\+\_\+mode\+\_\+view.\+h"{}}\newline
+{\ttfamily \#include "{}utils/random.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{guess__mode_8h_aedd055f17f84fe70b90f6b61f6d829e8}{guess\+\_\+mode\+\_\+init}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the Guess mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{guess__mode_8h_a67c08f4921d211618571b6e3010d5ddd}{guess\+\_\+mode\+\_\+keyboard\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Keyboard interrupt handler for Guess mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{guess__mode_8h_aba4d07fe468d142c6b0952a9c0fbecc3}{guess\+\_\+mode\+\_\+mouse\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Mouse interrupt handler for Guess mode. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{guess__mode_8h_a8b270b2dfad14179e03c31a03faf6bac}{guess\+\_\+mode\+\_\+timer\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Timer interrupt handler for Guess mode. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for guess mode game logic and state. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{guess__mode_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{guess__mode_8h_aedd055f17f84fe70b90f6b61f6d829e8}\index{guess\_mode.h@{guess\_mode.h}!guess\_mode\_init@{guess\_mode\_init}}
+\index{guess\_mode\_init@{guess\_mode\_init}!guess\_mode.h@{guess\_mode.h}}
+\doxysubsubsection{\texorpdfstring{guess\_mode\_init()}{guess\_mode\_init()}}
+{\footnotesize\ttfamily \label{guess__mode_8h_aedd055f17f84fe70b90f6b61f6d829e8} 
+void guess\+\_\+mode\+\_\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the Guess mode. 
+
+Resets relevant variables and sets up the random guess timer. \Hypertarget{guess__mode_8h_a67c08f4921d211618571b6e3010d5ddd}\index{guess\_mode.h@{guess\_mode.h}!guess\_mode\_keyboard\_ih@{guess\_mode\_keyboard\_ih}}
+\index{guess\_mode\_keyboard\_ih@{guess\_mode\_keyboard\_ih}!guess\_mode.h@{guess\_mode.h}}
+\doxysubsubsection{\texorpdfstring{guess\_mode\_keyboard\_ih()}{guess\_mode\_keyboard\_ih()}}
+{\footnotesize\ttfamily \label{guess__mode_8h_a67c08f4921d211618571b6e3010d5ddd} 
+void guess\+\_\+mode\+\_\+keyboard\+\_\+ih (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Keyboard interrupt handler for Guess mode. 
+
+Detects Player 1\textquotesingle{}s guess reaction using SPACE key. \Hypertarget{guess__mode_8h_aba4d07fe468d142c6b0952a9c0fbecc3}\index{guess\_mode.h@{guess\_mode.h}!guess\_mode\_mouse\_ih@{guess\_mode\_mouse\_ih}}
+\index{guess\_mode\_mouse\_ih@{guess\_mode\_mouse\_ih}!guess\_mode.h@{guess\_mode.h}}
+\doxysubsubsection{\texorpdfstring{guess\_mode\_mouse\_ih()}{guess\_mode\_mouse\_ih()}}
+{\footnotesize\ttfamily \label{guess__mode_8h_aba4d07fe468d142c6b0952a9c0fbecc3} 
+void guess\+\_\+mode\+\_\+mouse\+\_\+ih (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mouse interrupt handler for Guess mode. 
+
+Detects Player 2\textquotesingle{}s guess reaction using the left mouse button. \Hypertarget{guess__mode_8h_a8b270b2dfad14179e03c31a03faf6bac}\index{guess\_mode.h@{guess\_mode.h}!guess\_mode\_timer\_ih@{guess\_mode\_timer\_ih}}
+\index{guess\_mode\_timer\_ih@{guess\_mode\_timer\_ih}!guess\_mode.h@{guess\_mode.h}}
+\doxysubsubsection{\texorpdfstring{guess\_mode\_timer\_ih()}{guess\_mode\_timer\_ih()}}
+{\footnotesize\ttfamily \label{guess__mode_8h_a8b270b2dfad14179e03c31a03faf6bac} 
+void guess\+\_\+mode\+\_\+timer\+\_\+ih (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Timer interrupt handler for Guess mode. 
+
+Manages the countdown, reaction window, and game-\/over conditions. 

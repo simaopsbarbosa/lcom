@@ -1,0 +1,82 @@
+\doxysection{src/model/game\+\_\+over\+\_\+menu.h File Reference}
+\hypertarget{game__over__menu_8h}{}\label{game__over__menu_8h}\index{src/model/game\_over\_menu.h@{src/model/game\_over\_menu.h}}
+
+
+Interface for game over menu logic and state management.  
+
+
+{\ttfamily \#include $<$lcom/lcf.\+h$>$}\newline
+{\ttfamily \#include "{}controllers/\+KBC/keyboard.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/\+KBC/mouse.\+h"{}}\newline
+{\ttfamily \#include "{}controllers/video/video.\+h"{}}\newline
+{\ttfamily \#include "{}view/game\+\_\+over\+\_\+view.\+h"{}}\newline
+{\ttfamily \#include "{}model/state.\+h"{}}\newline
+{\ttfamily \#include "{}model/modes.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{game__over__menu_8h_a790708d71d5ecbcf62deeb170224ff74}{game\+\_\+over\+\_\+init}} ()
+\begin{DoxyCompactList}\small\item\em Initializes the Game Over menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{game__over__menu_8h_a0ddac13c25754aa3efe05293d962b351}{keyboard\+\_\+game\+\_\+over\+\_\+menu}} ()
+\begin{DoxyCompactList}\small\item\em Keyboard interrupt handler for Game Over menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{game__over__menu_8h_a76f097079505ac7b78c5d579b5978477}{mouse\+\_\+game\+\_\+over\+\_\+menu}} ()
+\begin{DoxyCompactList}\small\item\em Mouse interrupt handler for Game Over menu. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{game__over__menu_8h_acdb15d27034487b207d18e9139e9a963}{game\+\_\+over\+\_\+timer\+\_\+ih}} ()
+\begin{DoxyCompactList}\small\item\em Timer interrupt handler for Game Over menu. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{game__over__menu_8h_a63e55a34c27a084652d129619af74937}\label{game__over__menu_8h_a63e55a34c27a084652d129619af74937} 
+int {\bfseries game\+\_\+over\+\_\+menu\+\_\+selected\+\_\+option}
+\begin{DoxyCompactList}\small\item\em Stores the currently selected option in the Game Over menu (0–1) \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interface for game over menu logic and state management. 
+
+
+
+\label{doc-func-members}
+\Hypertarget{game__over__menu_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{game__over__menu_8h_a790708d71d5ecbcf62deeb170224ff74}\index{game\_over\_menu.h@{game\_over\_menu.h}!game\_over\_init@{game\_over\_init}}
+\index{game\_over\_init@{game\_over\_init}!game\_over\_menu.h@{game\_over\_menu.h}}
+\doxysubsubsection{\texorpdfstring{game\_over\_init()}{game\_over\_init()}}
+{\footnotesize\ttfamily \label{game__over__menu_8h_a790708d71d5ecbcf62deeb170224ff74} 
+void game\+\_\+over\+\_\+init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Initializes the Game Over menu. 
+
+Resets selection and draws the Game Over screen. \Hypertarget{game__over__menu_8h_acdb15d27034487b207d18e9139e9a963}\index{game\_over\_menu.h@{game\_over\_menu.h}!game\_over\_timer\_ih@{game\_over\_timer\_ih}}
+\index{game\_over\_timer\_ih@{game\_over\_timer\_ih}!game\_over\_menu.h@{game\_over\_menu.h}}
+\doxysubsubsection{\texorpdfstring{game\_over\_timer\_ih()}{game\_over\_timer\_ih()}}
+{\footnotesize\ttfamily \label{game__over__menu_8h_acdb15d27034487b207d18e9139e9a963} 
+void game\+\_\+over\+\_\+timer\+\_\+ih (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Timer interrupt handler for Game Over menu. 
+
+Redraws the Game Over screen periodically. \Hypertarget{game__over__menu_8h_a0ddac13c25754aa3efe05293d962b351}\index{game\_over\_menu.h@{game\_over\_menu.h}!keyboard\_game\_over\_menu@{keyboard\_game\_over\_menu}}
+\index{keyboard\_game\_over\_menu@{keyboard\_game\_over\_menu}!game\_over\_menu.h@{game\_over\_menu.h}}
+\doxysubsubsection{\texorpdfstring{keyboard\_game\_over\_menu()}{keyboard\_game\_over\_menu()}}
+{\footnotesize\ttfamily \label{game__over__menu_8h_a0ddac13c25754aa3efe05293d962b351} 
+void keyboard\+\_\+game\+\_\+over\+\_\+menu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Keyboard interrupt handler for Game Over menu. 
+
+Handles user input with ENTER to choose an option. \Hypertarget{game__over__menu_8h_a76f097079505ac7b78c5d579b5978477}\index{game\_over\_menu.h@{game\_over\_menu.h}!mouse\_game\_over\_menu@{mouse\_game\_over\_menu}}
+\index{mouse\_game\_over\_menu@{mouse\_game\_over\_menu}!game\_over\_menu.h@{game\_over\_menu.h}}
+\doxysubsubsection{\texorpdfstring{mouse\_game\_over\_menu()}{mouse\_game\_over\_menu()}}
+{\footnotesize\ttfamily \label{game__over__menu_8h_a76f097079505ac7b78c5d579b5978477} 
+void mouse\+\_\+game\+\_\+over\+\_\+menu (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Mouse interrupt handler for Game Over menu. 
+
+Updates option selection and handles click. 
