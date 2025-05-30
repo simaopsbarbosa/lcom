@@ -1,5 +1,5 @@
-#ifndef __VIDEO_H
-#define __VIDEO_H
+#ifndef _LCOM_VIDEO_H_
+#define _LCOM_VIDEO_H_
 
 #include "VBE_interface.h"
 #include <lcom/lcf.h>
@@ -18,4 +18,4 @@ int video_draw_text(uint16_t x, uint16_t y, uint32_t color, char* text, uint8_t*
 int video_draw_centered_text(uint16_t y, uint32_t color, char* text, uint8_t* frame_buffer, uint8_t scale);
 
 
-#endif /* __VIDEO_H */
+#endif /* _LCOM_VIDEO_H_ */
