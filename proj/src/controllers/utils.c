@@ -4,7 +4,7 @@
 
 
 /**
- * @brief Gets the Least Significant Byte (LSB) of a 16-bit value.
+ * @brief Gets the LSB of a 16-bit value.
  * 
  * Extracts the LSB from a uint16_t value and stores it in the provided pointer.
  * 
@@ -18,7 +18,7 @@ int(util_get_LSB)(uint16_t val, uint8_t *lsb) {
 }
 
 /**
- * @brief Gets the Most Significant Byte (MSB) of a 16-bit value.
+ * @brief Gets the MSB of a 16-bit value.
  * 
  * Extracts the MSB from a uint16_t value and stores it in the provided pointer.
  * 
