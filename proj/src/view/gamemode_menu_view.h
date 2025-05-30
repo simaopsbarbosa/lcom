@@ -1,5 +1,5 @@
-#ifndef GAMEMODE_MENU_VIEW_H
-#define GAMEMODE_MENU_VIEW_H
+#ifndef _LCOM_GAMEMODE_MENU_VIEW_H_
+#define _LCOM_GAMEMODE_MENU_VIEW_H_
 #include <lcom/lcf.h>
 
 #include "view/view.h"

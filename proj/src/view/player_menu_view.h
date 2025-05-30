@@ -1,5 +1,5 @@
-#ifndef PLAYER_MENU_VIEW_H
-#define PLAYER_MENU_VIEW_H
+#ifndef _LCOM_PLAYER_MENU_VIEW_H_
+#define _LCOM_PLAYER_MENU_VIEW_H_
 #include <lcom/lcf.h>
 
 #include "view/view.h"

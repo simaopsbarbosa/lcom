@@ -1,5 +1,5 @@
-#ifndef _SPRITE_H_
-#define _SPRITE_H_
+#ifndef _LCOM_SPRITE_H_
+#define _LCOM_SPRITE_H_
 #include <lcom/lcf.h>
 
 /**
@@ -20,5 +20,5 @@ struct Sprite {
     uint32_t *data;
 };
 
-#endif /* _SPRITE_H_ */
+#endif /* _LCOM_SPRITE_H_ */
 

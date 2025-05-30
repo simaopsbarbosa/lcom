@@ -1,5 +1,5 @@
-#ifndef _RANDOM_H_
-#define _RANDOM_H_
+#ifndef _LCOM_RANDOM_H_
+#define _LCOM_RANDOM_H_
 #include <lcom/lcf.h>
 
 /**
@@ -13,4 +13,4 @@
  */
 int random_number(int min, int max);
 
-#endif /* _RANDOM_H_ */
+#endif /* _LCOM_RANDOM_H_ */

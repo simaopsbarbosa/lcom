@@ -1,5 +1,5 @@
-#ifndef INSTRUCTION_VIEW_H
-#define INSTRUCTION_VIEW_H
+#ifndef _LCOM_INSTRUCTION_VIEW_H_
+#define _LCOM_INSTRUCTION_VIEW_H_
 #include <lcom/lcf.h>
 
 #include "view/view.h"

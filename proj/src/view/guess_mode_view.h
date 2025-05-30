@@ -1,5 +1,5 @@
-#ifndef GUESS_MODE_VIEW_H
-#define GUESS_MODE_VIEW_H
+#ifndef _LCOM_GUESS_MODE_VIEW_H_
+#define _LCOM_GUESS_MODE_VIEW_H_
 #include <lcom/lcf.h>
 
 #include "view/view.h"

@@ -1,5 +1,5 @@
-#ifndef _GUESS_MODE_H_
-#define _GUESS_MODE_H_
+#ifndef _LCOM_GUESS_MODE_H_
+#define _LCOM_GUESS_MODE_H_
 
 #include <lcom/lcf.h>
 #include "model/modes.h"
@@ -35,4 +35,4 @@ void guess_mode_mouse_ih();
  */
 void guess_mode_timer_ih();
 
-#endif /* _GUESS_MODE_H_ */
+#endif /* _LCOM_GUESS_MODE_H_ */

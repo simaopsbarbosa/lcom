@@ -1,5 +1,5 @@
-#ifndef _REACT_MODE_H_
-#define _REACT_MODE_H_
+#ifndef _LCOM_REACT_MODE_H_
+#define _LCOM_REACT_MODE_H_
 
 #include <lcom/lcf.h>
 #include "controllers/KBC/mouse.h"
@@ -36,4 +36,4 @@ void react_mode_mouse_ih(void);
  */
 void react_mode_timer_ih(void);
 
-#endif /* _REACT_MODE_H_ */
+#endif /* _LCOM_REACT_MODE_H_ */

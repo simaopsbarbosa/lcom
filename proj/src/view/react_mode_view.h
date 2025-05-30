@@ -1,5 +1,5 @@
-#ifndef REACT_MODE_VIEW_H
-#define REACT_MODE_VIEW_H
+#ifndef _LCOM_REACT_MODE_VIEW_H_
+#define _LCOM_REACT_MODE_VIEW_H_
 #include <lcom/lcf.h>
 
 #include "view/view.h"

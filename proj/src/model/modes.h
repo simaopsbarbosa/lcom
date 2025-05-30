@@ -1,5 +1,5 @@
-#ifndef _MODES_H_
-#define _MODES_H_
+#ifndef _LCOM_MODES_H_
+#define _LCOM_MODES_H_
 
 #include <lcom/lcf.h>
 #include "view/view.h"
@@ -68,4 +68,4 @@ typedef enum {
  */
 void change_mode(GameMode new_mode);
 
-#endif /* _MODES_H_ */
+#endif /* _LCOM_MODES_H_ */
