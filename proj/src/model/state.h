@@ -9,14 +9,44 @@
 #include "controllers/video/video.h"
 #include "view/view.h"
 
+/**
+ * @enum GameState
+ * @brief Represents the current state of the game.
+ */
 typedef enum {
-    RUNNING,
-    EXIT,
+    RUNNING, /**< The game is running normally */
+    EXIT,    /**< The game should exit */
 } GameState;
 
+/**
+ * @brief Updates the game state related to the timer interrupt.
+ *
+ * This function should be called on timer interrupts to update
+ * internal counters or perform timing-related logic.
+ */
 void update_timer_state();
+
+/**
+ * @brief Updates the game state related to keyboard input.
+ *
+ * This function processes keyboard interrupts and updates
+ * the game state accordingly (e.g., setting EXIT on ESC key).
+ */
 void update_keyboard_state();
+
+/**
+ * @brief Updates the game state related to mouse input.
+ *
+ * This function processes mouse interrupts and synchronizes mouse data.
+ */
 void update_mouse_state();
+
+/**
+ * @brief Updates the mouse state specifically for menu interactions.
+ *
+ * Handles mouse movement and cursor positioning within menu screens,
+ * applying sensitivity scaling and screen boundary constraints.
+ */
 void update_mouse_state_menus();
 
-#endif
+#endif /* _LCOM_STATE_H_ */
