@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['logo_0',['logo',['../view_8h.html#a32a7cdd41a808f25d913f1ada8d00de4',1,'view.c']]]
+  ['keyboard_5fih_5farray_0',['keyboard_ih_array',['../modes_8h.html#a5ba84601dc4fa4bbf6ad5e3a45873824',1,'modes.c']]]
 ];

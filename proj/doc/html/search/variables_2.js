@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['font8x8_5fbasic_0',['font8x8_basic',['../font8x8__basic_8h.html#acdde5577d2cdaef06d5c3e9f688e0c89',1,'font8x8_basic.c']]],
-  ['frame_5fbuffer_5fsize_1',['frame_buffer_size',['../view_8h.html#a0edf3f8c28b403daaa9927c7e883696a',1,'view.c']]]
+  ['data_0',['data',['../struct_sprite.html#aa1cf91039f621340f15bcd4c95f582ef',1,'Sprite']]],
+  ['drawing_5fframe_5fbuffer_1',['drawing_frame_buffer',['../view_8h.html#a5d7d41c450228146c9c902c582f0c289',1,'view.c']]]
 ];

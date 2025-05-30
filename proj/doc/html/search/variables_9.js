@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['secondary_5fframe_5fbuffer_0',['secondary_frame_buffer',['../view_8h.html#aa0b878733cd01083e20d9c85310285b7',1,'view.c']]]
+  ['player1_0',['player1',['../struct_time_diff.html#a431f82bf003945284e9e5369aa17a3c8',1,'TimeDiff']]],
+  ['player2_1',['player2',['../struct_time_diff.html#ad60e9371981a2ebf68cd1916647d89de',1,'TimeDiff']]],
+  ['player_5fmenu_5fselected_5foption_2',['player_menu_selected_option',['../player__menu_8h.html#a73397b2eed0466a7867f791989129e67',1,'player_menu.c']]]
 ];

@@ -1,6 +1,7 @@
 var searchData=
 [
-  ['player1_0',['player1',['../struct_time_diff.html#a431f82bf003945284e9e5369aa17a3c8',1,'TimeDiff']]],
-  ['player2_1',['player2',['../struct_time_diff.html#ad60e9371981a2ebf68cd1916647d89de',1,'TimeDiff']]],
-  ['player_5fmenu_5fselected_5foption_2',['player_menu_selected_option',['../player__menu_8h.html#a73397b2eed0466a7867f791989129e67',1,'player_menu.c']]]
+  ['main_5fframe_5fbuffer_0',['main_frame_buffer',['../view_8h.html#a9c4d5f857a98e5753d9a1b65a5b237e8',1,'view.c']]],
+  ['mode_5finfo_1',['mode_info',['../video_8h.html#a9fcc2243068f8e628648febc0909c509',1,'video.h']]],
+  ['mode_5finit_2',['mode_init',['../modes_8h.html#ab00bcaafb906a1f3bebc9351dd787b63',1,'modes.c']]],
+  ['mouse_5fih_5farray_3',['mouse_ih_array',['../modes_8h.html#adc09592a323bcb30abbc575aaa786109',1,'modes.c']]]
 ];

@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['timer_5fih_5farray_0',['timer_ih_array',['../modes_8h.html#abd44027884ad920ca9b66253f5936024',1,'modes.c']]]
+  ['secondary_5fframe_5fbuffer_0',['secondary_frame_buffer',['../view_8h.html#aa0b878733cd01083e20d9c85310285b7',1,'view.c']]]
 ];

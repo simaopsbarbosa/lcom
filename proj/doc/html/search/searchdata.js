@@ -4,7 +4,7 @@ var indexSectionsWithContent =
   1: "st",
   2: "fgikmprsv",
   3: "cdegikmprsuv",
-  4: "bdfgiklmpst",
+  4: "bcdfgiklmpst",
   5: "h",
   6: "gpw",
   7: "eginoprst",
