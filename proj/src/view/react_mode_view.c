@@ -26,7 +26,7 @@ void draw_react_mode_frame(int elapsed_seconds, int target_seconds) {
 
     if(elapsed_seconds < target_seconds) {
         video_draw_centered_text(180, 0x000000, "WHEN THE SCREEN TURNS GREEN", drawing_frame_buffer, 2);
-        video_draw_centered_text(176, 0xFFFFFF, "WHEN THE SCREEN TURNS GREEN", drawing_frame_buffer, 2);
+        video_draw_centered_text(177, 0xFFFFFF, "WHEN THE SCREEN TURNS GREEN", drawing_frame_buffer, 2);
     } else {
         video_draw_centered_text(180, 0x000000, "NOW!", drawing_frame_buffer, 3);
         video_draw_centered_text(175, 0xFFFFFF, "NOW!", drawing_frame_buffer, 3);
