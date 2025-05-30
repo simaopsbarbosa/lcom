@@ -1,9 +1,14 @@
-#ifndef INSTRUCTION_VIEW_H
-#define INSTRUCTION_VIEW_H
-#include <lcom/lcf.h>
+#ifndef _LCOM_INSTRUCTIONS_VIEW_H_
+#define _LCOM_INSTRUCTIONS_VIEW_H_
 
+#include <lcom/lcf.h>
 #include "view/view.h"
 
+/**
+ * @brief Draws the instructions screen frame.
+ * 
+ * Renders the instructions for both game modes, explaning how to play them, and an option to return to the menu.
+ */
 void draw_instructions_frame();
 
-#endif
+#endif /* _LCOM_INSTRUCTIONS_VIEW_H_ */

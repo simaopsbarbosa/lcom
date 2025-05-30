@@ -1,5 +1,5 @@
-#ifndef TIMER_H
-#define TIMER_H
+#ifndef _LCOM_TIMER_H_
+#define _LCOM_TIMER_H_
 
 #include <lcom/lcf.h>
 #include <lcom/timer.h>
