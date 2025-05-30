@@ -4,7 +4,11 @@
 
 #include "view/view.h"
 
-void player_menu_view_init();
+/**
+ * @brief Draws the player menu frame.
+ * 
+ * Renders the player mode selection menu with options for 1 player, 2 players, intructions, and exit.
+ */
 void draw_player_menu_frame();
  
-#endif
+#endif /* _LCOM_PLAYER_MENU_VIEW_H_ */

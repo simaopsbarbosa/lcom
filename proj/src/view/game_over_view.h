@@ -4,6 +4,12 @@
 
 #include "view/view.h"
 
+/**
+ * @brief Draws the game over screen frame.
+ * 
+ * Renders the game over screen, displaying the results of the game, including the winner in the
+ * case of 2 players, reaction times, and options to play again or return to the menu.
+ */
 void draw_game_over_frame();
 
-#endif
+#endif /* _LCOM_GAME_OVER_MENU_VIEW_H_ */
