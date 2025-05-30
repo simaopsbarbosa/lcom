@@ -1,3 +1,8 @@
+/**
+ * @file player_menu_view.h
+ * @brief Interface for rendering the player menu and related UI elements.
+ */
+
 #ifndef _LCOM_PLAYER_MENU_VIEW_H_
 #define _LCOM_PLAYER_MENU_VIEW_H_
 #include <lcom/lcf.h>

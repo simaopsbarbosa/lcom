@@ -1,4 +1,9 @@
-#ifndef _LCOM_RANDOM_H_
+/**
+ * @file random.h
+ * @brief Utility functions for random number generation and related helpers.
+ */
+
+ #ifndef _LCOM_RANDOM_H_
 #define _LCOM_RANDOM_H_
 #include <lcom/lcf.h>
 

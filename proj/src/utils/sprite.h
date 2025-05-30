@@ -1,4 +1,9 @@
-#ifndef _LCOM_SPRITE_H_
+/**
+ * @file sprite.h
+ * @brief Sprite structure and utility functions for XPM image handling.
+ */
+
+ #ifndef _LCOM_SPRITE_H_
 #define _LCOM_SPRITE_H_
 #include <lcom/lcf.h>
 

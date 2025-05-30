@@ -1,3 +1,10 @@
+/**
+ * @file i8042.h
+ * @brief Constants and macros for the i8042.
+ *
+ * Defines IRQ lines, port addresses, command bytes, key codes, and mouse packet bits for the i8042 controller.
+ */
+
 #ifndef _LCOM_I8042_H_
 #define _LCOM_I8042_H_
 

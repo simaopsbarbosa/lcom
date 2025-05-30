@@ -1,3 +1,8 @@
+/**
+ * @file react_mode.h
+ * @brief Interface for react mode game logic and state.
+ */
+
 #ifndef _LCOM_REACT_MODE_H_
 #define _LCOM_REACT_MODE_H_
 

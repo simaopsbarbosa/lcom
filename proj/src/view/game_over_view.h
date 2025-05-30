@@ -1,3 +1,8 @@
+/**
+ * @file game_over_view.h
+ * @brief Interface for rendering the game over screen and related UI elements.
+ */
+
 #ifndef _LCOM_GAME_OVER_MENU_VIEW_H_
 #define _LCOM_GAME_OVER_MENU_VIEW_H_
 #include <lcom/lcf.h>

@@ -1,3 +1,8 @@
+/**
+ * @file game_over_menu.h
+ * @brief Interface for game over menu logic and state management.
+ */
+
 #ifndef _LCOM_GAME_OVER_MENU_H_
 #define _LCOM_GAME_OVER_MENU_H_
 

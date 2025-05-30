@@ -1,3 +1,8 @@
+/**
+ * @file state.h
+ * @brief Interface for global game state management.
+ */
+
 #ifndef _LCOM_STATE_H_
 #define _LCOM_STATE_H_
 

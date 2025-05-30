@@ -1,3 +1,10 @@
+/**
+ * @file i8254.h
+ * @brief Constants and macros for programming the i8254 Timer.
+ *
+ * Defines port addresses, control words, and modes for the i8254 programmable interval timer.
+ */
+
 #ifndef _LCOM_I8254_H_
 #define _LCOM_I8254_H_
 

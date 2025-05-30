@@ -1,3 +1,10 @@
+/**
+ * @file KBC.h
+ * @brief Interface for low-level KBC operations.
+ *
+ * Provides functions to read status/output and write commands to the KBC, used by keyboard and mouse drivers.
+ */
+
 #ifndef _LCOM_KBC_H_
 #define _LCOM_KBC_H_
 

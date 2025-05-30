@@ -1,3 +1,8 @@
+/**
+ * @file instructions_view.h
+ * @brief Interface for rendering the instructions screen and related UI elements.
+ */
+
 #ifndef _LCOM_INSTRUCTIONS_VIEW_H_
 #define _LCOM_INSTRUCTIONS_VIEW_H_
 

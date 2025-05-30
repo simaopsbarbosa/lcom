@@ -1,3 +1,8 @@
+/**
+ * @file modes.h
+ * @brief Interface for game mode selection and state management.
+ */
+
 #ifndef _LCOM_MODES_H_
 #define _LCOM_MODES_H_
 

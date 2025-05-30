@@ -1,3 +1,8 @@
+/**
+ * @file gamemode_menu.h
+ * @brief Interface for game mode menu logic and state management.
+ */
+
 #ifndef _LCOM_GAME_MENU_H_
 #define _LCOM_GAME_MENU_H_
 

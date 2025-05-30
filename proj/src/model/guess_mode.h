@@ -1,3 +1,8 @@
+/**
+ * @file guess_mode.h
+ * @brief Interface for guess mode game logic and state.
+ */
+
 #ifndef _LCOM_GUESS_MODE_H_
 #define _LCOM_GUESS_MODE_H_
 

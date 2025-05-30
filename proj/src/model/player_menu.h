@@ -1,3 +1,8 @@
+/**
+ * @file player_menu.h
+ * @brief Interface for player menu logic and state management.
+ */
+
 #ifndef _LCOM_PLAYER_MENU_H_
 #define _LCOM_PLAYER_MENU_H_
 

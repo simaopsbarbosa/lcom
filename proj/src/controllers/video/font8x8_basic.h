@@ -1,3 +1,10 @@
+/**
+ * @file font8x8_basic.h
+ * @brief 8x8 monochrome bitmap font for ASCII characters 0-127.
+ *
+ * Provides a font array for rendering text in graphics mode.
+ */
+
 #ifndef _LCOM_FONT8X8_BASIC_H_
 #define _LCOM_FONT8X8_BASIC_H_
 

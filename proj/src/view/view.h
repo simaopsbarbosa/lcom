@@ -1,3 +1,8 @@
+/**
+ * @file view.h
+ * @brief Interface for rendering and drawing game views and menus.
+ */
+
 #ifndef _LCOM_VIEW_H_
 #define _LCOM_VIEW_H_
 

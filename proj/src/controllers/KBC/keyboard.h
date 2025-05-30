@@ -1,3 +1,11 @@
+/**
+ * @file keyboard.h
+ * @brief Interface for keyboard controller functions and interrupt handling.
+ *
+ * Provides functions to subscribe/unsubscribe keyboard interrupts, restore the keyboard state,
+ * convert scancodes to ASCII characters, and the keyboard interrupt handler.
+ */
+
 #ifndef _LCOM_KEYBOARD_H_
 #define _LCOM_KEYBOARD_H_
 

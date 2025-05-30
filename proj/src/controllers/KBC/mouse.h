@@ -1,3 +1,10 @@
+/**
+ * @file mouse.h
+ * @brief Interface for mouse controller functions and interrupt handling.
+ *
+ * Provides functions to subscribe/unsubscribe mouse interrupts, send commands, synchronize packets, and check button states.
+ */
+
 #ifndef _LCOM_MOUSE_H_
 #define _LCOM_MOUSE_H_
 

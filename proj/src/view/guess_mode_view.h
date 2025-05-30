@@ -1,3 +1,8 @@
+/**
+ * @file guess_mode_view.h
+ * @brief Interface for rendering the guess mode game view and related UI elements.
+ */
+
 #ifndef _LCOM_GUESS_MODE_VIEW_H_
 #define _LCOM_GUESS_MODE_VIEW_H_
 

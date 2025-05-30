@@ -1,3 +1,10 @@
+/**
+ * @file video.h
+ * @brief Interface for video graphics operations and drawing primitives.
+ *
+ * Provides functions for setting video modes, drawing pixels, lines, rectangles, sprites, and text.
+ */
+
 #ifndef _LCOM_VIDEO_H_
 #define _LCOM_VIDEO_H_
 

@@ -1,3 +1,8 @@
+/**
+ * @file gamemode_menu_view.h
+ * @brief Interface for rendering the game mode menu and related UI elements.
+ */
+
 #ifndef _LCOM_GAMEMODE_MENU_VIEW_H_
 #define _LCOM_GAMEMODE_MENU_VIEW_H_
 

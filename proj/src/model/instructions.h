@@ -1,3 +1,8 @@
+/**
+ * @file instructions.h
+ * @brief Interface for instructions screen logic and state.
+ */
+
 #ifndef _LCOM_INSTRUCTIONS_H_
 #define _LCOM_INSTRUCTIONS_H_
 

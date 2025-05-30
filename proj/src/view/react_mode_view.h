@@ -1,3 +1,8 @@
+/**
+ * @file react_mode_view.h
+ * @brief Interface for rendering the react mode game view and related UI elements.
+ */
+
 #ifndef _LCOM_REACT_MODE_VIEW_H_
 #define _LCOM_REACT_MODE_VIEW_H_
 
