@@ -3,12 +3,6 @@
 
 extern int player_menu_selected_option;
 
-extern struct Sprite background;
-extern struct Sprite logo;
-extern struct Sprite button;
-extern struct Sprite button_hovered;
-extern struct Sprite cursor;
-
 void draw_player_menu_frame() {
     video_draw_xpm(background, 0, 0, drawing_frame_buffer);
     video_draw_xpm(logo, 194, 46, drawing_frame_buffer);

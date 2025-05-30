@@ -1,11 +1,5 @@
 #include "gamemode_menu_view.h"
 
-extern struct Sprite background;
-extern struct Sprite logo;
-extern struct Sprite button;
-extern struct Sprite button_hovered;
-extern struct Sprite cursor;
-
 extern int game_menu_selected_option;
 
 void draw_gamemode_menu_frame() {

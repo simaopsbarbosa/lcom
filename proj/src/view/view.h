@@ -42,6 +42,9 @@ extern struct Sprite button;
 /// Sprite of a hovered button.
 extern struct Sprite button_hovered;
 
+/// Sprite of the cursor.
+extern struct Sprite cursor;
+
 /**
  * @brief Initializes the frame buffers for double buffering.
  * 
