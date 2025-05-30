@@ -30,33 +30,45 @@ extern HandlerFn timer_ih_array[6];
 /// Initialization functions for each game mode
 extern HandlerFn mode_init[6];
 
-/// Defines the type of player configuration
+/**
+ * @enum PlayerMode
+ * @brief Defines the type of player configuration.
+ */
 typedef enum {
-    ONE_PLAYER,     ///< Single player mode
-    TWO_PLAYERS,    ///< Two players mode
+    ONE_PLAYER,     /**< Single player mode */
+    TWO_PLAYERS,    /**< Two players mode */
 } PlayerMode;
 
-/// Defines the winner of a round
+/**
+ * @enum Winner
+ * @brief Defines the winner of a round.
+ */
 typedef enum {
-    SOMEONE,        ///< At least one player reacted
-    NO_ONE,         ///< No one reacted
+    SOMEONE,        /**< At least one player reacted */
+    NO_ONE,         /**< No one reacted */
 } Winner;
 
-/// Stores time differences for player reactions
+/**
+ * @struct TimeDiff
+ * @brief Stores time differences for player reactions.
+ */
 typedef struct {
-    int player1;    ///< Player 1 reaction time in ms
-    int player2;    ///< Player 2 reaction time in ms
+    int player1;    /**< Player 1 reaction time in ms */
+    int player2;    /**< Player 2 reaction time in ms */
 } TimeDiff;
 
-/// Defines all possible game modes
+/**
+ * @enum GameMode
+ * @brief Defines all possible game modes. 
+ */
 typedef enum {
-    PLAYER_MENU,         ///< Initial player selection menu
-    GAMEMODE_MENU,       ///< Game type selection menu
-    REACT_MODE,          ///< Reaction game mode
-    GUESS_MODE,          ///< Guessing game mode
-    INSTRUCTIONS_SCREEN, ///< Instructions screen
-    GAME_OVER,           ///< Game over screen
-    NO                   ///< No game mode selected
+    PLAYER_MENU,         /**< Initial player selection menu */
+    GAMEMODE_MENU,       /**< Game type selection menu */
+    REACT_MODE,          /**< Reaction game mode */
+    GUESS_MODE,          /**< Guessing game mode */
+    INSTRUCTIONS_SCREEN, /**< Instructions screen */
+    GAME_OVER,           /**< Game over screen */
+    NO                   /**< No game mode selected */
 } GameMode;
 
 /**
