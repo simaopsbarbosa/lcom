@@ -28,7 +28,7 @@ void keyboard_game_menu();
 /**
  * @brief Mouse interrupt handler for Game Mode menu.
  * 
- * Updates selection based on cursor position and click.
+ * Updates selection based on cursor position and left mouse button click.
  */
 void mouse_game_menu();
 

@@ -29,15 +29,15 @@ void update_timer_state();
 /**
  * @brief Updates the game state related to keyboard input.
  *
- * This function processes keyboard interrupts and updates
- * the game state accordingly (e.g., setting EXIT on ESC key).
+ * Processes keyboard interrupts and updates
+ * the game state accordingly.
  */
 void update_keyboard_state();
 
 /**
  * @brief Updates the game state related to mouse input.
  *
- * This function processes mouse interrupts and synchronizes mouse data.
+ * Processes mouse interrupts and synchronizes mouse data.
  */
 void update_mouse_state();
 

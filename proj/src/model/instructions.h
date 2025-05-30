@@ -32,7 +32,7 @@ void instructions_timer_ih();
 /**
  * @brief Mouse interrupt handler for the instructions screen.
  * 
- * Checks for hover and click on the back button to return to the previous screen.
+ * Checks for hover and click on the 'go back' button to return to the previous screen.
  */
 void mouse_instructions();
 

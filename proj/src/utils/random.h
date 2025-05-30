@@ -3,9 +3,9 @@
 #include <lcom/lcf.h>
 
 /**
- * @brief Generates a random integer between min and max (inclusive).
+ * @brief Generates a random integer between min and max .
  * 
- * This function returns a pseudo-random number within the specified range.
+ * This function returns a random number within the specified range.
  * 
  * @param min The minimum value in the range.
  * @param max The maximum value in the range.

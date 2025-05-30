@@ -8,7 +8,7 @@
  *
  * This array contains 128 entries, one for each ASCII character (from 0 to 127).
  * Each character is represented by 8 bytes, with each byte encoding one horizontal row
- * of the character's bitmap. The least significant bit (LSB) represents the leftmost pixel.
+ * of the character's bitmap. The LSB represents the leftmost pixel.
  *
  */
 extern uint8_t font8x8_basic[128][8];

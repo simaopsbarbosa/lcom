@@ -21,7 +21,7 @@ void player_menu_init();
 /**
  * @brief Keyboard interrupt handler for the Player Menu.
  * 
- * Handles menu option selection via keyboard input (e.g. ENTER).
+ * Handles menu option selection via keyboard input.
  */
 void keyboard_player_menu();
 
@@ -35,7 +35,7 @@ void mouse_player_menu();
 /**
  * @brief Timer interrupt handler for the Player Menu.
  * 
- * Periodically redraws the player menu screen if in PLAYER_MENU mode.
+ * Periodically redraws the player menu screen if in player menu mode.
  */
 void player_menu_timer_ih();
 

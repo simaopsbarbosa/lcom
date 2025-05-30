@@ -74,7 +74,7 @@ typedef enum {
 /**
  * @brief Changes the current game mode.
  * 
- * Updates the `gameMode` and calls the corresponding initializer if needed.
+ * Updates the game mode and calls the corresponding initializer if needed.
  * 
  * @param new_mode The mode to switch to
  */

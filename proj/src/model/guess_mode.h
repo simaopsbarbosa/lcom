@@ -17,14 +17,14 @@ void guess_mode_init();
 /**
  * @brief Keyboard interrupt handler for Guess mode.
  * 
- * Detects Player 1's (keyboard) guess reaction using SPACE key.
+ * Detects Player 1's guess reaction using SPACE key.
  */
 void guess_mode_keyboard_ih();
 
 /**
  * @brief Mouse interrupt handler for Guess mode.
  * 
- * Detects Player 2's (mouse) guess reaction using the left mouse button.
+ * Detects Player 2's guess reaction using the left mouse button.
  */
 void guess_mode_mouse_ih();
 

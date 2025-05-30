@@ -18,14 +18,14 @@ void react_mode_init(void);
 /**
  * @brief Keyboard interrupt handler for Reaction mode.
  * 
- * Checks if Player 1 (keyboard) reacts by pressing SPACE.
+ * Checks if Player 1 reacts by pressing SPACE.
  */
 void react_mode_keyboard_ih(void);
 
 /**
  * @brief Mouse interrupt handler for Reaction mode.
  * 
- * Checks if Player 2 (mouse) reacts by clicking the left mouse button.
+ * Checks if Player 2 reacts by clicking the left mouse button.
  */
 void react_mode_mouse_ih(void);
 
