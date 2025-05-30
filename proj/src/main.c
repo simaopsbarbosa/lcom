@@ -1,8 +1,8 @@
 #include <lcom/lcf.h>
+#include <lcom/timer.h>
 
 #include "controllers/KBC/keyboard.h"
 #include "controllers/KBC/mouse.h"
-#include "controllers/timer/timer.h"
 #include "controllers/video/video.h"
 
 #include "model/state.h"
