@@ -10,17 +10,20 @@ extern struct Sprite cursor;
 
 void draw_instructions_frame() {
     video_draw_xpm(background, 0, 0, drawing_frame_buffer);
+    video_draw_xpm(logo, 194, 46, drawing_frame_buffer);
 
-    video_draw_text((mode_info.XResolution - (strlen("INSTRUCTIONS") * 8 * 4)) / 2, 10, 0xFFFFFF, "INSTRUCTIONS", drawing_frame_buffer, 4);
-    video_draw_text(10, 70, 0xFF0000, "GUESS MODE: ", drawing_frame_buffer, 3);
-    video_draw_text(10, 100, 0xFFFFFF, "Guess when an amount of seconds have passed", drawing_frame_buffer, 2);
-    video_draw_text(10, 130, 0xFFFFFF, "Game starts when screen turns green", drawing_frame_buffer, 2);
-    video_draw_text(10, 160, 0xFFFFFF, "Press SPACE to stop the timer", drawing_frame_buffer, 2);
+    video_draw_centered_text(240, 0x970000, "GUESS MODE", drawing_frame_buffer, 3);
+    video_draw_centered_text(236, 0xFFFFFF, "GUESS MODE", drawing_frame_buffer, 3);
 
+    video_draw_centered_text(280, 0xFFFFFF, "GUESS WHEN X SECONDS HAVE PASSED", drawing_frame_buffer, 2);
+    video_draw_centered_text(300, 0xFFFFFF, "TIME STARTS AFTER BACKGROUND TURNS GREEN", drawing_frame_buffer, 2);
+    video_draw_centered_text(320, 0xFFFFFF, "PRESS SPECIFIED KEY TO STOP THE TIMER", drawing_frame_buffer, 2);
+    
+    video_draw_centered_text(370, 0x970000, "REACT MODE", drawing_frame_buffer, 3);
+    video_draw_centered_text(366, 0xFFFFFF, "REACT MODE", drawing_frame_buffer, 3);
 
-    video_draw_text(10, 250, 0x00FF00, "REACT MODE: ", drawing_frame_buffer, 3);
-    video_draw_text(10, 280, 0xFFFFFF, "React as fast as you can!", drawing_frame_buffer, 2);
-    video_draw_text(10, 310, 0xFFFFFF, "Press SPACE when the screen turns green", drawing_frame_buffer, 2);
+    video_draw_centered_text(410, 0xFFFFFF, "REACT AS FAST AS YOU CAN!", drawing_frame_buffer, 2);
+    video_draw_centered_text(430, 0xFFFFFF, "PRESS SPECIFIED KEY WHEN SCREEN TURNS GREEN", drawing_frame_buffer, 2);
 
     if (instructions_button_hovered) {
         video_draw_xpm(button_hovered, 268, 500, drawing_frame_buffer);
